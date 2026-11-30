@@ -1,6 +1,6 @@
 # kubectl dojo
 
-**Version:** 0.1
+**Version:** 0.3
 
 A terminal-based learning game that teaches Kubernetes command-line skills by
 walking you through the CKA and CKAD exam curricula, task by task — against a
@@ -95,6 +95,11 @@ In-game, at a task screen:
 | `r` | Reset this task (runs its cleanup commands, clears its completion) |
 | `b` | Back to the task list |
 | `q` | Quit |
+
+Once a check passes, the game prompts you directly: press `n` to jump
+straight into the next task in that objective, or Enter/`b` to return to
+the task list instead. No need to manually back out and re-select — it
+chains through every task in an objective if you keep pressing `c` then `n`.
 
 If you get stuck between attempts and want a clean slate for one task's
 resources without losing overall progress, `r` (reset) is your friend. To

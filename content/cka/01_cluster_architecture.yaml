@@ -10,7 +10,9 @@ objectives:
         prompt: |
           Create a ServiceAccount named `ci-bot` in the `game-lab` namespace.
         hints:
-          - "kubectl create serviceaccount --help"
+          - "A ServiceAccount is just a named identity object living inside a namespace — you need to create one called `ci-bot`, scoped to `game-lab`."
+          - "Run `kubectl create serviceaccount --help` to see the exact syntax."
+          - "kubectl create serviceaccount <name> -n <namespace>"
           - "kubectl create serviceaccount ci-bot -n game-lab"
         cleanup:
           - "kubectl delete serviceaccount ci-bot -n game-lab --ignore-not-found"
@@ -26,6 +28,9 @@ objectives:
           Create a Role named `pod-reader` in `game-lab` that allows `get`,
           `list`, and `watch` on `pods`.
         hints:
+          - "A Role bundles a set of verbs (actions) against a resource type, scoped to one namespace — here you need get/list/watch on pods."
+          - "Run `kubectl create role --help` to see how verbs and resources are specified."
+          - "kubectl create role <name> --verb=<verb1>,<verb2>,<verb3> --resource=<resource> -n <namespace>"
           - "kubectl create role pod-reader --verb=get,list,watch --resource=pods -n game-lab"
         cleanup:
           - "kubectl delete role pod-reader -n game-lab --ignore-not-found"
@@ -47,6 +52,9 @@ objectives:
           Bind the `pod-reader` Role to the `ci-bot` ServiceAccount using a
           RoleBinding named `ci-bot-pod-reader`, all in `game-lab`.
         hints:
+          - "A RoleBinding connects a Role to a subject (here, a ServiceAccount) so the permissions actually take effect for someone."
+          - "Run `kubectl create rolebinding --help` to see how to reference a role and a serviceaccount subject."
+          - "kubectl create rolebinding <name> --role=<role-name> --serviceaccount=<namespace>:<sa-name> -n <namespace>"
           - "kubectl create rolebinding ci-bot-pod-reader --role=pod-reader --serviceaccount=game-lab:ci-bot -n game-lab"
         cleanup:
           - "kubectl delete rolebinding ci-bot-pod-reader -n game-lab --ignore-not-found"
@@ -69,7 +77,10 @@ objectives:
           `kubectl auth can-i list pods --as=system:serviceaccount:game-lab:ci-bot -n game-lab`
           and make sure it says "yes".
         hints:
-          - "This is exactly the command in the prompt — no changes needed if the previous tasks are correct."
+          - "`kubectl auth can-i` impersonates a subject and asks the API server whether an action would be allowed — nothing to create here, just run it and read the answer."
+          - "Run `kubectl auth can-i --help` to see how the --as flag identifies a subject."
+          - "kubectl auth can-i <verb> <resource> --as=system:serviceaccount:<namespace>:<sa-name> -n <namespace>"
+          - "kubectl auth can-i list pods --as=system:serviceaccount:game-lab:ci-bot -n game-lab"
         checks:
           - type: command_output_contains
             command: "kubectl auth can-i list pods --as=system:serviceaccount:game-lab:ci-bot -n game-lab"
@@ -84,8 +95,10 @@ objectives:
           List your cluster's nodes and note the name of one worker/control node.
           Then cordon that node so it is marked unschedulable.
         hints:
-          - "kubectl get nodes"
+          - "Cordoning marks a node unschedulable for NEW pods without touching pods already running there. First find a node name, then cordon it."
+          - "Run `kubectl get nodes` to find a name, then `kubectl cordon --help` for the cordon syntax."
           - "kubectl cordon <node-name>"
+          - "kubectl cordon lima-k0s   # substitute the actual node name from 'kubectl get nodes'"
         checks:
           - type: manual
             prompt: "Did you run 'kubectl cordon <node>' on a real node in your cluster?"
@@ -96,7 +109,10 @@ objectives:
           Uncordon the node you cordoned in the previous task so it is
           schedulable again.
         hints:
+          - "Uncordon simply reverses a cordon, making the node eligible for new pods again."
+          - "Run `kubectl uncordon --help` to confirm the syntax."
           - "kubectl uncordon <node-name>"
+          - "kubectl uncordon lima-k0s   # substitute the actual node name"
         checks:
           - type: manual
             prompt: "Did you run 'kubectl uncordon <node>' to make it schedulable again?"
@@ -107,7 +123,10 @@ objectives:
           Apply a taint to a node: key `dedicated`, value `game`, effect
           `NoSchedule`.
         hints:
-          - "kubectl taint nodes <node-name> dedicated=game:NoSchedule"
+          - "A taint marks a node so pods are repelled from it unless they carry a matching toleration — you're setting key=value:effect."
+          - "Run `kubectl taint --help` to see the key=value:effect syntax."
+          - "kubectl taint nodes <node-name> <key>=<value>:<effect>"
+          - "kubectl taint nodes lima-k0s dedicated=game:NoSchedule   # substitute the actual node name"
         cleanup:
           - "true  # remove the taint manually with 'kubectl taint nodes <node> dedicated=game:NoSchedule-' when done experimenting"
         checks:
@@ -126,7 +145,9 @@ objectives:
           install — check /var/lib/k0s/pki/etcd/ on a k0s controller node).
           Save the snapshot to /tmp/etcd-snapshot.db.
         hints:
-          - "sudo k0s etcd member-list   # confirms etcd is reachable via the k0s CLI"
+          - "etcdctl talks directly to etcd over gRPC using TLS certs. Confirm etcd is reachable at all first (e.g. `sudo k0s etcd member-list`), then think about what a snapshot save needs: an endpoint URL, three cert/key files, and an output path."
+          - "Run `ETCDCTL_API=3 etcdctl snapshot save --help` to see the required flags."
+          - "ETCDCTL_API=3 etcdctl snapshot save <path> --endpoints=<url> --cacert=<ca-file> --cert=<cert-file> --key=<key-file>"
           - "ETCDCTL_API=3 etcdctl snapshot save /tmp/etcd-snapshot.db --endpoints=https://127.0.0.1:2379 --cacert=/var/lib/k0s/pki/etcd/ca.crt --cert=/var/lib/k0s/pki/etcd/server.crt --key=/var/lib/k0s/pki/etcd/server.key"
         checks:
           - type: manual
@@ -138,6 +159,9 @@ objectives:
           Verify the snapshot you took is valid using
           `etcdctl snapshot status /tmp/etcd-snapshot.db -w table`.
         hints:
+          - "You're validating a file you already created — feed the snapshot's path to a status-checking subcommand."
+          - "Run `ETCDCTL_API=3 etcdctl snapshot status --help` to see output format options."
+          - "ETCDCTL_API=3 etcdctl snapshot status <path> -w table"
           - "ETCDCTL_API=3 etcdctl snapshot status /tmp/etcd-snapshot.db -w table"
         checks:
           - type: manual

@@ -40,7 +40,10 @@ def parse_args():
     return p.parse_args()
 
 
-def run_task(task: Task, cluster: ClusterClient, validator: Validator, progress: ProgressTracker):
+def run_task(task: Task, cluster: ClusterClient, validator: Validator, progress: ProgressTracker, has_next: bool = False):
+    """Runs the interactive loop for a single task. Returns "next" if the
+    learner asked to advance straight to the next task in this objective,
+    or None if they backed out to the task list normally."""
     hint_index = 0
     # setup commands are idempotent-ish (content authors should use
     # '--ignore-not-found' / '|| true' style patterns where relevant)
@@ -55,7 +58,7 @@ def run_task(task: Task, cluster: ClusterClient, validator: Validator, progress:
         choice = ui.prompt(">").strip().lower()
 
         if choice in ("b", "back"):
-            return
+            return None
         if choice in ("q", "quit"):
             sys.exit(0)
         if choice in ("h", "hint"):
@@ -83,6 +86,12 @@ def run_task(task: Task, cluster: ClusterClient, validator: Validator, progress:
             if passed:
                 progress.mark_complete(task.id)
                 ui.show_exam_tip(task.exam_tip)
+                nxt = ui.prompt_next_task(has_next).strip().lower()
+                if nxt in ("q", "quit"):
+                    sys.exit(0)
+                if nxt == "n" and has_next:
+                    return "next"
+                return None
             ui.prompt("\n(press enter to continue)")
             continue
 
@@ -100,7 +109,14 @@ def run_objective(objective: Objective, cluster: ClusterClient, validator: Valid
         if choice in ("q", "quit"):
             sys.exit(0)
         if choice.isdigit() and 1 <= int(choice) <= len(objective.tasks):
-            run_task(objective.tasks[int(choice) - 1], cluster, validator, progress)
+            idx = int(choice) - 1
+            while True:
+                has_next = idx + 1 < len(objective.tasks)
+                result = run_task(objective.tasks[idx], cluster, validator, progress, has_next=has_next)
+                if result == "next" and has_next:
+                    idx += 1
+                    continue
+                break
             continue
         ui.warn(f"Unrecognized selection: {choice}")
         ui.prompt("(press enter to continue)")

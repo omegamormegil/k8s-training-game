@@ -190,6 +190,18 @@ def prompt(text: str) -> str:
     return console.input(f"[bold]{text}[/bold] ")
 
 
+def prompt_next_task(has_next: bool) -> str:
+    if has_next:
+        return console.input(
+            "\n[bold green]Task complete![/bold green] "
+            "Press [bold]n[/bold] for the next task, or [bold]Enter[/bold]/[bold]b[/bold] to return to the list: "
+        )
+    return console.input(
+        "\n[bold green]Task complete![/bold green] "
+        "That's the last task in this objective — press [bold]Enter[/bold] to return to the list: "
+    )
+
+
 def info(text: str) -> None:
     console.print(f"[cyan]{text}[/cyan]")
 

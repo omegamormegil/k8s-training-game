@@ -12,6 +12,9 @@ objectives:
           `busybox:1.36`, overriding its entrypoint command to run
           `echo hello-cka && sleep 3600`.
         hints:
+          - "kubectl run can override a container's entrypoint entirely, letting you run an arbitrary shell command instead of the image's default."
+          - "Run `kubectl run --help` and look at the --command flag and the trailing `-- <cmd>` syntax."
+          - "kubectl run <name> --image=<image> -n <namespace> --command -- sh -c '<your shell command>'"
           - "kubectl run custom-image --image=busybox:1.36 -n game-lab --command -- sh -c 'echo hello-cka && sleep 3600'"
         cleanup:
           - "kubectl delete pod custom-image -n game-lab --ignore-not-found"
@@ -39,6 +42,29 @@ objectives:
           `/var/log/app/out.log` every 5 seconds, and a sidecar `reader`
           (busybox:1.36) that tails that same file.
         hints:
+          - "Two containers can share data by both mounting the same emptyDir volume at the same path — one writes, the other tails. Neither container needs to know about the other directly."
+          - "Run `kubectl explain pod.spec.volumes.emptyDir` and `kubectl explain pod.spec.containers.volumeMounts`."
+          - >
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              name: sidecar-demo
+              namespace: game-lab
+            spec:
+              volumes:
+                - name: logs
+                  emptyDir: {}
+              containers:
+                - name: writer
+                  image: busybox:1.36
+                  command: ["sh", "-c", "___"]
+                  volumeMounts:
+                    - {name: logs, mountPath: /var/log/app}
+                - name: reader
+                  image: busybox:1.36
+                  command: ["sh", "-c", "___"]
+                  volumeMounts:
+                    - {name: logs, mountPath: /var/log/app}
           - >
             apiVersion: v1
             kind: Pod
@@ -84,6 +110,22 @@ objectives:
           `wait-for-config` (busybox:1.36) that runs
           `sleep 5` before the main container `app` (nginx:1.25) starts.
         hints:
+          - "initContainers is a separate list from containers — everything in it runs to completion, in order, before any main container starts."
+          - "Run `kubectl explain pod.spec.initContainers` to see it's shaped just like a regular container entry."
+          - >
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              name: init-demo
+              namespace: game-lab
+            spec:
+              initContainers:
+                - name: wait-for-config
+                  image: busybox:1.36
+                  command: ["sh", "-c", "___"]
+              containers:
+                - name: app
+                  image: nginx:1.25
           - >
             apiVersion: v1
             kind: Pod
@@ -125,6 +167,9 @@ objectives:
           `busybox:1.36` with command `echo done`, and completes
           successfully.
         hints:
+          - "A Job is a run-to-completion workload — kubectl has a direct imperative form for creating one with a command."
+          - "Run `kubectl create job --help` and look at the trailing `-- <cmd>` syntax."
+          - "kubectl create job <name> --image=<image> -n <namespace> -- <command>"
           - "kubectl create job batch-task --image=busybox:1.36 -n game-lab -- echo done"
         cleanup:
           - "kubectl delete job batch-task -n game-lab --ignore-not-found"
@@ -147,6 +192,9 @@ objectives:
           image `busybox:1.36` with command `echo report` every 5 minutes
           (schedule `*/5 * * * *`).
         hints:
+          - "A CronJob is a Job template plus a standard cron schedule string — same imperative pattern as a Job, with one extra flag."
+          - "Run `kubectl create cronjob --help` and look at the --schedule flag."
+          - "kubectl create cronjob <name> --image=<image> --schedule='<cron-expr>' -n <namespace> -- <command>"
           - "kubectl create cronjob nightly-report --image=busybox:1.36 --schedule='*/5 * * * *' -n game-lab -- echo report"
         cleanup:
           - "kubectl delete cronjob nightly-report -n game-lab --ignore-not-found"

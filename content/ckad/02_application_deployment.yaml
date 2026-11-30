@@ -12,6 +12,30 @@ objectives:
           `nginx:1.24`, 4 replicas) with a rolling update strategy where
           `maxSurge=1` and `maxUnavailable=0` (zero-downtime rollout).
         hints:
+          - "The rollout strategy lives under spec.strategy, as a sibling of replicas and template — not something kubectl's imperative --replicas flag can set for you."
+          - "Run `kubectl explain deployment.spec.strategy.rollingUpdate` to see maxSurge and maxUnavailable."
+          - >
+            apiVersion: apps/v1
+            kind: Deployment
+            metadata:
+              name: rollout-demo
+              namespace: game-lab
+            spec:
+              replicas: 4
+              strategy:
+                type: RollingUpdate
+                rollingUpdate:
+                  maxSurge: ___
+                  maxUnavailable: ___
+              selector:
+                matchLabels: {app: rollout-demo}
+              template:
+                metadata:
+                  labels: {app: rollout-demo}
+                spec:
+                  containers:
+                    - name: nginx
+                      image: nginx:1.24
           - >
             apiVersion: apps/v1
             kind: Deployment
@@ -58,6 +82,25 @@ objectives:
           an extra label `track=canary`, so both are eligible for the same
           Service selector on `app=rollout-demo`.
         hints:
+          - "A canary is just a second Deployment whose Pods carry the same base label as the main one (so a shared Service selects both) plus an extra distinguishing label."
+          - "Run `kubectl explain deployment.spec.template.metadata.labels` — the selector and the pod template labels both need the shared label."
+          - >
+            apiVersion: apps/v1
+            kind: Deployment
+            metadata:
+              name: rollout-demo-canary
+              namespace: game-lab
+            spec:
+              replicas: 1
+              selector:
+                matchLabels: {app: rollout-demo, track: ___}
+              template:
+                metadata:
+                  labels: {app: rollout-demo, track: ___}
+                spec:
+                  containers:
+                    - name: nginx
+                      image: nginx:1.25
           - >
             apiVersion: apps/v1
             kind: Deployment
@@ -100,12 +143,10 @@ objectives:
           it. Apply it with `kubectl apply -k <dir>` into `game-lab`, and
           confirm the Deployment named `kustomized-app` exists.
         hints:
-          - "mkdir -p /tmp/kustomize-demo && cd /tmp/kustomize-demo"
-          - >
-            kustomization.yaml:
-              resources: [deployment.yaml]
-              namespace: game-lab
-          - "kubectl apply -k /tmp/kustomize-demo"
+          - "Kustomize needs two files in one directory: the actual resource manifest, and a kustomization.yaml that lists which resources to include (and optionally a target namespace)."
+          - "Run `kubectl apply --help` and look at the -k flag, or `kubectl kustomize --help`."
+          - "mkdir -p <dir> && cd <dir>\n# write deployment.yaml (a normal Deployment manifest, name: kustomized-app)\n# write kustomization.yaml:\n#   resources: [deployment.yaml]\n#   namespace: <namespace>\nkubectl apply -k <dir>"
+          - "mkdir -p /tmp/kustomize-demo && cd /tmp/kustomize-demo\n# deployment.yaml: a Deployment named kustomized-app (any image/replicas)\n# kustomization.yaml:\n#   resources: [deployment.yaml]\n#   namespace: game-lab\nkubectl apply -k /tmp/kustomize-demo"
         cleanup:
           - "kubectl delete deployment kustomized-app -n game-lab --ignore-not-found"
         checks:
@@ -124,6 +165,9 @@ objectives:
           and confirm you understand its fields (no cluster changes needed —
           this task auto-passes once you run the command).
         hints:
+          - "kubectl explain reads a resource's schema straight from the API server's OpenAPI docs — no manifest needed, just a dotted field path."
+          - "Run `kubectl explain --help` and look at the --recursive flag for expanding nested fields."
+          - "kubectl explain <kind>.<field path> --recursive"
           - "kubectl explain deployment.spec.strategy --recursive"
         checks:
           - type: command_output_contains

@@ -12,8 +12,10 @@ objectives:
           `nginx:1.25`, 2 replicas, label `app=backend`), then expose it as a
           ClusterIP Service named `backend` on port 80.
         hints:
-          - "kubectl create deployment backend --image=nginx:1.25 --replicas=2 -n game-lab"
-          - "kubectl expose deployment backend --port=80 --name=backend -n game-lab"
+          - "You need two objects here: a Deployment, then a Service pointing at its Pods. kubectl can derive the Service's selector straight from the Deployment for you."
+          - "Run `kubectl create deployment --help` and `kubectl expose --help`."
+          - "kubectl create deployment <name> --image=<image> --replicas=<n> -n <namespace>\nkubectl expose deployment <name> --port=<port> --name=<svc-name> -n <namespace>"
+          - "kubectl create deployment backend --image=nginx:1.25 --replicas=2 -n game-lab\nkubectl expose deployment backend --port=80 --name=backend -n game-lab"
         cleanup:
           - "kubectl delete deployment backend -n game-lab --ignore-not-found"
           - "kubectl delete service backend -n game-lab --ignore-not-found"
@@ -40,6 +42,9 @@ objectives:
         prompt: |
           Change the `backend` Service's type to `NodePort`.
         hints:
+          - "You're changing one field on an existing object — a full replace isn't needed, just a targeted patch."
+          - "Run `kubectl patch --help` to see how to merge in a partial spec."
+          - "kubectl patch service <name> -n <namespace> -p '{\"spec\":{\"type\":\"<type>\"}}'"
           - "kubectl patch service backend -n game-lab -p '{\"spec\":{\"type\":\"NodePort\"}}'"
         checks:
           - type: jsonpath_equals
@@ -57,6 +62,9 @@ objectives:
           `http://backend.game-lab.svc.cluster.local` and confirm you get an
           HTTP response (nginx welcome page).
         hints:
+          - "You need a throwaway Pod that can make an HTTP request and then disappear — kubectl run has flags for exactly that one-shot pattern."
+          - "Run `kubectl run --help` and look at --rm, --restart, and --command."
+          - "kubectl run <tmp-name> --image=busybox:1.36 -n <namespace> --rm -it --restart=Never -- wget -qO- http://<service>.<namespace>.svc.cluster.local"
           - "kubectl run tmp-curl --image=busybox:1.36 -n game-lab --rm -it --restart=Never -- wget -qO- http://backend.game-lab.svc.cluster.local"
         checks:
           - type: command_output_contains
@@ -74,6 +82,26 @@ objectives:
           (An ingress controller does not need to actually be installed for
           this check — it verifies the Ingress spec itself.)
         hints:
+          - "An Ingress rule maps a host+path to a backend Service+port — there's no imperative shorthand for hand-tuning this, so you'll write (or generate) YAML."
+          - "Run `kubectl create ingress --help` — it can scaffold this from flags, or use `kubectl explain ingress.spec.rules` to write it by hand."
+          - >
+            apiVersion: networking.k8s.io/v1
+            kind: Ingress
+            metadata:
+              name: backend-ingress
+              namespace: game-lab
+            spec:
+              rules:
+                - host: ___
+                  http:
+                    paths:
+                      - path: ___
+                        pathType: Prefix
+                        backend:
+                          service:
+                            name: ___
+                            port:
+                              number: ___
           - >
             apiVersion: networking.k8s.io/v1
             kind: Ingress
@@ -121,6 +149,17 @@ objectives:
           Create a NetworkPolicy named `deny-all` in `game-lab` that denies
           all ingress traffic to all Pods in the namespace by default.
         hints:
+          - "A NetworkPolicy that selects every Pod in the namespace but allows nothing becomes a default-deny — think about what podSelector matches 'everything'."
+          - "Run `kubectl explain networkpolicy.spec` to see podSelector and policyTypes."
+          - >
+            apiVersion: networking.k8s.io/v1
+            kind: NetworkPolicy
+            metadata:
+              name: deny-all
+              namespace: game-lab
+            spec:
+              podSelector: ___
+              policyTypes: ["___"]
           - >
             apiVersion: networking.k8s.io/v1
             kind: NetworkPolicy
@@ -151,6 +190,25 @@ objectives:
           in `game-lab` that allows ingress to Pods labeled `app=backend`
           only from Pods labeled `role=frontend`, on port 80.
         hints:
+          - "This time the podSelector picks a specific target (app=backend), and an ingress.from rule narrows down who's allowed to reach it, by their own labels."
+          - "Run `kubectl explain networkpolicy.spec.ingress` to see the from/ports structure."
+          - >
+            apiVersion: networking.k8s.io/v1
+            kind: NetworkPolicy
+            metadata:
+              name: allow-backend-from-labelled
+              namespace: game-lab
+            spec:
+              podSelector:
+                matchLabels: {app: ___}
+              policyTypes: ["Ingress"]
+              ingress:
+                - from:
+                    - podSelector:
+                        matchLabels: {role: ___}
+                  ports:
+                    - protocol: TCP
+                      port: ___
           - >
             apiVersion: networking.k8s.io/v1
             kind: NetworkPolicy
@@ -190,6 +248,9 @@ objectives:
         prompt: |
           Confirm CoreDNS Pods are Running in the `kube-system` namespace.
         hints:
+          - "CoreDNS Pods carry a well-known label — filter kube-system Pods by it instead of scanning the whole list."
+          - "Run `kubectl get pods --help` and look at the -l/--selector flag."
+          - "kubectl get pods -n kube-system -l <label-key>=<label-value>"
           - "kubectl get pods -n kube-system -l k8s-app=kube-dns"
         checks:
           - type: command_output_contains
