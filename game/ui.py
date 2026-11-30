@@ -22,9 +22,11 @@ def clear():
 
 
 def banner():
+    from game import __version__
+
     console.print(
         Panel.fit(
-            "[bold cyan]kubectl dojo[/bold cyan]\n"
+            f"[bold cyan]kubectl dojo[/bold cyan] [dim]v{__version__}[/dim]\n"
             "[dim]A hands-on CKA / CKAD trainer running against your real k0s cluster[/dim]",
             border_style="cyan",
         )
@@ -46,6 +48,32 @@ def connection_status(connected: bool, context: str, kubeconfig_path: str = None
             "  Make sure k0s is running and either export KUBECONFIG or pass "
             "--kubeconfig (see scripts/install_k0s.sh)."
         )
+
+
+def diagnostics_report(results) -> None:
+    """Renders a step-by-step preflight report: what passed, what failed,
+    and the exact command to fix the first failure."""
+    table = Table(show_header=True, header_style="bold magenta")
+    table.add_column("")
+    table.add_column("Check")
+    table.add_column("Detail")
+    for r in results:
+        mark = "[green]✔[/green]" if r.ok else "[red]✘[/red]"
+        table.add_row(mark, r.label, r.detail)
+    console.print(table)
+
+    failing = [r for r in results if not r.ok]
+    if failing:
+        first = failing[0]
+        console.print(
+            Panel(
+                first.fix or "No automatic suggestion available — see README.md troubleshooting section.",
+                title=f"How to fix: {first.label}",
+                border_style="red",
+            )
+        )
+    else:
+        console.print("[bold green]Everything checks out.[/bold green]")
 
 
 def _progress_bar(done: int, total: int, width: int = 24) -> Text:

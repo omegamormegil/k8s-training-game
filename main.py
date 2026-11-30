@@ -11,9 +11,10 @@ import argparse
 import os
 import sys
 
-from game import ui
+from game import ui, __version__
 from game.cluster import ClusterClient
 from game.content_loader import load_all_modules
+from game.diagnostics import is_connected, run_diagnostics
 from game.models import Module, Objective, Task
 from game.progress import ProgressTracker
 from game.validator import Validator
@@ -24,6 +25,7 @@ GAME_NAMESPACE = "game-lab"
 
 def parse_args():
     p = argparse.ArgumentParser(description="kubectl dojo: CKA/CKAD trainer on k0s")
+    p.add_argument("--version", action="version", version=f"kubectl dojo {__version__}")
     default_kubeconfig = os.environ.get("KUBECONFIG")
     if not default_kubeconfig:
         # Fall back to the path scripts/install_k0s.sh and install_k0s_macos.sh
@@ -71,6 +73,11 @@ def run_task(task: Task, cluster: ClusterClient, validator: Validator, progress:
             ui.prompt("\n(press enter to continue)")
             continue
         if choice in ("c", "check", ""):
+            if not cluster.check_connection():
+                ui.warn("Lost contact with the cluster — running diagnostics instead of checking this task:")
+                ui.diagnostics_report(run_diagnostics(cluster))
+                ui.prompt("\n(press enter to continue)")
+                continue
             results = validator.run_checks(task.checks)
             passed = ui.show_check_results(results)
             if passed:
@@ -155,14 +162,16 @@ def main():
         print(f"Error loading content: {e}")
         sys.exit(1)
 
-    connected = cluster.check_connection()
-    if connected:
-        cluster.ensure_namespace(GAME_NAMESPACE)
-
     while True:
         ui.clear()
         ui.banner()
-        ui.connection_status(connected, cluster.current_context() if connected else "n/a", args.kubeconfig)
+        diag = run_diagnostics(cluster)
+        connected = is_connected(diag)
+        if connected:
+            ui.connection_status(True, cluster.current_context(), cluster.kubeconfig)
+            cluster.ensure_namespace(GAME_NAMESPACE)
+        else:
+            ui.diagnostics_report(diag)
 
         cka_ids = [t.id for m in cka_modules for t in m.all_tasks()]
         ckad_ids = [t.id for m in ckad_modules for t in m.all_tasks()]
@@ -177,10 +186,11 @@ def main():
         elif choice == "2":
             run_track(ckad_modules, cluster, validator, progress, "CKAD")
         elif choice == "3":
-            connected = cluster.check_connection()
-            ui.connection_status(connected, cluster.current_context() if connected else "n/a", args.kubeconfig)
-            if connected:
-                ui.info(cluster.run_raw("kubectl get nodes -o wide"))
+            ui.clear()
+            diag = run_diagnostics(cluster)
+            ui.diagnostics_report(diag)
+            if is_connected(diag):
+                ui.info(cluster.get_nodes_summary())
             ui.prompt("\n(press enter to continue)")
         elif choice == "4":
             confirm = ui.prompt("Type 'yes' to wipe all saved progress:")

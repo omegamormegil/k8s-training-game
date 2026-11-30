@@ -1,5 +1,7 @@
 # kubectl dojo
 
+**Version:** 0.1
+
 A terminal-based learning game that teaches Kubernetes command-line skills by
 walking you through the CKA and CKAD exam curricula, task by task — against a
 **real k0s cluster**, not a simulation. Every task is graded by inspecting

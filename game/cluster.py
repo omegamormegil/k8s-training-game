@@ -160,6 +160,18 @@ class ClusterClient:
         cmd = self._base_cmd() + ["create", "namespace", namespace]
         subprocess.run(cmd, capture_output=True, text=True, timeout=self.timeout)
 
+    def get_nodes_summary(self) -> str:
+        """Plain-text 'kubectl get nodes' output, using the resolved kubeconfig.
+        Used both for the in-game 'cluster status' view and for diagnostics."""
+        cmd = self._base_cmd() + ["get", "nodes", "--no-headers"]
+        try:
+            result = subprocess.run(cmd, capture_output=True, text=True, timeout=self.timeout)
+            return (result.stdout or "") + (result.stderr or "")
+        except subprocess.TimeoutExpired:
+            return "ERROR: command timed out"
+        except Exception as e:  # noqa: BLE001
+            return f"ERROR: {e}"
+
     def run_commands(self, commands, timeout: Optional[int] = None) -> None:
         """Run a list of setup/cleanup shell commands, ignoring individual failures
         (e.g. 'delete if exists' patterns) so partial state never blocks the learner.

@@ -1,0 +1,142 @@
+"""Preflight diagnostics for the game's environment.
+
+Goal: when something's wrong (kubectl missing, KUBECONFIG unset, VM stopped,
+etc.), tell the learner exactly what failed and exactly what command fixes
+it, instead of a generic "can't connect" message that requires opening an
+issue or asking for tech support.
+"""
+import os
+import platform
+import shutil
+import subprocess
+from dataclasses import dataclass
+from typing import List, Optional
+
+from .cluster import ClusterClient
+
+
+@dataclass
+class DiagnosticResult:
+    ok: bool
+    label: str
+    detail: str
+    fix: Optional[str] = None  # suggested command(s), shown verbatim
+
+
+def _lima_instance_status(instance_name: str) -> Optional[str]:
+    """Best-effort lookup of a Lima VM's status, if Lima is installed.
+    Returns None if Lima isn't present or the instance doesn't exist."""
+    if shutil.which("limactl") is None:
+        return None
+    try:
+        result = subprocess.run(
+            ["limactl", "list", instance_name, "--format", "{{.Status}}"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        if result.returncode == 0 and result.stdout.strip():
+            return result.stdout.strip()
+    except Exception:  # noqa: BLE001
+        pass
+    return None
+
+
+def run_diagnostics(cluster: ClusterClient) -> List[DiagnosticResult]:
+    """Runs a sequence of checks, stopping as soon as one blocks the rest
+    (e.g. no point checking cluster reachability if kubectl isn't installed).
+    Each result before the stopping point still gets reported so the learner
+    sees exactly how far things got.
+    """
+    results: List[DiagnosticResult] = []
+    is_mac = platform.system() == "Darwin"
+
+    # 1. kubectl binary present on PATH
+    kubectl_path = shutil.which(cluster.kubectl_bin)
+    if kubectl_path:
+        results.append(DiagnosticResult(True, "kubectl installed", kubectl_path))
+    else:
+        fix = "brew install kubectl" if is_mac else (
+            "Install kubectl for your OS: https://kubernetes.io/docs/tasks/tools/"
+        )
+        results.append(DiagnosticResult(False, "kubectl installed", "kubectl was not found on PATH.", fix))
+        return results
+
+    # 2. a kubeconfig path was resolved (env var or fallback file)
+    kubeconfig_path = cluster.kubeconfig
+    if kubeconfig_path:
+        results.append(DiagnosticResult(True, "KUBECONFIG resolved", kubeconfig_path))
+    else:
+        results.append(
+            DiagnosticResult(
+                False,
+                "KUBECONFIG resolved",
+                "KUBECONFIG is unset and ~/.kube/k0s.config doesn't exist.",
+                "export KUBECONFIG=$HOME/.kube/k0s.config\n"
+                "(if you haven't set up a cluster yet: ./scripts/install_k0s.sh)",
+            )
+        )
+        return results
+
+    # 3. that kubeconfig file actually exists on disk
+    if os.path.exists(kubeconfig_path):
+        results.append(DiagnosticResult(True, "kubeconfig file exists", kubeconfig_path))
+    else:
+        results.append(
+            DiagnosticResult(
+                False,
+                "kubeconfig file exists",
+                f"{kubeconfig_path} does not exist on disk.",
+                "./scripts/install_k0s.sh   # (re)creates the cluster and its kubeconfig",
+            )
+        )
+        return results
+
+    # 4. the API server is actually reachable
+    if cluster.check_connection():
+        ctx = cluster.current_context()
+        results.append(DiagnosticResult(True, "cluster reachable", f"context: {ctx}"))
+    else:
+        fix_lines = []
+        if is_mac and shutil.which("limactl"):
+            status = _lima_instance_status("k0s")
+            if status and status.lower() != "running":
+                fix_lines.append(f"Your Lima VM 'k0s' is currently '{status}'. Start it with:\n    limactl start k0s")
+            elif status is None:
+                fix_lines.append(
+                    "No Lima instance named 'k0s' was found. List your VMs with "
+                    "'limactl list', then start the right one with 'limactl start <name>'."
+                )
+        if not fix_lines:
+            fix_lines.append(
+                "Confirm the cluster/VM is powered on, then verify with a plain "
+                "'kubectl get nodes' outside this game."
+            )
+        results.append(
+            DiagnosticResult(False, "cluster reachable", "kubectl could not reach the API server.", "\n".join(fix_lines))
+        )
+        return results
+
+    # 5. at least one node is Ready
+    nodes_output = cluster.get_nodes_summary()
+    if "Ready" in nodes_output:
+        first_line = nodes_output.strip().splitlines()[0] if nodes_output.strip() else ""
+        results.append(DiagnosticResult(True, "node Ready", first_line))
+    else:
+        results.append(
+            DiagnosticResult(
+                False,
+                "node Ready",
+                nodes_output.strip() or "kubectl get nodes returned nothing.",
+                "Give the cluster a little longer to finish starting, then check:\n    kubectl get nodes",
+            )
+        )
+
+    return results
+
+
+def is_connected(results: List[DiagnosticResult]) -> bool:
+    for r in results:
+        if r.label == "cluster reachable":
+            return r.ok
+    return False
