@@ -1,0 +1,86 @@
+# k8s-quest
+
+A terminal game that builds mastery of Kubernetes competencies through hands-on Exercises graded against a real cluster.
+
+_Avoid_: kubectl dojo (former name), k8s-learning-game, k8s-training-game (folder and repo names, not the product)
+
+## Curriculum
+
+**Track**:
+A curriculum the learner works through, such as CKA or CKAD. A Track may follow a certification exam or target a skill area that isn't an exam, such as troubleshooting. Every Track is made of Domains.
+_Avoid_: Exam (as the name of the unit), course
+
+**Domain**:
+A category of competencies within a Track, such as "Troubleshooting" or "Storage".
+_Avoid_: Module, section
+
+**Exam weight**:
+The share of a certification exam's score that a Domain accounts for. Only Tracks that follow an exam have exam weights.
+
+**Competency**:
+A specific skill within a Domain that the learner is expected to master, such as "Manage role based access control (RBAC)".
+_Avoid_: Objective, topic
+
+**Exercise**:
+One concrete piece of work the learner does against the live cluster, graded by inspecting the cluster's state afterwards.
+_Avoid_: Task, step, challenge
+
+## Hints
+
+**Hint ladder**:
+The fixed sequence of four Hint levels every Exercise reveals one at a time, from least to most help.
+
+**Concept** (Hint level 1):
+What the mechanism is and why it exists, with no syntax.
+
+**Discovery nudge** (Hint level 2):
+A pointer to where the learner can find the answer themselves, such as `kubectl <cmd> --help` or `kubectl explain`.
+
+**Partial answer** (Hint level 3):
+The command or manifest with key values blanked out.
+
+**Full answer** (Hint level 4):
+The exact command or manifest that completes the Exercise.
+
+## Progress
+
+**Progress**:
+The record of which Exercises a learner has completed. It persists between sessions until the learner resets it.
+
+**Completion level**:
+How well the learner has done an Exercise: Not completed, Assisted, or Mastered. The learner keeps the best level they have reached.
+
+**Assisted**:
+The Completion level of an Exercise the learner has passed, but only after revealing at least one hint. Records the highest Hint level revealed.
+_Avoid_: Completed with hints, partial
+
+**Mastery**:
+An Exercise is mastered when the learner has passed it without revealing any hints. A Competency is mastered when every one of its Exercises is mastered.
+
+**Reattempt**:
+Doing a completed Exercise again from its starting state, to try for a better Completion level. The best Completion level so far is kept.
+_Avoid_: Retry, redo
+
+**Exercise reset**:
+Returning one Exercise's cluster resources to their starting state. The Exercise's Completion level is kept.
+
+**Track reset**:
+Returning a whole Track to its starting state: every Exercise in it is reset and the Track's Progress is cleared, so the learner can start the Track over.
+
+**Full reset**:
+Clearing the learner's Progress in every Track.
+
+## Rewards
+
+**Reward**:
+A short ASCII-art animation shown when the learner passes an Exercise. How elaborate it is depends on the Reward level.
+_Avoid_: celebration (reserved for Milestone celebrations), prize
+
+**Reward level**:
+One of five levels set by how many hints the learner revealed before passing: from the most elaborate Reward at no hints (Mastered) down to a tiny one when the Full answer was revealed.
+
+**Milestone celebration**:
+A longer animation shown when the learner masters a Competency or a whole Track.
+
+**Launch teaser**:
+A brief animation shown when the game starts.
