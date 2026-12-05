@@ -122,6 +122,18 @@ def test_container_image():
     assert not grade(check, {POD: {"spec": {"containers": [{"name": "web", "image": "redis:7"}]}}}).passed
 
 
+def test_container_image_matches_the_full_reference_exactly():
+    check = {"type": "container_image", "kind": "pod", "name": "web", "namespace": "game-lab", "expected": "busybox:1.36"}
+    assert not grade(check, {POD: {"spec": {"containers": [{"name": "web", "image": "busybox:1.36-does-not-exist"}]}}}).passed
+
+
+def test_container_image_contains_mode_matches_a_substring():
+    check = {"type": "container_image", "kind": "pod", "name": "web", "namespace": "game-lab",
+             "expected": "nginx", "match": "contains"}
+    assert grade(check, {POD: {"spec": {"containers": [{"name": "web", "image": "docker.io/library/nginx:1.25"}]}}}).passed
+    assert not grade(check, {POD: {"spec": {"containers": [{"name": "web", "image": "redis:7"}]}}}).passed
+
+
 def test_container_image_reads_workload_pod_template():
     check = {"type": "container_image", "kind": "deployment", "name": "web", "namespace": "game-lab", "expected": "nginx:1.25"}
     deploy = ("deployment", "web", "game-lab")

@@ -168,11 +168,16 @@ class Validator:
         ) or []
         container_name = check.get("container")
         expected_image = check["expected"]
+        # Exact by default, so a near-miss like 'busybox:1.36-does-not-exist'
+        # doesn't satisfy 'busybox:1.36'; 'match: contains' opts in to substring.
+        contains = check.get("match") == "contains"
         for c in containers:
             if container_name is None or c.get("name") == container_name:
-                if expected_image in (c.get("image") or ""):
+                image = c.get("image") or ""
+                if (expected_image in image) if contains else (image == expected_image):
                     return CheckResult(True, f"container image matches '{expected_image}'.", "container_image")
-        return CheckResult(False, f"no matching container with image containing '{expected_image}'.", "container_image")
+        wanted = "containing " if contains else ""
+        return CheckResult(False, f"no matching container with image {wanted}'{expected_image}'.", "container_image")
 
     def _check_container_resources(self, check) -> CheckResult:
         """Verify a container declares the given resource request/limit,

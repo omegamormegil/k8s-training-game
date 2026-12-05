@@ -164,7 +164,7 @@ under `exercises:` in the relevant competency:
 | `pod_running` | Pod phase is `Running` |
 | `replica_count` | a Deployment/ReplicaSet/StatefulSet has N ready replicas |
 | `label_exists` / `annotation_exists` | metadata checks, with optional exact value |
-| `container_image` | a (possibly named) container uses an image containing a given string |
+| `container_image` | a (possibly named) container uses exactly the given image reference; add `match: contains` to accept any image containing the string |
 | `container_resources` | a container declares a specific request/limit |
 | `command_output_contains` / `command_output_not_contains` | run any shell command (e.g. `kubectl auth can-i ...`) and substring-match the output — the escape hatch for anything the structured checks don't cover |
 | `manual` | learner self-attests (used for things that can't be cleanly auto-verified on a generic single-node lab, like etcd snapshot/restore or `kubectl top`) |
