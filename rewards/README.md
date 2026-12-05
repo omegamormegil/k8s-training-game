@@ -60,6 +60,8 @@ A UTF-8 `.txt` file: a short header, then frames, each starting with a
 # A halfling waves hello.           <- comments start with #
 theme: quest                        <- required: quest or starship
 delay: 0.4                          <- optional: seconds per frame (default 0.3)
+status: pending                     <- optional: pending (default), approved or tossed
+note: too busy                      <- optional: why it was tossed, or any review note
 
 === frame ===
    o
@@ -89,6 +91,27 @@ delay: 0.4                          <- optional: seconds per frame (default 0.3)
    elaborate as fewer hints were revealed.
 3. Check it against the copyright rule above.
 
+## Reviewing
+
+Every animation needs the maintainer's approval. New art is `pending`: it
+plays in the game, but isn't approved yet. The maintainer keeps it
+(`approved`) or tosses it (`tossed`, with an optional note saying why).
+Tossed art never plays. The file stays, so whoever draws a replacement can see
+what didn't work.
+
+```bash
+python scripts/preview_rewards.py --review        # play each pending animation, then keep or toss it
+python scripts/preview_rewards.py --review --all  # revisit animations that already have a decision
+python scripts/preview_rewards.py --status        # every animation's status, plus levels that need a replacement
+```
+
+The review writes the decision into the file's `status:` and `note:` lines.
+Commit those changes like any other. A level should keep at least two
+animations that aren't tossed, across both themes. `--status` flags any level
+that falls short, and the tests fail only if a level has nothing left to play.
+
 ## Previewing
 
-`python scripts/preview_rewards.py` plays every animation in turn; add `--frames` to print every frame instead, or `--level N` / `--name <file name>` to narrow it down.
+`python scripts/preview_rewards.py` plays every animation in turn. Add
+`--frames` to print every frame instead, or `--level N` / `--name <file name>`
+to narrow it down.

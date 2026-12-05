@@ -9,11 +9,11 @@ from game.rewards import (
     DEFAULT_DELAY,
     MAX_REWARD_SECONDS,
     REWARDS_DIR,
-    THEMES,
     Animation,
     RewardPicker,
     load_rewards,
     parse_animation,
+    record_review,
     reward_level,
 )
 
@@ -112,6 +112,53 @@ def test_rejects_malformed_art_files(text):
         parse_animation(text, name="bad")
 
 
+# --- Review status ----------------------------------------------------------
+
+
+def test_an_unreviewed_animation_is_pending():
+    a = parse_animation("theme: quest\n=== frame ===\n*\n", name="new")
+    assert a.status == "pending"
+    assert a.note == ""
+
+
+def test_parses_review_status_and_note():
+    a = parse_animation("theme: quest\nstatus: tossed\nnote: too busy\n=== frame ===\n*\n", name="busy")
+    assert a.status == "tossed"
+    assert a.note == "too busy"
+
+
+def test_tossed_animations_never_play():
+    kept, tossed = anim("kept"), anim("tossed")
+    tossed.status = "tossed"
+    picker = RewardPicker({0: [kept, tossed]}, rng=random.Random(0))
+    assert {picker.pick(0).name for _ in range(20)} == {"kept"}
+
+
+def test_a_level_with_only_tossed_animations_has_no_reward():
+    tossed = anim("tossed")
+    tossed.status = "tossed"
+    assert RewardPicker({0: [tossed]}).pick(0) is None
+
+
+def test_recording_a_review_updates_the_file_and_keeps_the_frames(tmp_path):
+    path = tmp_path / "wave.txt"
+    path.write_text(WAVE)
+    record_review(str(path), "tossed", note="arms look odd")
+    tossed = parse_animation(path.read_text(), name="wave")
+    assert (tossed.status, tossed.note) == ("tossed", "arms look odd")
+    assert tossed.frames == parse_animation(WAVE, name="wave").frames
+
+    record_review(str(path), "approved")  # a later decision replaces the earlier one
+    kept = parse_animation(path.read_text(), name="wave")
+    assert (kept.status, kept.note) == ("approved", "")
+    assert path.read_text().count("status:") == 1
+
+
+def test_rejects_an_unknown_review_status():
+    with pytest.raises(ValueError, match="status"):
+        parse_animation("theme: quest\nstatus: maybe\n=== frame ===\n*\n", name="bad")
+
+
 def test_loads_one_pool_per_reward_level_folder(tmp_path):
     for folder, files in {"0_mastered": ["a", "b"], "4_full_answer": ["c"]}.items():
         (tmp_path / folder).mkdir()
@@ -129,19 +176,22 @@ TEXT_ATTRIBUTES = {"bold", "dim", "italic"}
 
 
 def bundled():
-    return load_rewards(REWARDS_DIR)
+    """The bundled art that can play: everything except tossed animations."""
+    return {level: [a for a in pool if a.status != "tossed"] for level, pool in load_rewards(REWARDS_DIR).items()}
 
 
 def all_bundled():
     return [a for pool in bundled().values() for a in pool]
 
 
-def test_every_reward_level_has_animations_in_both_themes():
+def test_every_reward_level_has_an_animation_that_can_play():
+    # Tossing art can leave a level short of the two-per-level target until a
+    # replacement is drawn (the review script reports that); it must never
+    # leave a level with nothing to play.
     pools = bundled()
     assert sorted(pools) == [0, 1, 2, 3, 4]
     for level, pool in pools.items():
-        assert len(pool) >= 2, f"Reward level {level} needs at least two animations"
-        assert {a.theme for a in pool} == set(THEMES), f"Reward level {level} needs both themes"
+        assert pool, f"Reward level {level} has no animation that isn't tossed"
 
 
 @pytest.mark.parametrize("animation", all_bundled(), ids=lambda a: a.name)
