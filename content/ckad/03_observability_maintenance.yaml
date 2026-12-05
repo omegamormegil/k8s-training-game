@@ -67,10 +67,31 @@ competencies:
 
       - id: ckad-03-startup-t1
         prompt: |
-          Add a startupProbe to the `probed-app` Pod's spec (you'll need to
-          delete and recreate it since Pod specs are largely immutable) that
-          allows up to 30 seconds (`failureThreshold: 10`, `periodSeconds: 3`)
-          for the app to start before liveness/readiness probes kick in.
+          A Pod named `probed-app` (image `nginx:1.25`, with HTTP liveness
+          and readiness probes on port 80) is running in `game-lab` — it has
+          been created for you if it didn't already exist. Add a startupProbe
+          to its spec (you'll need to delete and recreate it since Pod specs
+          are largely immutable) that allows up to 30 seconds
+          (`failureThreshold: 10`, `periodSeconds: 3`) for the app to start
+          before liveness/readiness probes kick in.
+        setup:
+          - |
+            kubectl get pod probed-app -n game-lab >/dev/null 2>&1 || kubectl apply -n game-lab -f - <<'EOF'
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              name: probed-app
+            spec:
+              containers:
+                - name: nginx
+                  image: nginx:1.25
+                  livenessProbe:
+                    httpGet: {path: /, port: 80}
+                    initialDelaySeconds: 3
+                  readinessProbe:
+                    httpGet: {path: /, port: 80}
+                    initialDelaySeconds: 3
+            EOF
         hints:
           - "startupProbe sits alongside livenessProbe/readinessProbe on the same container — while it's failing, the other two probes are held off entirely."
           - "Run `kubectl explain pod.spec.containers.startupProbe` to see failureThreshold and periodSeconds."
@@ -84,6 +105,8 @@ competencies:
               httpGet: {path: /, port: 80}
               failureThreshold: 10
               periodSeconds: 3
+        cleanup:
+          - "kubectl delete pod probed-app -n game-lab --ignore-not-found"
         checks:
           - type: jsonpath_equals
             kind: pod
@@ -119,14 +142,19 @@ competencies:
     exercises:
       - id: ckad-03-exec-t1
         prompt: |
-          Using `kubectl exec`, run `hostname` inside the `logger` Pod from
-          the previous exercise and confirm you get output back (no cluster
-          state to check here — this exercise auto-passes once you run it).
+          Using `kubectl exec`, run `hostname` inside the `logger` Pod in
+          `game-lab` (created for you if it didn't already exist) and confirm
+          you get output back (no cluster state to check here — this exercise
+          auto-passes once you run it).
+        setup:
+          - "kubectl run logger --image=busybox:1.36 -n game-lab --command -- sh -c 'echo checkpoint-alpha && sleep 3600' 2>/dev/null || true"
         hints:
           - "kubectl exec runs a one-off command inside an already-running container, using the same double-dash separator pattern as kubectl run."
           - "Run `kubectl exec --help` and look at the trailing `-- <cmd>` syntax."
           - "kubectl exec <pod-name> -n <namespace> -- <command>"
           - "kubectl exec logger -n game-lab -- hostname"
+        cleanup:
+          - "kubectl delete pod logger -n game-lab --ignore-not-found"
         checks:
           - type: command_output_contains
             command: "kubectl exec logger -n game-lab -- hostname"
@@ -147,6 +175,7 @@ competencies:
           - "Run `kubectl top --help` to see the node and pod subcommands."
           - "kubectl top <nodes|pods> [-n <namespace>]"
           - "kubectl top nodes\nkubectl top pods -n game-lab"
+        cleanup: none
         checks:
           - type: manual
             prompt: "Did you run 'kubectl top nodes' and 'kubectl top pods' and check whether metrics-server is available?"

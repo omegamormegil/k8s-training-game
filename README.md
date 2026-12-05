@@ -162,7 +162,7 @@ under `exercises:` in the relevant competency:
     - "Run `kubectl create clusterrole --help`."
     - "kubectl create clusterrole <name> --verb=___ --resource=___"
     - "kubectl create clusterrole node-viewer --verb=get,list --resource=nodes"
-  cleanup:
+  cleanup:                     # required: commands, or 'cleanup: none' (see below)
     - "kubectl delete clusterrole node-viewer --ignore-not-found"
   checks:
     - type: resource_exists
@@ -170,6 +170,32 @@ under `exercises:` in the relevant competency:
       name: node-viewer
   exam_tip: "ClusterRoles aren't namespaced — omit 'namespace' in checks for them."
 ```
+
+### Self-contained Exercises and cleanup
+
+Any Exercise must be passable on its own, in any order, so that Reattempt
+and Track reset work everywhere (Exercises are still presented in order).
+Two rules follow:
+
+- **`setup` creates whatever the Exercise depends on.** If an Exercise works
+  on a Deployment, Service, ServiceAccount, etc. that another Exercise has
+  the learner create, its `setup` creates that prerequisite itself — never
+  rely on resources another Exercise left behind, and never pre-create the
+  thing the learner is supposed to create. Make setup commands idempotent so
+  they leave an existing resource alone, e.g.
+  `kubectl create deployment web --image=nginx:1.25 -n game-lab 2>/dev/null || true`.
+  Say in the prompt that the prerequisite has been created for the learner
+  rather than pointing at "the previous exercise".
+- **Every Exercise declares cleanup.** An Exercise that creates or changes
+  cluster resources lists `cleanup` commands that return the cluster to its
+  starting state — including anything its `setup` created, and anything that
+  would block deleting those (e.g. a Pod still using a PVC). Use
+  `--ignore-not-found` so cleanup is safe to run twice. An Exercise that only
+  reads cluster state declares that explicitly:
+
+  ```yaml
+  cleanup: none
+  ```
 
 ### Adding a Track
 
@@ -230,7 +256,8 @@ python -m pytest
 
 They check that every Track and Exercise in `content/` is well-formed (each
 Track has a `track.yaml` and Domains, Exercise ids are unique across Tracks,
-exactly four hints, at least one check, only known check types) and that
+exactly four hints, at least one check, only known check types, and either
+cleanup commands or `cleanup: none`) and that
 every check type grades correctly against a fake cluster. Run them after
 editing content.
 

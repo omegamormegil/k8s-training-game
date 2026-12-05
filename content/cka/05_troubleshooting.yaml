@@ -40,7 +40,7 @@ competencies:
           which means it never becomes Ready. Fix the probe so it points
           at containerPort 80, and confirm the Pod becomes Ready.
         setup:
-          - >
+          - |
             kubectl apply -n game-lab -f - <<'EOF'
             apiVersion: apps/v1
             kind: Deployment
@@ -100,6 +100,7 @@ competencies:
           - "Run `kubectl get --help` and look at the --raw flag."
           - "kubectl get --raw='/<health-endpoint>'"
           - "kubectl get --raw='/readyz?verbose'"
+        cleanup: none
         checks:
           - type: command_output_contains
             command: "kubectl get --raw='/readyz?verbose'"
@@ -115,6 +116,7 @@ competencies:
           - "Run `kubectl get pods --help` and look at the -A/--all-namespaces flag."
           - "kubectl get pods <all-namespaces-flag>"
           - "kubectl get pods --all-namespaces"
+        cleanup: none
         checks:
           - type: command_output_not_contains
             command: "kubectl get pods --all-namespaces --no-headers"
@@ -129,11 +131,12 @@ competencies:
           A Service named `misconfigured-svc` has been created for you in
           `game-lab` with a selector that matches no Pods. Investigate with
           `kubectl describe svc` (look at the Endpoints field), then fix the
-          selector so it correctly targets Pods labeled `app=backend`
-          (from the Services & Networking domain — create that Deployment
-          first if you haven't yet).
+          selector so it correctly targets the Pods of the `backend`
+          Deployment, which are labeled `app=backend` (the Deployment has
+          been created for you if it didn't already exist).
         setup:
-          - >
+          - "kubectl create deployment backend --image=nginx:1.25 --replicas=2 -n game-lab 2>/dev/null || true"
+          - |
             kubectl apply -n game-lab -f - <<'EOF'
             apiVersion: v1
             kind: Service
@@ -153,6 +156,7 @@ competencies:
           - "kubectl describe svc misconfigured-svc -n game-lab   # 'Endpoints: <none>' is the smoking gun\nkubectl patch service misconfigured-svc -n game-lab -p '{\"spec\":{\"selector\":{\"app\":\"backend\"}}}'"
         cleanup:
           - "kubectl delete service misconfigured-svc -n game-lab --ignore-not-found"
+          - "kubectl delete deployment backend -n game-lab --ignore-not-found"
         checks:
           - type: jsonpath_equals
             kind: service

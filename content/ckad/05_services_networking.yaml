@@ -12,7 +12,7 @@ competencies:
           it as a ClusterIP Service named `api` on port `8080` targeting
           container port `80`.
         hints:
-          - "This is the same create-then-expose pattern as before, but now the Service's client-facing port (8080) differs from the container's actual listening port (80)."
+          - "You need two objects: a Deployment, then a Service exposing its Pods — and here the Service's client-facing port (8080) differs from the container's actual listening port (80)."
           - "Run `kubectl expose --help` and look at --port vs --target-port."
           - "kubectl create deployment <name> --image=<image> --replicas=<n> -n <namespace>\nkubectl expose deployment <name> --port=<client-port> --target-port=<container-port> --name=<svc-name> -n <namespace>"
           - "kubectl create deployment api --image=nginx:1.25 --replicas=2 -n game-lab\nkubectl expose deployment api --port=8080 --target-port=80 --name=api -n game-lab"
@@ -41,15 +41,22 @@ competencies:
       - id: ckad-05-app-to-app-t1
         prompt: |
           Create a Pod named `client` in `game-lab` (image `busybox:1.36`,
-          command `sleep 3600`) and confirm it can reach the `api` Service
-          from the previous exercise by DNS name, on port 8080.
+          command `sleep 3600`) and confirm it can reach the `api` Service by
+          DNS name, on port 8080. (The `api` Deployment, nginx, and its
+          ClusterIP Service `api` on port 8080 have been created for you if
+          they didn't already exist.)
+        setup:
+          - "kubectl create deployment api --image=nginx:1.25 --replicas=2 -n game-lab 2>/dev/null || true"
+          - "kubectl create service clusterip api --tcp=8080:80 -n game-lab 2>/dev/null || true"
         hints:
           - "Any Pod in the cluster can reach any Service by its cluster DNS name, on the Service's client-facing port — no special networking setup needed inside the client Pod."
-          - "Run `kubectl exec --help` and think back to the DNS pattern <service>.<namespace>.svc.cluster.local from the CKA Services & Networking domain."
+          - "Run `kubectl exec --help`, and remember the cluster DNS pattern <service>.<namespace>.svc.cluster.local."
           - "kubectl run <name> --image=busybox:1.36 -n <namespace> --command -- sleep 3600\nkubectl exec <name> -n <namespace> -- wget -qO- http://<service>.<namespace>.svc.cluster.local:<port>"
           - "kubectl run client --image=busybox:1.36 -n game-lab --command -- sleep 3600\nkubectl exec client -n game-lab -- wget -qO- http://api.game-lab.svc.cluster.local:8080"
         cleanup:
           - "kubectl delete pod client -n game-lab --ignore-not-found"
+          - "kubectl delete service api -n game-lab --ignore-not-found"
+          - "kubectl delete deployment api -n game-lab --ignore-not-found"
         checks:
           - type: resource_exists
             kind: pod
@@ -68,7 +75,7 @@ competencies:
           Create an Ingress named `api-ingress` in `game-lab` routing host
           `api.local` path `/` to the `api` Service on port 8080.
         hints:
-          - "Same host+path-to-Service+port shape as the Ingress you built in the CKA Services & Networking domain, just pointed at a different backend Service and port."
+          - "An Ingress rule maps a host+path to a backend Service+port — here the `api` Service on its client-facing port. (The Service doesn't need to exist for the Ingress to be created.)"
           - "Run `kubectl create ingress --help` — it can generate this whole thing from a single --rule flag."
           - "kubectl create ingress <name> --rule='<host>/<path>=<service>:<port>' -n <namespace>"
           - "kubectl create ingress api-ingress --rule='api.local/=api:8080' -n game-lab"
