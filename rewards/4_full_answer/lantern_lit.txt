@@ -1,6 +1,0 @@
-# A single quiet line.
-theme: quest
-delay: 1.2
-
-=== frame ===
-  [yellow]* [/yellow]the lantern stays lit.

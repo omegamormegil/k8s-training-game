@@ -1,43 +1,47 @@
-# Rewards: content guideline
+# Rewards: pixel-art guideline
 
-A Reward is the short ASCII-art animation played when the learner passes an
-Exercise (see `GLOSSARY.md`). Each one is a plain text file in this folder;
-adding one needs no code change.
+A Reward is the pixel-art Scene played when the learner passes an Exercise,
+shown with the Ending their Reward level earned (see `GLOSSARY.md`). Each
+Scene is one YAML file in this folder; adding one needs no code change.
 
-## Where they live
+## How a Reward plays
 
-One folder per Reward level, named after its number. The level is set by the
-highest Hint level revealed in the Attempt that passed:
+When an Exercise passes, the game picks a random Scene (never the one that
+played last, and never a tossed one), plays its **opening**, then the
+**Ending** for the learner's Reward level:
 
-| Folder | Reward level | Feel |
-|--------|--------------|------|
-| `0_mastered/` | no hints (Mastered) | the most elaborate: a little scene, ~7-9 frames, up to 12 lines |
-| `1_hint/` | Concept revealed | a small piece, ~5-6 frames, ~4-6 lines |
-| `2_hints/` | Discovery nudge revealed | a tiny piece, ~4 frames, 2-3 lines |
-| `3_hints/` | Partial answer revealed | a flicker: ~3 frames, 2 lines |
-| `4_full_answer/` | Full answer revealed | very subtle: a single static line |
+| Reward level | Hints revealed | Ending |
+|--------------|----------------|--------|
+| 0 | none (Mastered) | triumphant: the big finish |
+| 1 | Concept | a good result, smaller |
+| 2 | Discovery nudge | it half works |
+| 3 | Partial answer | it fizzles, gently funny |
+| 4 | Full answer | small and comic: a shrug, a puff of smoke, a stranded red shirt |
 
-The game picks at random from the level's folder, mixing both themes, and
-never plays the same animation twice in a row. Every level needs at least two
-animations, at least one per theme. Players can turn Rewards off with
-`--no-animations`, and any key skips one.
+The Endings must be **clearly ordered** from triumphant (0) to comic (4): a
+learner should be able to tell at a glance which one they earned. Gentle
+humour is welcome at the lower levels; never mock the learner.
 
-## Art style
+Any key skips to the last frame, which stays on screen, so make it a pleasant
+resting pose. Players can turn Rewards off with `--no-animations`.
 
-- **Small and cute, not ASCII movies.** Every frame fits in 12 lines × 40
-  columns. "More elaborate" at a higher Reward level means a little bigger
-  or a few more frames, not a bigger scene.
-- **A handful of frames**, and the whole animation runs at most 5 seconds
-  (frames × `delay`). The last frame stays on screen afterwards, so make it a
-  pleasant resting pose.
-- **Mostly black and white.** At most two accent colours per animation, where
-  they add charm: a glowing ring, a sparkle, a plain coloured shirt on a
-  crew member. Never a colour scheme or gradient.
-- **No background or full-screen effects**: no background colours, star
-  fields, borders or screen fills. Plain ASCII characters only.
-- **Two themes**, both original and gentle: `quest` (fantasy quest: wizards,
-  halflings, hills, lanterns, glowing rings) and `starship` (starships,
-  shuttles, streaks of light, transporter sparkles, consoles, crew).
+## Pixel art
+
+- **Canvas: 40 × 24 pixels.** Each terminal cell shows two stacked pixels
+  (half-block characters), so a Scene takes 12 lines × 40 columns. Every
+  sprite placement must fit inside the canvas.
+- **Palette: at most 12 colours**, one letter each. Fewer is better.
+- **Transparent background.** No sky, ground, star field, border or
+  full-screen fill: the Scene sits on the learner's own terminal background,
+  light or dark. Leave everything that isn't a character or effect as `.`.
+- **Movement, not poses.** Characters should enter, walk, jump, chase, wave.
+  A sprite moves by changing its coordinates from frame to frame.
+- **Length:** the opening plus the Mastered Ending runs at most 6 seconds;
+  the Full answer Ending alone at most about 2 seconds. Duration is frames ×
+  `delay`.
+- **Themes:** `quest` (wizards, knights, orcs, dragons, halflings, hills),
+  `starship` (crews in coloured uniform shirts, shuttles, consoles,
+  transporter sparkles), or `crossover`, mixing the two.
 
 ## Copyright rule
 
@@ -45,73 +49,83 @@ Evoke the genres only.
 
 - No character, ship, race or place names; no quotes, catchphrases or
   well-known lines.
-- No logos, insignia, badges or emblems, and no recognisable specific designs
-  (no famous ship silhouettes, no famous rings or weapons). Crew may wear
-  plain coloured shirts: a colour, nothing on it.
-- All art is original to this project. Never copy or adapt art from ASCII-art
-  archives or elsewhere.
+- No logos, insignia, badges or emblems, and no recognisable specific
+  designs: no Klingons, no saucer-and-nacelles starship, no Eye-in-a-tower,
+  no famous ring or weapon.
+- Coloured uniform shirts (a colour, nothing on it) and generic wizards,
+  orcs, knights and dragons are fine.
+- All art is original to this project. Never copy or trace existing art.
 
 ## File format
 
-A UTF-8 `.txt` file: a short header, then frames, each starting with a
-`=== frame ===` line.
+A UTF-8 `.yaml` file in this folder; its file name (without `.yaml`) is the
+Scene's name.
 
+```yaml
+# A wizard casts a spell.                 <- comments are welcome
+theme: quest                              # quest, starship or crossover
+status: pending                           # pending (default), approved or tossed
+note: ""                                  # optional: why it was tossed, or any review note
+delay: 0.18                               # seconds per frame (default 0.18)
+palette:                                  # one letter per colour; '.' is transparent
+  B: "#3b5bdb"
+  Y: "#ffd43b"
+sprites:                                  # each drawn once, as rows of palette letters
+  wizard: |
+    ..B..
+    .BBB.
+    BBBBB
+  orb: |
+    .Y.
+    YYY
+    .Y.
+opening:                                  # frames shared by every Ending
+  - &stand wizard@0,10                    # a frame: sprite@x,y placements
+  - wizard@2,10
+endings:                                  # one list of frames per Reward level, 0 to 4
+  0:
+    - wizard@4,10 orb@10,4
+    - wizard@4,8 orb@14,2
+  1:
+    - *stand                              # YAML anchors repeat a frame
+  2: [...]
+  3: [...]
+  4: [...]
 ```
-# A halfling waves hello.           <- comments start with #
-theme: quest                        <- required: quest or starship
-delay: 0.4                          <- optional: seconds per frame (default 0.3)
-status: pending                     <- optional: pending (default), approved or tossed
-note: too busy                      <- optional: why it was tossed, or any review note
 
-=== frame ===
-   o
-  /|\
-  / \
-=== frame ===
-   o/
-  /|
-  / \
-```
+- A **frame** is one line of space-separated `sprite@x,y` placements; `x,y`
+  is the sprite's top-left pixel, from `0,0` at the canvas's top left.
+  Placements are drawn in order, so later ones cover earlier ones, except
+  where a sprite is transparent (`.`). An empty frame is `""`.
+- Write each frame as its own `- ` line: inside `[...]` YAML splits on the
+  comma in `x,y`.
+- Overlays are cheap: a two-pixel `blink` sprite placed over a character's
+  eyes, or a `cough` sprite over its mouth, saves redrawing the character.
 
-- Leading spaces and blank lines at the top of a frame are kept; blank lines
-  at the end of a frame are dropped.
-- Colour uses [rich markup](https://rich.readthedocs.io/en/stable/markup.html):
-  `[yellow]*[/yellow]`. Use only colour names plus `bold`/`dim`/`italic`.
-- Watch out for square brackets: `[` followed by a letter, `#`, `/` or `@`
-  reads as markup, so write `\[` to show a literal one. A backslash right
-  before a colour tag must be doubled (`[red]/|\\[/red]` shows `/|\`).
-- The file name (without `.txt`) is the animation's name.
+## Adding a Scene
 
-## Adding a Reward
-
-1. Draw it in a new `.txt` file in the right level's folder.
-2. Run `python -m pytest`. `tests/test_rewards.py` checks every bundled file
-   parses, fits 12 × 40, stays under 5 seconds, uses at most two colours and no
-   background, that each level has both themes, and that Rewards get more
-   elaborate as fewer hints were revealed.
-3. Check it against the copyright rule above.
+1. Draw it in a new `.yaml` file here, with all five Endings.
+2. Run `python scripts/preview_rewards.py --name <scene>` to watch it, and
+   `--frames` to print every frame.
+3. Run `python -m pytest`. `tests/test_rewards.py` checks every bundled
+   Scene parses, has all five Endings, fits the canvas, stays within the
+   palette limit, and keeps to the length limits.
+4. Check it against the copyright rule above.
 
 ## Reviewing
 
-Every animation needs the maintainer's approval. New art is `pending`: it
-plays in the game, but isn't approved yet. The maintainer keeps it
-(`approved`) or tosses it (`tossed`, with an optional note saying why).
-Tossed art never plays. The file stays, so whoever draws a replacement can see
-what didn't work.
+Every Scene needs the maintainer's approval. A new Scene is `pending`: it
+plays in the game, but isn't approved yet. The maintainer reviews whole
+Scenes, watching the opening with each Ending, and keeps it (`approved`) or
+tosses it (`tossed`), with an optional note. Tossed Scenes never play. The
+file stays, so whoever draws a replacement can see what didn't work.
 
 ```bash
-python scripts/preview_rewards.py --review        # play each pending animation, then keep or toss it
-python scripts/preview_rewards.py --review --all  # revisit animations that already have a decision
-python scripts/preview_rewards.py --status        # every animation's status, plus levels that need a replacement
+python scripts/preview_rewards.py --review        # play each pending Scene's Endings, then keep or toss it
+python scripts/preview_rewards.py --review --all  # revisit Scenes that already have a decision
+python scripts/preview_rewards.py --status        # every Scene's review status
 ```
 
-The review writes the decision into the file's `status:` and `note:` lines.
-Commit those changes like any other. A level should keep at least two
-animations that aren't tossed, across both themes. `--status` flags any level
-that falls short, and the tests fail only if a level has nothing left to play.
-
-## Previewing
-
-`python scripts/preview_rewards.py` plays every animation in turn. Add
-`--frames` to print every frame instead, or `--level N` / `--name <file name>`
-to narrow it down.
+During a review, press `0`–`4` to replay one Ending or `a` to replay them
+all. The decision is written into the file's `status:` and `note:` lines,
+leaving everything else as it was; commit those changes like any other.

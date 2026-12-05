@@ -19,9 +19,10 @@ actual live cluster state through `kubectl`.
 - Each exercise records a Completion level: **Mastered** if you passed
   without revealing any hints, **Assisted** (with the highest hint level
   you revealed) otherwise. You keep the best level you've reached.
-- Each pass plays a Reward: a tiny ASCII-art animation in a fantasy-quest or
-  starship vein. The fewer hints you revealed, the more elaborate it is. Any
-  key skips it.
+- Each pass plays a Reward: a short pixel-art Scene in a fantasy-quest or
+  starship vein. The fewer hints you revealed, the better its Ending: a
+  triumphant one if you used none, a small comic one after the Full answer.
+  Any key skips it.
 
 Content is organized the same way the real exams are:
 
@@ -92,7 +93,7 @@ Useful flags:
 ```bash
 python main.py --kubeconfig /path/to/config   # point at a specific cluster
 python main.py --reset-progress               # wipe saved progress and exit
-python main.py --no-animations                # no Reward animations after a pass
+python main.py --no-animations                # no Reward Scenes after a pass
 ```
 
 In-game, at an exercise screen:
@@ -136,7 +137,7 @@ game/
   cluster.py               # thin kubectl wrapper (get/list/jsonpath/run)
   validator.py              # dispatches declarative checks -> pass/fail
   progress.py                # JSON-backed Completion levels and attempts
-  rewards.py                 # loads Reward art and picks one for a pass
+  rewards.py                 # loads Reward Scenes and picks one for a pass
   ui.py                        # all rich-based terminal rendering
 content/
   cka/track.yaml            # the CKA Track's metadata
@@ -144,8 +145,8 @@ content/
   ckad/track.yaml           # the CKAD Track's metadata
   ckad/*.yaml                # one file per CKAD domain
 rewards/
-  README.md                  # the Reward art guideline and file format
-  0_mastered/ ... 4_full_answer/   # one folder of art files per Reward level
+  README.md                  # the pixel-art guideline and Scene file format
+  *.yaml                     # one pixel-art Scene per file, with an Ending per Reward level
 scripts/
   install_k0s.sh             # single-node k0s installer
   reset_environment.sh        # wipes the game-lab namespace
@@ -235,11 +236,12 @@ doesn't).
 
 ### Adding a Reward
 
-Rewards are text files under `rewards/`, one folder per Reward level; no
-Python changes are needed. Drop a new art file in the right folder, following
-the art style, copyright rule and file format in
-[`rewards/README.md`](rewards/README.md). The tests check every Reward against
-the size, length and colour limits.
+Rewards are pixel-art Scenes, one YAML file each under `rewards/`; no Python
+changes are needed. Draw a new Scene with all five Endings, following the
+pixel-art guideline, copyright rule and file format in
+[`rewards/README.md`](rewards/README.md), and watch it with
+`python scripts/preview_rewards.py --name <scene>`. The tests check every
+Scene against the canvas, palette and length limits.
 
 ### Available check types (in `game/validator.py`)
 
@@ -274,8 +276,8 @@ They check that every Track and Exercise in `content/` is well-formed (each
 Track has a `track.yaml` and Domains, Exercise ids are unique across Tracks,
 exactly four hints, at least one check, only known check types, and either
 cleanup commands or `cleanup: none`), that every check type grades correctly
-against a fake cluster, and that every Reward under `rewards/` follows the
-art guideline. Run them after editing content or art.
+against a fake cluster, and that every Reward Scene under `rewards/` follows
+the pixel-art guideline. Run them after editing content or art.
 
 ## What's included vs. what you might add
 

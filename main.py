@@ -6,7 +6,7 @@ Usage:
     python main.py                 # normal play
     python main.py --reset-progress
     python main.py --kubeconfig ~/.kube/k0s.config
-    python main.py --no-animations # no Reward animations after a pass
+    python main.py --no-animations # no Reward Scenes after a pass
 """
 import argparse
 import os
@@ -18,7 +18,7 @@ from game.content_loader import load_all_tracks
 from game.diagnostics import is_connected, run_diagnostics
 from game.models import Competency, Domain, Exercise, Track
 from game.progress import ProgressTracker
-from game.rewards import REWARDS_DIR, RewardPicker, load_rewards, reward_level
+from game.rewards import REWARDS_DIR, RewardPicker, load_scenes, reward_level
 from game.validator import Validator
 
 CONTENT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "content")
@@ -43,7 +43,7 @@ def parse_args():
     p.add_argument("--kubeconfig", default=default_kubeconfig, help="path to kubeconfig for the k0s cluster")
     p.add_argument("--reset-progress", action="store_true", help="wipe all saved progress and exit")
     p.add_argument("--content-dir", default=CONTENT_DIR, help="override content directory")
-    p.add_argument("--no-animations", action="store_true", help="don't play Reward animations after a pass")
+    p.add_argument("--no-animations", action="store_true", help="don't play Reward Scenes after a pass")
     return p.parse_args()
 
 
@@ -212,7 +212,7 @@ def main():
     global rewards
     if not args.no_animations:
         try:
-            rewards = RewardPicker(load_rewards(REWARDS_DIR))
+            rewards = RewardPicker(load_scenes(REWARDS_DIR))
         except (ValueError, OSError) as e:
             ui.warn(f"Rewards are off: {e}")
             ui.prompt("(press enter to continue)")

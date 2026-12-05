@@ -1,24 +1,37 @@
-"""Rewards: the short ASCII-art animations shown when an Exercise passes.
+"""Rewards: the pixel-art Scenes played when an Exercise passes.
 
-Each animation is a data file under rewards/<level>/ (see rewards/README.md
-for the format and the art guideline); this module loads them and picks one
-for a pass. Playing one in the terminal is ui.play_reward's job."""
+Each Scene is a YAML file under rewards/ (see rewards/README.md for the
+format and the art guideline): a palette, sprites drawn as letter grids, an
+opening, and one Ending per Reward level, each frame placing sprites on a
+40 x 24 pixel canvas. This module loads Scenes and picks one for a pass;
+playing it in the terminal is ui.play_reward's job."""
+import json
 import os
 import random
+import re
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
+
+import yaml
 
 REWARDS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rewards")
+SCENE_SUFFIX = ".yaml"
 FULL_ANSWER_LEVEL = 4  # Reward level for a pass after the Full answer was revealed
-MAX_REWARD_SECONDS = 5.0  # a Reward is cut off after this, whatever its art file says
-THEMES = ("quest", "starship")
-DEFAULT_DELAY = 0.3  # seconds per frame when an art file doesn't say
-FRAME_MARKER = "=== frame ==="
-ART_SUFFIX = ".txt"
-# Review status of an art file: new art is pending until it's kept (approved)
-# or tossed; tossed art never plays.
+REWARD_LEVELS = tuple(range(FULL_ANSWER_LEVEL + 1))
+CANVAS_WIDTH, CANVAS_HEIGHT = 40, 24  # pixels; two pixels per terminal line
+MAX_REWARD_SECONDS = 6.0  # opening + Ending; a Reward is cut off after this, whatever its Scene says
+THEMES = ("quest", "starship", "crossover")
+DEFAULT_DELAY = 0.18  # seconds per frame when a Scene doesn't say
+TRANSPARENT = "."
+# Review status of a Scene: a new Scene is pending until it's kept (approved)
+# or tossed; tossed Scenes never play.
 PENDING, APPROVED, TOSSED = "pending", "approved", "tossed"
 REVIEW_STATUSES = (PENDING, APPROVED, TOSSED)
+
+Pixels = List[List[Optional[str]]]  # rows of '#rrggbb' colours, None where transparent
+_KEYS = {"theme", "delay", "status", "note", "palette", "sprites", "opening", "endings"}
+_COLOUR = re.compile(r"#[0-9a-fA-F]{6}")
+_PLACEMENT = re.compile(r"(\w+)@(-?\d+),(-?\d+)")
 
 
 def reward_level(hints_revealed: int) -> int:
@@ -27,125 +40,210 @@ def reward_level(hints_revealed: int) -> int:
     return max(0, min(hints_revealed, FULL_ANSWER_LEVEL))
 
 
+@dataclass(frozen=True)
+class Placement:
+    """A sprite drawn with its top-left corner at pixel (x, y)."""
+
+    sprite: str
+    x: int
+    y: int
+
+
+Frame = Tuple[Placement, ...]  # drawn in order: later placements cover earlier ones
+
+
 @dataclass
-class Animation:
+class Scene:
     name: str
     theme: str
-    frames: List[str]
-    delay: float  # seconds each frame stays on screen
+    palette: Dict[str, str]  # letter -> '#rrggbb'
+    sprites: Dict[str, List[str]]  # name -> rows of palette letters, '.' transparent
+    opening: List[Frame]  # shared by every Ending
+    endings: Dict[int, List[Frame]]  # Reward level -> frames
+    delay: float = DEFAULT_DELAY  # seconds each frame stays on screen
     path: str = field(default="", compare=False)
     status: str = PENDING  # review status, one of REVIEW_STATUSES
     note: str = ""  # why it was tossed, or anything else the reviewer noted
 
+    def render(self, frame: Frame) -> Pixels:
+        pixels: Pixels = [[None] * CANVAS_WIDTH for _ in range(CANVAS_HEIGHT)]
+        for p in frame:
+            for dy, row in enumerate(self.sprites[p.sprite]):
+                for dx, letter in enumerate(row):
+                    if letter != TRANSPARENT:
+                        pixels[p.y + dy][p.x + dx] = self.palette[letter]
+        return pixels
+
+    def ending_duration(self, level: int) -> float:
+        return self.delay * len(self.endings[level])
+
+    def duration(self, level: int) -> float:
+        """How long the opening plus this Ending plays."""
+        return self.delay * len(self.opening) + self.ending_duration(level)
+
+
+@dataclass
+class Reward:
+    """A Scene shown with the Ending a Reward level earned."""
+
+    scene: Scene
+    ending: int
+
     @property
-    def duration(self) -> float:
-        return self.delay * len(self.frames)
+    def frames(self) -> List[Pixels]:
+        return [self.scene.render(f) for f in self.scene.opening + self.scene.endings[self.ending]]
+
+    @property
+    def delay(self) -> float:
+        return self.scene.delay
 
 
 class RewardPicker:
-    """Picks a random Reward from the pool for a Reward level, never the
-    animation that played last (unless it's the only one in the pool) and
-    never a tossed one."""
+    """Picks a random Scene for each pass, never the one that played last
+    (unless it's the only one) and never a tossed one; the Reward level picks
+    its Ending."""
 
-    def __init__(self, pools: Dict[int, List[Animation]], rng: Optional[random.Random] = None):
-        self.pools = pools
+    def __init__(self, scenes: List[Scene], rng: Optional[random.Random] = None):
+        self.scenes = scenes
         self.rng = rng or random.Random()
-        self._last: Optional[Animation] = None
+        self._last: Optional[Scene] = None
 
-    def pick(self, level: int) -> Optional[Animation]:
-        pool = [a for a in self.pools.get(level) or [] if a.status != TOSSED]
-        if not pool:
+    def pick(self, level: int) -> Optional[Reward]:
+        playable = [s for s in self.scenes if s.status != TOSSED]
+        if not playable:
             return None
-        fresh = [a for a in pool if a is not self._last] or pool
+        fresh = [s for s in playable if s is not self._last] or playable
         self._last = self.rng.choice(fresh)
-        return self._last
+        return Reward(self._last, reward_level(level))
 
 
-def parse_animation(text: str, name: str, path: str = "") -> Animation:
-    """Parses an art file: a header of `key: value` lines (`theme`, and
-    optionally `delay`, `status` and `note`) and `#` comments, then frames, each starting with a
-    FRAME_MARKER line. A frame's trailing blank lines are dropped."""
-    header: Dict[str, str] = {}
-    frames: List[List[str]] = []
-    for line in text.splitlines():
-        if line.strip() == FRAME_MARKER:
-            frames.append([])
-        elif frames:
-            frames[-1].append(line.rstrip())
-        elif line.strip() and not line.lstrip().startswith("#"):
-            key, sep, value = line.partition(":")
-            if not sep:
-                raise ValueError(f"expected `key: value` or a `{FRAME_MARKER}` line, got {line!r}")
-            header[key.strip()] = value.strip()
+def _sprite_size(rows: List[str]) -> Tuple[int, int]:
+    return max((len(r) for r in rows), default=0), len(rows)
 
-    unknown = set(header) - {"theme", "delay", "status", "note"}
+
+def _parse_frame(entry, sprites: Dict[str, List[str]], where: str) -> Frame:
+    if entry is None:
+        entry = ""
+    if not isinstance(entry, str):
+        raise ValueError(f"{where}: a frame is a line of `sprite@x,y` placements, got {entry!r}")
+    placements = []
+    for token in entry.split():
+        m = _PLACEMENT.fullmatch(token)
+        if not m:
+            raise ValueError(f"{where}: expected `sprite@x,y`, got {token!r}")
+        name, x, y = m.group(1), int(m.group(2)), int(m.group(3))
+        if name not in sprites:
+            raise ValueError(f"{where}: no sprite named {name!r}")
+        width, height = _sprite_size(sprites[name])
+        if x < 0 or y < 0 or x + width > CANVAS_WIDTH or y + height > CANVAS_HEIGHT:
+            raise ValueError(
+                f"{where}: {name} ({width}x{height}) at {x},{y} doesn't fit the "
+                f"{CANVAS_WIDTH}x{CANVAS_HEIGHT} pixel canvas"
+            )
+        placements.append(Placement(name, x, y))
+    return tuple(placements)
+
+
+def _parse_frames(entries, sprites: Dict[str, List[str]], where: str) -> List[Frame]:
+    if not isinstance(entries, list):
+        raise ValueError(f"{where} must be a list of frames")
+    return [_parse_frame(e, sprites, f"{where}, frame {i}") for i, e in enumerate(entries, start=1)]
+
+
+def parse_scene(text: str, name: str, path: str = "") -> Scene:
+    """Parses a Scene file's YAML; raises ValueError saying what's wrong."""
+    try:
+        data = yaml.safe_load(text)
+    except yaml.YAMLError as e:
+        raise ValueError(f"not valid YAML: {e}") from None
+    if not isinstance(data, dict):
+        raise ValueError("a Scene file is a YAML mapping")
+    unknown = set(data) - _KEYS
     if unknown:
-        raise ValueError(f"unknown header key(s): {', '.join(sorted(unknown))}")
-    theme = header.get("theme")
+        raise ValueError(f"unknown key(s): {', '.join(sorted(map(str, unknown)))}")
+
+    theme = data.get("theme")
     if theme not in THEMES:
         raise ValueError(f"theme must be one of {', '.join(THEMES)}, got {theme!r}")
-    try:
-        delay = float(header.get("delay", DEFAULT_DELAY))
-    except ValueError:
-        raise ValueError(f"delay must be a number of seconds, got {header['delay']!r}") from None
-    status = header.get("status", PENDING)
+    delay = data.get("delay", DEFAULT_DELAY)
+    if isinstance(delay, bool) or not isinstance(delay, (int, float)) or delay <= 0:
+        raise ValueError(f"delay must be a positive number of seconds, got {delay!r}")
+    status = data.get("status", PENDING)
     if status not in REVIEW_STATUSES:
         raise ValueError(f"status must be one of {', '.join(REVIEW_STATUSES)}, got {status!r}")
-    if not frames:
-        raise ValueError(f"no frames (each frame starts with a `{FRAME_MARKER}` line)")
 
-    rendered = []
-    for lines in frames:
-        while lines and not lines[-1].strip():
-            lines.pop()
-        if not lines:
-            raise ValueError("a frame is empty")
-        rendered.append("\n".join(lines))
-    return Animation(
-        name=name, theme=theme, frames=rendered, delay=delay, path=path, status=status, note=header.get("note", "")
+    palette = data.get("palette")
+    if not isinstance(palette, dict) or not palette:
+        raise ValueError("palette must map letters to '#rrggbb' colours")
+    for letter, colour in palette.items():
+        if not (isinstance(letter, str) and len(letter) == 1 and letter != TRANSPARENT and not letter.isspace()):
+            raise ValueError(f"palette keys are single letters (not '{TRANSPARENT}'), got {letter!r}")
+        if not (isinstance(colour, str) and _COLOUR.fullmatch(colour)):
+            raise ValueError(f"palette colour for {letter!r} must be '#rrggbb', got {colour!r}")
+
+    raw_sprites = data.get("sprites")
+    if not isinstance(raw_sprites, dict) or not raw_sprites:
+        raise ValueError("sprites must map names to letter grids")
+    sprites: Dict[str, List[str]] = {}
+    for sprite, grid in raw_sprites.items():
+        if not (isinstance(sprite, str) and re.fullmatch(r"\w+", sprite)):
+            raise ValueError(f"sprite names are letters, digits and _, got {sprite!r}")
+        if not isinstance(grid, str) or not grid.strip():
+            raise ValueError(f"sprite {sprite!r} must be a block of letter rows")
+        rows = grid.rstrip("\n").split("\n")
+        for row in rows:
+            bad = sorted(set(row) - set(palette) - {TRANSPARENT})
+            if bad:
+                raise ValueError(f"sprite {sprite!r} uses {', '.join(map(repr, bad))}, not in the palette")
+        sprites[sprite] = rows
+
+    opening = _parse_frames(data.get("opening", []), sprites, "opening")
+    raw_endings = data.get("endings")
+    if not isinstance(raw_endings, dict) or set(raw_endings) != set(REWARD_LEVELS):
+        got = sorted(raw_endings) if isinstance(raw_endings, dict) else raw_endings
+        raise ValueError(f"endings must have exactly one Ending per Reward level 0-4, got {got!r}")
+    endings = {}
+    for level in REWARD_LEVELS:
+        endings[level] = _parse_frames(raw_endings[level], sprites, f"Ending {level}")
+        if not endings[level]:
+            raise ValueError(f"Ending {level} has no frames")
+
+    note = data.get("note") or ""
+    return Scene(
+        name=name, theme=theme, palette=dict(palette), sprites=sprites, opening=opening, endings=endings,
+        delay=float(delay), path=path, status=status, note=str(note),
     )
 
 
-def load_rewards(rewards_dir: str) -> Dict[int, List[Animation]]:
-    """Loads every art file under rewards_dir into a pool per Reward level.
-    Each level is a folder whose name starts with its number, e.g.
-    `0_mastered`; files load in name order."""
-    pools: Dict[int, List[Animation]] = {}
-    for folder in sorted(os.listdir(rewards_dir)):
-        folder_path = os.path.join(rewards_dir, folder)
-        if not (os.path.isdir(folder_path) and folder[:1].isdigit()):
+def load_scenes(rewards_dir: str) -> List[Scene]:
+    """Loads every Scene file (*.yaml) in rewards_dir, in name order."""
+    scenes = []
+    for filename in sorted(os.listdir(rewards_dir)):
+        if not filename.endswith(SCENE_SUFFIX):
             continue
-        level = int(folder[0])
-        for filename in sorted(os.listdir(folder_path)):
-            if not filename.endswith(ART_SUFFIX):
-                continue
-            path = os.path.join(folder_path, filename)
-            with open(path, "r", encoding="utf-8") as f:
-                text = f.read()
-            try:
-                animation = parse_animation(text, name=filename[: -len(ART_SUFFIX)], path=path)
-            except ValueError as e:
-                raise ValueError(f"Bad Reward art file {path}: {e}") from e
-            pools.setdefault(level, []).append(animation)
-    return pools
+        path = os.path.join(rewards_dir, filename)
+        with open(path, "r", encoding="utf-8") as f:
+            text = f.read()
+        try:
+            scenes.append(parse_scene(text, name=filename[: -len(SCENE_SUFFIX)], path=path))
+        except ValueError as e:
+            raise ValueError(f"Bad Scene file {path}: {e}") from e
+    return scenes
 
 
 def record_review(path: str, status: str, note: str = "") -> None:
-    """Records a review decision in an art file's header, replacing any
-    earlier `status`/`note`; the frames are left exactly as they were."""
+    """Records a review decision in a Scene file's top-level `status:` and
+    `note:` lines, where the old status was (or after `theme:`). Every other
+    line, comments and art included, is left exactly as it was."""
     if status not in REVIEW_STATUSES:
         raise ValueError(f"status must be one of {', '.join(REVIEW_STATUSES)}, got {status!r}")
     with open(path, "r", encoding="utf-8") as f:
         lines = f.read().splitlines()
-    first_frame = next((i for i, line in enumerate(lines) if line.strip() == FRAME_MARKER), len(lines))
-    header = [
-        line for line in lines[:first_frame]
-        if line.partition(":")[0].strip() not in ("status", "note") or line.lstrip().startswith("#")
-    ]
-    while header and not header[-1].strip():
-        header.pop()
-    header.append(f"status: {status}")
-    if note:
-        header.append(f"note: {note}")
+    at = next((i for i, line in enumerate(lines) if line.startswith("status:")), None)
+    if at is None:
+        at = next((i + 1 for i, line in enumerate(lines) if line.startswith("theme:")), 0)
+    decision = [f"status: {status}"] + ([f"note: {json.dumps(note, ensure_ascii=False)}"] if note else [])  # JSON strings are YAML
+    before = [line for line in lines[:at] if not line.startswith(("status:", "note:"))]
+    after = [line for line in lines[at:] if not line.startswith(("status:", "note:"))]
     with open(path, "w", encoding="utf-8") as f:
-        f.write("\n".join(header + [""] + lines[first_frame:]) + "\n")
+        f.write("\n".join(before + decision + after) + "\n")

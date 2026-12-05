@@ -6,7 +6,7 @@ import os
 import select
 import sys
 import time
-from typing import List, Optional
+from typing import List, Optional, Tuple
 
 from rich.console import Console
 from rich.live import Live
@@ -18,7 +18,7 @@ from rich.text import Text
 
 from .models import Competency, Domain, Exercise, Track
 from .progress import ASSISTED, MASTERED, LevelCounts, ProgressTracker
-from .rewards import MAX_REWARD_SECONDS, Animation
+from .rewards import MAX_REWARD_SECONDS, Pixels, Reward
 from .validator import CheckResult
 
 try:
@@ -275,22 +275,60 @@ class _KeyWatcher:
         return False
 
 
-def play_reward(animation: Optional[Animation]) -> None:
-    """Plays a Reward in place. Any key skips to its last frame, which stays
-    on screen; it never runs longer than MAX_REWARD_SECONDS."""
-    if animation is None:
-        return
+def half_block_cells(pixels: Pixels) -> List[List[Tuple[str, str]]]:
+    """Turns a pixel grid into terminal cells, two stacked pixels per cell:
+    `▀` in the top pixel's colour on the bottom one's, `▄` when only the
+    bottom pixel is set, a plain space when neither (transparent, so the
+    learner's own background shows). Each cell is (character, rich style)."""
+    lines = []
+    for y in range(0, len(pixels), 2):
+        top_row = pixels[y]
+        bottom_row = pixels[y + 1] if y + 1 < len(pixels) else [None] * len(top_row)
+        line = []
+        for top, bottom in zip(top_row, bottom_row):
+            if top and bottom:
+                line.append(("▀", f"{top} on {bottom}"))
+            elif top:
+                line.append(("▀", top))
+            elif bottom:
+                line.append(("▄", bottom))
+            else:
+                line.append((" ", ""))
+        lines.append(line)
+    return lines
 
-    def show(frame: str) -> None:
-        live.update(Padding(Text.from_markup(frame), (0, 0, 0, 2)), refresh=True)
+
+def pixel_art(pixels: Pixels) -> Text:
+    """A frame of pixel art as half-block text, ready to print."""
+    text = Text()
+    for n, line in enumerate(half_block_cells(pixels)):
+        while line and line[-1] == (" ", ""):
+            line.pop()  # trailing transparent cells: nothing to wrap on a narrow terminal
+        if n:
+            text.append("\n")
+        for char, style in line:
+            text.append(char, style or None)
+    return text
+
+
+def play_reward(reward: Optional[Reward]) -> None:
+    """Plays a Reward (a Scene's opening, then the Ending the Reward level
+    earned) in place. Any key skips to its last frame, which stays on
+    screen; it never runs longer than MAX_REWARD_SECONDS."""
+    if reward is None:
+        return
+    frames = [pixel_art(f) for f in reward.frames]
+
+    def show(frame: Text) -> None:
+        live.update(Padding(frame, (0, 0, 0, 2)), refresh=True)
 
     deadline = time.monotonic() + MAX_REWARD_SECONDS
     with _KeyWatcher() as keys, Live(console=console, auto_refresh=False) as live:
-        for frame in animation.frames:
+        for frame in frames:
             show(frame)
             remaining = deadline - time.monotonic()
-            if remaining <= 0 or keys.pressed(min(animation.delay, remaining)):
-                show(animation.frames[-1])
+            if remaining <= 0 or keys.pressed(min(reward.delay, remaining)):
+                show(frames[-1])
                 break
 
 
