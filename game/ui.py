@@ -11,7 +11,7 @@ from rich.table import Table
 from rich.text import Text
 
 from .models import Competency, Domain, Exercise, Track
-from .progress import ProgressTracker
+from .progress import ASSISTED, MASTERED, LevelCounts, ProgressTracker
 from .validator import CheckResult
 
 console = Console()
@@ -86,6 +86,23 @@ def _progress_bar(done: int, total: int, width: int = 24) -> Text:
     return Text(f"{bar} {done}/{total}", style=color)
 
 
+def _level_progress(counts: LevelCounts) -> Text:
+    """Both counts for a Domain or Competency, e.g. `Completed 7/9 ·
+    Mastered 4/9`. Completed counts Assisted and Mastered Exercises."""
+    if counts.total == 0:
+        return Text("no exercises", style="dim")
+    if counts.mastered == counts.total:
+        color = "bold green"
+    elif counts.completed == counts.total:
+        color = "green"
+    else:
+        color = "yellow" if counts.completed > 0 else "dim"
+    return Text(
+        f"Completed {counts.completed}/{counts.total} · Mastered {counts.mastered}/{counts.total}",
+        style=color,
+    )
+
+
 def main_menu(tracks: List[Track], progress: ProgressTracker) -> None:
     """Tracks are numbered 1..n; cluster status and reset follow as n+1 and n+2."""
     table = Table(show_header=False, box=None, padding=(0, 2))
@@ -105,11 +122,11 @@ def domain_menu(track: Track, progress: ProgressTracker) -> None:
     table.add_column("Domain")
     if track.follows_exam:
         table.add_column("Exam weight")
-    table.add_column("Progress")
+    table.add_column("Progress", no_wrap=True)
     for i, d in enumerate(track.domains, start=1):
-        done, total = progress.stats(e.id for e in d.all_exercises())
+        counts = progress.level_counts(e.id for e in d.all_exercises())
         weight = [f"{d.exam_weight}%"] if track.follows_exam else []
-        table.add_row(str(i), d.title, *weight, _progress_bar(done, total, width=16))
+        table.add_row(str(i), d.title, *weight, _level_progress(counts))
     console.print(table)
     console.print("[dim]b[/dim] back    [dim]q[/dim] quit")
 
@@ -120,10 +137,10 @@ def competency_menu(domain: Domain, progress: ProgressTracker) -> None:
     table = Table(show_header=True, header_style="bold magenta")
     table.add_column("#")
     table.add_column("Competency")
-    table.add_column("Progress")
+    table.add_column("Progress", no_wrap=True)
     for i, c in enumerate(domain.competencies, start=1):
-        done, total = progress.stats(e.id for e in c.exercises)
-        table.add_row(str(i), c.title, _progress_bar(done, total, width=16))
+        counts = progress.level_counts(e.id for e in c.exercises)
+        table.add_row(str(i), c.title, _level_progress(counts))
     console.print(table)
     console.print("[dim]b[/dim] back    [dim]q[/dim] quit")
 
@@ -134,12 +151,24 @@ def exercise_menu(competency: Competency, progress: ProgressTracker) -> None:
     table.add_column("#")
     table.add_column("")
     table.add_column("Exercise")
+    table.add_column("Level")
     for i, e in enumerate(competency.exercises, start=1):
-        mark = "[green]✔[/green]" if progress.is_complete(e.id) else "[dim]○[/dim]"
+        mark, label = _level_mark(progress.completion_level(e.id), progress.best_hint_level(e.id))
         first_line = e.prompt.strip().splitlines()[0]
-        table.add_row(str(i), mark, first_line)
+        table.add_row(str(i), mark, first_line, label)
     console.print(table)
+    console.print("[bold green]★[/bold green] mastered (no hints)   [yellow]✔[/yellow] assisted   [dim]○[/dim] not completed")
     console.print("[dim]b[/dim] back    [dim]q[/dim] quit")
+
+
+def _level_mark(level: str, hint_level: Optional[int]):
+    """The (mark, label) pair the exercise list shows for a Completion level."""
+    if level == MASTERED:
+        return "[bold green]★[/bold green]", "[bold green]Mastered[/bold green]"
+    if level == ASSISTED:
+        suffix = f" (hint {hint_level})" if hint_level else ""
+        return "[yellow]✔[/yellow]", f"[yellow]Assisted{suffix}[/yellow]"
+    return "[dim]○[/dim]", ""
 
 
 def exercise_screen(exercise: Exercise, namespace_hint: Optional[str] = None) -> None:
@@ -159,6 +188,26 @@ def show_hint(exercise: Exercise, hint_index: int) -> None:
         return
     idx = min(hint_index, len(exercise.hints) - 1)
     console.print(f"[yellow]Hint {idx + 1}/{len(exercise.hints)}:[/yellow] {exercise.hints[idx]}")
+
+
+def confirm_first_hint() -> bool:
+    """Asked before the first hint of an Attempt. Declining reveals nothing."""
+    answer = console.input(
+        "[yellow]Using a hint means this attempt can't be Mastered. Show it? (y/n)[/yellow] "
+    )
+    return answer.strip().lower() in ("y", "yes")
+
+
+def show_completion_level(level: str, hint_level: Optional[int], best_level: str) -> None:
+    """Tells the learner what Completion level this pass earned, and their
+    best so far if that's higher."""
+    if level == MASTERED:
+        console.print("[bold green]★ Mastered — passed without any hints.[/bold green]")
+    else:
+        detail = f" after revealing hint {hint_level}" if hint_level else ""
+        console.print(f"[yellow]✔ Assisted — passed{detail}.[/yellow] Reset (r) and pass without hints to master it.")
+        if best_level == MASTERED:
+            console.print("[green]You've already mastered this exercise; that's kept.[/green]")
 
 
 def show_check_results(results: List[CheckResult]) -> bool:

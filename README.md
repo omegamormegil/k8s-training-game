@@ -16,6 +16,9 @@ actual live cluster state through `kubectl`.
   actually grants access?) against the cluster and tells you what passed
   or failed.
 - Progress is saved locally so you can stop and resume any time.
+- Each exercise records a Completion level: **Mastered** if you passed
+  without revealing any hints, **Assisted** (with the highest hint level
+  you revealed) otherwise. You keep the best level you've reached.
 
 Content is organized the same way the real exams are:
 
@@ -93,8 +96,8 @@ In-game, at an exercise screen:
 | Key | Action |
 |-----|--------|
 | `c` | Run the checks for this exercise against your live cluster |
-| `h` | Show the next hint |
-| `r` | Reset this exercise (runs its cleanup commands, clears its completion) |
+| `h` | Show the next hint (the first hint of an attempt asks for confirmation, since it means the attempt can't be Mastered) |
+| `r` | Reset this exercise (runs its cleanup commands and starts a new attempt with no hints revealed; your Completion level is kept) |
 | `b` | Back to the exercise list |
 | `q` | Quit |
 
@@ -102,6 +105,12 @@ Once a check passes, the game prompts you directly: press `n` to jump
 straight into the next exercise in that competency, or Enter/`b` to return to
 the exercise list instead. No need to manually back out and re-select — it
 chains through every exercise in a competency if you keep pressing `c` then `n`.
+
+An attempt starts the first time you open an exercise and again whenever
+you reset it with `r`. Hints you reveal are remembered for the rest of the
+attempt, even if you leave and come back. Once an attempt has passed, checking
+again won't change its level; to try for Mastered after an Assisted pass,
+reset the exercise and pass it without hints.
 
 If you get stuck between attempts and want a clean slate for one exercise's
 resources without losing overall progress, `r` (reset) is your friend. To
@@ -120,7 +129,7 @@ game/
   content_loader.py        # loads each content/<track>/ folder into a Track
   cluster.py               # thin kubectl wrapper (get/list/jsonpath/run)
   validator.py              # dispatches declarative checks -> pass/fail
-  progress.py                # JSON-backed completion tracking
+  progress.py                # JSON-backed Completion levels and attempts
   ui.py                        # all rich-based terminal rendering
 content/
   cka/track.yaml            # the CKA Track's metadata
@@ -132,7 +141,9 @@ scripts/
   reset_environment.sh        # wipes the game-lab namespace
 ```
 
-Progress is stored at `~/.k8s_learning_game/progress.json`.
+Progress is stored at `~/.k8s_learning_game/progress.json`. Progress files
+from earlier versions (which only recorded "complete") load with those
+exercises as Assisted.
 
 ## Extending the content
 

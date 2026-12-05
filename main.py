@@ -44,7 +44,9 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
     """Runs the interactive loop for a single exercise. Returns "next" if the
     learner asked to advance straight to the next exercise in this competency,
     or None if they backed out to the exercise list normally."""
-    hint_index = 0
+    # The Attempt (and the hints revealed in it) lives in progress, so
+    # leaving and re-opening the exercise doesn't wipe them.
+    progress.start_attempt(exercise.id)
     # setup commands are idempotent-ish (content authors should use
     # '--ignore-not-found' / '|| true' style patterns where relevant)
     if exercise.setup:
@@ -53,8 +55,11 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
     while True:
         ui.clear()
         ui.exercise_screen(exercise, namespace_hint=GAME_NAMESPACE)
-        if progress.is_complete(exercise.id):
-            ui.info("(already marked complete — checking again just confirms it still holds)")
+        if progress.attempt_passed(exercise.id):
+            ui.info(
+                "(this attempt already passed — checking again just confirms it still holds; "
+                "reset with r to try for a better level)"
+            )
         choice = ui.prompt(">").strip().lower()
 
         if choice in ("b", "back"):
@@ -62,8 +67,16 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
         if choice in ("q", "quit"):
             sys.exit(0)
         if choice in ("h", "hint"):
+            revealed = progress.attempt_hints(exercise.id)
+            if exercise.hints:
+                if revealed == 0 and not progress.attempt_passed(exercise.id) and not ui.confirm_first_hint():
+                    continue
+                # Reveal the next rung of the Hint ladder (or repeat the last).
+                hint_index = min(revealed, len(exercise.hints) - 1)
+                progress.record_hint(exercise.id, hint_index + 1)
+            else:
+                hint_index = 0
             ui.show_hint(exercise, hint_index)
-            hint_index = min(hint_index + 1, max(len(exercise.hints) - 1, 0))
             ui.prompt("\n(press enter to continue)")
             continue
         if choice in ("r", "reset"):
@@ -72,6 +85,8 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
                 ui.warn("Exercise resources reset.")
             else:
                 ui.warn("This exercise has no cleanup commands defined.")
+            # Starts a new Attempt with no hints revealed; the Completion
+            # level is kept.
             progress.reset_exercise(exercise.id)
             ui.prompt("\n(press enter to continue)")
             continue
@@ -84,7 +99,10 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
             results = validator.run_checks(exercise.checks)
             passed = ui.show_check_results(results)
             if passed:
-                progress.mark_complete(exercise.id)
+                level = progress.record_pass(exercise.id)
+                ui.show_completion_level(
+                    level, progress.attempt_hints(exercise.id), progress.completion_level(exercise.id)
+                )
                 ui.show_exam_tip(exercise.exam_tip)
                 nxt = ui.prompt_next_exercise(has_next).strip().lower()
                 if nxt in ("q", "quit"):
