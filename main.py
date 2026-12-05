@@ -45,11 +45,10 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
     learner asked to advance straight to the next exercise in this competency,
     or None if they backed out to the exercise list normally."""
     # The Attempt (and the hints revealed in it) lives in progress, so
-    # leaving and re-opening the exercise doesn't wipe them.
-    progress.start_attempt(exercise.id)
-    # setup commands are idempotent-ish (content authors should use
-    # '--ignore-not-found' / '|| true' style patterns where relevant)
-    if exercise.setup:
+    # leaving and re-opening the exercise doesn't wipe them. Setup runs only
+    # when a new Attempt starts from the starting state, so re-opening
+    # doesn't undo the learner's work.
+    if progress.start_attempt(exercise.id) and exercise.setup:
         cluster.run_commands(exercise.setup)
 
     while True:
@@ -88,6 +87,8 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
             # Starts a new Attempt with no hints revealed; the Completion
             # level is kept.
             progress.reset_exercise(exercise.id)
+            if exercise.setup:
+                cluster.run_commands(exercise.setup)
             ui.prompt("\n(press enter to continue)")
             continue
         if choice in ("c", "check", ""):

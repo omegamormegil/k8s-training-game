@@ -15,7 +15,7 @@ class Exercise:
     prompt: str
     checks: List[Dict[str, Any]] = field(default_factory=list)
     hints: List[str] = field(default_factory=list)
-    setup: List[str] = field(default_factory=list)      # shell commands run once when the exercise is opened
+    setup: List[str] = field(default_factory=list)      # shell commands run when the exercise starts from its starting state
     cleanup: List[str] = field(default_factory=list)    # shell commands run when the exercise is reset
     exam_tip: str = ""
 

@@ -77,12 +77,16 @@ class ProgressTracker:
     def is_complete(self, exercise_id: str) -> bool:
         return self.completion_level(exercise_id) != NOT_COMPLETED
 
-    def start_attempt(self, exercise_id: str) -> None:
-        """Starts an Attempt the first time an Exercise is opened. An Attempt
-        already under way (or finished) is left alone."""
-        if "attempt" not in self.data.get(exercise_id, {}):
-            self._attempt(exercise_id)
-            self.save()
+    def start_attempt(self, exercise_id: str) -> bool:
+        """Starts an Attempt the first time an Exercise is opened and returns
+        True, meaning the Exercise starts from its starting state. An Attempt
+        already under way (or finished) is left alone and False is
+        returned."""
+        if "attempt" in self.data.get(exercise_id, {}):
+            return False
+        self._attempt(exercise_id)
+        self.save()
+        return True
 
     def record_hint(self, exercise_id: str, hint_level: int) -> None:
         """Records that a Hint level (1-4) was revealed in the current

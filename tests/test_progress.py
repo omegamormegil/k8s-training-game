@@ -53,6 +53,46 @@ def test_worse_pass_never_lowers_the_level(tmp_path):
     assert p.best_hint_level("ex-1") is None
 
 
+def test_first_open_starts_an_attempt_and_says_so(tmp_path):
+    p = tracker(tmp_path)
+    assert p.start_attempt("ex-1") is True
+    assert p.attempt_hints("ex-1") == 0
+    assert not p.attempt_passed("ex-1")
+
+
+def test_reopening_mid_attempt_does_not_start_a_new_one(tmp_path):
+    p = tracker(tmp_path)
+    p.start_attempt("ex-1")
+    p.record_hint("ex-1", 1)
+
+    reloaded = tracker(tmp_path)
+    assert reloaded.start_attempt("ex-1") is False
+    assert reloaded.attempt_hints("ex-1") == 1
+
+
+def test_reopening_after_a_pass_does_not_start_a_new_attempt(tmp_path):
+    p = tracker(tmp_path)
+    p.start_attempt("ex-1")
+    p.record_pass("ex-1")
+
+    reloaded = tracker(tmp_path)
+    assert reloaded.start_attempt("ex-1") is False
+    assert reloaded.attempt_passed("ex-1")
+
+
+def test_reset_starts_a_new_attempt_that_reopening_keeps(tmp_path):
+    p = tracker(tmp_path)
+    p.start_attempt("ex-1")
+    p.record_hint("ex-1", 2)
+    p.record_pass("ex-1")
+
+    p.reset_exercise("ex-1")
+    assert p.attempt_hints("ex-1") == 0
+    assert not p.attempt_passed("ex-1")
+    # The reset already started the new Attempt; re-opening continues it.
+    assert tracker(tmp_path).start_attempt("ex-1") is False
+
+
 def test_attempt_hints_survive_leaving_and_reloading(tmp_path):
     p = tracker(tmp_path)
     p.start_attempt("ex-1")

@@ -97,7 +97,7 @@ In-game, at an exercise screen:
 |-----|--------|
 | `c` | Run the checks for this exercise against your live cluster |
 | `h` | Show the next hint (the first hint of an attempt asks for confirmation, since it means the attempt can't be Mastered) |
-| `r` | Reset this exercise (runs its cleanup commands and starts a new attempt with no hints revealed; your Completion level is kept) |
+| `r` | Reset this exercise (runs its cleanup commands, then its setup commands, and starts a new attempt with no hints revealed; your Completion level is kept) |
 | `b` | Back to the exercise list |
 | `q` | Quit |
 
@@ -107,8 +107,10 @@ the exercise list instead. No need to manually back out and re-select — it
 chains through every exercise in a competency if you keep pressing `c` then `n`.
 
 An attempt starts the first time you open an exercise and again whenever
-you reset it with `r`. Hints you reveal are remembered for the rest of the
-attempt, even if you leave and come back. Once an attempt has passed, checking
+you reset it with `r`. Only then do the exercise's setup commands run, so
+leaving and re-opening an exercise — mid-attempt or after passing — keeps
+whatever you changed in the cluster. Hints you reveal are remembered for the
+rest of the attempt, even if you leave and come back. Once an attempt has passed, checking
 again won't change its level; to try for Mastered after an Assisted pass,
 reset the exercise and pass it without hints.
 
