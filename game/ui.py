@@ -184,15 +184,30 @@ def _level_mark(level: str, hint_level: Optional[int]):
     return "[dim]○[/dim]", ""
 
 
-def exercise_screen(exercise: Exercise, namespace_hint: Optional[str] = None) -> None:
+def exercise_screen(exercise: Exercise, namespace_hint: Optional[str] = None, passed: bool = False) -> None:
+    """The Exercise and its key legend. A passed Attempt adds the Reattempt
+    key (a)."""
     body = exercise.prompt.strip()
     if namespace_hint:
         body += f"\n\n[dim]Target namespace (unless stated otherwise): {namespace_hint}[/dim]"
     console.print(Panel(body, title=f"Exercise {exercise.id}", border_style="blue"))
+    reattempt = "[bold]a[/bold]ttempt again   " if passed else ""
     console.print(
         "[dim]Work in your own terminal against the cluster, then come back here.[/dim]\n"
-        "[bold]c[/bold]heck   [bold]h[/bold]int   [bold]r[/bold]eset exercise   [bold]b[/bold]ack   [bold]q[/bold]uit"
+        "[bold]c[/bold]heck   [bold]h[/bold]int   [bold]r[/bold]eset exercise   "
+        f"{reattempt}[bold]b[/bold]ack   [bold]q[/bold]uit"
     )
+
+
+def show_passed_attempt(best_level: str, best_hint_level: Optional[int]) -> None:
+    """Shown on the screen of an Exercise whose current Attempt has passed:
+    the best Completion level so far, and an invitation to Reattempt it if
+    it isn't Mastered yet."""
+    _, label = _level_mark(best_level, best_hint_level)
+    if best_level == MASTERED:
+        console.print(f"{label} [cyan]— this attempt passed; checking again just confirms it still holds.[/cyan]")
+    else:
+        console.print(f"{label} [cyan]— press [bold]a[/bold] to Reattempt for Mastery.[/cyan]")
 
 
 def show_hint(exercise: Exercise, hint_index: int) -> None:
@@ -211,6 +226,16 @@ def confirm_first_hint() -> bool:
     return answer.strip().lower() in ("y", "yes")
 
 
+def confirm_reattempt() -> bool:
+    """Asked before a Reattempt, since it removes the learner's resources.
+    Declining changes nothing."""
+    answer = console.input(
+        "[yellow]Reattempting removes your resources for this exercise and sets it up "
+        "from scratch; your best level is kept. Start a Reattempt? (y/n)[/yellow] "
+    )
+    return answer.strip().lower() in ("y", "yes")
+
+
 def show_completion_level(level: str, hint_level: Optional[int], best_level: str) -> None:
     """Tells the learner what Completion level this pass earned, and their
     best so far if that's higher."""
@@ -218,7 +243,7 @@ def show_completion_level(level: str, hint_level: Optional[int], best_level: str
         console.print("[bold green]★ Mastered — passed without any hints.[/bold green]")
     else:
         detail = f" after revealing hint {hint_level}" if hint_level else ""
-        console.print(f"[yellow]✔ Assisted — passed{detail}.[/yellow] Reset (r) and pass without hints to master it.")
+        console.print(f"[yellow]✔ Assisted — passed{detail}.[/yellow] Reattempt it (a) and pass without hints to master it.")
         if best_level == MASTERED:
             console.print("[green]You've already mastered this exercise; that's kept.[/green]")
 
