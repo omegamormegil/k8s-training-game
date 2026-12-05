@@ -1,6 +1,0 @@
-# A single quiet line.
-theme: starship
-delay: 1.2
-
-=== frame ===
-  [cyan]o [/cyan]systems nominal.

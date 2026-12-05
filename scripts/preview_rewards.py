@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Preview and review every Reward animation under rewards/.
+"""Preview and review every Reward Scene under rewards/.
 
 Usage:
-    python scripts/preview_rewards.py              # play each animation in turn
-    python scripts/preview_rewards.py --frames     # print every frame of every animation
-    python scripts/preview_rewards.py --review     # play each unreviewed animation, then keep or toss it
-    python scripts/preview_rewards.py --review --all   # review every animation, even ones already decided
-    python scripts/preview_rewards.py --status     # list every animation's review status
-    python scripts/preview_rewards.py --level 0 --name wizard_staff   # narrow any of the above
+    python scripts/preview_rewards.py              # play each Scene's opening with each Ending in turn
+    python scripts/preview_rewards.py --frames     # print every frame of the opening and each Ending
+    python scripts/preview_rewards.py --review     # review each pending Scene, then keep or toss it
+    python scripts/preview_rewards.py --review --all   # review every Scene, even ones already decided
+    python scripts/preview_rewards.py --status     # list every Scene's review status
+    python scripts/preview_rewards.py --name wizard_spell --ending 3   # narrow any of the above
 """
 import argparse
 import os
@@ -17,96 +17,115 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from rich.rule import Rule  # noqa: E402
 from rich.table import Table  # noqa: E402
-from rich.text import Text  # noqa: E402
 
 from game import ui  # noqa: E402
-from game.rewards import APPROVED, PENDING, REWARDS_DIR, THEMES, TOSSED, load_rewards, record_review  # noqa: E402
+from game.rewards import (  # noqa: E402
+    APPROVED,
+    PENDING,
+    REWARD_LEVELS,
+    REWARDS_DIR,
+    TOSSED,
+    Reward,
+    load_scenes,
+    record_review,
+)
 
-LEVEL_NAMES = {0: "Mastered (no hints)", 1: "Concept", 2: "Discovery nudge", 3: "Partial answer", 4: "Full answer"}
+LEVEL_NAMES = {0: "Mastered", 1: "Concept", 2: "Discovery nudge", 3: "Partial answer", 4: "Full answer"}
 STATUS_STYLE = {APPROVED: "green", PENDING: "yellow", TOSSED: "red"}
-TARGET_PER_LEVEL = 2  # the art guideline asks for at least two per level, across both themes
 
 
-def title(level, animation):
+def selected(scenes, args):
+    return [s for s in scenes if not args.name or s.name == args.name]
+
+
+def endings(args):
+    return REWARD_LEVELS if args.ending is None else (args.ending,)
+
+
+def ending_title(scene, level):
     return (
-        f"Level {level}: {LEVEL_NAMES.get(level, '')} — {animation.name} "
-        f"({animation.theme}, {len(animation.frames)} frames, {animation.status})"
+        f"{scene.name} — Ending {level} ({LEVEL_NAMES[level]}): "
+        f"{scene.duration(level):.1f}s, {len(scene.opening) + len(scene.endings[level])} frames"
     )
 
 
-def selected(pools, args):
-    for level, animations in sorted(pools.items()):
-        if args.level is not None and level != args.level:
-            continue
-        for animation in animations:
-            if not args.name or animation.name == args.name:
-                yield level, animation
+def play(scene, level):
+    ui.console.print(Rule(ending_title(scene, level)))
+    ui.play_reward(Reward(scene, level))
 
 
-def show_status(pools, args):
+def show_status(scenes, args):
     table = Table(show_header=True, header_style="bold magenta")
-    for column in ("Level", "Animation", "Theme", "Status", "Note"):
+    for column in ("Scene", "Theme", "Status", "Note"):
         table.add_column(column)
-    for level, a in selected(pools, args):
-        table.add_row(str(level), a.name, a.theme, f"[{STATUS_STYLE[a.status]}]{a.status}[/]", a.note)
+    for s in selected(scenes, args):
+        table.add_row(s.name, s.theme, f"[{STATUS_STYLE[s.status]}]{s.status}[/]", s.note)
     ui.console.print(table)
-    for level, pool in sorted(pools.items()):
-        playable = [a for a in pool if a.status != TOSSED]
-        missing = sorted(set(THEMES) - {a.theme for a in playable})
-        if len(playable) < TARGET_PER_LEVEL or missing:
-            gap = f"only {len(playable)} not tossed" + (f", no {' or '.join(missing)} art" if missing else "")
-            ui.warn(f"Level {level} ({LEVEL_NAMES.get(level, '')}) needs a replacement: {gap}.")
+    if not [s for s in scenes if s.status != TOSSED]:
+        ui.warn("Every Scene is tossed: no Reward will play until a new one is drawn.")
 
 
-def review(pools, args):
-    todo = [(lv, a) for lv, a in selected(pools, args) if args.all or a.status == PENDING]
+def print_frames(scenes, args):
+    for s in selected(scenes, args):
+        parts = [("opening", s.opening)] + [(f"Ending {lv} ({LEVEL_NAMES[lv]})", s.endings[lv]) for lv in endings(args)]
+        for label, frames in parts:
+            ui.console.print(Rule(f"{s.name} — {label}"))
+            for i, frame in enumerate(frames, start=1):
+                ui.console.print(f"[dim]frame {i}/{len(frames)}[/dim]")
+                ui.console.print(ui.pixel_art(s.render(frame)))
+
+
+def review(scenes, args):
+    todo = [s for s in selected(scenes, args) if args.all or s.status == PENDING]
     if not todo:
-        ui.info("Nothing to review. Use --all to review animations that already have a decision.")
+        ui.info("Nothing to review. Use --all to review Scenes that already have a decision.")
         return
-    for n, (level, animation) in enumerate(todo, start=1):
+    for n, scene in enumerate(todo, start=1):
+        replay = list(endings(args))
         while True:
             ui.clear()
-            ui.console.print(Rule(f"[{n}/{len(todo)}] {title(level, animation)}"))
-            if animation.note:
-                ui.console.print(f"[dim]note: {animation.note}[/dim]")
-            ui.play_reward(animation)
-            choice = ui.prompt("\n\\[k]eep  \\[t]oss  \\[r]eplay  \\[s]kip  \\[q]uit >").strip().lower()
-            if choice == "k":
-                record_review(animation.path, APPROVED)
-            elif choice == "t":
-                record_review(animation.path, TOSSED, note=ui.prompt("Why toss it? (optional) >").strip())
+            ui.console.print(Rule(f"[{n}/{len(todo)}] {scene.name} ({scene.theme}, {scene.status})"))
+            if scene.note:
+                ui.console.print(f"[dim]note: {scene.note}[/dim]")
+            for level in replay:
+                play(scene, level)
+            choice = ui.prompt(
+                "\n\\[0-4] replay that Ending  \\[a]ll again  \\[k]eep  \\[t]oss  \\[s]kip  \\[q]uit >"
+            ).strip().lower()
+            if choice in ("k", "t"):
+                status = APPROVED if choice == "k" else TOSSED
+                question = "Any note? (optional) >" if choice == "k" else "Why toss it? (optional) >"
+                record_review(scene.path, status, note=ui.prompt(question).strip())
             elif choice == "q":
                 return
             elif choice != "s":
-                continue  # r, or anything unrecognised, plays it again
+                replay = [int(choice)] if choice.isdigit() and int(choice) in REWARD_LEVELS else list(endings(args))
+                continue
             break
     ui.info("Review done. Run with --status to see where things stand.")
 
 
 def main():
-    p = argparse.ArgumentParser(description="Preview and review k8s-quest Reward animations")
+    p = argparse.ArgumentParser(description="Preview and review k8s-quest Reward Scenes")
     p.add_argument("--frames", action="store_true", help="print every frame instead of playing")
-    p.add_argument("--review", action="store_true", help="play each unreviewed animation, then keep or toss it")
-    p.add_argument("--all", action="store_true", help="with --review: include animations already kept or tossed")
-    p.add_argument("--status", action="store_true", help="list every animation's review status")
-    p.add_argument("--level", type=int, help="only this Reward level (0-4)")
-    p.add_argument("--name", help="only the animation with this name")
+    p.add_argument("--review", action="store_true", help="review each pending Scene, then keep or toss it")
+    p.add_argument("--all", action="store_true", help="with --review: include Scenes already kept or tossed")
+    p.add_argument("--status", action="store_true", help="list every Scene's review status")
+    p.add_argument("--name", help="only the Scene with this name")
+    p.add_argument("--ending", type=int, choices=REWARD_LEVELS, help="only this Ending (Reward level 0-4)")
     args = p.parse_args()
-    pools = load_rewards(REWARDS_DIR)
+    scenes = load_scenes(REWARDS_DIR)
 
     if args.status:
-        show_status(pools, args)
+        show_status(scenes, args)
+    elif args.frames:
+        print_frames(scenes, args)
     elif args.review:
-        review(pools, args)
+        review(scenes, args)
     else:
-        for level, animation in selected(pools, args):
-            ui.console.print(Rule(title(level, animation)))
-            if args.frames:
-                for i, frame in enumerate(animation.frames, start=1):
-                    ui.console.print(f"[dim]frame {i}/{len(animation.frames)}[/dim]")
-                    ui.console.print(Text.from_markup(frame))
-            else:
-                ui.play_reward(animation)
+        for s in selected(scenes, args):
+            for level in endings(args):
+                play(s, level)
                 ui.prompt("\n(press enter for the next one)")
 
 

@@ -1,0 +1,337 @@
+# A wizard raises a staff, charges an orb and casts a spell.
+# 0: the bolt bursts into fireworks and the wizard hops for joy.
+# 1: the bolt lands with a modest burst.
+# 2: the spell sputters out in a few sparkles.
+# 3: a puff of smoke, and the wizard coughs.
+# 4: the wizard checks a scroll, shrugs; a single sparkle.
+theme: quest
+status: pending
+delay: 0.18
+palette:
+  B: "#3b5bdb"   # robe and hat
+  D: "#24389c"   # robe shadow, hat brim
+  S: "#f1c27d"   # skin
+  K: "#1a1a1a"   # eyes, boots, ink
+  W: "#f2f2f2"   # beard, parchment
+  G: "#b8b8b8"   # beard shadow, smoke
+  R: "#7c838a"   # dark smoke
+  N: "#8b5a2b"   # staff, scroll rods
+  Y: "#ffd43b"   # orb, gold sparks
+  C: "#66d9e8"   # spell
+  M: "#e599f7"   # spell
+  w: "#ffffff"   # spell core
+sprites:
+  wizard: |
+    ..........B.........
+    .........BB.........
+    ........BBB.........
+    .......BBYBB........
+    ......BBBBBBB.......
+    .....BBBBBBBBB......
+    ...DDDDDDDDDDDDD....
+    .....SSSSSSSSS......
+    .....SSKSSSKSSS.....
+    .....SSSSSSSSSS.....
+    ....WWWWWWWWWWW.....
+    ...BWWWGWWWGWWWB....
+    ..BBBWWWWWWWWWBBB...
+    .BBBBBWWWWWWWBBBBB..
+    .BBBBBBWWWWWBBBBBB..
+    .BBBBBBBWWWBBBBBBB..
+    .BDBBBBBBWBBBBBBDB..
+    .BDBBBBBBBBBBBBBDB..
+    ..BDBBBBBBBBBBBDB...
+    ..BBBBBBBBBBBBBBB...
+    ..DDDDDDDDDDDDDDD...
+    ...KKK.......KKK....
+  blink: |
+    S...S
+  eyes_down: |
+    S...S
+    K...K
+  cough: |
+    KK...KK
+    .......
+    ...K...
+  soot_face: |
+    R.......R
+    .........
+    ....R....
+  brows: |
+    K...K
+  soot_orb: |
+    .R.
+    RGR
+    .R.
+  staff_low: |
+    ..Y.
+    .YwY
+    ..Y.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    .SN.
+    .SN.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+  staff_high: |
+    ....Y.
+    ...YwY
+    ....Y.
+    ....N.
+    ....N.
+    ....N.
+    ....N.
+    ....N.
+    ...SN.
+    ...SN.
+    ..BDN.
+    .BBBN.
+    .BB.N.
+    ....N.
+    ....N.
+    ....N.
+    ....N.
+    ....N.
+  shrug_left: |
+    S..
+    SB.
+    .BB
+  shrug_right: |
+    ...S
+    ..BS
+    BBB.
+  staff_free: |
+    ..Y.
+    .YwY
+    ..Y.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+  scroll: |
+    NNNNNNNN
+    .WWWWWW.
+    .WKKKKW.
+    .WWWWWW.
+    .WKKKWW.
+    .WWWWWW.
+    .WKKKKW.
+    NNNNNNNN
+  glow_y: |
+    ..Y..
+    .YwY.
+    YwwwY
+    .YwY.
+    ..Y..
+  glow_c: |
+    ...C...
+    .C.C.C.
+    ..CwC..
+    CCwwwCC
+    ..CwC..
+    .C.C.C.
+    ...C...
+  glow_m: |
+    M..M..M
+    .M.C.M.
+    ..CwC..
+    MCwwwCM
+    ..CwC..
+    .M.C.M.
+    M..M..M
+  bolt: |
+    .....CC.
+    MMMCCwww
+    .....CC.
+  bolt_weak: |
+    .MC.
+    MCwC
+    .MC.
+  pop: |
+    .w.
+    www
+    .w.
+  fw_y: |
+    Y..Y..Y
+    .Y.Y.Y.
+    ..YwY..
+    YYwwwYY
+    ..YwY..
+    .Y.Y.Y.
+    Y..Y..Y
+  fw_m: |
+    M..M..M
+    .M.M.M.
+    ..MwM..
+    MMwwwMM
+    ..MwM..
+    .M.M.M.
+    M..M..M
+  fw_c: |
+    C..C..C
+    .C.C.C.
+    ..CwC..
+    CCwwwCC
+    ..CwC..
+    .C.C.C.
+    C..C..C
+  embers_y: |
+    Y...Y...Y
+    .........
+    ..Y...Y..
+    .........
+    Y.......Y
+    .........
+    ..Y...Y..
+    .........
+    Y...Y...Y
+  embers_m: |
+    M...M...M
+    .........
+    ..M...M..
+    .........
+    M.......M
+    .........
+    ..M...M..
+    .........
+    M...M...M
+  embers_c: |
+    C...C...C
+    .........
+    ..C...C..
+    .........
+    C.......C
+    .........
+    ..C...C..
+    .........
+    C...C...C
+  burst_small: |
+    .C.C.
+    C.w.C
+    .wMw.
+    C.w.C
+    .C.C.
+  sparkle: |
+    .Y.
+    YwY
+    .Y.
+  spark_y: |
+    Y
+  spark_c: |
+    C
+  spark_m: |
+    M
+  spark_w: |
+    w
+  puff_small: |
+    .GG.
+    GGGG
+    .GG.
+  puff_big: |
+    ..GGG..
+    .GGGGG.
+    GGRGGGG
+    GGGGRGG
+    .GGGGG.
+    ..GRG..
+  puff_thin: |
+    .G.G.
+    G...G
+    .G.G.
+opening:
+  - &stand wizard@1,2 staff_low@18,5
+  - *stand
+  - *stand
+  - wizard@1,2 staff_low@18,5 blink@8,10
+  - *stand
+  - &raised wizard@1,2 staff_high@16,2
+  - wizard@1,2 staff_high@16,2 glow_y@18,1
+  - wizard@1,2 staff_high@16,2 glow_c@17,0
+  - wizard@1,2 staff_high@16,2 glow_m@17,0 spark_c@14,1 spark_m@24,5
+  - wizard@1,2 staff_high@16,2 glow_c@17,0 spark_y@23,0 spark_c@13,4
+  - wizard@1,2 staff_high@16,2 glow_m@17,0 spark_m@15,0 spark_y@25,3
+endings:
+  0:
+    - wizard@1,2 staff_high@16,2 glow_y@18,1 bolt@22,2
+    - wizard@1,2 staff_high@16,2 bolt@27,2
+    - wizard@1,2 staff_high@16,2 bolt@32,2
+    - wizard@1,2 staff_high@16,2 pop@35,2
+    - wizard@1,0 staff_high@16,0 fw_y@31,0
+    - wizard@1,2 staff_high@16,2 embers_y@30,0 pop@26,10
+    - wizard@1,0 staff_high@16,0 embers_y@30,1 fw_m@24,8
+    - wizard@1,2 staff_high@16,2 embers_m@23,7 pop@34,15 spark_y@31,6
+    - wizard@1,0 staff_high@16,0 embers_m@23,8 fw_c@32,13 spark_y@38,7
+    - wizard@1,2 staff_high@16,2 embers_c@31,12 fw_y@24,1 spark_m@24,15
+    - wizard@1,0 staff_high@16,0 embers_c@31,13 embers_y@23,0
+    - wizard@1,2 staff_high@16,2 embers_y@23,1 spark_c@32,21 spark_m@25,18
+    - wizard@1,2 staff_high@16,2 spark_y@24,4 spark_c@36,9 spark_m@29,14
+    - wizard@1,2 staff_high@16,2 spark_y@24,6 spark_c@36,11 spark_m@29,16
+    - wizard@1,2 staff_high@16,2 glow_y@18,1 spark_y@24,8 spark_c@36,13
+    - wizard@1,2 staff_high@16,2 glow_y@18,1 sparkle@23,9 spark_c@36,15
+    - wizard@1,2 staff_high@16,2 glow_y@18,1 blink@8,10 spark_y@24,12
+    - wizard@1,2 staff_high@16,2 glow_y@18,1
+  1:
+    - wizard@1,2 staff_high@16,2 glow_y@18,1 bolt@22,2
+    - wizard@1,2 staff_high@16,2 bolt@27,2
+    - wizard@1,2 staff_high@16,2 bolt@32,2
+    - wizard@1,2 staff_high@16,2 pop@35,2
+    - wizard@1,2 staff_high@16,2 burst_small@34,1
+    - wizard@1,2 staff_high@16,2 fw_c@33,0
+    - wizard@1,2 staff_high@16,2 embers_c@31,0
+    - wizard@1,2 staff_high@16,2 spark_c@32,3 spark_m@38,5 spark_w@35,7
+    - wizard@1,2 staff_low@18,5 spark_c@32,5 spark_m@38,7
+    - *stand
+    - wizard@1,2 staff_low@18,5 blink@8,10
+    - *stand
+  2:
+    - wizard@1,2 staff_high@16,2 glow_y@18,1
+    - *raised
+    - wizard@1,2 staff_high@16,2 bolt_weak@22,2
+    - wizard@1,2 staff_high@16,2 bolt_weak@24,3
+    - wizard@1,2 staff_high@16,2 spark_c@26,3 spark_m@28,5 spark_y@25,6
+    - wizard@1,2 staff_high@16,2 spark_c@26,5 spark_m@28,7 spark_y@25,8
+    - wizard@1,2 staff_low@18,5 spark_c@26,7 spark_y@25,10
+    - wizard@1,2 staff_low@18,5 spark_y@25,12
+    - wizard@1,2 staff_low@18,5 blink@8,10
+    - *stand
+  3:
+    - wizard@1,2 staff_high@16,2 puff_small@19,1
+    - wizard@1,2 staff_high@16,2 soot_orb@19,2 puff_big@16,0
+    - wizard@0,2 staff_high@15,2 soot_orb@18,2 cough@6,10 puff_big@13,0
+    - wizard@1,2 staff_high@16,2 soot_orb@19,2 puff_big@10,0
+    - wizard@0,2 staff_high@15,2 soot_orb@18,2 cough@6,10 puff_big@6,0
+    - wizard@1,2 staff_low@18,5 soot_orb@19,5 cough@7,10 soot_face@6,10 puff_small@4,0
+    - wizard@1,2 staff_low@18,5 soot_orb@19,5 soot_face@6,10 blink@8,10 puff_thin@2,0
+    - wizard@1,2 staff_low@18,5 soot_orb@19,5 soot_face@6,10
+  4:
+    - *raised
+    - *stand
+    - wizard@1,2 staff_low@18,5 eyes_down@8,10 scroll@7,14
+    - wizard@1,2 staff_low@18,5 eyes_down@8,10 scroll@7,14
+    - wizard@1,2 staff_low@18,5 blink@8,10 scroll@7,14
+    - wizard@1,2 staff_free@18,5 shrug_left@0,12 shrug_right@18,12 brows@8,9
+    - wizard@1,2 staff_free@18,5 shrug_left@0,12 shrug_right@18,12 brows@8,9 sparkle@22,0
+    - wizard@1,2 staff_free@18,5 shrug_left@0,12 shrug_right@18,12 brows@8,9 spark_w@23,1
+    - *stand
