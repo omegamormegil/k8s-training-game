@@ -13,9 +13,9 @@ import sys
 
 from game import ui, __version__
 from game.cluster import ClusterClient
-from game.content_loader import load_all_domains
+from game.content_loader import load_all_tracks
 from game.diagnostics import is_connected, run_diagnostics
-from game.models import Competency, Domain, Exercise
+from game.models import Competency, Domain, Exercise, Track
 from game.progress import ProgressTracker
 from game.validator import Validator
 
@@ -143,10 +143,11 @@ def run_domain(domain: Domain, cluster: ClusterClient, validator: Validator, pro
         ui.prompt("(press enter to continue)")
 
 
-def run_track(domains, cluster, validator, progress, exam_label: str):
+def run_track(track: Track, cluster: ClusterClient, validator: Validator, progress: ProgressTracker):
+    domains = track.domains
     while True:
         ui.clear()
-        ui.domain_menu(domains, progress, exam_label)
+        ui.domain_menu(track, progress)
         choice = ui.prompt(">").strip().lower()
         if choice in ("b", "back"):
             return
@@ -172,9 +173,8 @@ def main():
     validator = Validator(cluster)
 
     try:
-        cka_domains = load_all_domains(args.content_dir, exam="CKA")
-        ckad_domains = load_all_domains(args.content_dir, exam="CKAD")
-    except RuntimeError as e:
+        tracks = load_all_tracks(args.content_dir)
+    except (RuntimeError, OSError) as e:
         print(f"Error loading content: {e}")
         sys.exit(1)
 
@@ -189,26 +189,21 @@ def main():
         else:
             ui.diagnostics_report(diag)
 
-        cka_ids = [e.id for d in cka_domains for e in d.all_exercises()]
-        ckad_ids = [e.id for d in ckad_domains for e in d.all_exercises()]
-        cka_done, cka_total = progress.stats(cka_ids)
-        ckad_done, ckad_total = progress.stats(ckad_ids)
-
-        ui.main_menu(cka_done, cka_total, ckad_done, ckad_total)
+        # Tracks are numbered 1..n, followed by the fixed options
+        ui.main_menu(tracks, progress)
         choice = ui.prompt(">").strip().lower()
+        status_choice, reset_choice = str(len(tracks) + 1), str(len(tracks) + 2)
 
-        if choice == "1":
-            run_track(cka_domains, cluster, validator, progress, "CKA")
-        elif choice == "2":
-            run_track(ckad_domains, cluster, validator, progress, "CKAD")
-        elif choice == "3":
+        if choice.isdigit() and 1 <= int(choice) <= len(tracks):
+            run_track(tracks[int(choice) - 1], cluster, validator, progress)
+        elif choice == status_choice:
             ui.clear()
             diag = run_diagnostics(cluster)
             ui.diagnostics_report(diag)
             if is_connected(diag):
                 ui.info(cluster.get_nodes_summary())
             ui.prompt("\n(press enter to continue)")
-        elif choice == "4":
+        elif choice == reset_choice:
             confirm = ui.prompt("Type 'yes' to wipe all saved progress:")
             if confirm.strip().lower() == "yes":
                 progress.reset_all()

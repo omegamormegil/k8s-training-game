@@ -1,7 +1,6 @@
 id: cka-02-workloads-scheduling
 title: "Workloads & Scheduling"
-exam: CKA
-weight: 15
+exam_weight: 15
 competencies:
   - id: cka-02-deployments
     title: "Manage Deployments, rolling updates and rollbacks"

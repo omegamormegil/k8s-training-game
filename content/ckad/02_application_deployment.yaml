@@ -1,7 +1,6 @@
 id: ckad-02-deployment
 title: "Application Deployment"
-exam: CKAD
-weight: 20
+exam_weight: 20
 competencies:
   - id: ckad-02-strategies
     title: "Use deployment strategies (rolling update, blue/green, canary)"

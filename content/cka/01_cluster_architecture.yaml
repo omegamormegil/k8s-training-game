@@ -1,7 +1,6 @@
 id: cka-01-cluster-architecture
 title: "Cluster Architecture, Installation & Configuration"
-exam: CKA
-weight: 25
+exam_weight: 25
 competencies:
   - id: cka-01-rbac
     title: "Manage role based access control (RBAC)"

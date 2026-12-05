@@ -10,7 +10,7 @@ from rich.progress import BarColumn, Progress, TextColumn
 from rich.table import Table
 from rich.text import Text
 
-from .models import Competency, Domain, Exercise
+from .models import Competency, Domain, Exercise, Track
 from .progress import ProgressTracker
 from .validator import CheckResult
 
@@ -86,32 +86,37 @@ def _progress_bar(done: int, total: int, width: int = 24) -> Text:
     return Text(f"{bar} {done}/{total}", style=color)
 
 
-def main_menu(cka_done: int, cka_total: int, ckad_done: int, ckad_total: int) -> None:
+def main_menu(tracks: List[Track], progress: ProgressTracker) -> None:
+    """Tracks are numbered 1..n; cluster status and reset follow as n+1 and n+2."""
     table = Table(show_header=False, box=None, padding=(0, 2))
-    table.add_row("[bold]1[/bold]", "CKA track", _progress_bar(cka_done, cka_total))
-    table.add_row("[bold]2[/bold]", "CKAD track", _progress_bar(ckad_done, ckad_total))
-    table.add_row("[bold]3[/bold]", "Cluster status")
-    table.add_row("[bold]4[/bold]", "Reset all progress")
+    for i, t in enumerate(tracks, start=1):
+        done, total = progress.stats(e.id for e in t.all_exercises())
+        table.add_row(f"[bold]{i}[/bold]", f"{t.name} track", _progress_bar(done, total), f"[dim]{t.description}[/dim]")
+    table.add_row(f"[bold]{len(tracks) + 1}[/bold]", "Cluster status")
+    table.add_row(f"[bold]{len(tracks) + 2}[/bold]", "Reset all progress")
     table.add_row("[bold]q[/bold]", "Quit")
     console.print(table)
 
 
-def domain_menu(domains: List[Domain], progress: ProgressTracker, exam_label: str) -> None:
-    console.print(f"\n[bold]{exam_label} domains[/bold]\n")
+def domain_menu(track: Track, progress: ProgressTracker) -> None:
+    console.print(f"\n[bold]{track.name} domains[/bold]\n")
     table = Table(show_header=True, header_style="bold magenta")
     table.add_column("#")
     table.add_column("Domain")
-    table.add_column("Exam weight")
+    if track.follows_exam:
+        table.add_column("Exam weight")
     table.add_column("Progress")
-    for i, d in enumerate(domains, start=1):
+    for i, d in enumerate(track.domains, start=1):
         done, total = progress.stats(e.id for e in d.all_exercises())
-        table.add_row(str(i), d.title, f"{d.weight}%", _progress_bar(done, total, width=16))
+        weight = [f"{d.exam_weight}%"] if track.follows_exam else []
+        table.add_row(str(i), d.title, *weight, _progress_bar(done, total, width=16))
     console.print(table)
     console.print("[dim]b[/dim] back    [dim]q[/dim] quit")
 
 
 def competency_menu(domain: Domain, progress: ProgressTracker) -> None:
-    console.print(f"\n[bold]{domain.title}[/bold] ({domain.exam}, {domain.weight}% of exam)\n")
+    weight = f" ({domain.exam_weight}% of exam)" if domain.exam_weight is not None else ""
+    console.print(f"\n[bold]{domain.title}[/bold]{weight}\n")
     table = Table(show_header=True, header_style="bold magenta")
     table.add_column("#")
     table.add_column("Competency")

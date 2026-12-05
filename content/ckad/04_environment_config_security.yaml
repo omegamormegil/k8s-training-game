@@ -1,7 +1,6 @@
 id: ckad-04-environment-config-security
 title: "Application Environment, Configuration and Security"
-exam: CKAD
-weight: 25
+exam_weight: 25
 competencies:
   - id: ckad-04-configmaps-secrets
     title: "Use ConfigMaps and Secrets to configure applications"

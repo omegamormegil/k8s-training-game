@@ -1,7 +1,6 @@
 id: ckad-03-observability
 title: "Application Observability and Maintenance"
-exam: CKAD
-weight: 15
+exam_weight: 15
 competencies:
   - id: ckad-03-probes
     title: "Implement liveness, readiness, and startup probes"

@@ -1,7 +1,6 @@
 id: cka-05-troubleshooting
 title: "Troubleshooting"
-exam: CKA
-weight: 30
+exam_weight: 30
 competencies:
   - id: cka-05-app-failure
     title: "Diagnose and resolve failing application deployments"

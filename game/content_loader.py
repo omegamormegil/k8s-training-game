@@ -1,13 +1,15 @@
-"""Loads Domain/Competency/Exercise definitions out of the content/*.yaml files."""
+"""Loads Tracks out of content/: each folder is a Track, described by its
+track.yaml, and every other *.yaml file in it is one of its Domains."""
 import os
-from typing import List, Optional
+from typing import List
 
 import yaml
 
-from .models import Competency, Domain, Exercise
+from .models import Competency, Domain, Exercise, Track
 from .validator import known_check_types
 
 HINT_LADDER_LENGTH = 4  # concept, discovery nudge, partial answer, full answer
+TRACK_METADATA_FILE = "track.yaml"
 
 
 def load_domain(path: str) -> Domain:
@@ -34,49 +36,77 @@ def load_domain(path: str) -> Domain:
     return Domain(
         id=data["id"],
         title=data["title"],
-        exam=data["exam"],
-        weight=data.get("weight", 0),
         competencies=competencies,
+        exam_weight=data.get("exam_weight"),
     )
 
 
-def load_all_domains(content_dir: str, exam: Optional[str] = None) -> List[Domain]:
-    """Walk content_dir for *.yaml files and load them, optionally filtered by exam."""
-    domains = []
-    for root, _dirs, files in os.walk(content_dir):
-        for fname in sorted(files):
-            if fname.endswith((".yaml", ".yml")):
-                path = os.path.join(root, fname)
-                try:
-                    domain = load_domain(path)
-                except Exception as e:  # noqa: BLE001 - surfacing bad content files is useful
-                    raise RuntimeError(f"Failed to load content file {path}: {e}") from e
-                if exam is None or domain.exam.lower() == exam.lower():
-                    domains.append(domain)
-    domains.sort(key=lambda d: d.id)
-    return domains
+def load_track(track_dir: str) -> Track:
+    """Load one Track folder: its metadata file plus every Domain file beside it."""
+    metadata_path = os.path.join(track_dir, TRACK_METADATA_FILE)
+    if not os.path.isfile(metadata_path):
+        raise RuntimeError(f"Track folder {track_dir} has no {TRACK_METADATA_FILE}")
+    try:
+        with open(metadata_path, "r") as f:
+            metadata = yaml.safe_load(f) or {}
+        track = Track(
+            id=os.path.basename(os.path.normpath(track_dir)),
+            name=metadata["name"],
+            description=(metadata.get("description") or "").strip(),
+            follows_exam=bool(metadata.get("follows_exam", False)),
+        )
+    except Exception as e:  # noqa: BLE001 - surfacing bad content files is useful
+        raise RuntimeError(f"Failed to load content file {metadata_path}: {e}") from e
+
+    for fname in sorted(os.listdir(track_dir)):
+        if fname == TRACK_METADATA_FILE or not fname.endswith((".yaml", ".yml")):
+            continue
+        path = os.path.join(track_dir, fname)
+        try:
+            track.domains.append(load_domain(path))
+        except Exception as e:  # noqa: BLE001 - surfacing bad content files is useful
+            raise RuntimeError(f"Failed to load content file {path}: {e}") from e
+    track.domains.sort(key=lambda d: d.id)
+    return track
 
 
-def find_content_problems(domains: List[Domain]) -> List[str]:
+def load_all_tracks(content_dir: str) -> List[Track]:
+    """Load every Track folder in content_dir, ordered by folder name."""
+    tracks = []
+    for fname in sorted(os.listdir(content_dir)):
+        path = os.path.join(content_dir, fname)
+        if os.path.isdir(path) and not fname.startswith((".", "_")):
+            tracks.append(load_track(path))
+    return tracks
+
+
+def find_content_problems(tracks: List[Track]) -> List[str]:
     """Return a human-readable description of every problem in the loaded
     content, or an empty list if it's all well-formed."""
     check_types = known_check_types()
     problems = []
-    seen = set()
-    for domain in domains:
-        if not domain.competencies:
-            problems.append(f"{domain.id}: has no Competencies (check it uses 'competencies:' and 'exercises:')")
-        for exercise in domain.all_exercises():
-            if exercise.id in seen:
-                problems.append(f"{exercise.id}: id is used by more than one Exercise")
-            seen.add(exercise.id)
-            if not exercise.prompt.strip():
-                problems.append(f"{exercise.id}: has an empty prompt")
-            if len(exercise.hints) != HINT_LADDER_LENGTH:
-                problems.append(f"{exercise.id}: has {len(exercise.hints)} hints, expected {HINT_LADDER_LENGTH} (the Hint ladder)")
-            if not exercise.checks:
-                problems.append(f"{exercise.id}: has no checks, so it can never be graded")
-            for check in exercise.checks:
-                if check.get("type") not in check_types:
-                    problems.append(f"{exercise.id}: unknown check type {check.get('type')!r}")
+    seen = set()  # across every Track, since Progress is keyed by Exercise id
+    for track in tracks:
+        if not track.domains:
+            problems.append(f"{track.id}: Track has no Domains")
+        for domain in track.domains:
+            if track.follows_exam and domain.exam_weight is None:
+                problems.append(f"{domain.id}: has no exam_weight, but its Track follows an exam")
+            if not track.follows_exam and domain.exam_weight is not None:
+                problems.append(f"{domain.id}: has an exam_weight, but its Track doesn't follow an exam")
+            if not domain.competencies:
+                problems.append(f"{domain.id}: has no Competencies (check it uses 'competencies:' and 'exercises:')")
+            for exercise in domain.all_exercises():
+                if exercise.id in seen:
+                    problems.append(f"{exercise.id}: id is used by more than one Exercise")
+                seen.add(exercise.id)
+                if not exercise.prompt.strip():
+                    problems.append(f"{exercise.id}: has an empty prompt")
+                if len(exercise.hints) != HINT_LADDER_LENGTH:
+                    problems.append(f"{exercise.id}: has {len(exercise.hints)} hints, expected {HINT_LADDER_LENGTH} (the Hint ladder)")
+                if not exercise.checks:
+                    problems.append(f"{exercise.id}: has no checks, so it can never be graded")
+                for check in exercise.checks:
+                    if check.get("type") not in check_types:
+                        problems.append(f"{exercise.id}: unknown check type {check.get('type')!r}")
     return problems

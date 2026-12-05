@@ -1,11 +1,12 @@
 """Data models for the k8s-quest content tree (terms as in GLOSSARY.md).
 
-Hierarchy:  Domain (a category of competencies, e.g. "Workloads & Scheduling")
-              -> Competency (a specific skill within that domain)
-                   -> Exercise (one concrete, checkable piece of work)
+Hierarchy:  Track (a curriculum, e.g. "CKA"; one folder under content/)
+              -> Domain (a category of competencies, e.g. "Workloads & Scheduling")
+                   -> Competency (a specific skill within that domain)
+                        -> Exercise (one concrete, checkable piece of work)
 """
 from dataclasses import dataclass, field
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional
 
 
 @dataclass
@@ -34,9 +35,20 @@ class Competency:
 class Domain:
     id: str
     title: str
-    exam: str          # "CKA" or "CKAD"
-    weight: int         # percentage weight in the real exam, for context
     competencies: List[Competency] = field(default_factory=list)
+    exam_weight: Optional[int] = None   # percentage of the exam's score; only in Tracks that follow an exam
 
     def all_exercises(self) -> List[Exercise]:
         return [e for c in self.competencies for e in c.exercises]
+
+
+@dataclass
+class Track:
+    id: str             # the Track's folder name under content/
+    name: str
+    description: str = ""
+    follows_exam: bool = False
+    domains: List[Domain] = field(default_factory=list)
+
+    def all_exercises(self) -> List[Exercise]:
+        return [e for d in self.domains for e in d.all_exercises()]
