@@ -1,6 +1,11 @@
 """Grading: each check type passes and fails correctly, against a fake cluster."""
+import os
+import re
+
 from game.cluster import ClusterClient
-from game.validator import Validator, known_check_types
+import pytest
+
+from game.validator import Validator, check_fields, known_check_types
 
 
 class FakeCluster(ClusterClient):
@@ -177,3 +182,76 @@ def test_unknown_check_type_fails_instead_of_crashing():
 def test_every_known_check_type_has_a_test():
     tested = {name[len("test_"):] for name in globals() if name.startswith("test_")}
     assert known_check_types() <= tested
+
+
+# ---- declared fields --------------------------------------------------------
+
+class AnythingCluster(FakeCluster):
+    """Every lookup finds a resource, so a check reads all of its fields."""
+
+    def get_resource(self, kind, name, namespace=None):
+        return {"metadata": {"labels": {"x": "x"}}, "spec": {"containers": [{"name": "x", "image": "x"}]}}
+
+
+def only_required(check_type):
+    required, _optional = check_fields(check_type)
+    return dict({"type": check_type}, **{field: "x" for field in required})
+
+
+def grade_anywhere(check):
+    [result] = Validator(AnythingCluster(), input_func=lambda _prompt: "y").run_checks([check])
+    return result
+
+
+def test_every_known_check_type_declares_its_fields():
+    for check_type in known_check_types():
+        required, optional = check_fields(check_type)
+        assert not set(required) & set(optional), check_type
+        assert "type" not in set(required) | set(optional), check_type
+
+
+def test_unknown_check_type_declares_no_fields():
+    with pytest.raises(KeyError):
+        check_fields("no_such_check")
+
+
+@pytest.mark.parametrize("check_type", sorted(known_check_types()))
+def test_a_check_with_only_its_required_fields_can_be_graded(check_type):
+    result = grade_anywhere(only_required(check_type))
+    assert "Error while checking" not in result.message
+
+
+@pytest.mark.parametrize("check_type", sorted(known_check_types()))
+def test_each_required_field_is_really_required(check_type):
+    required, _optional = check_fields(check_type)
+    for field in required:
+        check = only_required(check_type)
+        del check[field]
+        assert "Error while checking" in grade_anywhere(check).message, field
+
+
+README = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "README.md")
+
+
+def readme_check_type_rows():
+    """Map each check type in the README's check-type table to its
+    (required fields, optional fields) columns."""
+    rows = {}
+    with open(README) as f:
+        for line in f:
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) == 4 and re.fullmatch(r"`\w+`", cells[0]):
+                rows[cells[0].strip("`")] = (backticked_fields(cells[1]), backticked_fields(cells[2]))
+    return rows
+
+
+def backticked_fields(cell):
+    """Field names in a table cell, ignoring notes in parentheses like '(default `default`)'."""
+    return set(re.findall(r"`(\w+)`", re.sub(r"\(.*?\)", "", cell)))
+
+
+def test_readme_documents_every_check_types_fields():
+    rows = readme_check_type_rows()
+    for check_type in known_check_types():
+        required, optional = check_fields(check_type)
+        assert rows.get(check_type) == (set(required), set(optional)), check_type

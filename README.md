@@ -243,23 +243,34 @@ the size, length and colour limits.
 
 ### Available check types (in `game/validator.py`)
 
-| type | purpose |
-|------|---------|
-| `resource_exists` / `resource_not_exists` | does a named resource exist (or not)? |
-| `jsonpath_equals` / `jsonpath_contains` / `jsonpath_gte` | inspect any field via kubectl-style `{.a.b[0].c}` paths |
-| `field_absent` | assert a field was intentionally left unset |
-| `pod_running` | Pod phase is `Running` |
-| `replica_count` | a Deployment/ReplicaSet/StatefulSet has N ready replicas |
-| `label_exists` / `annotation_exists` | metadata checks, with optional exact value |
-| `container_image` | a (possibly named) container uses exactly the given image reference; add `match: contains` to accept any image containing the string |
-| `container_resources` | a container declares a specific request/limit |
-| `command_output_contains` / `command_output_not_contains` | run any shell command (e.g. `kubectl auth can-i ...`) and substring-match the output — the escape hatch for anything the structured checks don't cover |
-| `manual` | learner self-attests (used for things that can't be cleanly auto-verified on a generic single-node lab, like etcd snapshot/restore or `kubectl top`) |
+Every check has a `type`; the other fields it takes are listed below. The
+content test reports a check missing a required field, or using a field its
+type doesn't take (most likely a typo, e.g. `expect:` for `expected:`).
+
+| type | required fields | optional fields | purpose |
+|------|-----------------|-----------------|---------|
+| `resource_exists` | `kind`, `name` | `namespace` | does a named resource exist? |
+| `resource_not_exists` | `kind`, `name` | `namespace` | is a named resource absent? |
+| `jsonpath_equals` | `kind`, `name`, `jsonpath`, `expected` | `namespace` | a field, via a kubectl-style `{.a.b[0].c}` path, equals `expected` (compared as text too) |
+| `jsonpath_contains` | `kind`, `name`, `jsonpath`, `expected` | `namespace` | a field (string or list) contains `expected` |
+| `jsonpath_gte` | `kind`, `name`, `jsonpath`, `expected` | `namespace` | a numeric field is at least `expected` |
+| `field_absent` | `kind`, `name`, `jsonpath` | `namespace` | assert a field was intentionally left unset |
+| `pod_running` | `name` | `namespace` (default `default`) | Pod phase is `Running` |
+| `replica_count` | `kind`, `name`, `expected` | `namespace` (default `default`) | a Deployment/ReplicaSet/StatefulSet has `expected` ready replicas |
+| `label_exists` | `kind`, `name`, `key` | `namespace`, `value` | a label is present, with an exact `value` if given |
+| `annotation_exists` | `kind`, `name`, `key` | `namespace` | an annotation is present |
+| `container_image` | `kind`, `name`, `expected` | `namespace`, `container`, `match` | a (possibly named) container uses exactly the `expected` image reference; add `match: contains` to accept any image containing the string |
+| `container_resources` | `kind`, `name`, `resource_name`, `expected` | `namespace`, `container`, `resource_type` | a container declares a specific request/limit (`resource_type` is `requests`, the default, or `limits`) |
+| `command_output_contains` | `command`, `expected` | | run any shell command (e.g. `kubectl auth can-i ...`) and substring-match the output — the escape hatch for anything the structured checks don't cover |
+| `command_output_not_contains` | `command`, `expected` | | run a shell command and assert its output omits `expected` |
+| `manual` | | `prompt` | learner self-attests (used for things that can't be cleanly auto-verified on a generic single-node lab, like etcd snapshot/restore or `kubectl top`) |
 
 Adding a brand-new check type is a ~10-line method in `validator.py` named
 `_check_<your_type>`; it's auto-discovered by name, no registration needed.
-Add a matching `test_<your_type>` to `tests/test_validator.py` too — the test
-suite fails until every check type has one.
+Declare the fields it reads with `@declares_fields(required=(...), optional=(...))`
+right above it, add a row to the table above, and add a matching
+`test_<your_type>` to `tests/test_validator.py` — the test suite fails until
+every check type declares its fields, is documented here, and has a test.
 
 ## Running the tests
 
@@ -272,7 +283,8 @@ python -m pytest
 
 They check that every Track and Exercise in `content/` is well-formed (each
 Track has a `track.yaml` and Domains, Exercise ids are unique across Tracks,
-exactly four hints, at least one check, only known check types, and either
+exactly four hints, at least one check, only known check types with their
+required fields and no unknown ones, and either
 cleanup commands or `cleanup: none`), that every check type grades correctly
 against a fake cluster, and that every Reward under `rewards/` follows the
 art guideline. Run them after editing content or art.

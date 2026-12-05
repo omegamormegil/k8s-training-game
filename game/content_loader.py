@@ -1,12 +1,12 @@
 """Loads Tracks out of content/: each folder is a Track, described by its
 track.yaml, and every other *.yaml file in it is one of its Domains."""
 import os
-from typing import List
+from typing import List, Set
 
 import yaml
 
 from .models import Competency, Domain, Exercise, Track
-from .validator import known_check_types
+from .validator import check_fields, known_check_types
 
 HINT_LADDER_LENGTH = 4  # concept, discovery nudge, partial answer, full answer
 TRACK_METADATA_FILE = "track.yaml"
@@ -120,6 +120,20 @@ def find_content_problems(tracks: List[Track]) -> List[str]:
                         "or 'cleanup: none' if it only reads cluster state)"
                     )
                 for check in exercise.checks:
-                    if check.get("type") not in check_types:
-                        problems.append(f"{exercise.id}: unknown check type {check.get('type')!r}")
+                    problems.extend(_check_problems(exercise.id, check, check_types))
+    return problems
+
+
+def _check_problems(exercise_id: str, check: dict, check_types: Set[str]) -> List[str]:
+    """Problems with one check: an unknown type, a missing required field, or
+    a field its type doesn't declare (most likely a typo)."""
+    ctype = check.get("type")
+    if ctype not in check_types:
+        return [f"{exercise_id}: unknown check type {ctype!r}"]
+    required, optional = check_fields(ctype)
+    problems = [f"{exercise_id}: {ctype} check is missing required field {field!r}"
+                for field in required if field not in check]
+    declared = {"type", *required, *optional}
+    problems += [f"{exercise_id}: {ctype} check has unknown field {field!r}"
+                 for field in check if field not in declared]
     return problems
