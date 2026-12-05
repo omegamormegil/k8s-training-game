@@ -73,11 +73,18 @@ Clearing the learner's Progress in every Track.
 ## Rewards
 
 **Reward**:
-A short ASCII-art animation shown when the learner passes an Exercise. How elaborate it is depends on the Reward level.
+The pixel-art Scene played when the learner passes an Exercise, shown with the Ending their Reward level earned.
 _Avoid_: celebration (reserved for Milestone celebrations), prize
 
+**Scene**:
+A short pixel-art story, such as a wizard casting a spell or an away team beaming down, with one Ending for each Reward level. Characters move around within it.
+_Avoid_: animation (as the name of the unit), clip
+
+**Ending**:
+How a Scene turns out. The fewer hints the learner revealed, the better the Ending: Mastered gets the triumphant one, and the Full answer gets a small, comic one.
+
 **Reward level**:
-One of five levels set by how many hints the learner revealed before passing: from the most elaborate Reward at no hints (Mastered) down to a tiny one when the Full answer was revealed.
+One of five levels set by how many hints the learner revealed before passing, from 0 (Mastered) to 4 (Full answer). It chooses which Ending of the Scene is shown.
 
 **Milestone celebration**:
 A longer animation shown when the learner masters a Competency or a whole Track.
