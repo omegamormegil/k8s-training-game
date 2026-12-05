@@ -1,0 +1,39 @@
+# A plain ring warms up and glows.
+theme: quest
+delay: 0.4
+
+=== frame ===
+
+   .--.
+  /    \
+  \    /
+   '--'
+
+=== frame ===
+
+   [yellow].--.[/yellow]
+  [yellow]/    \\[/yellow]
+  [yellow]\    /[/yellow]
+   [yellow]'--'[/yellow]
+
+=== frame ===
+
+   [bold yellow].--.[/bold yellow]
+[yellow]- [/yellow][bold yellow]/    \ [/bold yellow][yellow]-[/yellow]
+[yellow]- [/yellow][bold yellow]\    / [/bold yellow][yellow]-[/yellow]
+   [bold yellow]'--'[/bold yellow]
+
+=== frame ===
+ [yellow]\      /[/yellow]
+   [bold yellow].--.[/bold yellow]
+[yellow]- [/yellow][bold yellow]/    \ [/bold yellow][yellow]-[/yellow]
+[yellow]- [/yellow][bold yellow]\    / [/bold yellow][yellow]-[/yellow]
+   [bold yellow]'--'[/bold yellow]
+ [yellow]/      \\[/yellow]
+=== frame ===
+[yellow]*        .[/yellow]
+   [yellow].--.[/yellow]
+  [yellow]/    \\[/yellow]
+  [yellow]\    /[/yellow]
+   [yellow]'--'[/yellow]
+[yellow].        *[/yellow]
