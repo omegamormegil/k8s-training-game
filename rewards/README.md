@@ -88,3 +88,7 @@ delay: 0.4                          <- optional: seconds per frame (default 0.3)
    background, that each level has both themes, and that Rewards get more
    elaborate as fewer hints were revealed.
 3. Check it against the copyright rule above.
+
+## Previewing
+
+`python scripts/preview_rewards.py` plays every animation in turn; add `--frames` to print every frame instead, or `--level N` / `--name <file name>` to narrow it down.
