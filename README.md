@@ -140,7 +140,10 @@ entry under the relevant objective:
 - id: cka-01-rbac-t5           # must be globally unique
   prompt: |
     Create a ClusterRole named `node-viewer` that can get and list nodes.
-  hints:
+  hints:                       # exactly four, from least to most help
+    - "A ClusterRole grants permissions across the whole cluster, not one namespace."
+    - "Run `kubectl create clusterrole --help`."
+    - "kubectl create clusterrole <name> --verb=___ --resource=___"
     - "kubectl create clusterrole node-viewer --verb=get,list --resource=nodes"
   cleanup:
     - "kubectl delete clusterrole node-viewer --ignore-not-found"
@@ -168,6 +171,22 @@ entry under the relevant objective:
 
 Adding a brand-new check type is a ~10-line method in `validator.py` named
 `_check_<your_type>`; it's auto-discovered by name, no registration needed.
+Add a matching `test_<your_type>` to `tests/test_validator.py` too — the test
+suite fails until every check type has one.
+
+## Running the tests
+
+The tests need no cluster or kubeconfig:
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
+```
+
+They check that every Exercise in `content/` is well-formed (unique ids,
+exactly four hints, at least one check, only known check types) and that
+every check type grades correctly against a fake cluster. Run them after
+editing content.
 
 ## What's included vs. what you might add
 

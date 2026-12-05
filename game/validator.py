@@ -12,7 +12,7 @@ Add a new check type by adding a `_check_<type>` method below and using it
 in content YAML — no other code changes needed.
 """
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Set
 
 from .cluster import ClusterClient
 
@@ -22,6 +22,14 @@ class CheckResult:
     passed: bool
     message: str
     check_type: str = ""
+
+
+CHECK_METHOD_PREFIX = "_check_"
+
+
+def known_check_types() -> Set[str]:
+    """Every check type content may use: one per `_check_<type>` method."""
+    return {name[len(CHECK_METHOD_PREFIX):] for name in dir(Validator) if name.startswith(CHECK_METHOD_PREFIX)}
 
 
 class Validator:
@@ -39,7 +47,7 @@ class Validator:
 
     def _run_check(self, check: Dict[str, Any]) -> CheckResult:
         ctype = check.get("type", "")
-        method = getattr(self, f"_check_{ctype}", None)
+        method = getattr(self, f"{CHECK_METHOD_PREFIX}{ctype}", None)
         if method is None:
             return CheckResult(False, f"Unknown check type '{ctype}' in content file.", ctype)
         try:
