@@ -124,6 +124,29 @@ def test_reports_unknown_check_type(tmp_path):
     assert find_content_problems(tracks) == ["typo: unknown check type 'resource_exsts'"]
 
 
+def test_reports_check_missing_a_required_field(tmp_path):
+    tracks = load_fixture(tmp_path, exercise("nameless", checks=[{"type": "resource_exists", "kind": "pod"}]),
+                          exercise("pathless", checks=[{"type": "jsonpath_equals", "kind": "pod", "name": "web"}]))
+    assert find_content_problems(tracks) == [
+        "nameless: resource_exists check is missing required field 'name'",
+        "pathless: jsonpath_equals check is missing required field 'jsonpath'",
+        "pathless: jsonpath_equals check is missing required field 'expected'",
+    ]
+
+
+def test_accepts_checks_that_omit_optional_fields(tmp_path):
+    tracks = load_fixture(tmp_path, exercise("cluster-scoped", checks=[{"type": "resource_exists", "kind": "node", "name": "n1"}]),
+                          exercise("self-attested", checks=[{"type": "manual"}]))
+    assert find_content_problems(tracks) == []
+
+
+def test_reports_check_with_an_unknown_field(tmp_path):
+    # most likely a typo, e.g. 'expect:' for 'expected:'
+    typo = {"type": "replica_count", "kind": "deployment", "name": "web", "expected": 3, "namspace": "game-lab"}
+    tracks = load_fixture(tmp_path, exercise("typo", checks=[typo]))
+    assert find_content_problems(tracks) == ["typo: replica_count check has unknown field 'namspace'"]
+
+
 def test_reports_exercise_with_no_checks(tmp_path):
     tracks = load_fixture(tmp_path, exercise("ungraded", checks=[]))
     assert find_content_problems(tracks) == ["ungraded: has no checks, so it can never be graded"]

@@ -8,11 +8,12 @@ Each check is a small dict, e.g.:
       name: nginx
       namespace: game-lab
 
-Add a new check type by adding a `_check_<type>` method below and using it
-in content YAML — no other code changes needed.
+Add a new check type by adding a `_check_<type>` method below, declaring the
+fields it reads with `@declares_fields(...)`, and using it in content YAML —
+no other code changes needed.
 """
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional, Set
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 from .cluster import ClusterClient
 
@@ -25,11 +26,31 @@ class CheckResult:
 
 
 CHECK_METHOD_PREFIX = "_check_"
+FIELDS_ATTRIBUTE = "declared_fields"
+
+
+def declares_fields(required: Tuple[str, ...] = (), optional: Tuple[str, ...] = ()):
+    """Declare the fields a `_check_<type>` method reads from its check (besides
+    'type'): `required` ones it can't grade without, `optional` ones it reads
+    with a default. The content test reports checks missing a required field."""
+    def decorate(method):
+        setattr(method, FIELDS_ATTRIBUTE, (tuple(required), tuple(optional)))
+        return method
+    return decorate
 
 
 def known_check_types() -> Set[str]:
     """Every check type content may use: one per `_check_<type>` method."""
     return {name[len(CHECK_METHOD_PREFIX):] for name in dir(Validator) if name.startswith(CHECK_METHOD_PREFIX)}
+
+
+def check_fields(check_type: str) -> Tuple[Tuple[str, ...], Tuple[str, ...]]:
+    """The (required, optional) fields a check type declares. Raises KeyError
+    for an unknown check type, or one whose method declares no fields."""
+    method = getattr(Validator, f"{CHECK_METHOD_PREFIX}{check_type}", None)
+    if method is None or not hasattr(method, FIELDS_ATTRIBUTE):
+        raise KeyError(check_type)
+    return getattr(method, FIELDS_ATTRIBUTE)
 
 
 class Validator:
@@ -64,18 +85,21 @@ class Validator:
         ns = f" -n {check['namespace']}" if check.get("namespace") else ""
         return f"{check['kind']}/{check['name']}{ns}"
 
+    @declares_fields(required=("kind", "name"), optional=("namespace",))
     def _check_resource_exists(self, check) -> CheckResult:
         obj = self._get(check)
         if obj:
             return CheckResult(True, f"{self._label(check)} exists.", "resource_exists")
         return CheckResult(False, f"{self._label(check)} was not found.", "resource_exists")
 
+    @declares_fields(required=("kind", "name"), optional=("namespace",))
     def _check_resource_not_exists(self, check) -> CheckResult:
         obj = self._get(check)
         if not obj:
             return CheckResult(True, f"{self._label(check)} correctly absent.", "resource_not_exists")
         return CheckResult(False, f"{self._label(check)} still exists.", "resource_not_exists")
 
+    @declares_fields(required=("kind", "name", "jsonpath", "expected"), optional=("namespace",))
     def _check_jsonpath_equals(self, check) -> CheckResult:
         obj = self._get(check)
         if not obj:
@@ -86,6 +110,7 @@ class Validator:
             return CheckResult(True, f"{check['jsonpath']} == {expected!r}.", "jsonpath_equals")
         return CheckResult(False, f"{check['jsonpath']} was {value!r}, expected {expected!r}.", "jsonpath_equals")
 
+    @declares_fields(required=("kind", "name", "jsonpath", "expected"), optional=("namespace",))
     def _check_jsonpath_contains(self, check) -> CheckResult:
         obj = self._get(check)
         if not obj:
@@ -96,6 +121,7 @@ class Validator:
             return CheckResult(True, f"{check['jsonpath']} contains {expected!r}.", "jsonpath_contains")
         return CheckResult(False, f"{check['jsonpath']} ({value!r}) does not contain {expected!r}.", "jsonpath_contains")
 
+    @declares_fields(required=("kind", "name", "jsonpath", "expected"), optional=("namespace",))
     def _check_jsonpath_gte(self, check) -> CheckResult:
         obj = self._get(check)
         if not obj:
@@ -110,6 +136,7 @@ class Validator:
             return CheckResult(True, f"{check['jsonpath']} = {value} >= {expected}.", "jsonpath_gte")
         return CheckResult(False, f"{check['jsonpath']} = {value}, expected >= {expected}.", "jsonpath_gte")
 
+    @declares_fields(required=("name",), optional=("namespace",))
     def _check_pod_running(self, check) -> CheckResult:
         ns = check.get("namespace", "default")
         obj = self.cluster.get_resource("pod", check["name"], ns)
@@ -120,6 +147,7 @@ class Validator:
             return CheckResult(True, f"pod/{check['name']} is Running.", "pod_running")
         return CheckResult(False, f"pod/{check['name']} is {phase or 'unknown'}.", "pod_running")
 
+    @declares_fields(required=("kind", "name", "expected"), optional=("namespace",))
     def _check_replica_count(self, check) -> CheckResult:
         ns = check.get("namespace", "default")
         obj = self.cluster.get_resource(check["kind"], check["name"], ns)
@@ -131,6 +159,7 @@ class Validator:
             return CheckResult(True, f"{self._label(check)} has {ready} ready replicas.", "replica_count")
         return CheckResult(False, f"{self._label(check)} has {ready} ready replicas, expected {expected}.", "replica_count")
 
+    @declares_fields(required=("kind", "name", "key"), optional=("namespace", "value"))
     def _check_label_exists(self, check) -> CheckResult:
         obj = self._get(check)
         if not obj:
@@ -144,6 +173,7 @@ class Validator:
             return CheckResult(False, f"label '{key}' = {labels[key]!r}, expected {expected_value!r}.", "label_exists")
         return CheckResult(True, f"label '{key}'{'=' + expected_value if expected_value else ''} present.", "label_exists")
 
+    @declares_fields(required=("kind", "name", "key"), optional=("namespace",))
     def _check_annotation_exists(self, check) -> CheckResult:
         obj = self._get(check)
         if not obj:
@@ -154,6 +184,7 @@ class Validator:
             return CheckResult(True, f"annotation '{key}' present.", "annotation_exists")
         return CheckResult(False, f"annotation '{key}' not present on {self._label(check)}.", "annotation_exists")
 
+    @declares_fields(required=("kind", "name", "expected"), optional=("namespace", "container", "match"))
     def _check_container_image(self, check) -> CheckResult:
         obj = self._get(check)
         if not obj:
@@ -179,6 +210,8 @@ class Validator:
         wanted = "containing " if contains else ""
         return CheckResult(False, f"no matching container with image {wanted}'{expected_image}'.", "container_image")
 
+    @declares_fields(required=("kind", "name", "resource_name", "expected"),
+                     optional=("namespace", "container", "resource_type"))
     def _check_container_resources(self, check) -> CheckResult:
         """Verify a container declares the given resource request/limit,
         e.g. {resource_type: limits, resource_name: memory, expected: 256Mi}"""
@@ -204,6 +237,7 @@ class Validator:
                     return CheckResult(False, f"{rtype}.{rname} = {value}, expected {expected}.", "container_resources")
         return CheckResult(False, f"no container declares {rtype}.{rname}.", "container_resources")
 
+    @declares_fields(required=("command", "expected"))
     def _check_command_output_contains(self, check) -> CheckResult:
         output = self.cluster.run_raw(check["command"])
         expected = check["expected"]
@@ -211,6 +245,7 @@ class Validator:
             return CheckResult(True, f"command output contains '{expected}'.", "command_output_contains")
         return CheckResult(False, f"command output did not contain '{expected}'.\n    Output was:\n    {output.strip()[:400]}", "command_output_contains")
 
+    @declares_fields(required=("command", "expected"))
     def _check_command_output_not_contains(self, check) -> CheckResult:
         output = self.cluster.run_raw(check["command"])
         expected = check["expected"]
@@ -218,6 +253,7 @@ class Validator:
             return CheckResult(True, f"command output correctly omits '{expected}'.", "command_output_not_contains")
         return CheckResult(False, f"command output unexpectedly contains '{expected}'.", "command_output_not_contains")
 
+    @declares_fields(required=("kind", "name", "jsonpath"), optional=("namespace",))
     def _check_field_absent(self, check) -> CheckResult:
         obj = self._get(check)
         if not obj:
@@ -227,6 +263,7 @@ class Validator:
             return CheckResult(True, f"{check['jsonpath']} is absent as expected.", "field_absent")
         return CheckResult(False, f"{check['jsonpath']} unexpectedly set to {value!r}.", "field_absent")
 
+    @declares_fields(optional=("prompt",))
     def _check_manual(self, check) -> CheckResult:
         """For exercises that can't be cleanly auto-verified on a generic single
         node k0s cluster (etcd snapshot/restore, kubeadm-style upgrades,
