@@ -29,7 +29,9 @@ CKAD (20% App Design & Build / 20% App Deployment /
 
 Each Track (CKA, CKAD) is made of Domains, each Domain of Competencies, and
 each Competency of a handful of concrete, checkable Exercises. See
-`GLOSSARY.md` for the exact meaning of each term.
+`GLOSSARY.md` for the exact meaning of each term. Every folder under
+`content/` is a Track, and the main menu lists whichever Tracks it finds (see
+[Adding a Track](#adding-a-track)).
 
 ## 1. Set up a k0s cluster
 
@@ -114,14 +116,16 @@ nuke the whole lab namespace and start fresh:
 ```
 main.py                  # game loop / menu navigation
 game/
-  models.py               # Domain / Competency / Exercise dataclasses
-  content_loader.py        # loads content/*.yaml into those models
+  models.py               # Track / Domain / Competency / Exercise dataclasses
+  content_loader.py        # loads each content/<track>/ folder into a Track
   cluster.py               # thin kubectl wrapper (get/list/jsonpath/run)
   validator.py              # dispatches declarative checks -> pass/fail
   progress.py                # JSON-backed completion tracking
   ui.py                        # all rich-based terminal rendering
 content/
+  cka/track.yaml            # the CKA Track's metadata
   cka/*.yaml                # one file per CKA domain
+  ckad/track.yaml           # the CKAD Track's metadata
   ckad/*.yaml                # one file per CKAD domain
 scripts/
   install_k0s.sh             # single-node k0s installer
@@ -137,7 +141,7 @@ No Python changes are needed to add more exercises — just add a new entry
 under `exercises:` in the relevant competency:
 
 ```yaml
-- id: cka-01-rbac-t5           # must be globally unique
+- id: cka-01-rbac-t5           # must be unique across every Track
   prompt: |
     Create a ClusterRole named `node-viewer` that can get and list nodes.
   hints:                       # exactly four, from least to most help
@@ -153,6 +157,34 @@ under `exercises:` in the relevant competency:
       name: node-viewer
   exam_tip: "ClusterRoles aren't namespaced — omit 'namespace' in checks for them."
 ```
+
+### Adding a Track
+
+A Track is a folder under `content/`; no Python changes are needed. Create
+`content/<track>/track.yaml`:
+
+```yaml
+name: Troubleshooting             # shown in the main menu
+description: Diagnose and fix broken clusters
+follows_exam: false               # true for a certification exam's Track (default false)
+```
+
+then add one file per Domain beside it:
+
+```yaml
+id: ts-01-workloads               # Domain ids sort the Domain menu
+title: "Broken workloads"
+exam_weight: 20                   # only in a Track with follows_exam: true, and required there
+competencies:
+  - id: ts-01-crashloops
+    title: "Diagnose CrashLoopBackOff"
+    exercises: [...]
+```
+
+Tracks appear in the main menu in folder-name order. The tests fail if a
+Track folder has no `track.yaml` or no Domains, or if `exam_weight` is
+missing from a Domain in a Track that follows an exam (or present in one that
+doesn't).
 
 ### Available check types (in `game/validator.py`)
 
@@ -183,7 +215,8 @@ pip install -r requirements-dev.txt
 python -m pytest
 ```
 
-They check that every Exercise in `content/` is well-formed (unique ids,
+They check that every Track and Exercise in `content/` is well-formed (each
+Track has a `track.yaml` and Domains, Exercise ids are unique across Tracks,
 exactly four hints, at least one check, only known check types) and that
 every check type grades correctly against a fake cluster. Run them after
 editing content.

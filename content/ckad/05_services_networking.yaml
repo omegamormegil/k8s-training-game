@@ -1,7 +1,6 @@
 id: ckad-05-services-networking
 title: "Services & Networking"
-exam: CKAD
-weight: 20
+exam_weight: 20
 competencies:
   - id: ckad-05-service-discovery
     title: "Demonstrate basic understanding of NetworkPolicies and Services for app-to-app communication"

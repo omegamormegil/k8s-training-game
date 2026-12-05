@@ -1,0 +1,3 @@
+name: CKAD
+description: Certified Kubernetes Application Developer exam
+follows_exam: true

@@ -1,7 +1,6 @@
 id: cka-04-storage
 title: "Storage"
-exam: CKA
-weight: 10
+exam_weight: 10
 competencies:
   - id: cka-04-pv-pvc
     title: "Understand storage classes, persistent volumes, and persistent volume claims"

@@ -1,7 +1,6 @@
 id: cka-03-services-networking
 title: "Services & Networking"
-exam: CKA
-weight: 20
+exam_weight: 20
 competencies:
   - id: cka-03-services
     title: "Understand and create Services (ClusterIP, NodePort)"

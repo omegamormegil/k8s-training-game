@@ -1,0 +1,3 @@
+name: CKA
+description: Certified Kubernetes Administrator exam
+follows_exam: true

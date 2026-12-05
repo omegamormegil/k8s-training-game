@@ -1,72 +1,139 @@
-"""Content checks: every Exercise in content/ must be well-formed."""
+"""Content checks: every Track and Exercise in content/ must be well-formed."""
 import os
 
+import pytest
 import yaml
 
-from game.content_loader import find_content_problems, load_all_domains
+from game.content_loader import find_content_problems, load_all_tracks
 
 CONTENT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "content")
 
 
 def test_bundled_content_has_no_problems():
-    domains = load_all_domains(CONTENT_DIR)
-    assert {d.exam for d in domains} == {"CKA", "CKAD"}, "a Track's content failed to load"
-    assert find_content_problems(domains) == []
+    tracks = load_all_tracks(CONTENT_DIR)
+    assert {t.name for t in tracks} == {"CKA", "CKAD"}, "a Track's content failed to load"
+    assert all(t.follows_exam and t.domains for t in tracks)
+    assert find_content_problems(tracks) == []
 
 
 GOOD_HINTS = ["concept", "discovery nudge", "partial answer", "full answer"]
 GOOD_CHECK = {"type": "resource_exists", "kind": "pod", "name": "web", "namespace": "game-lab"}
+EXAM_TRACK = {"name": "Fixture", "description": "A fixture Track", "follows_exam": True}
 
 
 def exercise(exercise_id, prompt="Do the thing.", hints=tuple(GOOD_HINTS), checks=(GOOD_CHECK,)):
     return {"id": exercise_id, "prompt": prompt, "hints": list(hints), "checks": list(checks)}
 
 
-def load_fixture(tmp_path, *exercises):
-    """Write one Domain file containing the given Exercises and load it."""
-    domain = {
-        "id": "fixture-domain",
+def domain(domain_id="fixture-domain", exercises=(), **fields):
+    data = {
+        "id": domain_id,
         "title": "Fixture",
-        "exam": "CKA",
-        "weight": 10,
-        "competencies": [{"id": "fixture-competency", "title": "Fixture", "exercises": list(exercises)}],
+        "competencies": [{"id": f"{domain_id}-competency", "title": "Fixture", "exercises": list(exercises)}],
     }
-    (tmp_path / "fixture.yaml").write_text(yaml.safe_dump(domain))
-    return load_all_domains(str(tmp_path))
+    data.update(fields)
+    return data
+
+
+def write_track(content_dir, folder, metadata=EXAM_TRACK, domains=()):
+    """Write one Track folder: its track.yaml (unless metadata is None) and one file per Domain."""
+    track_dir = content_dir / folder
+    track_dir.mkdir()
+    if metadata is not None:
+        (track_dir / "track.yaml").write_text(yaml.safe_dump(metadata))
+    for d in domains:
+        (track_dir / f"{d['id']}.yaml").write_text(yaml.safe_dump(d))
+
+
+def load_fixture(tmp_path, *exercises):
+    """Write one Track with one Domain containing the given Exercises and load it."""
+    write_track(tmp_path, "fixture", domains=[domain(exercises=exercises, exam_weight=10)])
+    return load_all_tracks(str(tmp_path))
+
+
+def test_discovers_a_new_track_folder(tmp_path):
+    write_track(tmp_path, "cka", domains=[domain("cka-01", [exercise("cka-e")], exam_weight=100)])
+    write_track(
+        tmp_path,
+        "troubleshooting",
+        {"name": "Troubleshooting", "description": "Fix broken clusters", "follows_exam": False},
+        [domain("ts-02", [exercise("ts-e2")]), domain("ts-01", [exercise("ts-e1")])],
+    )
+    tracks = load_all_tracks(str(tmp_path))
+    assert [t.id for t in tracks] == ["cka", "troubleshooting"]
+    dummy = tracks[1]
+    assert (dummy.name, dummy.description, dummy.follows_exam) == ("Troubleshooting", "Fix broken clusters", False)
+    assert [d.id for d in dummy.domains] == ["ts-01", "ts-02"]
+    assert [e.id for e in dummy.all_exercises()] == ["ts-e1", "ts-e2"]
+    assert dummy.domains[0].exam_weight is None
+    assert find_content_problems(tracks) == []
+
+
+def test_track_folder_without_metadata_fails_to_load(tmp_path):
+    write_track(tmp_path, "nameless", metadata=None, domains=[domain(exercises=[exercise("e")])])
+    with pytest.raises(RuntimeError, match="track.yaml"):
+        load_all_tracks(str(tmp_path))
+
+
+def test_reports_track_with_no_domains(tmp_path):
+    write_track(tmp_path, "empty")
+    assert find_content_problems(load_all_tracks(str(tmp_path))) == ["empty: Track has no Domains"]
+
+
+def test_reports_missing_exam_weight_in_a_track_that_follows_an_exam(tmp_path):
+    write_track(tmp_path, "exam", domains=[domain("unweighted", [exercise("e")])])
+    assert find_content_problems(load_all_tracks(str(tmp_path))) == [
+        "unweighted: has no exam_weight, but its Track follows an exam"
+    ]
+
+
+def test_reports_exam_weight_in_a_track_without_an_exam(tmp_path):
+    write_track(tmp_path, "skills", {"name": "Skills", "follows_exam": False},
+                [domain("weighted", [exercise("e")], exam_weight=10)])
+    assert find_content_problems(load_all_tracks(str(tmp_path))) == [
+        "weighted: has an exam_weight, but its Track doesn't follow an exam"
+    ]
+
+
+def test_reports_exercise_ids_duplicated_across_tracks(tmp_path):
+    # Progress is keyed by Exercise id, so ids must be unique across every Track
+    write_track(tmp_path, "a", domains=[domain("a-01", [exercise("dup")], exam_weight=100)])
+    write_track(tmp_path, "b", domains=[domain("b-01", [exercise("dup")], exam_weight=100)])
+    assert find_content_problems(load_all_tracks(str(tmp_path))) == ["dup: id is used by more than one Exercise"]
 
 
 def test_reports_duplicate_exercise_ids(tmp_path):
-    domains = load_fixture(tmp_path, exercise("dup"), exercise("dup"))
-    assert find_content_problems(domains) == ["dup: id is used by more than one Exercise"]
+    tracks = load_fixture(tmp_path, exercise("dup"), exercise("dup"))
+    assert find_content_problems(tracks) == ["dup: id is used by more than one Exercise"]
 
 
 def test_reports_exercise_without_exactly_four_hints(tmp_path):
-    domains = load_fixture(tmp_path, exercise("too-few", hints=GOOD_HINTS[:3]), exercise("too-many", hints=GOOD_HINTS + ["extra"]))
-    assert find_content_problems(domains) == [
+    tracks = load_fixture(tmp_path, exercise("too-few", hints=GOOD_HINTS[:3]), exercise("too-many", hints=GOOD_HINTS + ["extra"]))
+    assert find_content_problems(tracks) == [
         "too-few: has 3 hints, expected 4 (the Hint ladder)",
         "too-many: has 5 hints, expected 4 (the Hint ladder)",
     ]
 
 
 def test_reports_unknown_check_type(tmp_path):
-    domains = load_fixture(tmp_path, exercise("typo", checks=[{"type": "resource_exsts", "kind": "pod", "name": "web"}]))
-    assert find_content_problems(domains) == ["typo: unknown check type 'resource_exsts'"]
+    tracks = load_fixture(tmp_path, exercise("typo", checks=[{"type": "resource_exsts", "kind": "pod", "name": "web"}]))
+    assert find_content_problems(tracks) == ["typo: unknown check type 'resource_exsts'"]
 
 
 def test_reports_exercise_with_no_checks(tmp_path):
-    domains = load_fixture(tmp_path, exercise("ungraded", checks=[]))
-    assert find_content_problems(domains) == ["ungraded: has no checks, so it can never be graded"]
+    tracks = load_fixture(tmp_path, exercise("ungraded", checks=[]))
+    assert find_content_problems(tracks) == ["ungraded: has no checks, so it can never be graded"]
 
 
 def test_reports_exercise_with_empty_prompt(tmp_path):
-    domains = load_fixture(tmp_path, exercise("silent", prompt="   "))
-    assert find_content_problems(domains) == ["silent: has an empty prompt"]
+    tracks = load_fixture(tmp_path, exercise("silent", prompt="   "))
+    assert find_content_problems(tracks) == ["silent: has an empty prompt"]
 
 
 def test_reports_domain_with_no_competencies(tmp_path):
     # e.g. a file still using the old 'objectives:' / 'tasks:' keys
-    old_format = {"id": "old-domain", "title": "Old", "exam": "CKA", "weight": 10,
+    old_format = {"id": "old-domain", "title": "Old", "exam_weight": 10,
                   "objectives": [{"id": "o", "title": "O", "tasks": [exercise("lost")]}]}
-    (tmp_path / "old.yaml").write_text(yaml.safe_dump(old_format))
-    domains = load_all_domains(str(tmp_path))
-    assert find_content_problems(domains) == ["old-domain: has no Competencies (check it uses 'competencies:' and 'exercises:')"]
+    write_track(tmp_path, "fixture", domains=[old_format])
+    tracks = load_all_tracks(str(tmp_path))
+    assert find_content_problems(tracks) == ["old-domain: has no Competencies (check it uses 'competencies:' and 'exercises:')"]

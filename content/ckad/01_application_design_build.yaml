@@ -1,7 +1,6 @@
 id: ckad-01-design-build
 title: "Application Design and Build"
-exam: CKAD
-weight: 20
+exam_weight: 20
 competencies:
   - id: ckad-01-images
     title: "Define, build and modify container images"
