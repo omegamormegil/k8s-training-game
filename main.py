@@ -82,6 +82,8 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
             if exercise.cleanup:
                 cluster.run_commands(exercise.cleanup)
                 ui.warn("Exercise resources reset.")
+            elif exercise.needs_no_cleanup:
+                ui.warn("Exercise reset (it doesn't change the cluster, so there was nothing to clean up).")
             else:
                 ui.warn("This exercise has no cleanup commands defined.")
             # Starts a new Attempt with no hints revealed; the Completion
