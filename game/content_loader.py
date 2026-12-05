@@ -10,6 +10,7 @@ from .validator import known_check_types
 
 HINT_LADDER_LENGTH = 4  # concept, discovery nudge, partial answer, full answer
 TRACK_METADATA_FILE = "track.yaml"
+NO_CLEANUP = "none"  # 'cleanup: none' declares an Exercise that only reads cluster state
 
 
 def load_domain(path: str) -> Domain:
@@ -20,6 +21,12 @@ def load_domain(path: str) -> Domain:
     for comp in data.get("competencies", []):
         exercises = []
         for e in comp.get("exercises", []):
+            cleanup = e.get("cleanup") or []
+            needs_no_cleanup = cleanup == NO_CLEANUP
+            if needs_no_cleanup:
+                cleanup = []
+            elif isinstance(cleanup, str):
+                raise ValueError(f"{e['id']}: cleanup must be a list of commands or '{NO_CLEANUP}', not {cleanup!r}")
             exercises.append(
                 Exercise(
                     id=e["id"],
@@ -27,8 +34,9 @@ def load_domain(path: str) -> Domain:
                     checks=e.get("checks", []),
                     hints=e.get("hints", []) or [],
                     setup=e.get("setup", []) or [],
-                    cleanup=e.get("cleanup", []) or [],
+                    cleanup=cleanup,
                     exam_tip=(e.get("exam_tip") or "").strip(),
+                    needs_no_cleanup=needs_no_cleanup,
                 )
             )
         competencies.append(Competency(id=comp["id"], title=comp["title"], exercises=exercises))
@@ -106,6 +114,11 @@ def find_content_problems(tracks: List[Track]) -> List[str]:
                     problems.append(f"{exercise.id}: has {len(exercise.hints)} hints, expected {HINT_LADDER_LENGTH} (the Hint ladder)")
                 if not exercise.checks:
                     problems.append(f"{exercise.id}: has no checks, so it can never be graded")
+                if not exercise.cleanup and not exercise.needs_no_cleanup:
+                    problems.append(
+                        f"{exercise.id}: declares no cleanup (list cleanup commands, "
+                        "or 'cleanup: none' if it only reads cluster state)"
+                    )
                 for check in exercise.checks:
                     if check.get("type") not in check_types:
                         problems.append(f"{exercise.id}: unknown check type {check.get('type')!r}")

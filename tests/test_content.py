@@ -18,11 +18,15 @@ def test_bundled_content_has_no_problems():
 
 GOOD_HINTS = ["concept", "discovery nudge", "partial answer", "full answer"]
 GOOD_CHECK = {"type": "resource_exists", "kind": "pod", "name": "web", "namespace": "game-lab"}
+GOOD_CLEANUP = ["kubectl delete pod web -n game-lab --ignore-not-found"]
 EXAM_TRACK = {"name": "Fixture", "description": "A fixture Track", "follows_exam": True}
 
 
-def exercise(exercise_id, prompt="Do the thing.", hints=tuple(GOOD_HINTS), checks=(GOOD_CHECK,)):
-    return {"id": exercise_id, "prompt": prompt, "hints": list(hints), "checks": list(checks)}
+def exercise(exercise_id, prompt="Do the thing.", hints=tuple(GOOD_HINTS), checks=(GOOD_CHECK,), cleanup=tuple(GOOD_CLEANUP)):
+    data = {"id": exercise_id, "prompt": prompt, "hints": list(hints), "checks": list(checks)}
+    if cleanup is not None:
+        data["cleanup"] = cleanup if isinstance(cleanup, str) else list(cleanup)
+    return data
 
 
 def domain(domain_id="fixture-domain", exercises=(), **fields):
@@ -137,3 +141,34 @@ def test_reports_domain_with_no_competencies(tmp_path):
     write_track(tmp_path, "fixture", domains=[old_format])
     tracks = load_all_tracks(str(tmp_path))
     assert find_content_problems(tracks) == ["old-domain: has no Competencies (check it uses 'competencies:' and 'exercises:')"]
+
+
+def test_reports_exercise_that_declares_no_cleanup(tmp_path):
+    # Reattempt and Track reset rely on every Exercise saying how to undo itself
+    tracks = load_fixture(tmp_path, exercise("messy", cleanup=None), exercise("empty", cleanup=[]))
+    assert find_content_problems(tracks) == [
+        "messy: declares no cleanup (list cleanup commands, or 'cleanup: none' if it only reads cluster state)",
+        "empty: declares no cleanup (list cleanup commands, or 'cleanup: none' if it only reads cluster state)",
+    ]
+
+
+def test_accepts_cleanup_none_for_an_exercise_that_only_reads_cluster_state(tmp_path):
+    tracks = load_fixture(tmp_path, exercise("reader", cleanup="none"))
+    assert find_content_problems(tracks) == []
+    reader = tracks[0].all_exercises()[0]
+    assert reader.cleanup == []
+    assert reader.needs_no_cleanup
+
+
+def test_accepts_cleanup_commands(tmp_path):
+    tracks = load_fixture(tmp_path, exercise("tidy", cleanup=GOOD_CLEANUP))
+    assert find_content_problems(tracks) == []
+    tidy = tracks[0].all_exercises()[0]
+    assert tidy.cleanup == GOOD_CLEANUP
+    assert not tidy.needs_no_cleanup
+
+
+def test_cleanup_given_as_some_other_word_fails_to_load(tmp_path):
+    write_track(tmp_path, "fixture", domains=[domain(exercises=[exercise("vague", cleanup="nothing")], exam_weight=10)])
+    with pytest.raises(RuntimeError, match="cleanup must be a list of commands or 'none'"):
+        load_all_tracks(str(tmp_path))

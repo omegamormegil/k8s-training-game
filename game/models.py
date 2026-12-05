@@ -18,6 +18,7 @@ class Exercise:
     setup: List[str] = field(default_factory=list)      # shell commands run once when the exercise is opened
     cleanup: List[str] = field(default_factory=list)    # shell commands run when the exercise is reset
     exam_tip: str = ""
+    needs_no_cleanup: bool = False   # declared 'cleanup: none': the exercise only reads cluster state
 
     @property
     def is_manual(self) -> bool:

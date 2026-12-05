@@ -79,7 +79,11 @@ competencies:
           second Deployment `rollout-demo-canary` in `game-lab` with 1
           replica of `nginx:1.25`, sharing the label `app=rollout-demo` plus
           an extra label `track=canary`, so both are eligible for the same
-          Service selector on `app=rollout-demo`.
+          Service selector on `app=rollout-demo`. (The main `rollout-demo`
+          Deployment, `nginx:1.24`, has been created for you if it didn't
+          already exist.)
+        setup:
+          - "kubectl create deployment rollout-demo --image=nginx:1.24 --replicas=4 -n game-lab 2>/dev/null || true"
         hints:
           - "A canary is just a second Deployment whose Pods carry the same base label as the main one (so a shared Service selects both) plus an extra distinguishing label."
           - "Run `kubectl explain deployment.spec.template.metadata.labels` — the selector and the pod template labels both need the shared label."
@@ -119,6 +123,7 @@ competencies:
                       image: nginx:1.25
         cleanup:
           - "kubectl delete deployment rollout-demo-canary -n game-lab --ignore-not-found"
+          - "kubectl delete deployment rollout-demo -n game-lab --ignore-not-found"
         checks:
           - type: resource_exists
             kind: deployment
@@ -168,6 +173,7 @@ competencies:
           - "Run `kubectl explain --help` and look at the --recursive flag for expanding nested fields."
           - "kubectl explain <kind>.<field path> --recursive"
           - "kubectl explain deployment.spec.strategy --recursive"
+        cleanup: none
         checks:
           - type: command_output_contains
             command: "kubectl explain deployment.spec.strategy"

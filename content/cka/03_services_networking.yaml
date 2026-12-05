@@ -39,12 +39,21 @@ competencies:
 
       - id: cka-03-svc-t2
         prompt: |
-          Change the `backend` Service's type to `NodePort`.
+          The `backend` Deployment and its ClusterIP Service `backend` (port
+          80) are running in `game-lab` (they have been created for you if
+          they didn't already exist). Change the `backend` Service's type to
+          `NodePort`.
+        setup:
+          - "kubectl create deployment backend --image=nginx:1.25 --replicas=2 -n game-lab 2>/dev/null || true"
+          - "kubectl create service clusterip backend --tcp=80:80 -n game-lab 2>/dev/null || true"
         hints:
           - "You're changing one field on an existing object — a full replace isn't needed, just a targeted patch."
           - "Run `kubectl patch --help` to see how to merge in a partial spec."
           - "kubectl patch service <name> -n <namespace> -p '{\"spec\":{\"type\":\"<type>\"}}'"
           - "kubectl patch service backend -n game-lab -p '{\"spec\":{\"type\":\"NodePort\"}}'"
+        cleanup:
+          - "kubectl delete service backend -n game-lab --ignore-not-found"
+          - "kubectl delete deployment backend -n game-lab --ignore-not-found"
         checks:
           - type: jsonpath_equals
             kind: service
@@ -56,15 +65,24 @@ competencies:
 
       - id: cka-03-svc-t3
         prompt: |
-          Verify the `backend` Service resolves and routes traffic: from a
-          temporary debug Pod in `game-lab`, curl
+          The `backend` Deployment (nginx) and its Service `backend` are
+          running in `game-lab` (they have been created for you if they
+          didn't already exist). Verify the Service resolves and routes
+          traffic: from a temporary debug Pod in `game-lab`, curl
           `http://backend.game-lab.svc.cluster.local` and confirm you get an
           HTTP response (nginx welcome page).
+        setup:
+          - "kubectl create deployment backend --image=nginx:1.25 --replicas=2 -n game-lab 2>/dev/null || true"
+          - "kubectl create service clusterip backend --tcp=80:80 -n game-lab 2>/dev/null || true"
         hints:
           - "You need a throwaway Pod that can make an HTTP request and then disappear — kubectl run has flags for exactly that one-shot pattern."
           - "Run `kubectl run --help` and look at --rm, --restart, and --command."
           - "kubectl run <tmp-name> --image=busybox:1.36 -n <namespace> --rm -it --restart=Never -- wget -qO- http://<service>.<namespace>.svc.cluster.local"
           - "kubectl run tmp-curl --image=busybox:1.36 -n game-lab --rm -it --restart=Never -- wget -qO- http://backend.game-lab.svc.cluster.local"
+        cleanup:
+          - "kubectl delete pod tmp-curl tmp-curl-check -n game-lab --ignore-not-found"
+          - "kubectl delete service backend -n game-lab --ignore-not-found"
+          - "kubectl delete deployment backend -n game-lab --ignore-not-found"
         checks:
           - type: command_output_contains
             command: "kubectl run tmp-curl-check --image=busybox:1.36 -n game-lab --rm --restart=Never --command --timeout=30s -- wget -qO- http://backend.game-lab.svc.cluster.local"
@@ -185,7 +203,7 @@ competencies:
 
       - id: cka-03-np-t2
         prompt: |
-          Create a second NetworkPolicy named `allow-backend-from-labelled`
+          Create a NetworkPolicy named `allow-backend-from-labelled`
           in `game-lab` that allows ingress to Pods labeled `app=backend`
           only from Pods labeled `role=frontend`, on port 80.
         hints:
@@ -251,6 +269,7 @@ competencies:
           - "Run `kubectl get pods --help` and look at the -l/--selector flag."
           - "kubectl get pods -n kube-system -l <label-key>=<label-value>"
           - "kubectl get pods -n kube-system -l k8s-app=kube-dns"
+        cleanup: none
         checks:
           - type: command_output_contains
             command: "kubectl get pods -n kube-system -l k8s-app=kube-dns --no-headers"
