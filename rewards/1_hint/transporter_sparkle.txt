@@ -1,0 +1,34 @@
+# Sparkles on a pad resolve into a crew member in a red shirt, who waves.
+theme: starship
+delay: 0.45
+
+=== frame ===
+
+   [cyan].[/cyan]
+
+(=====)
+=== frame ===
+  [cyan]. :[/cyan]
+  [cyan]: .[/cyan]
+  [cyan]. :[/cyan]
+(=====)
+=== frame ===
+  [cyan]:[/cyan]o[cyan].[/cyan]
+  [cyan]. :[/cyan]
+  [cyan]: .[/cyan]
+(=====)
+=== frame ===
+ [cyan]. [/cyan]o
+  [red]/|\\[/red][cyan]'[/cyan]
+ [cyan].[/cyan]/ \
+(=====)
+=== frame ===
+   o
+  [red]/|\\[/red]
+  / \
+(=====)
+=== frame ===
+   o
+  [red]/|/[/red]
+  / \
+(=====)

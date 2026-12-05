@@ -1,0 +1,16 @@
+# A little shuttle drifts across.
+theme: starship
+delay: 0.4
+
+=== frame ===
+  .--.
+=(_o__>
+=== frame ===
+     .--.
+[cyan]---[/cyan]=(_o__>
+=== frame ===
+        .--.
+[cyan]------[/cyan]=(_o__>
+=== frame ===
+           .--.
+[cyan]---------[/cyan]=(_o__>

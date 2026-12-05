@@ -1,0 +1,51 @@
+# A small starship crosses, then streaks away into the distance.
+theme: starship
+delay: 0.4
+
+=== frame ===
+  ___
+ |   \_____
+=|  o o o  >
+ |___/
+=== frame ===
+      ___
+[cyan]- - -[/cyan]|   \_____
+[cyan]====[/cyan]=|  o o o  >
+[cyan]- - -[/cyan]|___/
+=== frame ===
+           ___
+[cyan]- - - - - [/cyan]|   \_____
+[cyan]=========[/cyan]=|  o o o  >
+[cyan]- - - - - [/cyan]|___/
+=== frame ===
+                 ___
+[cyan]- - - - - - - - [/cyan]|   \_____
+[cyan]===============[/cyan]=|  o o o  >
+[cyan]- - - - - - - - [/cyan]|___/
+=== frame ===
+                        ___
+[cyan]- - - - - - - - - - - -[/cyan]|   \_____
+[cyan]======================[/cyan]=|  o o o  >
+[cyan]- - - - - - - - - - - -[/cyan]|___/
+=== frame ===
+                              ___
+[cyan]- - - - - - - - - - - - - - -[/cyan]|   \_____
+[cyan]============================[/cyan]=|  o o o  >
+[cyan]- - - - - - - - - - - - - - -[/cyan]|___/
+=== frame ===
+
+[cyan]- - - - - - - - - - - - - - - - - - - -[/cyan]
+[cyan]======================================[/cyan][bold cyan]*[/bold cyan]
+[cyan]- - - - - - - - - - - - - - - - - - - -[/cyan]
+=== frame ===
+
+[cyan]  .     .     .     .     .     .[/cyan]
+
+[cyan]     .     .     .     .     .[/cyan]
+=== frame ===
+
+
+                                      [bold cyan]*[/bold cyan]
+
+
+    ~ mastered: no hints ~

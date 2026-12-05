@@ -6,6 +6,7 @@ Usage:
     python main.py                 # normal play
     python main.py --reset-progress
     python main.py --kubeconfig ~/.kube/k0s.config
+    python main.py --no-animations # no Reward animations after a pass
 """
 import argparse
 import os
@@ -17,10 +18,15 @@ from game.content_loader import load_all_tracks
 from game.diagnostics import is_connected, run_diagnostics
 from game.models import Competency, Domain, Exercise, Track
 from game.progress import ProgressTracker
+from game.rewards import REWARDS_DIR, RewardPicker, load_rewards, reward_level
 from game.validator import Validator
 
 CONTENT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "content")
 GAME_NAMESPACE = "game-lab"
+
+# Picks the Reward played after a pass; set up in main(), and left None
+# when --no-animations is given.
+rewards = None
 
 
 def parse_args():
@@ -37,6 +43,7 @@ def parse_args():
     p.add_argument("--kubeconfig", default=default_kubeconfig, help="path to kubeconfig for the k0s cluster")
     p.add_argument("--reset-progress", action="store_true", help="wipe all saved progress and exit")
     p.add_argument("--content-dir", default=CONTENT_DIR, help="override content directory")
+    p.add_argument("--no-animations", action="store_true", help="don't play Reward animations after a pass")
     return p.parse_args()
 
 
@@ -102,7 +109,10 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
             results = validator.run_checks(exercise.checks)
             passed = ui.show_check_results(results)
             if passed:
+                new_pass = not progress.attempt_passed(exercise.id)
                 level = progress.record_pass(exercise.id)
+                if new_pass and rewards is not None:
+                    ui.play_reward(rewards.pick(reward_level(progress.attempt_hints(exercise.id))))
                 ui.show_completion_level(
                     level, progress.attempt_hints(exercise.id), progress.completion_level(exercise.id)
                 )
@@ -198,6 +208,14 @@ def main():
     except (RuntimeError, OSError) as e:
         print(f"Error loading content: {e}")
         sys.exit(1)
+
+    global rewards
+    if not args.no_animations:
+        try:
+            rewards = RewardPicker(load_rewards(REWARDS_DIR))
+        except (ValueError, OSError) as e:
+            ui.warn(f"Rewards are off: {e}")
+            ui.prompt("(press enter to continue)")
 
     while True:
         ui.clear()

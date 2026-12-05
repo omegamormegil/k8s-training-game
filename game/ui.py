@@ -2,9 +2,15 @@
 game flow logic (main.py) so the presentation layer can be swapped later
 (e.g. a curses or web front-end) without touching game rules.
 """
+import os
+import select
+import sys
+import time
 from typing import List, Optional
 
 from rich.console import Console
+from rich.live import Live
+from rich.padding import Padding
 from rich.panel import Panel
 from rich.progress import BarColumn, Progress, TextColumn
 from rich.table import Table
@@ -12,7 +18,14 @@ from rich.text import Text
 
 from .models import Competency, Domain, Exercise, Track
 from .progress import ASSISTED, MASTERED, LevelCounts, ProgressTracker
+from .rewards import MAX_REWARD_SECONDS, Animation
 from .validator import CheckResult
+
+try:
+    import termios
+    import tty
+except ImportError:  # not a POSIX terminal (e.g. Windows): Rewards play but can't be skipped
+    termios = tty = None
 
 console = Console()
 
@@ -224,6 +237,61 @@ def show_check_results(results: List[CheckResult]) -> bool:
     else:
         console.print("[bold red]Not quite yet — keep going.[/bold red]")
     return passed
+
+
+class _KeyWatcher:
+    """Notices a keypress without waiting for Enter, while in its `with`
+    block. Only on a POSIX terminal; elsewhere (stdin piped, Windows)
+    pressed() just waits out its timeout."""
+
+    def __enter__(self):
+        self._fd, self._saved = None, None
+        if termios is not None:
+            try:
+                if sys.stdin.isatty():
+                    fd = sys.stdin.fileno()
+                    self._saved = termios.tcgetattr(fd)
+                    tty.setcbreak(fd)  # keys arrive one at a time, unechoed; Ctrl-C still works
+                    self._fd = fd
+            except (OSError, ValueError, termios.error):
+                pass
+        return self
+
+    def pressed(self, timeout: float) -> bool:
+        """Waits up to timeout seconds; True (and the key is swallowed) if a
+        key was pressed."""
+        if self._fd is None:
+            time.sleep(timeout)
+            return False
+        ready, _, _ = select.select([self._fd], [], [], timeout)
+        if ready:
+            os.read(self._fd, 1024)  # the key, plus the rest of an escape sequence
+            return True
+        return False
+
+    def __exit__(self, *exc):
+        if self._fd is not None:
+            termios.tcsetattr(self._fd, termios.TCSADRAIN, self._saved)
+        return False
+
+
+def play_reward(animation: Optional[Animation]) -> None:
+    """Plays a Reward in place. Any key skips to its last frame, which stays
+    on screen; it never runs longer than MAX_REWARD_SECONDS."""
+    if animation is None:
+        return
+
+    def show(frame: str) -> None:
+        live.update(Padding(Text.from_markup(frame), (0, 0, 0, 2)), refresh=True)
+
+    deadline = time.monotonic() + MAX_REWARD_SECONDS
+    with _KeyWatcher() as keys, Live(console=console, auto_refresh=False) as live:
+        for frame in animation.frames:
+            show(frame)
+            remaining = deadline - time.monotonic()
+            if remaining <= 0 or keys.pressed(min(animation.delay, remaining)):
+                show(animation.frames[-1])
+                break
 
 
 def show_exam_tip(tip: str) -> None:

@@ -1,0 +1,13 @@
+# A candle flame flickers.
+theme: quest
+delay: 0.4
+
+=== frame ===
+   [yellow])[/yellow]
+  |_|
+=== frame ===
+   [yellow]([/yellow]
+  |_|
+=== frame ===
+   [yellow]^[/yellow]
+  |_|
