@@ -2,10 +2,10 @@ id: cka-03-services-networking
 title: "Services & Networking"
 exam: CKA
 weight: 20
-objectives:
+competencies:
   - id: cka-03-services
     title: "Understand and create Services (ClusterIP, NodePort)"
-    tasks:
+    exercises:
       - id: cka-03-svc-t1
         prompt: |
           Create a Deployment named `backend` in `game-lab` (image
@@ -74,7 +74,7 @@ objectives:
 
   - id: cka-03-ingress
     title: "Configure and use Ingress resources"
-    tasks:
+    exercises:
       - id: cka-03-ing-t1
         prompt: |
           Create an Ingress named `backend-ingress` in `game-lab` that routes
@@ -143,7 +143,7 @@ objectives:
 
   - id: cka-03-networkpolicy
     title: "Define and enforce Network Policies"
-    tasks:
+    exercises:
       - id: cka-03-np-t1
         prompt: |
           Create a NetworkPolicy named `deny-all` in `game-lab` that denies
@@ -243,7 +243,7 @@ objectives:
 
   - id: cka-03-dns
     title: "Understand cluster DNS and troubleshoot resolution"
-    tasks:
+    exercises:
       - id: cka-03-dns-t1
         prompt: |
           Confirm CoreDNS Pods are Running in the `kube-system` namespace.

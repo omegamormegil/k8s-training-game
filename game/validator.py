@@ -223,11 +223,11 @@ class Validator:
         return CheckResult(False, f"{check['jsonpath']} unexpectedly set to {value!r}.", "field_absent")
 
     def _check_manual(self, check) -> CheckResult:
-        """For tasks that can't be cleanly auto-verified on a generic single
+        """For exercises that can't be cleanly auto-verified on a generic single
         node k0s cluster (etcd snapshot/restore, kubeadm-style upgrades,
         node maintenance, log inspection, etc). Learner self-attests.
         """
-        prompt = check.get("prompt", "Have you completed this step?")
+        prompt = check.get("prompt", "Have you completed this exercise?")
         answer = self._input(f"    [manual check] {prompt} (y/n): ").strip().lower()
         if answer in ("y", "yes"):
             return CheckResult(True, "Marked complete by learner.", "manual")

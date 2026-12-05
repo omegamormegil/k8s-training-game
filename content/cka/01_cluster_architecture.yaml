@@ -2,10 +2,10 @@ id: cka-01-cluster-architecture
 title: "Cluster Architecture, Installation & Configuration"
 exam: CKA
 weight: 25
-objectives:
+competencies:
   - id: cka-01-rbac
     title: "Manage role based access control (RBAC)"
-    tasks:
+    exercises:
       - id: cka-01-rbac-t1
         prompt: |
           Create a ServiceAccount named `ci-bot` in the `game-lab` namespace.
@@ -89,7 +89,7 @@ objectives:
 
   - id: cka-01-node-maintenance
     title: "Manage a highly-available Kubernetes cluster / node maintenance"
-    tasks:
+    exercises:
       - id: cka-01-node-t1
         prompt: |
           List your cluster's nodes and note the name of one worker/control node.
@@ -106,7 +106,7 @@ objectives:
 
       - id: cka-01-node-t2
         prompt: |
-          Uncordon the node you cordoned in the previous task so it is
+          Uncordon the node you cordoned in the previous exercise so it is
           schedulable again.
         hints:
           - "Uncordon simply reverses a cordon, making the node eligible for new pods again."
@@ -137,7 +137,7 @@ objectives:
 
   - id: cka-01-etcd
     title: "Perform etcd backup and restore"
-    tasks:
+    exercises:
       - id: cka-01-etcd-t1
         prompt: |
           Take an etcd snapshot using `etcdctl snapshot save`, pointing at

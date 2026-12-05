@@ -10,7 +10,7 @@ from rich.progress import BarColumn, Progress, TextColumn
 from rich.table import Table
 from rich.text import Text
 
-from .models import Module, Objective, Task
+from .models import Competency, Domain, Exercise
 from .progress import ProgressTracker
 from .validator import CheckResult
 
@@ -26,7 +26,7 @@ def banner():
 
     console.print(
         Panel.fit(
-            f"[bold cyan]kubectl dojo[/bold cyan] [dim]v{__version__}[/dim]\n"
+            f"[bold cyan]k8s-quest[/bold cyan] [dim]v{__version__}[/dim]\n"
             "[dim]A hands-on CKA / CKAD trainer running against your real k0s cluster[/dim]",
             border_style="cyan",
         )
@@ -78,7 +78,7 @@ def diagnostics_report(results) -> None:
 
 def _progress_bar(done: int, total: int, width: int = 24) -> Text:
     if total == 0:
-        return Text("no tasks", style="dim")
+        return Text("no exercises", style="dim")
     filled = int(width * done / total)
     bar = "█" * filled + "░" * (width - filled)
     pct = int(100 * done / total)
@@ -96,64 +96,64 @@ def main_menu(cka_done: int, cka_total: int, ckad_done: int, ckad_total: int) ->
     console.print(table)
 
 
-def module_menu(modules: List[Module], progress: ProgressTracker, exam_label: str) -> None:
+def domain_menu(domains: List[Domain], progress: ProgressTracker, exam_label: str) -> None:
     console.print(f"\n[bold]{exam_label} domains[/bold]\n")
     table = Table(show_header=True, header_style="bold magenta")
     table.add_column("#")
     table.add_column("Domain")
     table.add_column("Exam weight")
     table.add_column("Progress")
-    for i, m in enumerate(modules, start=1):
-        done, total = progress.stats(t.id for t in m.all_tasks())
-        table.add_row(str(i), m.title, f"{m.weight}%", _progress_bar(done, total, width=16))
+    for i, d in enumerate(domains, start=1):
+        done, total = progress.stats(e.id for e in d.all_exercises())
+        table.add_row(str(i), d.title, f"{d.weight}%", _progress_bar(done, total, width=16))
     console.print(table)
     console.print("[dim]b[/dim] back    [dim]q[/dim] quit")
 
 
-def objective_menu(module: Module, progress: ProgressTracker) -> None:
-    console.print(f"\n[bold]{module.title}[/bold] ({module.exam}, {module.weight}% of exam)\n")
+def competency_menu(domain: Domain, progress: ProgressTracker) -> None:
+    console.print(f"\n[bold]{domain.title}[/bold] ({domain.exam}, {domain.weight}% of exam)\n")
     table = Table(show_header=True, header_style="bold magenta")
     table.add_column("#")
-    table.add_column("Objective")
+    table.add_column("Competency")
     table.add_column("Progress")
-    for i, o in enumerate(module.objectives, start=1):
-        done, total = progress.stats(t.id for t in o.tasks)
-        table.add_row(str(i), o.title, _progress_bar(done, total, width=16))
+    for i, c in enumerate(domain.competencies, start=1):
+        done, total = progress.stats(e.id for e in c.exercises)
+        table.add_row(str(i), c.title, _progress_bar(done, total, width=16))
     console.print(table)
     console.print("[dim]b[/dim] back    [dim]q[/dim] quit")
 
 
-def task_menu(objective: Objective, progress: ProgressTracker) -> None:
-    console.print(f"\n[bold]{objective.title}[/bold]\n")
+def exercise_menu(competency: Competency, progress: ProgressTracker) -> None:
+    console.print(f"\n[bold]{competency.title}[/bold]\n")
     table = Table(show_header=True, header_style="bold magenta")
     table.add_column("#")
     table.add_column("")
-    table.add_column("Task")
-    for i, t in enumerate(objective.tasks, start=1):
-        mark = "[green]✔[/green]" if progress.is_complete(t.id) else "[dim]○[/dim]"
-        first_line = t.prompt.strip().splitlines()[0]
+    table.add_column("Exercise")
+    for i, e in enumerate(competency.exercises, start=1):
+        mark = "[green]✔[/green]" if progress.is_complete(e.id) else "[dim]○[/dim]"
+        first_line = e.prompt.strip().splitlines()[0]
         table.add_row(str(i), mark, first_line)
     console.print(table)
     console.print("[dim]b[/dim] back    [dim]q[/dim] quit")
 
 
-def task_screen(task: Task, namespace_hint: Optional[str] = None) -> None:
-    body = task.prompt.strip()
+def exercise_screen(exercise: Exercise, namespace_hint: Optional[str] = None) -> None:
+    body = exercise.prompt.strip()
     if namespace_hint:
         body += f"\n\n[dim]Target namespace (unless stated otherwise): {namespace_hint}[/dim]"
-    console.print(Panel(body, title=f"Task {task.id}", border_style="blue"))
+    console.print(Panel(body, title=f"Exercise {exercise.id}", border_style="blue"))
     console.print(
         "[dim]Work in your own terminal against the cluster, then come back here.[/dim]\n"
-        "[bold]c[/bold]heck   [bold]h[/bold]int   [bold]r[/bold]eset task   [bold]b[/bold]ack   [bold]q[/bold]uit"
+        "[bold]c[/bold]heck   [bold]h[/bold]int   [bold]r[/bold]eset exercise   [bold]b[/bold]ack   [bold]q[/bold]uit"
     )
 
 
-def show_hint(task: Task, hint_index: int) -> None:
-    if not task.hints:
-        console.print("[yellow]No hints available for this task.[/yellow]")
+def show_hint(exercise: Exercise, hint_index: int) -> None:
+    if not exercise.hints:
+        console.print("[yellow]No hints available for this exercise.[/yellow]")
         return
-    idx = min(hint_index, len(task.hints) - 1)
-    console.print(f"[yellow]Hint {idx + 1}/{len(task.hints)}:[/yellow] {task.hints[idx]}")
+    idx = min(hint_index, len(exercise.hints) - 1)
+    console.print(f"[yellow]Hint {idx + 1}/{len(exercise.hints)}:[/yellow] {exercise.hints[idx]}")
 
 
 def show_check_results(results: List[CheckResult]) -> bool:
@@ -177,10 +177,10 @@ def show_exam_tip(tip: str) -> None:
         console.print(Panel(tip, title="Exam tip", border_style="green"))
 
 
-def celebrate_module_complete(title: str) -> None:
+def show_domain_complete(title: str) -> None:
     console.print(
         Panel.fit(
-            f"[bold green]Domain complete: {title}[/bold green]\nEvery task in this domain is passing on your cluster.",
+            f"[bold green]Domain complete: {title}[/bold green]\nEvery exercise in this domain is passing on your cluster.",
             border_style="green",
         )
     )
@@ -190,15 +190,15 @@ def prompt(text: str) -> str:
     return console.input(f"[bold]{text}[/bold] ")
 
 
-def prompt_next_task(has_next: bool) -> str:
+def prompt_next_exercise(has_next: bool) -> str:
     if has_next:
         return console.input(
-            "\n[bold green]Task complete![/bold green] "
-            "Press [bold]n[/bold] for the next task, or [bold]Enter[/bold]/[bold]b[/bold] to return to the list: "
+            "\n[bold green]Exercise complete![/bold green] "
+            "Press [bold]n[/bold] for the next exercise, or [bold]Enter[/bold]/[bold]b[/bold] to return to the list: "
         )
     return console.input(
-        "\n[bold green]Task complete![/bold green] "
-        "That's the last task in this objective — press [bold]Enter[/bold] to return to the list: "
+        "\n[bold green]Exercise complete![/bold green] "
+        "That's the last exercise in this competency — press [bold]Enter[/bold] to return to the list: "
     )
 
 

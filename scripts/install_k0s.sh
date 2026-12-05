@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installs and starts a single-node k0s cluster (controller+worker combined),
-# suitable for running the kubectl dojo learning game against.
+# suitable for running the k8s-quest learning game against.
 #
 # Tested on Ubuntu/Debian-family Linux. Requires sudo. Run as a regular user.
 #

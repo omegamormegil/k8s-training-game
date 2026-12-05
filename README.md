@@ -1,15 +1,15 @@
-# kubectl dojo
+# k8s-quest
 
 **Version:** 0.3
 
 A terminal-based learning game that teaches Kubernetes command-line skills by
-walking you through the CKA and CKAD exam curricula, task by task — against a
-**real k0s cluster**, not a simulation. Every task is graded by inspecting
+walking you through the CKA and CKAD exam curricula, exercise by exercise — against a
+**real k0s cluster**, not a simulation. Every exercise is graded by inspecting
 actual live cluster state through `kubectl`.
 
 ## How it works
 
-- The game presents you a task ("Create a Deployment named `web`...").
+- The game presents you an exercise ("Create a Deployment named `web`...").
 - You do the work yourself, in your own terminal, against your k0s cluster.
 - You come back to the game and press `c` to check — it runs a set of
   declarative checks (resource exists? right image? right label? RBAC
@@ -27,9 +27,9 @@ CKAD (20% App Design & Build / 20% App Deployment /
       20% Services & Networking)
 ```
 
-Each domain is broken into objectives, and each objective into a handful of
-concrete, checkable tasks — the same "each step of each objective" structure
-you asked for.
+Each Track (CKA, CKAD) is made of Domains, each Domain of Competencies, and
+each Competency of a handful of concrete, checkable Exercises. See
+`GLOSSARY.md` for the exact meaning of each term.
 
 ## 1. Set up a k0s cluster
 
@@ -75,8 +75,8 @@ python main.py
 ```
 
 The game will create a `game-lab` namespace on startup and use it as the
-default workspace for exercises (each task's prompt says which namespace to
-use — a few cluster-scoped tasks, like RBAC ClusterRoles or node taints,
+default workspace for exercises (each exercise's prompt says which namespace to
+use — a few cluster-scoped exercises, like RBAC ClusterRoles or node taints,
 intentionally step outside it).
 
 Useful flags:
@@ -86,22 +86,22 @@ python main.py --kubeconfig /path/to/config   # point at a specific cluster
 python main.py --reset-progress               # wipe saved progress and exit
 ```
 
-In-game, at a task screen:
+In-game, at an exercise screen:
 
 | Key | Action |
 |-----|--------|
-| `c` | Run the checks for this task against your live cluster |
+| `c` | Run the checks for this exercise against your live cluster |
 | `h` | Show the next hint |
-| `r` | Reset this task (runs its cleanup commands, clears its completion) |
-| `b` | Back to the task list |
+| `r` | Reset this exercise (runs its cleanup commands, clears its completion) |
+| `b` | Back to the exercise list |
 | `q` | Quit |
 
 Once a check passes, the game prompts you directly: press `n` to jump
-straight into the next task in that objective, or Enter/`b` to return to
-the task list instead. No need to manually back out and re-select — it
-chains through every task in an objective if you keep pressing `c` then `n`.
+straight into the next exercise in that competency, or Enter/`b` to return to
+the exercise list instead. No need to manually back out and re-select — it
+chains through every exercise in a competency if you keep pressing `c` then `n`.
 
-If you get stuck between attempts and want a clean slate for one task's
+If you get stuck between attempts and want a clean slate for one exercise's
 resources without losing overall progress, `r` (reset) is your friend. To
 nuke the whole lab namespace and start fresh:
 
@@ -114,7 +114,7 @@ nuke the whole lab namespace and start fresh:
 ```
 main.py                  # game loop / menu navigation
 game/
-  models.py               # Task / Objective / Module dataclasses
+  models.py               # Domain / Competency / Exercise dataclasses
   content_loader.py        # loads content/*.yaml into those models
   cluster.py               # thin kubectl wrapper (get/list/jsonpath/run)
   validator.py              # dispatches declarative checks -> pass/fail
@@ -133,8 +133,8 @@ Progress is stored at `~/.k8s_learning_game/progress.json`.
 ## Extending the content
 
 Everything the game asks you to do lives in the YAML files under `content/`.
-No Python changes are needed to add more tasks — just add a new `task:`
-entry under the relevant objective:
+No Python changes are needed to add more exercises — just add a new entry
+under `exercises:` in the relevant competency:
 
 ```yaml
 - id: cka-01-rbac-t5           # must be globally unique
@@ -190,10 +190,10 @@ editing content.
 
 ## What's included vs. what you might add
 
-This ships with a solid, representative set of tasks across every official
+This ships with a solid, representative set of exercises across every official
 CKA and CKAD domain — enough to actually drill the muscle memory for each
-objective — but it isn't an exhaustive 1:1 replica of every possible exam
+competency — but it isn't an exhaustive 1:1 replica of every possible exam
 scenario. Because content is just YAML, it's meant to be extended: add more
-tasks per objective, harder variations, or entirely new objectives (e.g.
+exercises per competency, harder variations, or entirely new competencies (e.g.
 Gateway API, Helm chart authoring, PodDisruptionBudgets) as you find gaps in
 your own prep.

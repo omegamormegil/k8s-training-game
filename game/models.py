@@ -1,22 +1,21 @@
-"""Data models for the K8s Learning Game content tree.
+"""Data models for the k8s-quest content tree (terms as in GLOSSARY.md).
 
-Hierarchy:  Module (an exam domain, e.g. "Workloads & Scheduling")
-              -> Objective (a specific exam objective within that domain)
-                   -> Task (one concrete, checkable exercise)
+Hierarchy:  Domain (a category of competencies, e.g. "Workloads & Scheduling")
+              -> Competency (a specific skill within that domain)
+                   -> Exercise (one concrete, checkable piece of work)
 """
 from dataclasses import dataclass, field
 from typing import List, Dict, Any
 
 
 @dataclass
-class Task:
+class Exercise:
     id: str
     prompt: str
     checks: List[Dict[str, Any]] = field(default_factory=list)
     hints: List[str] = field(default_factory=list)
-    setup: List[str] = field(default_factory=list)      # shell commands run once when task is opened
-    cleanup: List[str] = field(default_factory=list)    # shell commands run when task is reset
-    points: int = 1
+    setup: List[str] = field(default_factory=list)      # shell commands run once when the exercise is opened
+    cleanup: List[str] = field(default_factory=list)    # shell commands run when the exercise is reset
     exam_tip: str = ""
 
     @property
@@ -25,19 +24,19 @@ class Task:
 
 
 @dataclass
-class Objective:
+class Competency:
     id: str
     title: str
-    tasks: List[Task] = field(default_factory=list)
+    exercises: List[Exercise] = field(default_factory=list)
 
 
 @dataclass
-class Module:
+class Domain:
     id: str
     title: str
     exam: str          # "CKA" or "CKAD"
     weight: int         # percentage weight in the real exam, for context
-    objectives: List[Objective] = field(default_factory=list)
+    competencies: List[Competency] = field(default_factory=list)
 
-    def all_tasks(self) -> List[Task]:
-        return [t for o in self.objectives for t in o.tasks]
+    def all_exercises(self) -> List[Exercise]:
+        return [e for c in self.competencies for e in c.exercises]

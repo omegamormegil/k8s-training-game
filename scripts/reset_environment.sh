@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Wipes and recreates the 'game-lab' namespace that the learning game uses
-# for its exercises. Cluster-scoped resources created by tasks (PVs,
+# for its exercises. Cluster-scoped resources created by exercises (PVs,
 # ClusterRoles, node taints/labels, etc.) are NOT touched — clean those up
-# manually if a task's own cleanup command didn't cover them.
+# manually if an exercise's own cleanup command didn't cover them.
 set -euo pipefail
 
 : "${KUBECONFIG:=$HOME/.kube/k0s.config}"

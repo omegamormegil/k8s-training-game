@@ -2,10 +2,10 @@ id: ckad-02-deployment
 title: "Application Deployment"
 exam: CKAD
 weight: 20
-objectives:
+competencies:
   - id: ckad-02-strategies
     title: "Use deployment strategies (rolling update, blue/green, canary)"
-    tasks:
+    exercises:
       - id: ckad-02-rolling-t1
         prompt: |
           Create a Deployment named `rollout-demo` in `game-lab` (image
@@ -135,7 +135,7 @@ objectives:
 
   - id: ckad-02-helm-kustomize
     title: "Understand deployment tooling (Helm, Kustomize) at a high level"
-    tasks:
+    exercises:
       - id: ckad-02-kustomize-t1
         prompt: |
           Create a directory with a minimal Kustomize base: a `deployment.yaml`
@@ -158,12 +158,12 @@ objectives:
 
   - id: ckad-02-crd
     title: "Understand API deprecations and use the Kubernetes API"
-    tasks:
+    exercises:
       - id: ckad-02-api-t1
         prompt: |
           Use `kubectl explain` to inspect the schema of `Deployment.spec.strategy`
           and confirm you understand its fields (no cluster changes needed —
-          this task auto-passes once you run the command).
+          this exercise auto-passes once you run the command).
         hints:
           - "kubectl explain reads a resource's schema straight from the API server's OpenAPI docs — no manifest needed, just a dotted field path."
           - "Run `kubectl explain --help` and look at the --recursive flag for expanding nested fields."

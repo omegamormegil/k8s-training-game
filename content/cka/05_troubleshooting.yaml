@@ -2,10 +2,10 @@ id: cka-05-troubleshooting
 title: "Troubleshooting"
 exam: CKA
 weight: 30
-objectives:
+competencies:
   - id: cka-05-app-failure
     title: "Diagnose and resolve failing application deployments"
-    tasks:
+    exercises:
       - id: cka-05-app-t1
         prompt: |
           A broken Pod has been created for you in `game-lab` named
@@ -89,7 +89,7 @@ objectives:
 
   - id: cka-05-cluster-component
     title: "Troubleshoot cluster component failures"
-    tasks:
+    exercises:
       - id: cka-05-comp-t1
         prompt: |
           Check the health of core control-plane components: run
@@ -124,14 +124,14 @@ objectives:
 
   - id: cka-05-networking-troubleshoot
     title: "Troubleshoot networking issues"
-    tasks:
+    exercises:
       - id: cka-05-net-t1
         prompt: |
           A Service named `misconfigured-svc` has been created for you in
           `game-lab` with a selector that matches no Pods. Investigate with
           `kubectl describe svc` (look at the Endpoints field), then fix the
           selector so it correctly targets Pods labeled `app=backend`
-          (from the Services & Networking module — create that Deployment
+          (from the Services & Networking domain — create that Deployment
           first if you haven't yet).
         setup:
           - >

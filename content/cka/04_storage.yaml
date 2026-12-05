@@ -2,10 +2,10 @@ id: cka-04-storage
 title: "Storage"
 exam: CKA
 weight: 10
-objectives:
+competencies:
   - id: cka-04-pv-pvc
     title: "Understand storage classes, persistent volumes, and persistent volume claims"
-    tasks:
+    exercises:
       - id: cka-04-pv-t1
         prompt: |
           Create a PersistentVolume named `game-pv` with capacity `1Gi`,
@@ -157,7 +157,7 @@ objectives:
 
   - id: cka-04-configmaps-secrets
     title: "Configure applications with ConfigMaps and Secrets as volumes"
-    tasks:
+    exercises:
       - id: cka-04-cm-t1
         prompt: |
           Create a ConfigMap named `app-config` in `game-lab` with key
@@ -207,7 +207,7 @@ objectives:
           a volume at `/etc/config` AND exposes `API_KEY` from `app-secret`
           as an environment variable.
         hints:
-          - "This combines two separate wiring patterns on one Pod: a ConfigMap-backed volume (declare + mount, like the PVC task) and a single Secret key pulled in via env.valueFrom."
+          - "This combines two separate wiring patterns on one Pod: a ConfigMap-backed volume (declare + mount, like the PVC exercise) and a single Secret key pulled in via env.valueFrom."
           - "Run `kubectl explain pod.spec.volumes.configMap` and `kubectl explain pod.spec.containers.env.valueFrom.secretKeyRef`."
           - >
             apiVersion: v1
