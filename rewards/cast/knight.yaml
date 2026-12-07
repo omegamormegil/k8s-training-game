@@ -1,0 +1,135 @@
+# The Knight (see rewards/STORY.md): in steel armour with a red plume,
+# facing right. Rides the horse (rewards/cast/horse.yaml).
+# `riding` sits in the horse's saddle: place it at hx+9, hy-4 for a horse
+# at hx,hy. `lance_a` and `lance_b` are the lance with its pennant
+# streaming back, two flaps of the wind, and `lance_limp` has the pennant
+# hanging; the riding hand holds them: place them at hx+13, hy-6 (or y 0)
+# and draw the knight after them.
+# `standing`, `tumble` (head first over the horse's neck) and `sitting`
+# (bumped down on the ground, plume flopped) are whole figures; `dazed` is a
+# ring of stars drawn over the helmet of `sitting` (place it at sit_x+2, sit_y-2).
+palette:
+  A: "#ced4da"   # steel
+  S: "#868e96"   # steel shadow
+  D: "#495057"   # joints, sabatons, belt
+  K: "#1a1a1a"   # visor slit
+  w: "#ffffff"   # shine
+  R: "#e03131"   # plume
+  r: "#a61e1e"   # plume shadow
+  N: "#8b5a2b"   # lance
+  Y: "#ffd43b"   # pennant, stars
+poses:
+  riding: |
+    ..RR......
+    .RRrR.....
+    RR.RAA....
+    R.AAAAA...
+    .AwAAAAA..
+    .AAAKKKK..
+    .AAAAAAA..
+    ..SSSSS...
+    .AAAAAAAA.
+    AAAAAAAAAD
+    SAAAAAAS..
+    .DDDDAAAA.
+    .....SAAA.
+    .......AA.
+    .......SA.
+    ......DDD.
+  lance_a: |
+    .....w
+    .....A
+    YYYYYN
+    .YYYYN
+    ...YYN
+    .....N
+    .....N
+    .....N
+    .....N
+    .....N
+    .....N
+    .....N
+    .....N
+    .....N
+    .....N
+    .....N
+  lance_b: |
+    .....w
+    .....A
+    ...YYN
+    YYYYYN
+    .YYY.N
+    .....N
+    .....N
+    .....N
+    .....N
+    .....N
+    .....N
+    .....N
+    .....N
+    .....N
+    .....N
+    .....N
+  lance_limp: |
+    .....w
+    .....A
+    .....N
+    ....YN
+    ....YN
+    .....N
+    .....N
+    .....N
+    .....N
+    .....N
+    .....N
+    .....N
+    .....N
+    .....N
+    .....N
+    .....N
+  standing: |
+    ...RRR......
+    ..RRrRR.....
+    .RR.RAA.....
+    .R.AAAAA....
+    ..AwAAAAA...
+    ..AAAKKKK...
+    ..AAAAAAA...
+    ..SAAAAAS...
+    ...SSSSS....
+    .AAAAAAAAA..
+    AAAAAAAAAAA.
+    AAAAAAAAAAA.
+    SA.AAAAA.AS.
+    DD.AAAAA.DD.
+    ...DDDDD....
+    ...AA.AA....
+    ...AA.AA....
+    ...SA.SA....
+    ..DDD.DDD...
+  tumble: |
+    ...........RR....
+    ..........RRrR...
+    .DD........RAAA..
+    .AA.......AAAAAA.
+    ..AAAAAA.AAwAAAA.
+    ..AAAAAAAAAAAAKA.
+    ...SSAAAAAAAAAKA.
+    .......SSAAAAAKA.
+    ...........AAAA..
+  sitting: |
+    ..rRR.......
+    .RR.AAA.....
+    RR.AwAAA....
+    R..AAAAAA...
+    ...AAAKKKK..
+    ...AAAAAAA..
+    ....SSSSS...
+    ...AAAAAAA..
+    ..AAAAAAAAD.
+    ..SAAAAAAS..
+    ...AAAAAAAAD
+    ...DDDAAAAAD
+  dazed: |
+    Y...Y...Y
+    ..Y...Y..

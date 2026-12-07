@@ -1,0 +1,142 @@
+# Bolt rolls in, powered down, stops, and boots up: the antenna blinks and
+# a bar fills its screen.
+# 0: Bolt beams, spins round twice and salutes, in a shower of sparkles.
+# 1: Bolt wakes, smiles and salutes.
+# 2: The boot stalls; Bolt squints, half spins, wobbles back and sweats.
+# 3: The screen fills with static, the antenna puffs smoke, and Bolt dozes off.
+# 4: Bolt reboots three times and blinks an error face.
+# Bolt is from the Cast library: rewards/cast/bolt.yaml.
+theme: starship
+status: pending
+delay: 0.15
+palette:
+  T: "#868e96"   # wheel tracks
+  Y: "#ffd43b"   # sparkles, ding
+  w: "#ffffff"   # sparkle core, swish
+  B: "#74c0fc"   # swish, sweat
+  G: "#b8b8b8"   # smoke
+  g: "#8a8f94"   # smoke shadow
+sprites:
+  tracks: |
+    T.T.T.
+  ding: |
+    Y.Y
+    ...
+    Y.Y
+  sparkle: |
+    .Y.
+    YwY
+    .Y.
+  twinkle: |
+    Y.Y
+    .w.
+    Y.Y
+  star: |
+    .Y.
+    YYY
+    .Y.
+  swish: |
+    B.
+    .B
+    .B
+    B.
+  sweat: |
+    .B
+    BB
+    BB
+  puff_small: |
+    .G.
+    GgG
+  puff: |
+    .GG.
+    GgGG
+    .GG.
+  smoke: |
+    .G
+    G.
+  zz: |
+    YYY.....
+    ..Y.....
+    .Y......
+    YYY.YYY.
+    .....Y..
+    ....YYY.
+opening:
+  - bolt.standing@0,2 bolt.antenna_off@6,2
+  - bolt.standing@2,2 bolt.antenna_off@8,2 bolt.wheel_turn@7,21 tracks@0,23
+  - bolt.standing@4,2 bolt.antenna_off@10,2 tracks@0,23
+  - bolt.standing@6,2 bolt.antenna_off@12,2 bolt.wheel_turn@11,21 tracks@0,23
+  - bolt.standing@8,2 bolt.antenna_off@14,2 tracks@2,23
+  - bolt.standing@10,2 bolt.antenna_off@16,2 bolt.wheel_turn@15,21 tracks@4,23
+  - bolt.standing@12,2 bolt.antenna_off@18,2 tracks@6,23
+  - bolt.standing@13,2 bolt.antenna_off@19,2 bolt.wheel_turn@18,21 tracks@7,23
+  - bolt.standing@13,2 bolt.antenna_off@19,2
+  - bolt.standing@13,2
+  - bolt.standing@13,2 bolt.boot_1@17,6 bolt.antenna_green@19,2
+  - bolt.standing@13,2 bolt.boot_2@17,6
+  - bolt.standing@13,2 bolt.boot_3@17,6 bolt.antenna_green@19,2
+endings:
+  0:
+    - bolt.standing@13,2 bolt.face_eyes@17,6 bolt.antenna_green@19,2 ding@9,1
+    - bolt.standing@13,2 bolt.face_happy@17,6 ding@9,1 ding@29,3
+    - bolt.side@13,2 swish@4,12 swish@25,10
+    - bolt.back@13,2 bolt.antenna_green@19,2 swish@3,10 swish@26,13
+    - bolt.side@13,2 swish@4,13 swish@25,10
+    - bolt.standing@13,2 bolt.face_happy@17,6 sparkle@6,4
+    - bolt.side@13,2 bolt.antenna_green@19,2 swish@4,12 swish@25,10
+    - bolt.back@13,2 swish@3,10 swish@26,13
+    - bolt.side@13,2 bolt.antenna_green@19,2 swish@4,13 swish@25,10
+    - bolt.standing@13,2 bolt.face_happy@17,6 sparkle@30,5
+    - bolt.salute@13,2 bolt.face_happy@17,6 bolt.antenna_green@19,2 sparkle@7,3 twinkle@31,7
+    - bolt.salute@13,2 bolt.face_happy@17,6 twinkle@7,3 sparkle@31,7 star@4,14
+    - bolt.salute@13,2 bolt.face_happy@17,6 bolt.antenna_green@19,2 sparkle@5,10 twinkle@32,2 star@33,15
+    - bolt.salute@13,2 bolt.face_happy@17,6 twinkle@5,10 sparkle@32,2
+    - bolt.salute@13,2 bolt.face_eyes@17,6 bolt.antenna_green@19,2 star@6,2
+    - bolt.salute@13,2 bolt.face_happy@17,6 sparkle@31,4
+    - bolt.salute@13,2 bolt.face_happy@17,6 bolt.antenna_green@19,2
+    - bolt.salute@13,2 bolt.face_happy@17,6 bolt.antenna_green@19,2 twinkle@31,4
+  1:
+    - bolt.standing@13,2 bolt.face_eyes@17,6 bolt.antenna_green@19,2
+    - bolt.standing@13,2 bolt.face_eyes@17,6
+    - bolt.standing@13,2 bolt.face_happy@17,6 bolt.antenna_green@19,2 ding@29,3
+    - bolt.standing@13,2 bolt.face_happy@17,6
+    - bolt.salute@13,2 bolt.face_happy@17,6 bolt.antenna_green@19,2
+    - bolt.salute@13,2 bolt.face_happy@17,6 sparkle@31,5
+    - bolt.salute@13,2 bolt.face_happy@17,6 bolt.antenna_green@19,2 twinkle@31,5
+    - bolt.salute@13,2 bolt.face_eyes@17,6
+    - bolt.standing@13,2 bolt.face_happy@17,6 bolt.antenna_green@19,2
+  2:
+    - bolt.standing@13,2 bolt.boot_2@17,6
+    - bolt.standing@13,2 bolt.face_squint@17,6 bolt.antenna_green@19,2
+    - bolt.standing@13,2 bolt.face_eyes@17,6
+    - bolt.side@13,2 bolt.antenna_green@19,2 swish@4,12
+    - bolt.side@14,2
+    - bolt.side@12,2 bolt.antenna_green@18,2
+    - bolt.standing@13,2 bolt.face_eyes@17,6
+    - bolt.standing@13,2 bolt.face_squint@17,6 sweat@28,3
+    - bolt.standing@13,2 bolt.face_squint@17,6 bolt.antenna_green@19,2 sweat@28,4
+    - bolt.standing@13,2 bolt.face_eyes@17,6
+  3:
+    - bolt.standing@13,2 bolt.face_static@17,6
+    - bolt.standing@13,2 bolt.face_static@17,6 bolt.antenna_off@19,2
+    - bolt.standing@13,2 bolt.face_eyes@17,6 puff@17,0
+    - bolt.standing@13,2 bolt.face_static@17,6 bolt.antenna_off@19,2 puff@16,0
+    - bolt.standing@13,2 bolt.face_sleepy@17,6 bolt.antenna_off@19,2 puff_small@18,0
+    - bolt.standing@13,2 bolt.face_sleepy@17,6 bolt.antenna_off@19,2 smoke@19,0
+    - bolt.standing@13,2 bolt.face_sleepy@17,6 bolt.antenna_off@19,2
+    - bolt.standing@13,2 bolt.face_sleepy@17,6 bolt.antenna_off@19,2 zz@28,2
+    - bolt.standing@13,2 bolt.face_sleepy@17,6 bolt.antenna_off@19,2 zz@29,0
+  4:
+    - bolt.standing@13,2 bolt.boot_1@17,6 bolt.antenna_green@19,2
+    - bolt.standing@13,2 bolt.antenna_off@19,2
+    - bolt.standing@13,2 bolt.boot_2@17,6
+    - bolt.standing@13,2 bolt.antenna_off@19,2
+    - bolt.standing@13,2 bolt.boot_1@17,6 bolt.antenna_green@19,2
+    - bolt.standing@13,2 bolt.boot_3@17,6
+    - bolt.standing@13,2 bolt.antenna_off@19,2
+    - bolt.standing@13,2 bolt.face_error@17,6
+    - bolt.standing@13,2 bolt.face_error@17,6 bolt.antenna_off@19,2
+    - bolt.standing@13,2
+    - bolt.standing@13,2 bolt.face_error@17,6
+    - bolt.standing@13,2 bolt.face_error@17,6 bolt.antenna_off@19,2
+    - bolt.standing@13,2 bolt.face_error@17,6
