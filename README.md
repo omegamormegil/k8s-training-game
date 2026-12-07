@@ -125,8 +125,18 @@ Reattempt it and pass without revealing any. A Reattempt never lowers your
 level — a Reattempt that uses hints leaves Mastered as Mastered.
 
 If you get stuck between attempts and want a clean slate for one exercise's
-resources without losing overall progress, `r` (reset) is your friend. To
-nuke the whole lab namespace and start fresh:
+resources without losing overall progress, `r` (reset) is your friend.
+
+To start a whole Track over, press `r` at the Track's domain list. After you
+confirm, this Track reset runs every exercise's cleanup commands (removing
+their resources from the cluster) and clears that Track's progress, so every
+exercise in it is Not completed with no attempt under way; each one's setup
+runs again when you next open it. Other Tracks keep their progress, and the
+Story isn't rewound: passing an exercise again replays the Chapter it already
+earned. To clear progress in every Track, including the Story, use "Reset all
+progress" on the main menu (or `--reset-progress`).
+
+To nuke the whole lab namespace and start fresh:
 
 ```bash
 ./scripts/reset_environment.sh

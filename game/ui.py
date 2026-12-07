@@ -141,7 +141,7 @@ def domain_menu(track: Track, progress: ProgressTracker) -> None:
         weight = [f"{d.exam_weight}%"] if track.follows_exam else []
         table.add_row(str(i), d.title, *weight, _level_progress(counts))
     console.print(table)
-    console.print("[dim]b[/dim] back    [dim]q[/dim] quit")
+    console.print("[dim]r[/dim] reset track    [dim]b[/dim] back    [dim]q[/dim] quit")
 
 
 def competency_menu(domain: Domain, progress: ProgressTracker) -> None:
@@ -232,6 +232,17 @@ def confirm_reattempt() -> bool:
     answer = console.input(
         "[yellow]Reattempting removes your resources for this exercise and sets it up "
         "from scratch; your best level is kept. Start a Reattempt? (y/n)[/yellow] "
+    )
+    return answer.strip().lower() in ("y", "yes")
+
+
+def confirm_track_reset(track: Track) -> bool:
+    """Asked before a Track reset, since it removes resources and Progress.
+    Declining changes nothing."""
+    answer = console.input(
+        f"[yellow]Resetting the {track.name} track runs every exercise's cleanup, removing "
+        f"their resources from the cluster, and clears your {track.name} progress "
+        "(levels and attempts); other tracks are kept. Reset the track? (y/n)[/yellow] "
     )
     return answer.strip().lower() in ("y", "yes")
 
