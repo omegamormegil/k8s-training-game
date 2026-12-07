@@ -64,17 +64,25 @@ def start_reattempt(exercise: Exercise, cluster: ClusterClient, progress: Progre
         cluster.run_commands(exercise.setup)
 
 
-def reset_track(track: Track, cluster: ClusterClient, progress: ProgressTracker) -> None:
-    """Track reset: runs every Exercise's cleanup so the cluster is back at its
-    starting state, then clears the Track's Progress (Completion levels and
-    Attempts). Setup isn't run: with its Attempt gone, each Exercise is set up
-    when next opened. Other Tracks, the Story and each Exercise's Chapter are
-    kept."""
+def reset_track(track: Track, cluster: ClusterClient, progress: ProgressTracker) -> bool:
+    """Track reset: runs every Exercise's cleanup to remove its resources, then
+    clears the Track's Progress (Completion levels and Attempts). Setup isn't
+    run: with its Attempt gone, each Exercise is set up when next opened. Other
+    Tracks, the Story and each Exercise's Chapter are kept.
+
+    Returns False and changes nothing if the cluster can't be reached, since
+    cleanup failures are ignored and Progress would be cleared with the
+    resources left behind."""
+    if not cluster.check_connection():
+        return False
     exercises = track.all_exercises()
     for exercise in exercises:
         if exercise.cleanup:
             cluster.run_commands(exercise.cleanup)
+        elif not exercise.needs_no_cleanup:
+            ui.warn(f"{exercise.id} has no cleanup commands defined; its resources may remain.")
     progress.clear_exercises(e.id for e in exercises)
+    return True
 
 
 def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validator, progress: ProgressTracker, has_next: bool = False):
@@ -218,8 +226,11 @@ def run_track(track: Track, cluster: ClusterClient, validator: Validator, progre
             continue
         if choice in ("r", "reset"):
             if ui.confirm_track_reset(track):
-                reset_track(track, cluster, progress)
-                ui.warn(f"{track.name} track reset: every exercise is back at its starting state and Not completed.")
+                if reset_track(track, cluster, progress):
+                    ui.warn(f"{track.name} track reset: every exercise's resources are removed and it's Not completed; "
+                            "each one is set up again when you next open it.")
+                else:
+                    ui.warn("Can't reach the cluster, so nothing was reset. Check the cluster status from the main menu.")
                 ui.prompt("\n(press enter to continue)")
             continue
         ui.warn(f"Unrecognized selection: {choice}")

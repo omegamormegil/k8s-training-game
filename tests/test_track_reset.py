@@ -9,8 +9,12 @@ from game.progress import ProgressTracker
 class FakeCluster:
     """Records the commands run against it instead of touching a cluster."""
 
-    def __init__(self):
+    def __init__(self, connected=True):
         self.ran = []
+        self.connected = connected
+
+    def check_connection(self):
+        return self.connected
 
     def run_commands(self, commands):
         self.ran.extend(commands)
@@ -128,3 +132,16 @@ def test_full_reset_still_clears_every_track_and_the_story(tmp_path):
         assert progress.completion_level(exercise_id) == "not_completed"
         assert progress.chapter(exercise_id) is None
     assert progress.story_reached() == 0
+
+
+def test_track_reset_does_nothing_when_the_cluster_is_unreachable(tmp_path):
+    # Cleanup failures are ignored, so resetting while disconnected would clear
+    # Progress but leave the resources behind; refuse instead.
+    cka, _ = tracks()
+    cluster = FakeCluster(connected=False)
+    progress = played(ProgressTracker(str(tmp_path / "progress.json")))
+
+    assert main.reset_track(cka, cluster, progress) is False
+
+    assert cluster.ran == []
+    assert progress.completion_level("cka-1") == "assisted"
