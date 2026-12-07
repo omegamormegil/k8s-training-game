@@ -5,6 +5,7 @@ small and dependency-free (stdlib only) to minimize things that can go wrong
 between the learner's terminal and the cluster.
 """
 import json
+import os
 import subprocess
 from typing import Any, Optional
 
@@ -27,9 +28,15 @@ class ClusterClient:
         """Run an arbitrary shell command (e.g. a full 'kubectl ...' invocation
         or 'k0s ...') and return combined stdout+stderr. Used both for
         'command_output_contains' checks and for the in-game shell helper.
+
+        The command runs with KUBECONFIG set to this client's kubeconfig, so it
+        targets the same cluster as the structured calls. Without one, the
+        learner's environment (and any exported KUBECONFIG) is used as is.
         """
         try:
             env = None
+            if self.kubeconfig:
+                env = dict(os.environ, KUBECONFIG=self.kubeconfig)
             result = subprocess.run(
                 command,
                 shell=True,
