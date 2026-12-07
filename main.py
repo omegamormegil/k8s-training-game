@@ -64,6 +64,19 @@ def start_reattempt(exercise: Exercise, cluster: ClusterClient, progress: Progre
         cluster.run_commands(exercise.setup)
 
 
+def reset_track(track: Track, cluster: ClusterClient, progress: ProgressTracker) -> None:
+    """Track reset: runs every Exercise's cleanup so the cluster is back at its
+    starting state, then clears the Track's Progress (Completion levels and
+    Attempts). Setup isn't run: with its Attempt gone, each Exercise is set up
+    when next opened. Other Tracks, the Story and each Exercise's Chapter are
+    kept."""
+    exercises = track.all_exercises()
+    for exercise in exercises:
+        if exercise.cleanup:
+            cluster.run_commands(exercise.cleanup)
+    progress.clear_exercises(e.id for e in exercises)
+
+
 def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validator, progress: ProgressTracker, has_next: bool = False):
     """Runs the interactive loop for a single exercise. Returns "next" if the
     learner asked to advance straight to the next exercise in this competency,
@@ -202,6 +215,12 @@ def run_track(track: Track, cluster: ClusterClient, validator: Validator, progre
             sys.exit(0)
         if choice.isdigit() and 1 <= int(choice) <= len(domains):
             run_domain(domains[int(choice) - 1], cluster, validator, progress)
+            continue
+        if choice in ("r", "reset"):
+            if ui.confirm_track_reset(track):
+                reset_track(track, cluster, progress)
+                ui.warn(f"{track.name} track reset: every exercise is back at its starting state and Not completed.")
+                ui.prompt("\n(press enter to continue)")
             continue
         ui.warn(f"Unrecognized selection: {choice}")
         ui.prompt("(press enter to continue)")
