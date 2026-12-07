@@ -44,7 +44,7 @@ competencies:
         hints:
           - "securityContext exists at two levels: Pod-level (identity — user, non-root) and container-level (filesystem behavior) — this exercise needs both."
           - "Run `kubectl explain pod.spec.securityContext` and `kubectl explain pod.spec.containers.securityContext`."
-          - >
+          - |
             apiVersion: v1
             kind: Pod
             metadata:
@@ -60,7 +60,7 @@ competencies:
                   command: ["sleep", "3600"]
                   securityContext:
                     readOnlyRootFilesystem: ___
-          - >
+          - |
             apiVersion: v1
             kind: Pod
             metadata:
@@ -101,11 +101,11 @@ competencies:
         hints:
           - "Linux capabilities are set container-side under securityContext.capabilities — you're dropping the special value that means 'everything'."
           - "Run `kubectl explain pod.spec.containers.securityContext.capabilities` to see the drop/add lists."
-          - >
+          - |
             securityContext:
               capabilities:
                 drop: ["___"]
-          - >
+          - |
             securityContext:
               capabilities:
                 drop: ["ALL"]
@@ -130,7 +130,7 @@ competencies:
         hints:
           - "A ResourceQuota is a namespace-wide ceiling — its spec.hard map has one entry per thing you want to cap, keyed by a specific field name."
           - "Run `kubectl explain resourcequota.spec.hard` to see valid keys like pods and requests.cpu."
-          - >
+          - |
             apiVersion: v1
             kind: ResourceQuota
             metadata:
@@ -140,7 +140,7 @@ competencies:
               hard:
                 pods: "___"
                 requests.cpu: "___"
-          - >
+          - |
             apiVersion: v1
             kind: ResourceQuota
             metadata:

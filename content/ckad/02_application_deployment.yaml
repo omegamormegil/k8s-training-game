@@ -13,7 +13,7 @@ competencies:
         hints:
           - "The rollout strategy lives under spec.strategy, as a sibling of replicas and template — not something kubectl's imperative --replicas flag can set for you."
           - "Run `kubectl explain deployment.spec.strategy.rollingUpdate` to see maxSurge and maxUnavailable."
-          - >
+          - |
             apiVersion: apps/v1
             kind: Deployment
             metadata:
@@ -35,7 +35,7 @@ competencies:
                   containers:
                     - name: nginx
                       image: nginx:1.24
-          - >
+          - |
             apiVersion: apps/v1
             kind: Deployment
             metadata:
@@ -87,7 +87,7 @@ competencies:
         hints:
           - "A canary is just a second Deployment whose Pods carry the same base label as the main one (so a shared Service selects both) plus an extra distinguishing label."
           - "Run `kubectl explain deployment.spec.template.metadata.labels` — the selector and the pod template labels both need the shared label."
-          - >
+          - |
             apiVersion: apps/v1
             kind: Deployment
             metadata:
@@ -104,7 +104,7 @@ competencies:
                   containers:
                     - name: nginx
                       image: nginx:1.25
-          - >
+          - |
             apiVersion: apps/v1
             kind: Deployment
             metadata:

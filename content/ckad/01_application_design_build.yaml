@@ -43,7 +43,7 @@ competencies:
         hints:
           - "Two containers can share data by both mounting the same emptyDir volume at the same path — one writes, the other tails. Neither container needs to know about the other directly."
           - "Run `kubectl explain pod.spec.volumes.emptyDir` and `kubectl explain pod.spec.containers.volumeMounts`."
-          - >
+          - |
             apiVersion: v1
             kind: Pod
             metadata:
@@ -64,7 +64,7 @@ competencies:
                   command: ["sh", "-c", "___"]
                   volumeMounts:
                     - {name: logs, mountPath: /var/log/app}
-          - >
+          - |
             apiVersion: v1
             kind: Pod
             metadata:
@@ -111,7 +111,7 @@ competencies:
         hints:
           - "initContainers is a separate list from containers — everything in it runs to completion, in order, before any main container starts."
           - "Run `kubectl explain pod.spec.initContainers` to see it's shaped just like a regular container entry."
-          - >
+          - |
             apiVersion: v1
             kind: Pod
             metadata:
@@ -125,7 +125,7 @@ competencies:
               containers:
                 - name: app
                   image: nginx:1.25
-          - >
+          - |
             apiVersion: v1
             kind: Pod
             metadata:

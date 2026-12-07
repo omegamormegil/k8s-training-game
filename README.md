@@ -186,6 +186,27 @@ under `exercises:` in the relevant competency:
   exam_tip: "ClusterRoles aren't namespaced — omit 'namespace' in checks for them."
 ```
 
+### Multi-line hints and commands
+
+Write a hint, setup or cleanup command that spans several lines (a manifest,
+a heredoc, or a sequence of commands) as a literal block, `- |`, so it is
+shown and run exactly as written, indentation included:
+
+```yaml
+  hints:
+    - |
+      apiVersion: v1
+      kind: Pod
+      metadata:
+        name: web
+```
+
+Don't use a folded block, `- >`: folding joins the lines with spaces, so a
+manifest or command sequence ends up mangled on one line. Folding is only for
+a single long sentence or command wrapped for readability. The content test
+reports a hint or command that looks like a folded manifest, heredoc or
+command sequence.
+
 ### Self-contained Exercises and cleanup
 
 Any Exercise must be passable on its own, in any order, so that Reattempt
@@ -296,8 +317,9 @@ python -m pytest
 They check that every Track and Exercise in `content/` is well-formed (each
 Track has a `track.yaml` and Domains, Exercise ids are unique across Tracks,
 exactly four hints, at least one check, only known check types with their
-required fields and no unknown ones, and either
-cleanup commands or `cleanup: none`), that every check type grades correctly
+required fields and no unknown ones, either
+cleanup commands or `cleanup: none`, and no manifest or command sequence
+folded onto one line), that every check type grades correctly
 against a fake cluster, and that every Reward Scene under `rewards/` follows
 the pixel-art guideline. Run them after editing content or art.
 

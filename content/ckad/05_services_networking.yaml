@@ -105,11 +105,11 @@ competencies:
         hints:
           - "A container can declare multiple entries under ports — each one is just a number plus an optional friendly name."
           - "Run `kubectl explain pod.spec.containers.ports` to see containerPort and name."
-          - >
+          - |
             ports:
               - {containerPort: ___, name: ___}
               - {containerPort: ___, name: ___}
-          - >
+          - |
             ports:
               - {containerPort: 80, name: http}
               - {containerPort: 443, name: https}
