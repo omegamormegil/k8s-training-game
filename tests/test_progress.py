@@ -160,3 +160,86 @@ def test_level_counts_for_menus(tmp_path):
     counts = p.level_counts(ids)
     assert (counts.completed, counts.mastered, counts.total) == (2, 1, 4)
     assert p.stats(ids) == (2, 4)
+
+
+# --- The Story --------------------------------------------------------------
+
+
+def test_the_story_starts_at_the_beginning_with_no_chapters_recorded(tmp_path):
+    p = tracker(tmp_path)
+    assert p.story_reached() == 0
+    assert p.chapter("ex-1") is None
+
+
+def test_chapters_and_the_storys_place_persist_across_sessions(tmp_path):
+    p = tracker(tmp_path)
+    p.record_chapter("ex-1", 1, reached=1)
+    p.record_chapter("ex-2", 2, reached=2)
+    p.record_chapter("ex-3", 1)  # past the last Chapter: an earlier one, the Story stays put
+
+    reloaded = tracker(tmp_path)
+    assert [reloaded.chapter(e) for e in ("ex-1", "ex-2", "ex-3")] == [1, 2, 1]
+    assert reloaded.story_reached() == 2
+    stored = json.loads((tmp_path / "progress.json").read_text())["_story"]
+    assert stored == {"reached": 2, "chapters": {"ex-1": 1, "ex-2": 2, "ex-3": 1}}
+
+
+def test_the_story_is_not_an_exercise(tmp_path):
+    p = tracker(tmp_path)
+    p.record_pass("ex-1")
+    p.record_chapter("ex-1", 1, reached=1)
+    reloaded = tracker(tmp_path)
+    assert reloaded.completion_level("_story") == NOT_COMPLETED
+    assert reloaded.completion_level("ex-1") == MASTERED
+
+
+def test_an_exercise_reset_keeps_its_chapter(tmp_path):
+    p = tracker(tmp_path)
+    p.record_pass("ex-1")
+    p.record_chapter("ex-1", 1, reached=1)
+    p.reset_exercise("ex-1")
+    assert p.chapter("ex-1") == 1
+    assert p.story_reached() == 1
+
+
+def test_clearing_exercises_progress_keeps_the_story_and_their_chapters(tmp_path):
+    # The Progress half of a Track reset.
+    p = tracker(tmp_path)
+    for n, ex in enumerate(("ex-1", "ex-2"), start=1):
+        p.record_pass(ex)
+        p.record_chapter(ex, n, reached=n)
+    p.clear_exercises(["ex-1", "ex-2"])
+
+    reloaded = tracker(tmp_path)
+    assert reloaded.completion_level("ex-1") == NOT_COMPLETED
+    assert reloaded.start_attempt("ex-1") is True  # starts over from the starting state
+    assert (reloaded.chapter("ex-1"), reloaded.chapter("ex-2")) == (1, 2)
+    assert reloaded.story_reached() == 2
+
+
+def test_a_full_reset_clears_the_story(tmp_path):
+    p = tracker(tmp_path)
+    p.record_pass("ex-1")
+    p.record_chapter("ex-1", 1, reached=1)
+    p.reset_all()
+
+    reloaded = tracker(tmp_path)
+    assert reloaded.chapter("ex-1") is None
+    assert reloaded.story_reached() == 0
+
+
+def test_progress_keeps_the_storys_record(tmp_path):
+    from game.rewards import Placement, Scene, Story
+
+    def chapter(n):
+        dot = (Placement("dot", 0, 0),)
+        return Scene(
+            name=f"ch{n}", theme="quest", palette={"Y": "#ffd43b"}, sprites={"dot": ["Y"]},
+            opening=[dot], endings={lv: [dot] for lv in range(5)}, chapter=n,
+        )
+
+    story = Story([chapter(1), chapter(2)])
+    p = tracker(tmp_path)
+    assert story.pick("ex-1", 0, p).scene.chapter == 1
+    assert story.pick("ex-2", 0, p).scene.chapter == 2
+    assert story.pick("ex-1", 3, tracker(tmp_path)).scene.chapter == 1

@@ -6,8 +6,11 @@ Usage:
     python scripts/preview_rewards.py --frames     # print every frame of the opening and each Ending
     python scripts/preview_rewards.py --review     # review each pending Scene, then keep or toss it
     python scripts/preview_rewards.py --review --all   # review every Scene, even ones already decided
-    python scripts/preview_rewards.py --status     # list every Scene's review status
+    python scripts/preview_rewards.py --status     # list the Chapters in Story order, and how many more are needed
     python scripts/preview_rewards.py --name wizard_spell --ending 3   # narrow any of the above
+
+A Scene's name is its file name without the Chapter number: 001_wizard_spell.yaml
+is Chapter 1, wizard_spell.
 """
 import argparse
 import os
@@ -19,6 +22,7 @@ from rich.rule import Rule  # noqa: E402
 from rich.table import Table  # noqa: E402
 
 from game import ui  # noqa: E402
+from game.content_loader import load_all_tracks  # noqa: E402
 from game.rewards import (  # noqa: E402
     APPROVED,
     PENDING,
@@ -26,10 +30,12 @@ from game.rewards import (  # noqa: E402
     REWARDS_DIR,
     TOSSED,
     Reward,
+    chapters_needed,
     load_scenes,
     record_review,
 )
 
+CONTENT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "content")
 LEVEL_NAMES = {0: "Mastered", 1: "Concept", 2: "Discovery nudge", 3: "Partial answer", 4: "Full answer"}
 STATUS_STYLE = {APPROVED: "green", PENDING: "yellow", TOSSED: "red"}
 
@@ -56,12 +62,15 @@ def play(scene, level):
 
 def show_status(scenes, args):
     table = Table(show_header=True, header_style="bold magenta")
-    for column in ("Scene", "Theme", "Status", "Note"):
+    for column in ("Chapter", "Scene", "Theme", "Status", "Note"):
         table.add_column(column)
     for s in selected(scenes, args):
-        table.add_row(s.name, s.theme, f"[{STATUS_STYLE[s.status]}]{s.status}[/]", s.note)
+        table.add_row(str(s.chapter), s.name, s.theme, f"[{STATUS_STYLE[s.status]}]{s.status}[/]", s.note)
     ui.console.print(table)
-    if not [s for s in scenes if s.status != TOSSED]:
+    exercises = len({e.id for track in load_all_tracks(CONTENT_DIR) for e in track.all_exercises()})
+    playable, needed = chapters_needed(scenes, exercises)
+    ui.info(f"{playable} of {exercises} Chapters exist (one per Exercise; tossed ones don't count); {needed} needed.")
+    if not playable:
         ui.warn("Every Scene is tossed: no Reward will play until a new one is drawn.")
 
 
@@ -84,7 +93,7 @@ def review(scenes, args):
         replay = list(endings(args))
         while True:
             ui.clear()
-            ui.console.print(Rule(f"[{n}/{len(todo)}] {scene.name} ({scene.theme}, {scene.status})"))
+            ui.console.print(Rule(f"[{n}/{len(todo)}] Chapter {scene.chapter}: {scene.name} ({scene.theme}, {scene.status})"))
             if scene.note:
                 ui.console.print(f"[dim]note: {scene.note}[/dim]")
             for level in replay:
@@ -110,8 +119,8 @@ def main():
     p.add_argument("--frames", action="store_true", help="print every frame instead of playing")
     p.add_argument("--review", action="store_true", help="review each pending Scene, then keep or toss it")
     p.add_argument("--all", action="store_true", help="with --review: include Scenes already kept or tossed")
-    p.add_argument("--status", action="store_true", help="list every Scene's review status")
-    p.add_argument("--name", help="only the Scene with this name")
+    p.add_argument("--status", action="store_true", help="list the Chapters in Story order with their review status")
+    p.add_argument("--name", help="only the Scene with this name (e.g. wizard_spell)")
     p.add_argument("--ending", type=int, choices=REWARD_LEVELS, help="only this Ending (Reward level 0-4)")
     args = p.parse_args()
     scenes = load_scenes(REWARDS_DIR)

@@ -3,8 +3,9 @@
 Each Scene is a YAML file under rewards/ (see rewards/README.md for the
 format and the art guideline): a palette, sprites drawn as letter grids, an
 opening, and one Ending per Reward level, each frame placing sprites on a
-40 x 24 pixel canvas. This module loads Scenes and picks one for a pass;
-playing it in the terminal is ui.play_reward's job."""
+40 x 24 pixel canvas. The number its file name starts with is its Chapter:
+its place in the Story. This module loads Scenes and picks the Chapter for a
+pass; playing it in the terminal is ui.play_reward's job."""
 import json
 import os
 import random
@@ -32,6 +33,7 @@ Pixels = List[List[Optional[str]]]  # rows of '#rrggbb' colours, None where tran
 _KEYS = {"theme", "delay", "status", "note", "palette", "sprites", "opening", "endings"}
 _COLOUR = re.compile(r"#[0-9a-fA-F]{6}")
 _PLACEMENT = re.compile(r"(\w+)@(-?\d+),(-?\d+)")
+_CHAPTER_FILE = re.compile(r"(\d+)_(\w+)")  # 001_wizard_spell: Chapter 1, the Scene wizard_spell
 
 
 def reward_level(hints_revealed: int) -> int:
@@ -64,6 +66,7 @@ class Scene:
     path: str = field(default="", compare=False)
     status: str = PENDING  # review status, one of REVIEW_STATUSES
     note: str = ""  # why it was tossed, or anything else the reviewer noted
+    chapter: Optional[int] = None  # its place in the Story, from the file name
 
     def render(self, frame: Frame) -> Pixels:
         pixels: Pixels = [[None] * CANVAS_WIDTH for _ in range(CANVAS_HEIGHT)]
@@ -98,23 +101,58 @@ class Reward:
         return self.scene.delay
 
 
-class RewardPicker:
-    """Picks a random Scene for each pass, never the one that played last
-    (unless it's the only one) and never a tossed one; the Reward level picks
-    its Ending."""
+class Story:
+    """Picks the Chapter played for a pass; the Reward level picks its Ending.
 
-    def __init__(self, scenes: List[Scene], rng: Optional[random.Random] = None):
-        self.scenes = scenes
+    The learner's first completion of an Exercise plays the next Chapter of
+    the Story (tossed Chapters are skipped) and records it for that Exercise;
+    any later pass of the Exercise, such as a Reattempt, replays its recorded
+    Chapter and leaves the Story where it is. If the recorded Chapter has
+    since been tossed, or the Story has run out of Chapters, a random earlier
+    one plays instead and is recorded, so a Reward never fails for want of
+    art.
+
+    `record` is where the Story's place and each Exercise's Chapter are kept
+    (ProgressTracker in the game): it answers chapter(exercise_id) and
+    story_reached(), and takes record_chapter(exercise_id, number,
+    reached=None)."""
+
+    def __init__(self, chapters: List[Scene], rng: Optional[random.Random] = None):
+        self.chapters = sorted(chapters, key=lambda s: s.chapter or 0)
         self.rng = rng or random.Random()
-        self._last: Optional[Scene] = None
 
-    def pick(self, level: int) -> Optional[Reward]:
-        playable = [s for s in self.scenes if s.status != TOSSED]
+    def chapter_for(self, exercise_id: str, record) -> Optional[Scene]:
+        playable = [s for s in self.chapters if s.status != TOSSED]
         if not playable:
             return None
-        fresh = [s for s in playable if s is not self._last] or playable
-        self._last = self.rng.choice(fresh)
-        return Reward(self._last, reward_level(level))
+        reached = record.story_reached()
+        recorded = record.chapter(exercise_id)
+        if recorded is not None:
+            scene = next((s for s in playable if s.chapter == recorded), None)
+            if scene is None:  # tossed (or its file is gone) since it was recorded
+                scene = self.rng.choice([s for s in playable if (s.chapter or 0) <= reached] or playable)
+                record.record_chapter(exercise_id, scene.chapter)
+            return scene
+        scene = next((s for s in playable if (s.chapter or 0) > reached), None)
+        if scene is not None:
+            record.record_chapter(exercise_id, scene.chapter, reached=scene.chapter)
+        else:  # past the last Chapter
+            scene = self.rng.choice(playable)
+            record.record_chapter(exercise_id, scene.chapter)
+        return scene
+
+    def pick(self, exercise_id: str, level: int, record) -> Optional[Reward]:
+        """The Reward for a pass of this Exercise at this Reward level, or
+        None if no Chapter can play (none drawn, or all tossed)."""
+        scene = self.chapter_for(exercise_id, record)
+        return Reward(scene, reward_level(level)) if scene is not None else None
+
+
+def chapters_needed(chapters: List[Scene], exercises: int) -> Tuple[int, int]:
+    """How many Chapters can play (not tossed), and how many more are needed
+    for every Exercise's first completion to get a Chapter of its own."""
+    playable = sum(1 for s in chapters if s.status != TOSSED)
+    return playable, max(0, exercises - playable)
 
 
 def _sprite_size(rows: List[str]) -> Tuple[int, int]:
@@ -216,19 +254,31 @@ def parse_scene(text: str, name: str, path: str = "") -> Scene:
 
 
 def load_scenes(rewards_dir: str) -> List[Scene]:
-    """Loads every Scene file (*.yaml) in rewards_dir, in name order."""
-    scenes = []
+    """Loads every Scene file (*.yaml) in rewards_dir, in Story order. Each
+    file name starts with its Chapter number, e.g. 001_wizard_spell.yaml is
+    Chapter 1, the Scene named wizard_spell."""
+    scenes: Dict[int, Scene] = {}
     for filename in sorted(os.listdir(rewards_dir)):
         if not filename.endswith(SCENE_SUFFIX):
             continue
         path = os.path.join(rewards_dir, filename)
+        m = _CHAPTER_FILE.fullmatch(filename[: -len(SCENE_SUFFIX)])
+        if not m or int(m.group(1)) == 0:
+            raise ValueError(
+                f"Bad Scene file {path}: its name must start with its Chapter number, e.g. 001_wizard_spell.yaml"
+            )
+        number = int(m.group(1))
+        if number in scenes:
+            raise ValueError(f"Bad Scene file {path}: Chapter {number} is already {scenes[number].path}")
         with open(path, "r", encoding="utf-8") as f:
             text = f.read()
         try:
-            scenes.append(parse_scene(text, name=filename[: -len(SCENE_SUFFIX)], path=path))
+            scene = parse_scene(text, name=m.group(2), path=path)
         except ValueError as e:
             raise ValueError(f"Bad Scene file {path}: {e}") from e
-    return scenes
+        scene.chapter = number
+        scenes[number] = scene
+    return [scenes[n] for n in sorted(scenes)]
 
 
 def record_review(path: str, status: str, note: str = "") -> None:

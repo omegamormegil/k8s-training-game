@@ -1,5 +1,5 @@
-"""Rewards: picking a Scene and Ending for a pass, and the Scene files they're
-drawn from."""
+"""Rewards: the Story's Chapter and the Ending played for a pass, and the Scene
+files they're drawn from."""
 import random
 
 import pytest
@@ -11,8 +11,9 @@ from game.rewards import (
     MAX_REWARD_SECONDS,
     REWARDS_DIR,
     Placement,
-    RewardPicker,
     Scene,
+    Story,
+    chapters_needed,
     load_scenes,
     parse_scene,
     record_review,
@@ -35,7 +36,36 @@ def scene(name, status="pending"):
     )
 
 
-# --- Picking a Reward ------------------------------------------------------
+# --- The Story -------------------------------------------------------------
+
+
+def chapter(n, name=None, status="pending"):
+    s = scene(name or f"ch{n}", status)
+    s.chapter = n
+    return s
+
+
+class StoryRecord:
+    """An in-memory stand-in for the Story part of Progress."""
+
+    def __init__(self, chapters=None, reached=0):
+        self.chapters = dict(chapters or {})
+        self.reached = reached
+
+    def chapter(self, exercise_id):
+        return self.chapters.get(exercise_id)
+
+    def story_reached(self):
+        return self.reached
+
+    def record_chapter(self, exercise_id, number, reached=None):
+        self.chapters[exercise_id] = number
+        if reached is not None:
+            self.reached = reached
+
+
+def story(*chapters, seed=0):
+    return Story(list(chapters), rng=random.Random(seed))
 
 
 @pytest.mark.parametrize("hints, level", [(0, 0), (1, 1), (2, 2), (3, 3), (4, 4), (7, 4)])
@@ -45,38 +75,91 @@ def test_hints_revealed_set_the_reward_level(hints, level):
 
 @pytest.mark.parametrize("level", ENDINGS)
 def test_the_reward_level_picks_the_ending(level):
-    reward = RewardPicker([scene("wizard"), scene("away_team")], rng=random.Random(1)).pick(level)
-    assert reward.scene.name in {"wizard", "away_team"}
+    reward = story(chapter(1, "wizard")).pick("ex-1", level, StoryRecord())
+    assert reward.scene.name == "wizard"
     assert reward.ending == level
     assert reward.frames == [reward.scene.render(f) for f in reward.scene.opening + reward.scene.endings[level]]
 
 
-def test_never_plays_the_same_scene_twice_in_a_row():
-    scenes = [scene("a"), scene("b"), scene("c")]
+def test_first_completions_play_the_chapters_in_order_whichever_exercises_they_are():
+    record = StoryRecord()
+    s = story(chapter(1), chapter(2), chapter(3))
+    assert [s.pick(ex, 0, record).scene.chapter for ex in ("cka-9", "ckad-1", "cka-2")] == [1, 2, 3]
+    assert record.chapters == {"cka-9": 1, "ckad-1": 2, "cka-2": 3}
+    assert record.reached == 3
+
+
+def test_chapters_play_in_number_order_whatever_order_they_were_given_in():
+    record = StoryRecord()
+    s = story(chapter(3), chapter(1), chapter(2))
+    assert [s.pick(ex, 0, record).scene.chapter for ex in ("a", "b", "c")] == [1, 2, 3]
+
+
+def test_tossed_chapters_are_skipped():
+    record = StoryRecord()
+    s = story(chapter(1), chapter(2, status="tossed"), chapter(3, status="approved"))
+    assert [s.pick(ex, 0, record).scene.chapter for ex in ("a", "b")] == [1, 3]
+
+
+def test_an_exercise_asking_again_gets_its_own_chapter_and_the_story_stays_put():
+    record = StoryRecord()
+    s = story(chapter(1), chapter(2), chapter(3))
+    s.pick("a", 0, record)
+    s.pick("b", 0, record)
+    # A Reattempt of "a" replays Chapter 1, with the Ending the new Attempt earned.
+    replay = s.pick("a", 4, record)
+    assert (replay.scene.chapter, replay.ending) == (1, 4)
+    assert record.reached == 2
+    # ...and the next first completion carries on where the Story was.
+    assert s.pick("c", 0, record).scene.chapter == 3
+
+
+def test_a_recorded_chapter_that_has_since_been_tossed_falls_back_to_one_that_plays():
+    record = StoryRecord({"a": 1, "b": 2}, reached=2)
+    s = story(chapter(1, status="tossed"), chapter(2), chapter(3))
+    replay = s.pick("a", 0, record)
+    assert replay.scene.chapter == 2  # the only non-tossed Chapter the Story has reached
+    assert record.chapters["a"] == 2  # recorded, so the next Reattempt replays it too
+    assert record.reached == 2  # a Reattempt doesn't move the Story forward
+
+
+def test_a_recorded_chapter_whose_file_is_gone_falls_back_too():
+    record = StoryRecord({"a": 7}, reached=7)
+    assert story(chapter(1), chapter(2)).pick("a", 0, record).scene.chapter in {1, 2}
+
+
+def test_past_the_last_chapter_a_random_earlier_one_plays_and_is_recorded():
+    chapters = [chapter(1), chapter(2, status="tossed"), chapter(3)]
     for seed in range(10):
-        picker = RewardPicker(scenes, rng=random.Random(seed))
-        names = [picker.pick(seed % 5).scene.name for _ in range(50)]
-        assert all(x != y for x, y in zip(names, names[1:]))
+        record = StoryRecord({"a": 1, "b": 3}, reached=3)
+        s = story(*chapters, seed=seed)
+        extra = s.pick("c", 0, record).scene.chapter
+        assert extra in {1, 3}
+        assert record.chapters["c"] == extra
+        assert record.reached == 3
+        assert s.pick("c", 2, record).scene.chapter == extra  # a Reattempt replays it
+    picked = {story(*chapters, seed=seed).pick("c", 0, StoryRecord(reached=3)).scene.chapter for seed in range(20)}
+    assert picked == {1, 3}
 
 
-def test_plays_every_scene():
-    picker = RewardPicker([scene("a"), scene("b"), scene("c")], rng=random.Random(0))
-    assert {picker.pick(2).scene.name for _ in range(50)} == {"a", "b", "c"}
+def test_a_new_chapter_drawn_after_the_story_ran_out_plays_next():
+    record = StoryRecord({"a": 1, "b": 1}, reached=1)
+    assert story(chapter(1), chapter(2)).pick("c", 0, record).scene.chapter == 2
+    assert record.reached == 2
 
 
-def test_a_single_scene_repeats_rather_than_showing_nothing():
-    picker = RewardPicker([scene("only")], rng=random.Random(0))
-    assert [picker.pick(3).scene.name for _ in range(3)] == ["only"] * 3
+def test_no_reward_when_every_chapter_is_tossed_or_there_are_none():
+    record = StoryRecord()
+    assert story(chapter(1, status="tossed")).pick("a", 0, record) is None
+    assert story().pick("a", 0, record) is None
+    assert record.chapters == {} and record.reached == 0
 
 
-def test_tossed_scenes_never_play():
-    picker = RewardPicker([scene("kept", "approved"), scene("new"), scene("tossed", "tossed")], rng=random.Random(0))
-    assert {picker.pick(0).scene.name for _ in range(30)} == {"kept", "new"}
-
-
-def test_no_reward_when_every_scene_is_tossed_or_there_are_none():
-    assert RewardPicker([scene("tossed", "tossed")]).pick(0) is None
-    assert RewardPicker([]).pick(0) is None
+def test_counts_the_chapters_still_needed_to_cover_every_exercise():
+    chapters = [chapter(1), chapter(2, status="tossed"), chapter(3, status="approved")]
+    assert chapters_needed(chapters, exercises=58) == (2, 56)
+    assert chapters_needed(chapters, exercises=1) == (2, 0)
+    assert chapters_needed([], exercises=3) == (0, 3)
 
 
 # --- Scene files -----------------------------------------------------------
@@ -190,16 +273,25 @@ def test_rejects_a_scene_file_that_isnt_a_mapping():
         parse_scene("- just\n- a list\n", name="bad")
 
 
-def test_loads_every_scene_file_in_name_order(tmp_path):
-    for name in ("wizard", "away_team"):
-        (tmp_path / f"{name}.yaml").write_text(TINY)
+def test_loads_every_scene_file_in_chapter_order(tmp_path):
+    for filename in ("002_away_team.yaml", "010_dragon_nap.yaml", "1_wizard.yaml"):
+        (tmp_path / filename).write_text(TINY)
     (tmp_path / "README.md").write_text("not a Scene")
-    assert [s.name for s in load_scenes(str(tmp_path))] == ["away_team", "wizard"]
+    scenes = load_scenes(str(tmp_path))
+    assert [(s.chapter, s.name) for s in scenes] == [(1, "wizard"), (2, "away_team"), (10, "dragon_nap")]
+
+
+@pytest.mark.parametrize("filenames", [["wizard.yaml"], ["001_wizard.yaml", "1_away_team.yaml"], ["000_wizard.yaml"]])
+def test_every_scene_file_needs_a_chapter_number_of_its_own(tmp_path, filenames):
+    for filename in filenames:
+        (tmp_path / filename).write_text(TINY)
+    with pytest.raises(ValueError, match="Chapter"):
+        load_scenes(str(tmp_path))
 
 
 def test_a_bad_scene_file_names_itself(tmp_path):
-    (tmp_path / "broken.yaml").write_text(TINY.replace("theme: quest", "theme: western"))
-    with pytest.raises(ValueError, match="broken.yaml"):
+    (tmp_path / "001_broken.yaml").write_text(TINY.replace("theme: quest", "theme: western"))
+    with pytest.raises(ValueError, match="001_broken.yaml"):
         load_scenes(str(tmp_path))
 
 
@@ -212,6 +304,10 @@ BUNDLED = load_scenes(REWARDS_DIR)  # parses every bundled Scene, or fails namin
 
 def test_there_is_a_scene_that_can_play():
     assert [s for s in BUNDLED if s.status != "tossed"]
+
+
+def test_the_wizard_scene_is_chapter_one():
+    assert (BUNDLED[0].chapter, BUNDLED[0].name) == (1, "wizard_spell")
 
 
 @pytest.mark.parametrize("s", BUNDLED, ids=lambda s: s.name)

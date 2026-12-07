@@ -18,14 +18,14 @@ from game.content_loader import load_all_tracks
 from game.diagnostics import is_connected, run_diagnostics
 from game.models import Competency, Domain, Exercise, Track
 from game.progress import ProgressTracker
-from game.rewards import REWARDS_DIR, RewardPicker, load_scenes, reward_level
+from game.rewards import REWARDS_DIR, Story, load_scenes, reward_level
 from game.validator import Validator
 
 CONTENT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "content")
 GAME_NAMESPACE = "game-lab"
 
-# Picks the Reward played after a pass; set up in main(), and left None
-# when --no-animations is given.
+# The Story whose Chapters play as Rewards after a pass; set up in main(), and
+# left None when --no-animations is given.
 rewards = None
 
 
@@ -126,7 +126,9 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
                 new_pass = not progress.attempt_passed(exercise.id)
                 level = progress.record_pass(exercise.id)
                 if new_pass and rewards is not None:
-                    ui.play_reward(rewards.pick(reward_level(progress.attempt_hints(exercise.id))))
+                    # The Exercise's Chapter of the Story, with the Ending this Attempt earned.
+                    earned = reward_level(progress.attempt_hints(exercise.id))
+                    ui.play_reward(rewards.pick(exercise.id, earned, progress))
                 ui.show_completion_level(
                     level, progress.attempt_hints(exercise.id), progress.completion_level(exercise.id)
                 )
@@ -226,7 +228,7 @@ def main():
     global rewards
     if not args.no_animations:
         try:
-            rewards = RewardPicker(load_scenes(REWARDS_DIR))
+            rewards = Story(load_scenes(REWARDS_DIR))
         except (ValueError, OSError) as e:
             ui.warn(f"Rewards are off: {e}")
             ui.prompt("(press enter to continue)")
