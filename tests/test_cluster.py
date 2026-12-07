@@ -29,3 +29,18 @@ def test_setup_and_cleanup_commands_use_the_resolved_kubeconfig(monkeypatch, tmp
     out_file = tmp_path / "seen"
     ClusterClient(kubeconfig="/tmp/x").run_commands([f'echo "$KUBECONFIG" > "{out_file}"'])
     assert out_file.read_text().strip() == "/tmp/x"
+
+
+def test_the_k0s_config_fallback_reaches_shell_commands(monkeypatch, tmp_path):
+    # No KUBECONFIG exported: the game falls back to ~/.kube/k0s.config, and
+    # its shell commands must use that file too.
+    import main
+
+    (tmp_path / ".kube").mkdir()
+    (tmp_path / ".kube" / "k0s.config").write_text("")
+    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.delenv("KUBECONFIG", raising=False)
+    monkeypatch.setattr("sys.argv", ["main.py"])
+    args = main.parse_args()
+    out = ClusterClient(kubeconfig=args.kubeconfig).run_raw(ECHO_KUBECONFIG)
+    assert out.strip() == str(tmp_path / ".kube" / "k0s.config")
