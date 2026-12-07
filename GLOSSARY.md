@@ -73,12 +73,22 @@ Clearing the learner's Progress in every Track.
 ## Rewards
 
 **Reward**:
-The pixel-art Scene played when the learner passes an Exercise, shown with the Ending their Reward level earned.
+The Scene played when the learner passes an Exercise, shown with the Ending their Reward level earned.
 _Avoid_: celebration (reserved for Milestone celebrations), prize
+
+**Story**:
+The one ordered sequence of Scenes shared by every Track. It moves forward a Chapter each time the learner completes an Exercise for the first time.
+_Avoid_: campaign, plot
+
+**Chapter**:
+A Scene's place in the Story. The learner's nth first-time completion plays Chapter n, and that Exercise keeps its Chapter, so a Reattempt replays the same Scene with the new Ending.
 
 **Scene**:
 A short pixel-art story, such as a wizard casting a spell or an away team beaming down, with one Ending for each Reward level. Characters move around within it.
 _Avoid_: animation (as the name of the unit), clip
+
+**Cast**:
+The recurring characters of the Story, such as the wizard, the crew and the skeleton. Each is introduced in one Scene, and later Scenes bring them together.
 
 **Ending**:
 How a Scene turns out. The fewer hints the learner revealed, the better the Ending: Mastered gets the triumphant one, and the Full answer gets a small, comic one.
