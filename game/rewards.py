@@ -37,7 +37,7 @@ PENDING, APPROVED, TOSSED = "pending", "approved", "tossed"
 REVIEW_STATUSES = (PENDING, APPROVED, TOSSED)
 
 Pixels = List[List[Optional[str]]]  # rows of '#rrggbb' colours, None where transparent
-_KEYS = {"theme", "delay", "status", "note", "palette", "sprites", "opening", "endings"}
+_SCENE_KEYS = {"theme", "delay", "status", "note", "palette", "sprites", "opening", "endings"}
 _CAST_KEYS = {"palette", "poses"}
 _COLOUR = re.compile(r"#[0-9a-fA-F]{6}")
 _NAME = re.compile(r"\w+")
@@ -309,7 +309,7 @@ def parse_scene(text: str, name: str, path: str = "", cast: Optional[Dict[str, C
     """Parses a Scene file's YAML, placing poses from the `cast` library;
     raises ValueError saying what's wrong."""
     cast = cast or {}
-    data = _load_yaml(text, "Scene", _KEYS)
+    data = _load_yaml(text, "Scene", _SCENE_KEYS)
 
     theme = data.get("theme")
     if theme not in THEMES:

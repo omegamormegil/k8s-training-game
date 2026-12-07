@@ -90,6 +90,14 @@ _Avoid_: animation (as the name of the unit), clip
 **Cast**:
 The recurring characters of the Story, such as the wizard, the crew and the skeleton. Each is introduced in one Scene, and later Scenes bring them together.
 
+**Cast member**:
+One character of the Cast, such as the Wizard or Goo. It is drawn once and looks the same in every Scene it appears in.
+_Avoid_: character (for a recurring one), actor, sprite
+
+**Pose**:
+One drawing of a Cast member, such as standing, blinking or coughing, that a Scene places on its canvas.
+_Avoid_: frame (a frame is a whole picture of the Scene), sprite
+
 **Ending**:
 How a Scene turns out. The fewer hints the learner revealed, the better the Ending: Mastered gets the triumphant one, and the Full answer gets a small, comic one.
 
