@@ -1,0 +1,155 @@
+# The Halfling (see rewards/STORY.md): a small hooded adventurer in a green
+# cloak, with big bare feet and a satchel. Brave, sneaky, always hungry.
+#
+# Full figures are 12x17 with the feet on the bottom row: standing, step_a
+# and step_b (walking), juggle_a and juggle_b (one hand high, then the
+# other), arms_up (catching or cheering), eat (both hands at the mouth).
+# Overlays, at the figure's x,y plus: blink (+4,+5) closes the eyes,
+# dizzy_eyes (+4,+5) after a bonk; chew (+4,+7) and mouth_open (+5,+7) over
+# the mouth.
+palette:
+  G: "#2f9e44"   # cloak
+  g: "#1e6b2f"   # cloak shadow
+  S: "#f1c27d"   # skin
+  m: "#c98c55"   # mouth
+  K: "#1a1a1a"   # eyes
+  b: "#d4b07a"   # tunic
+  N: "#8b5a2b"   # satchel, strap
+  n: "#b8834a"   # satchel flap
+  T: "#6b4f2a"   # breeches
+  F: "#e3a467"   # big feet
+poses:
+  standing: |
+    ............
+    .....GG.....
+    ...GGGGGG...
+    ..GGGGGGGG..
+    ..GgSSSSgG..
+    .GGSKSSKSGG.
+    .GGSSSSSSGG.
+    .GGGSmmSGGG.
+    .GGGGGGGGGG.
+    GGGbNbbbbGGG
+    GgGbbNbbbGgG
+    GgSbbbNbbSgG
+    .g.bbbbNNNN.
+    ...bbbbNnnN.
+    ...TT..NNNN.
+    .FFTT..TTFF.
+    FFFFF..FFFFF
+  step_a: |
+    ............
+    .....GG.....
+    ...GGGGGG...
+    ..GGGGGGGG..
+    ..GgSSSSgG..
+    .GGSKSSKSGG.
+    .GGSSSSSSGG.
+    .GGGSmmSGGG.
+    .GGGGGGGGGG.
+    GGGbNbbbbGGG
+    GgGbbNbbbGgG
+    GgSbbbNbbSgG
+    .g.bbbbNNNN.
+    ...TTbbTTnN.
+    .FFTT..TTFF.
+    FFFFF..TTFF.
+    .......FFFFF
+  step_b: |
+    ............
+    .....GG.....
+    ...GGGGGG...
+    ..GGGGGGGG..
+    ..GgSSSSgG..
+    .GGSKSSKSGG.
+    .GGSSSSSSGG.
+    .GGGSmmSGGG.
+    .GGGGGGGGGG.
+    GGGbNbbbbGGG
+    GgGbbNbbbGgG
+    GgSbbbNbbSgG
+    .g.bbbbNNNN.
+    ...TTbbTTnN.
+    .FFTT..TTFF.
+    .FFTT..FFFFF
+    FFFFF.......
+  juggle_a: |
+    ............
+    .....GG.....
+    ...GGGGGG...
+    ..GGGGGGGG..
+    ..GgSSSSgG..
+    .GGSKSSKSGG.
+    SGGSSSSSSGG.
+    GGGGSmmSGGG.
+    GGGGGGGGGGG.
+    GGGbNbbbbGGS
+    GgGbbNbbbGGG
+    GgGbbbNbbGgG
+    .g.bbbbNNNN.
+    ...bbbbNnnN.
+    ...TT..NNNN.
+    .FFTT..TTFF.
+    FFFFF..FFFFF
+  juggle_b: |
+    .............
+    .....GG......
+    ...GGGGGG....
+    ..GGGGGGGG...
+    ..GgSSSSgG...
+    .GGSKSSKSGG..
+    .GGSSSSSSGGS.
+    .GGGSmmSGGGG.
+    .GGGGGGGGGGG.
+    SGGbNbbbbGGG.
+    GGGbbNbbbGgG.
+    GgGbbbNbbGgG.
+    .g.bbbbNNNN..
+    ...bbbbNnnN..
+    ...TT..NNNN..
+    .FFTT..TTFF..
+    FFFFF..FFFFF.
+  arms_up: |
+    ............
+    .....GG.....
+    ...GGGGGG...
+    ..GGGGGGGG..
+    ..GgSSSSgG..
+    SGGSKSSKSGGS
+    GGGSSSSSSGGG
+    GGGGSmmSGGGG
+    .GGGGGGGGGG.
+    GGGbNbbbbGGG
+    GgGbbNbbbGgG
+    GgGbbbNbbGgG
+    .g.bbbbNNNN.
+    ...bbbbNnnN.
+    ...TT..NNNN.
+    .FFTT..TTFF.
+    FFFFF..FFFFF
+  eat: |
+    ............
+    .....GG.....
+    ...GGGGGG...
+    ..GGGGGGGG..
+    ..GgSSSSgG..
+    .GGSKSSKSGG.
+    .GGSSSSSSGG.
+    .GGGSmmSGGG.
+    .GGSSGGSSGG.
+    GGGGGbbGGGGG
+    GgGbbNbbbGgG
+    GgGbbbNbbGgG
+    .g.bbbbNNNN.
+    ...bbbbNnnN.
+    ...TT..NNNN.
+    .FFTT..TTFF.
+    FFFFF..FFFFF
+  blink: |
+    S..S
+  chew: |
+    mSSm
+  mouth_open: |
+    KK
+  dizzy_eyes: |
+    m..m

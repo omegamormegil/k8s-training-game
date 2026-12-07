@@ -1,0 +1,135 @@
+# Chapter 4, First Light: the Starship's engine warms up, sputters, then catches.
+# 0: full burn: it climbs, zooms off into the distance on a long streak and
+#    vanishes with a twinkle, leaving sparks drifting down.
+# 1: it climbs and flies off, steadily, into the distance.
+# 2: it lifts off and putters forward, then just hovers, bobbing.
+# 3: it hops up, the engine chokes, and it drops back down with a bump.
+# 4: the engine coughs a smoke ring and the ship lurches; the ring drifts away.
+# The Starship is from the Cast library: rewards/cast/starship.yaml.
+theme: starship
+status: pending
+delay: 0.15
+palette:
+  Y: "#ffe066"   # streak, spark
+  E: "#ff922b"   # streak
+  w: "#f1f8ff"   # streak core, twinkle
+  R: "#868e96"   # smoke
+  L: "#ced4da"   # light smoke
+sprites:
+  streak_long: |
+    ....EEEEEEEEYY
+    EEEEYYYYYYYYww
+    ....EEEEEEEEYY
+  streak_mid: |
+    ...EEEEYY
+    EEEYYYYww
+    ...EEEEYY
+  streak_thin: |
+    EEEYYw
+  spark: |
+    Y
+  sparkle: |
+    .Y.
+    YwY
+    .Y.
+  twinkle: |
+    ..w..
+    ..Y..
+    wYwYw
+    ..Y..
+    ..w..
+  ring_s: |
+    .R.
+    R.R
+    .R.
+  ring_m: |
+    .RR.
+    R..R
+    R..R
+    .RR.
+  ring_l: |
+    .LLL.
+    L...L
+    L...L
+    L...L
+    .LLL.
+  puff: |
+    .LL.
+    LRLL
+    .LL.
+  dust: |
+    .L...L.
+    L.L.L.L
+opening:
+  - starship.idle@7,11
+  - starship.idle@7,11 starship.window_blink@22,13
+  - starship.idle@7,11
+  - starship.glow@7,11
+  - starship.idle@7,11 spark@8,14
+  - starship.glow@7,11 spark@7,17
+  - starship.glow@8,11
+  - starship.thrust@6,11
+  - starship.thrust@8,11
+  - starship.thrust@7,11
+endings:
+  0:
+    - starship.thrust@7,10 streak_thin@1,15
+    - starship.nose_up@8,7 streak_mid@0,13
+    - starship.nose_up@10,5 streak_long@0,11
+    - starship.nose_up@13,2 streak_long@0,9 streak_mid@4,13
+    - starship.far@26,3 streak_long@12,4 streak_long@0,7 streak_thin@4,11
+    - starship.farther@33,2 streak_long@19,2 streak_mid@9,5 streak_thin@0,8
+    - starship.speck@37,1 streak_long@22,0 streak_thin@14,3
+    - twinkle@35,0 streak_mid@24,1 streak_thin@20,3
+    - sparkle@36,0 streak_thin@28,1 spark@22,6 spark@30,9
+    - twinkle@35,0 spark@24,8 spark@31,11
+    - sparkle@36,0 spark@26,10 spark@18,5
+    - twinkle@35,0 spark@20,7
+    - sparkle@36,0
+    - twinkle@35,0
+  1:
+    - starship.thrust@7,10
+    - starship.thrust@8,9
+    - starship.nose_up@9,6
+    - starship.nose_up@11,4
+    - starship.nose_up@13,2 streak_thin@7,9
+    - starship.far@25,3 streak_thin@18,5
+    - starship.far@27,2
+    - starship.farther@33,1
+    - starship.speck@37,1
+    - sparkle@36,0
+    - starship.speck@37,1
+  2:
+    - starship.thrust@7,10
+    - starship.thrust@8,8
+    - starship.glow@9,6
+    - starship.thrust@10,5
+    - starship.glow@11,6 puff@7,11
+    - starship.thrust@12,5 puff@5,10
+    - starship.glow@12,6
+    - starship.thrust@12,5
+    - starship.glow@12,6
+    - starship.glow@12,5 starship.window_blink@27,7
+    - starship.glow@12,6
+  3:
+    - starship.thrust@7,10
+    - starship.thrust@7,8
+    - starship.sputter@7,8 puff@6,11
+    - starship.sputter@7,9 puff@4,10
+    - starship.idle@7,11 dust@11,20 dust@21,20
+    - starship.idle@7,12 dust@9,19 dust@23,19
+    - starship.idle@7,11 puff@8,14
+    - starship.idle@7,11 starship.window_blink@22,13
+    - starship.idle@7,11
+  4:
+    - starship.sputter@7,11
+    - starship.sputter@7,11 ring_s@8,15
+    - starship.nose_down@8,11 ring_m@5,13
+    - starship.sputter@6,11 ring_m@3,11
+    - starship.nose_down@8,11 ring_l@0,8
+    - starship.sputter@7,11 ring_l@0,6
+    - starship.sputter@7,11 ring_l@0,4
+    - starship.idle@7,11 ring_l@0,2
+    - starship.idle@7,11 ring_l@0,0
+    - starship.idle@7,11 starship.window_blink@22,13
+    - starship.idle@7,11

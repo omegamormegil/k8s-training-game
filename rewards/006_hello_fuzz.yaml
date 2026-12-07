@@ -1,0 +1,120 @@
+# Chapter 6, Hello, Fuzz: a ball of fur rolls in, stops, and pops its eyes up on
+# their stalks.
+# 0: Fuzz boings with delight: three big bounces, side to side, hearts and
+#    sparkles everywhere.
+# 1: two happy little bounces and a heart.
+# 2: one small bounce; it wobbles on landing and sheds a tuft.
+# 3: it sneezes; a few tufts fly off.
+# 4: a huge sneeze: fur everywhere, and Fuzz is left half-bald.
+# Fuzz is from the Cast library: rewards/cast/fuzz.yaml.
+theme: starship
+status: pending
+delay: 0.15
+palette:
+  R: "#f03e3e"   # heart
+  p: "#ffa8a8"   # heart shine
+  Y: "#ffd43b"   # sparkles
+  w: "#ffffff"   # sparkle core
+sprites:
+  heart: |
+    RR.RR
+    RpRRR
+    .RRR.
+    ..R..
+  heart_small: |
+    R.R
+    RRR
+    .R.
+  sparkle: |
+    .Y.
+    YwY
+    .Y.
+  twinkle: |
+    Y
+  achoo: |
+    w...w
+    .w.w.
+    w...w
+opening:
+  - fuzz.roll_a@0,10
+  - fuzz.roll_b@2,10
+  - fuzz.roll_c@4,10
+  - fuzz.roll_d@6,10
+  - fuzz.roll_a@8,10
+  - fuzz.roll_b@10,10
+  - fuzz.roll_c@12,10
+  - fuzz.roll_a@13,10
+  - fuzz.squash@12,14
+  - fuzz.standing@13,8
+  - fuzz.standing@13,8 fuzz.blink@15,9
+  - fuzz.standing@13,8 fuzz.look_left@15,9
+  - fuzz.standing@13,8
+endings:
+  0:
+    - fuzz.squash@12,14
+    - fuzz.stretch@14,4
+    - fuzz.stretch@14,0 heart_small@6,6
+    - fuzz.stretch@14,4
+    - fuzz.squash@12,14 heart@5,5
+    - fuzz.stretch@18,4 heart@5,3 sparkle@34,6
+    - fuzz.stretch@22,0 heart@5,2 sparkle@34,6
+    - fuzz.stretch@22,4 heart@5,2 sparkle@34,6
+    - fuzz.squash@20,14 heart@30,4 heart_small@4,8 twinkle@36,10
+    - fuzz.stretch@15,5 heart@30,3 heart_small@4,7 twinkle@36,10
+    - fuzz.stretch@8,1 heart@30,2 heart_small@4,6 twinkle@36,10
+    - fuzz.stretch@8,5 heart@30,1 heart_small@4,5 twinkle@36,10
+    - fuzz.squash@6,14 heart@30,0 sparkle@36,3
+    - fuzz.stretch@11,4 heart@31,0 sparkle@2,2
+    - fuzz.squash@12,14 sparkle@33,1 heart_small@4,2
+    - fuzz.standing@13,8 heart@2,1 heart@33,2 sparkle@27,0
+    - fuzz.standing@13,8 fuzz.blink@15,9 heart@2,0 heart@33,1 twinkle@9,3
+    - fuzz.standing@13,8 heart@2,0 heart@33,0 sparkle@9,2
+    - fuzz.standing@13,8 heart@2,0 heart@33,0
+  1:
+    - fuzz.squash@12,14
+    - fuzz.stretch@14,7
+    - fuzz.stretch@14,3
+    - fuzz.stretch@14,7
+    - fuzz.squash@12,14 heart_small@30,6
+    - fuzz.stretch@14,7 heart_small@30,5
+    - fuzz.stretch@14,3 heart_small@30,4
+    - fuzz.stretch@14,7 heart_small@30,3
+    - fuzz.squash@12,14 heart_small@30,2
+    - fuzz.standing@13,8 heart_small@30,1
+    - fuzz.standing@13,8 fuzz.blink@15,9 heart_small@30,1
+    - fuzz.standing@13,8 heart_small@30,1
+  2:
+    - fuzz.squash@12,14
+    - fuzz.stretch@14,7
+    - fuzz.stretch@14,6
+    - fuzz.stretch@14,7
+    - fuzz.squash@12,14
+    - fuzz.standing@14,8
+    - fuzz.standing@12,8 fuzz.tuft@27,12
+    - fuzz.standing@13,8 fuzz.tuft@28,15
+    - fuzz.standing@13,8 fuzz.look_left@15,9 fuzz.tuft@28,18
+    - fuzz.standing@13,8 fuzz.look_left@15,9 fuzz.tuft@29,21
+    - fuzz.standing@13,8 fuzz.tuft@29,21
+  3:
+    - fuzz.standing@13,8
+    - fuzz.sneeze_windup@13,8
+    - fuzz.sneeze_windup@13,8
+    - fuzz.sneeze@12,14 achoo@29,15 fuzz.tuft@28,12 fuzz.tuft@9,13
+    - fuzz.squash@12,14 fuzz.tuft@31,13 fuzz.tuft@7,14 fuzz.tuft@19,9
+    - fuzz.standing@13,8 fuzz.tuft@32,16 fuzz.tuft@6,17 fuzz.tuft@20,4
+    - fuzz.standing@13,8 fuzz.look_left@15,9 fuzz.tuft@33,21 fuzz.tuft@5,21 fuzz.tuft@20,2
+    - fuzz.standing@13,8 fuzz.look_left@15,9 fuzz.tuft@33,21 fuzz.tuft@5,21 fuzz.tuft@31,4
+    - fuzz.standing@13,8 fuzz.blink@15,9 fuzz.tuft@33,21 fuzz.tuft@5,21 fuzz.tuft@35,8
+    - fuzz.standing@13,8 fuzz.tuft@33,21 fuzz.tuft@5,21 fuzz.tuft@36,21
+  4:
+    - fuzz.sneeze_windup@13,8
+    - fuzz.sneeze_windup@14,8
+    - fuzz.sneeze@12,14 achoo@29,15 achoo@8,15 fuzz.tuft@9,8 fuzz.tuft@29,8 fuzz.tuft@10,14 fuzz.tuft@30,15 fuzz.tuft@17,3 fuzz.tuft@23,4 fuzz.tuft@8,19 fuzz.tuft@31,19
+    - fuzz.half_bald@13,8 fuzz.tuft@5,5 fuzz.tuft@33,5 fuzz.tuft@6,14 fuzz.tuft@34,15 fuzz.tuft@13,0 fuzz.tuft@27,1 fuzz.tuft@4,19 fuzz.tuft@35,19
+    - fuzz.half_bald@13,8 fuzz.tuft@5,8 fuzz.tuft@33,8 fuzz.tuft@6,17 fuzz.tuft@34,18 fuzz.tuft@13,3 fuzz.tuft@27,4 fuzz.tuft@4,21 fuzz.tuft@35,21
+    - fuzz.half_bald@13,8 fuzz.tuft@5,11 fuzz.tuft@33,11 fuzz.tuft@6,20 fuzz.tuft@34,21 fuzz.tuft@13,6 fuzz.tuft@27,7 fuzz.tuft@4,21 fuzz.tuft@35,21
+    - fuzz.half_bald@13,8 fuzz.tuft@5,14 fuzz.tuft@33,14 fuzz.tuft@6,21 fuzz.tuft@34,21 fuzz.tuft@13,9 fuzz.tuft@27,10 fuzz.tuft@4,21 fuzz.tuft@35,21 fuzz.look_left@15,9
+    - fuzz.half_bald@13,8 fuzz.tuft@5,18 fuzz.tuft@33,18 fuzz.tuft@6,21 fuzz.tuft@34,21 fuzz.tuft@13,13 fuzz.tuft@27,14 fuzz.tuft@4,21 fuzz.tuft@35,21 fuzz.look_left@15,9
+    - fuzz.half_bald@13,8 fuzz.tuft@5,21 fuzz.tuft@33,21 fuzz.tuft@6,21 fuzz.tuft@34,21 fuzz.tuft@13,18 fuzz.tuft@27,19 fuzz.tuft@4,21 fuzz.tuft@35,21
+    - fuzz.half_bald@13,8 fuzz.tuft@5,21 fuzz.tuft@33,21 fuzz.tuft@6,21 fuzz.tuft@34,21 fuzz.tuft@13,21 fuzz.tuft@27,21 fuzz.tuft@4,21 fuzz.tuft@35,21 fuzz.blink@15,9
+    - fuzz.half_bald@13,8 fuzz.tuft@5,21 fuzz.tuft@33,21 fuzz.tuft@6,21 fuzz.tuft@34,21 fuzz.tuft@13,21 fuzz.tuft@27,21 fuzz.tuft@4,21 fuzz.tuft@35,21

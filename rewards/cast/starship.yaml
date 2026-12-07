@@ -1,0 +1,100 @@
+# The Starship (see rewards/STORY.md): small and rounded, with one glowing
+# engine at the back (no saucer-and-nacelles shape). Side view, nose to the
+# right; a plain orange stripe, nothing on it.
+#
+# Poses are 25x9 (the tilted ones 25x11), with columns 0-3 kept free for
+# the engine: idle (engine cold, one ember), glow (warming up), thrust
+# (full burn), sputter (engine choking), nose_up (climbing at full burn),
+# nose_down (lurching, engine choked). Flying away into the distance:
+# far (13x5), farther (6x3), speck (2x1). Overlay: window_blink (+15,+2)
+# blanks the cockpit glint.
+palette:
+  W: "#dfe5ec"   # hull
+  g: "#93a0b1"   # hull shadow
+  C: "#4dabf7"   # cockpit
+  w: "#f1f8ff"   # cockpit glint, engine core
+  A: "#f08c00"   # stripe
+  f: "#0ca678"   # fins
+  N: "#5c6470"   # engine nozzle
+  E: "#ff922b"   # engine glow
+  Y: "#ffe066"   # engine flame
+  R: "#868e96"   # engine soot
+poses:
+  idle: |
+    ...............WWWW......
+    ...........WWWWCCCCW.....
+    .....ff..WWWWWCCwwCCW....
+    .....fffWWWWWWCCCCCCWW...
+    ....NNWWWWWWWWWWWWWWWWWW.
+    ....NEWWAAAAAAAAAAAAAWWWW
+    ....NNggWWWWWWWWWWWWWWWW.
+    .....fffgWWWWWWWWWWWWWg..
+    .....ff..gggggggggggggg..
+  glow: |
+    ...............WWWW......
+    ...........WWWWCCCCW.....
+    .....ff..WWWWWCCwwCCW....
+    .....fffWWWWWWCCCCCCWW...
+    ...EENWWWWWWWWWWWWWWWWWW.
+    ..EYYNWWAAAAAAAAAAAAAWWWW
+    ...EENggWWWWWWWWWWWWWWWW.
+    .....fffgWWWWWWWWWWWWWg..
+    .....ff..gggggggggggggg..
+  thrust: |
+    ...............WWWW......
+    ...........WWWWCCCCW.....
+    .....ff..WWWWWCCwwCCW....
+    .....fffWWWWWWCCCCCCWW...
+    .EEENNWWWWWWWWWWWWWWWWWW.
+    EYYwNNWWAAAAAAAAAAAAAWWWW
+    .EEENNggWWWWWWWWWWWWWWWW.
+    .....fffgWWWWWWWWWWWWWg..
+    .....ff..gggggggggggggg..
+  sputter: |
+    ...............WWWW......
+    ...........WWWWCCCCW.....
+    .....ff..WWWWWCCwwCCW....
+    .....fffWWWWWWCCCCCCWW...
+    ....NNWWWWWWWWWWWWWWWWWW.
+    ....NRWWAAAAAAAAAAAAAWWWW
+    ....NNggWWWWWWWWWWWWWWWW.
+    .....fffgWWWWWWWWWWWWWg..
+    .....ff..gggggggggggggg..
+  nose_up: |
+    .........................
+    ...............WWWW......
+    ............WWWCCCCW.....
+    ...........WWWCCwwCCW....
+    .....ff..WWWWWCCCCCCWW...
+    .....fffWWWWWWWWWWWWWWWWW
+    .EEENNWWWWWWAAAAAAAAAWWW.
+    EYYwNNWWAAAAWWWWWWWWWWWW.
+    .EEENNggWWWWWWWWWWWWWWg..
+    .....fffgWWWggggggggggg..
+    .....ff..ggg.............
+  nose_down: |
+    .........................
+    ...........W...WWWW......
+    .....ff..WWWWWWCCCCW.....
+    .....fffWWWWWWCCwwCCW....
+    ....NNWWWWWWWWCCCCCCWW...
+    ....NRWWAAAAWWWWWWWWWWWW.
+    ....NNggWWWWAAAAAAAAAWWW.
+    .....fffgWWWWWWWWWWWWWWWW
+    .....ff..gggWWWWWWWWWWg..
+    ............ggggggggggg..
+    .........................
+  far: |
+    ......WCCW...
+    ...f.WWCwWW..
+    ENNWWAAAAAWWW
+    ...fgWWWWWg..
+    ......gggg...
+  farther: |
+    ...WC.
+    ENWAAW
+    ...gg.
+  speck: |
+    YW
+  window_blink: |
+    CCCC

@@ -1,0 +1,132 @@
+# Chapter 5, Bones Before Breakfast: the Skeleton grins, rattles, and sets off
+# across the screen.
+# 0: it skitters all the way across without losing a limb, then leaps and
+#    cheers in a shower of sparkles.
+# 1: it skitters across, wobbles at the end, and gives a little cheer.
+# 2: an arm pops off mid-run; it chases it down and clicks it back on.
+# 3: an arm falls off behind it; it carries on one-armed, then notices.
+# 4: it loses an arm, then a leg, and hops off holding them.
+# The Skeleton is from the Cast library: rewards/cast/skeleton.yaml.
+theme: quest
+status: pending
+delay: 0.15
+palette:
+  Y: "#ffd43b"   # sparkles
+  w: "#ffffff"   # sparkle core, click
+  D: "#a59e88"   # dust
+sprites:
+  sparkle: |
+    .Y.
+    YwY
+    .Y.
+  twinkle: |
+    Y
+  click: |
+    w.w
+    .w.
+    w.w
+  dust: |
+    .D.
+    D.D
+  rattle: |
+    w...w
+    .....
+    w...w
+opening:
+  - skeleton.standing@1,4
+  - skeleton.standing@1,4 skeleton.grin@4,10
+  - skeleton.standing@1,4
+  - skeleton.standing@2,4 rattle@5,1
+  - skeleton.standing@0,4 rattle@4,1
+  - skeleton.standing@2,4
+  - skeleton.standing@1,4 skeleton.eyes_wide@4,7
+  - skeleton.standing@1,4
+endings:
+  0:
+    - skeleton.skitter_a@3,4 dust@1,22
+    - skeleton.skitter_b@5,3
+    - skeleton.skitter_a@7,4
+    - skeleton.skitter_b@9,3 dust@7,22
+    - skeleton.skitter_a@11,4
+    - skeleton.skitter_b@13,3
+    - skeleton.skitter_a@15,4 dust@13,22
+    - skeleton.skitter_b@17,3
+    - skeleton.skitter_a@19,4
+    - skeleton.skitter_b@21,3 dust@19,22
+    - skeleton.skitter_a@23,4
+    - skeleton.skitter_b@25,3
+    - skeleton.skitter_a@27,4 dust@25,22
+    - skeleton.cheer@27,4 sparkle@23,1 twinkle@38,4
+    - skeleton.cheer@27,1 sparkle@37,0 sparkle@24,6 twinkle@22,1
+    - skeleton.cheer@27,4 sparkle@22,3 twinkle@37,6 dust@26,22 dust@35,22
+    - skeleton.cheer@27,1 sparkle@36,4 sparkle@23,0 twinkle@38,1
+    - skeleton.cheer@27,4 sparkle@22,5 twinkle@25,0
+    - skeleton.cheer@27,4 skeleton.grin@30,10 twinkle@37,2
+    - skeleton.cheer@27,4 skeleton.grin@30,10
+    - skeleton.cheer@27,4 skeleton.grin@30,10
+  1:
+    - skeleton.skitter_a@3,4
+    - skeleton.skitter_b@5,3
+    - skeleton.skitter_a@7,4
+    - skeleton.skitter_b@9,3
+    - skeleton.skitter_a@11,4
+    - skeleton.skitter_b@13,3
+    - skeleton.skitter_a@15,4
+    - skeleton.skitter_b@17,3
+    - skeleton.skitter_a@19,4
+    - skeleton.skitter_b@21,3
+    - skeleton.skitter_a@23,4
+    - skeleton.skitter_b@25,3
+    - skeleton.skitter_a@27,4
+    - skeleton.standing@28,4
+    - skeleton.standing@26,4 rattle@30,1
+    - skeleton.standing@27,4
+    - skeleton.cheer@27,4
+    - skeleton.cheer@27,4 skeleton.grin@30,10
+    - skeleton.standing@27,4 skeleton.grin@30,10
+  2:
+    - skeleton.skitter_a@3,4
+    - skeleton.skitter_b@5,3
+    - skeleton.skitter_a@7,4
+    - skeleton.skitter_b@9,3
+    - skeleton.skitter_a@11,4
+    - skeleton.no_arm_skitter@13,4 skeleton.loose_arm@13,2
+    - skeleton.no_arm_skitter@15,3 skeleton.loose_arm@19,0
+    - skeleton.no_arm_skitter@17,4 skeleton.loose_arm@25,1
+    - skeleton.no_arm_skitter@19,3 skeleton.loose_arm@29,9
+    - skeleton.no_arm_skitter@21,4 skeleton.loose_arm@30,21
+    - skeleton.no_arm@23,4 skeleton.loose_arm@30,21 skeleton.eyes_wide@26,7
+    - skeleton.no_arm@25,4 skeleton.loose_arm@30,21
+    - skeleton.standing@26,4 click@26,11
+    - skeleton.standing@26,4 skeleton.grin@29,10
+    - skeleton.standing@26,4
+  3:
+    - skeleton.skitter_a@3,4
+    - skeleton.skitter_b@5,3
+    - skeleton.skitter_a@7,4
+    - skeleton.skitter_b@9,3
+    - skeleton.no_arm_skitter@11,4 skeleton.loose_arm@11,13
+    - skeleton.no_arm@13,3 skeleton.loose_arm@9,21
+    - skeleton.no_arm_skitter@15,4 skeleton.loose_arm@9,21
+    - skeleton.no_arm@17,3 skeleton.loose_arm@9,21
+    - skeleton.no_arm_skitter@19,4 skeleton.loose_arm@9,21
+    - skeleton.no_arm@21,3 skeleton.loose_arm@9,21
+    - skeleton.no_arm_skitter@23,4 skeleton.loose_arm@9,21
+    - skeleton.no_arm@25,3 skeleton.loose_arm@9,21
+    - skeleton.no_arm_skitter@27,4 skeleton.loose_arm@9,21
+    - skeleton.no_arm@27,4 skeleton.loose_arm@9,21 skeleton.eyes_wide@30,7
+    - skeleton.no_arm@27,4 skeleton.loose_arm@9,21 skeleton.eyes_wide@30,7
+    - skeleton.no_arm@27,4 skeleton.loose_arm@9,21
+  4:
+    - skeleton.skitter_a@3,4
+    - skeleton.no_arm_skitter@5,3 skeleton.loose_arm@4,12
+    - skeleton.no_arm@7,4 skeleton.loose_arm@4,21 skeleton.eyes_wide@10,7
+    - skeleton.one_leg@7,4 skeleton.loose_arm@4,21 skeleton.loose_leg@8,20
+    - skeleton.one_leg@7,4 skeleton.loose_arm@4,21 skeleton.loose_leg@8,21 skeleton.eyes_wide@10,7
+    - skeleton.hop_holding@7,4
+    - skeleton.hop_holding@10,2
+    - skeleton.hop_holding@13,4
+    - skeleton.hop_holding@16,2
+    - skeleton.hop_holding@19,4
+    - skeleton.hop_holding@22,2
+    - skeleton.hop_holding@23,4

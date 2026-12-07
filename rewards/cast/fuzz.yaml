@@ -1,0 +1,179 @@
+# Fuzz (see rewards/STORY.md): a hairy alien, a round ball of fur with eyes
+# on stalks. Sheds when nervous.
+#
+# standing is 14x16 (eyes on top, mouth in the fur); squash (16x10, just
+# landed) and stretch (12x17, mid-boing) keep the feet on the bottom row.
+# roll_a to roll_d are the ball rolling (14x14, eyes tucked on top, turned
+# a quarter each pose). sneeze_windup, then sneeze (16x10, squashed).
+# half_bald: its right side shed bare. tuft: one loose tuft of fur.
+# Overlays on standing, at its x,y plus: blink (+2,+1) shuts the eyes,
+# look_left (+2,+1) turns them.
+palette:
+  F: "#c264d6"   # fur
+  f: "#8e3fa3"   # fur shadow
+  L: "#e8b0f2"   # fur shine
+  W: "#ffffff"   # eyeballs
+  K: "#1a1a1a"   # pupils, mouth
+  s: "#8e3fa3"   # eye stalks, shut eyes
+  P: "#f7b6c8"   # bare skin
+  p: "#d98aa0"   # bare skin shadow
+poses:
+  standing: |
+    ..WW......WW..
+    ..WK......KW..
+    ...s......s...
+    ...s......s...
+    ....s....s....
+    ...F.FFFF.F...
+    ..FFFFFFFFFF..
+    .FFLLFFFFFFFF.
+    FFLLFFFFFfFFFF
+    FFLFFFFFFFFFFF
+    FFFFFFFFFFFFFF
+    FFFFFKFFKFFFFF
+    FFfFFFKKFFFfFF
+    .FFFFFFFFFFFF.
+    .FfFFfFFFfFFf.
+    ..f.F.f.F.f...
+  squash: |
+    ...WW......WW...
+    ...WK......KW...
+    ....s......s....
+    ..F.FFFFFFFF.F..
+    .FFLLFFFFFFFFFF.
+    FFLLFFFFFFFFFfFF
+    FFFFFFKFFKFFFFFF
+    FFfFFFFKKFFFFfFF
+    .FFfFFFFFFFfFFF.
+    ..f.F.f.F.f.F.f.
+  stretch: |
+    ..WW....WW..
+    ..WK....KW..
+    ...s....s...
+    ...s....s...
+    ...s....s...
+    ....s..s....
+    ...F.FF.F...
+    ..FFFFFFFF..
+    .FLLFFFFFFF.
+    .FLFFFFFFfF.
+    FFFFFFFFFFFF
+    FFFFKFFKFFFF
+    FFfFFKKFFFfF
+    FFFFFFFFFFFF
+    .FFFFFFFFFF.
+    .FfFFfFFfFf.
+    ..f.F.f.F...
+  roll_a: |
+    ..............
+    ...F.WKKW.F...
+    ..FFFWKKWFFF..
+    .FFLLFFFFFFFF.
+    FFLLFFFFFfFFFF
+    FFLFFFFFFFFFFF
+    FFFFFFFFFFFFFF
+    FFFFFKFFKFFFFF
+    FFfFFFKKFFFfFF
+    .FFFFFFFFFFFF.
+    .FfFFfFFFfFFf.
+    ..f.F.f.F.f...
+    ..............
+    ..............
+  roll_b: |
+    .....FFFFF....
+    ...FFFFFFFF...
+    ..ffFfFFLLFF..
+    ...FFFFFFLLFF.
+    ..FFFFFFFFLF..
+    ...fFFKFFFFWW.
+    ..fFFKFFFFFKK.
+    ...FFKFFFFFKK.
+    ..FFFFKFFFFWW.
+    ...fFFFFFfFF..
+    ..fFFFFFFFFFF.
+    ...FFfFFFFFF..
+    ...fFFFFFFF...
+    .....FFFFF....
+  roll_c: |
+    ..............
+    ..............
+    ...f.F.f.F.f..
+    .fFFfFFFfFFfF.
+    .FFFFFFFFFFFF.
+    FFfFFFKKFFFfFF
+    FFFFFKFFKFFFFF
+    FFFFFFFFFFFFFF
+    FFFFFFFFFFFLFF
+    FFFFfFFFFFLLFF
+    .FFFFFFFFLLFF.
+    ..FFFWKKWFFF..
+    ...F.WKKW.F...
+    ..............
+  roll_d: |
+    ....FFFFF.....
+    ...FFFFFFFf...
+    ..FFFFFFfFF...
+    .FFFFFFFFFFf..
+    ..FFfFFFFFf...
+    .WWFFFFKFFFF..
+    .KKFFFFFKFF...
+    .KKFFFFFKFFf..
+    .WWFFFFKFFf...
+    ..FLFFFFFFFF..
+    .FFLLFFFFFF...
+    ..FFLLFFfFff..
+    ...FFFFFFFF...
+    ....FFFFF.....
+  sneeze_windup: |
+    ..ss......ss..
+    ..ss......ss..
+    ...s......s...
+    ...s......s...
+    ....s....s....
+    ...F.FFFF.F...
+    ..FFFFFFFFFF..
+    .FFLLFFFFFFFF.
+    FFLLFFFFFfFFFF
+    FFLFFFFFFFFFFF
+    FFFFFFFFFFFFFF
+    FFFFFKKKFFFFFF
+    FFfFFFKKFFFfFF
+    .FFFFFFFFFFFF.
+    .FfFFfFFFfFFf.
+    ..f.F.f.F.f...
+  sneeze: |
+    ...ss......ss...
+    ...ss......ss...
+    ....s......s....
+    ..F.FFFFFFFF.F..
+    .FFLLFFFFFFFFFF.
+    FFLLFFFFFFFFFfFF
+    FFFFFFKKKKFFFFFF
+    FFfFFFFKKFFFFfFF
+    .FFfFFFFFFFfFFF.
+    ..f.F.f.F.f.F.f.
+  half_bald: |
+    ..WW......WW..
+    ..WK......KW..
+    ...s......s...
+    ...s......s...
+    ....s....s....
+    ...F.FF.......
+    ..FFFFFFPPFF..
+    .FFLLFFPPPPPF.
+    FFLLFFFPPPPPPF
+    FFLFFFFPPPPPPP
+    FFFFFFFPPPPPPP
+    FFFFFKFFKPPPPP
+    FFfFFFKKPPPPpP
+    .FFFFFFPPPPPP.
+    .FfFFfFpPPPPp.
+    ..f.F.f.pppp..
+  blink: |
+    ss......ss
+  look_left: |
+    KW......KW
+  tuft: |
+    F.
+    FF
+    .f
