@@ -99,10 +99,10 @@ One drawing of a Cast member, such as standing, blinking or coughing, that a Sce
 _Avoid_: frame (a frame is a whole picture of the Scene), sprite
 
 **Ending**:
-How a Scene turns out. The fewer hints the learner revealed, the better the Ending: Mastered gets the triumphant one, and the Full answer gets a small, comic one.
+How a Scene turns out. Every Scene has three: a **Big success**, a **Moderate success** and a **Poor outcome**, each clearly different from the others.
 
 **Reward level**:
-One of five levels set by how many hints the learner revealed before passing, from 0 (Mastered) to 4 (Full answer). It chooses which Ending of the Scene is shown.
+Which Ending the learner's pass earns, set by how many hints they revealed: none (Mastered) earns the Big success, one or two earn the Moderate success, and three or four (up to the Full answer) earn the Poor outcome.
 
 **Milestone celebration**:
 A longer animation shown when the learner masters a Competency or a whole Track.
