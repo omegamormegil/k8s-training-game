@@ -199,6 +199,24 @@ names the Scene file.
    canvas, stays within the colour limit, and keeps to the length limits,
    and every Cast pose fits the canvas.
 4. Check it against the copyright rule above.
+5. Look at it once (see "Checking the art" below).
+
+## Checking the art
+
+The tests check a Scene's structure, not whether it looks right, so whoever
+draws it looks at it once before handing it over. Keep this cheap: images are
+expensive to look at, and the maintainer's review is the final judge.
+
+- **One Chapter at a time.** Draw and check one Chapter per session, so old
+  images don't pile up.
+- **Key frames only.** Render one small contact sheet of the opening's first
+  and last frames plus the last frame of each Ending (about 7 frames), not
+  every frame.
+- **One round of fixes.** Look for the obvious problems: a character that
+  doesn't read as itself, an overlay (eyes, blink, held item) out of place,
+  something clipped at the edge, or Endings that aren't clearly ordered from
+  best to worst. Fix what you find, re-render once to confirm, and stop.
+  Smaller polish is left to the maintainer's review.
 
 ## Reviewing
 
