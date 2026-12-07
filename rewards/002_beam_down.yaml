@@ -9,7 +9,8 @@
 # science_officer.yaml and red_shirt.yaml. The pads stay behind on the ship,
 # so they're gone when the Crew arrive.
 theme: starship
-status: pending
+status: tossed
+note: "It isn't clear what \"went wrong\" in the stor for endings 2 and 3. Ending 4 was apparently better. Also, the face of the yellow guy looks odd."
 delay: 0.15
 palette:
   C: "#66d9e8"   # transporter shimmer, lit pad

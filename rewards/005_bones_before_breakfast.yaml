@@ -8,7 +8,8 @@
 # 4: it loses an arm, then a leg, and hops off holding them.
 # The Skeleton is from the Cast library: rewards/cast/skeleton.yaml.
 theme: quest
-status: pending
+status: approved
+note: "More obvious differences in each result are better."
 delay: 0.15
 palette:
   Y: "#ffd43b"   # sparkles

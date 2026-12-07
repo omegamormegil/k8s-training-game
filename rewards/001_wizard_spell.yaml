@@ -6,7 +6,7 @@
 # 4: the wizard checks a scroll, shrugs; a single sparkle.
 # The wizard is from the Cast library: rewards/cast/wizard.yaml.
 theme: quest
-status: pending
+status: approved
 delay: 0.18
 palette:
   G: "#b8b8b8"   # smoke

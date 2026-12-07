@@ -8,7 +8,7 @@
 # 4: it tosses one apple straight up, and it comes straight down: bonk.
 # The Halfling is from the Cast library: rewards/cast/halfling.yaml.
 theme: quest
-status: pending
+status: approved
 delay: 0.15
 palette:
   R: "#e03131"   # apple
