@@ -108,6 +108,9 @@ def find_content_problems(tracks: List[Track]) -> List[str]:
                 if exercise.id in seen:
                     problems.append(f"{exercise.id}: id is used by more than one Exercise")
                 seen.add(exercise.id)
+                if exercise.id.startswith("_"):
+                    # the progress file keeps its own keys (e.g. "_story") beside Exercise ids
+                    problems.append(f"{exercise.id}: ids starting with '_' are reserved")
                 if not exercise.prompt.strip():
                     problems.append(f"{exercise.id}: has an empty prompt")
                 if len(exercise.hints) != HINT_LADDER_LENGTH:

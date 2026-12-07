@@ -111,6 +111,12 @@ def test_reports_duplicate_exercise_ids(tmp_path):
     assert find_content_problems(tracks) == ["dup: id is used by more than one Exercise"]
 
 
+def test_reports_exercise_id_starting_with_underscore(tmp_path):
+    # ids starting with "_" are reserved for the progress file's own keys (e.g. "_story")
+    tracks = load_fixture(tmp_path, exercise("_story"))
+    assert find_content_problems(tracks) == ["_story: ids starting with '_' are reserved"]
+
+
 def test_reports_exercise_without_exactly_four_hints(tmp_path):
     tracks = load_fixture(tmp_path, exercise("too-few", hints=GOOD_HINTS[:3]), exercise("too-many", hints=GOOD_HINTS + ["extra"]))
     assert find_content_problems(tracks) == [
