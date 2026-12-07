@@ -4,10 +4,37 @@ A Reward is the pixel-art Scene played when the learner passes an Exercise,
 shown with the Ending their Reward level earned (see `GLOSSARY.md`). Each
 Scene is one YAML file in this folder; adding one needs no code change.
 
+## The Story
+
+The Scenes tell one **Story**, shared by every Track, a **Chapter** at a
+time. A Scene's Chapter is the number its file name starts with:
+`001_wizard_spell.yaml` is Chapter 1, the Scene named `wizard_spell`.
+
+- The learner's first completion of an Exercise, in any Track or Domain,
+  plays the next Chapter: the first completion plays Chapter 1, the second
+  Chapter 2, and so on. Tossed Chapters are skipped; pending and approved
+  ones play.
+- That Exercise keeps its Chapter (it's recorded in Progress). A Reattempt,
+  or passing it again after a Track reset, replays the same Chapter with
+  the Ending the new Attempt earned, and doesn't move the Story forward.
+- If an Exercise's Chapter has since been tossed, another Chapter the
+  learner has already reached plays instead.
+- When the learner has completed more Exercises than there are Chapters, a
+  random earlier Chapter plays (and is recorded for that Exercise), so a
+  Reward never fails for want of art. A Chapter drawn later carries the
+  Story on from there.
+- A Full reset (`--reset-progress`, or the main menu's reset) starts the
+  Story over.
+
+The Story needs **one Chapter per Exercise** to play through without
+repeats: 58 for today's bundled content. `python scripts/preview_rewards.py
+--status` lists the Chapters in Story order and says how many more are
+needed. The Cast (see `GLOSSARY.md`) recurs across Chapters, so a Chapter
+can build on the ones before it.
+
 ## How a Reward plays
 
-When an Exercise passes, the game picks a random Scene (never the one that
-played last, and never a tossed one), plays its **opening**, then the
+When an Exercise passes, the game plays its Chapter's **opening**, then the
 **Ending** for the learner's Reward level:
 
 | Reward level | Hints revealed | Ending |
@@ -58,8 +85,10 @@ Evoke the genres only.
 
 ## File format
 
-A UTF-8 `.yaml` file in this folder; its file name (without `.yaml`) is the
-Scene's name.
+A UTF-8 `.yaml` file in this folder, named `<Chapter number>_<scene>.yaml`,
+e.g. `001_wizard_spell.yaml`. The number (zero-padded to three digits, so the
+files sort in Story order) is the Scene's Chapter, and must be one no other
+file uses; the rest of the name is the Scene's name.
 
 ```yaml
 # A wizard casts a spell.                 <- comments are welcome
@@ -104,9 +133,10 @@ endings:                                  # one list of frames per Reward level,
 
 ## Adding a Scene
 
-1. Draw it in a new `.yaml` file here, with all five Endings.
-2. Run `python scripts/preview_rewards.py --name <scene>` to watch it, and
-   `--frames` to print every frame.
+1. Draw it in a new `.yaml` file here, with all five Endings, named for the
+   next Chapter (e.g. `002_away_team.yaml`).
+2. Run `python scripts/preview_rewards.py --name <scene>` (the name without
+   the Chapter number) to watch it, and `--frames` to print every frame.
 3. Run `python -m pytest`. `tests/test_rewards.py` checks every bundled
    Scene parses, has all five Endings, fits the canvas, stays within the
    palette limit, and keeps to the length limits.
@@ -117,13 +147,16 @@ endings:                                  # one list of frames per Reward level,
 Every Scene needs the maintainer's approval. A new Scene is `pending`: it
 plays in the game, but isn't approved yet. The maintainer reviews whole
 Scenes, watching the opening with each Ending, and keeps it (`approved`) or
-tosses it (`tossed`), with an optional note. Tossed Scenes never play. The
-file stays, so whoever draws a replacement can see what didn't work.
+tosses it (`tossed`), with an optional note. Tossed Scenes never play: the
+Story skips their Chapter. The file stays, so whoever draws a replacement can
+see what didn't work. To replace it at the same place in the Story, redraw
+it in the same file and set its status back to `pending` (git history keeps
+the old art); a Chapter number belongs to one file only.
 
 ```bash
 python scripts/preview_rewards.py --review        # play each pending Scene's Endings, then keep or toss it
 python scripts/preview_rewards.py --review --all  # revisit Scenes that already have a decision
-python scripts/preview_rewards.py --status        # every Scene's review status
+python scripts/preview_rewards.py --status        # the Chapters in Story order, their review status, and how many more are needed
 ```
 
 During a review, press `0`–`4` to replay one Ending or `a` to replay them

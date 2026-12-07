@@ -102,3 +102,46 @@ def test_nothing_to_reattempt_before_the_attempt_passes(tmp_path, monkeypatch):
     assert cluster.ran == ["apply broken"]
     assert asked == []
     assert progress.attempt_hints("ex-1") == 1
+
+
+class PassingValidator:
+    def run_checks(self, checks):
+        return []
+
+
+def test_a_reattempts_pass_replays_the_exercises_chapter_with_its_new_ending(tmp_path, monkeypatch):
+    from game.rewards import Placement, Scene, Story
+
+    def chapter(n):
+        dot = (Placement("dot", 0, 0),)
+        return Scene(
+            name=f"ch{n}", theme="quest", palette={"Y": "#ffd43b"}, sprites={"dot": ["Y"]},
+            opening=[dot], endings={lv: [dot] for lv in range(5)}, chapter=n,
+        )
+
+    played = []
+    cluster = FakeCluster()
+    cluster.check_connection = lambda: True
+    monkeypatch.setattr(main, "rewards", Story([chapter(1), chapter(2), chapter(3)]))
+    monkeypatch.setattr(ui, "play_reward", lambda reward: played.append((reward.scene.chapter, reward.ending)))
+    monkeypatch.setattr(ui, "show_check_results", lambda results: True)
+    monkeypatch.setattr(ui, "confirm_reattempt", lambda: True)
+    monkeypatch.setattr(ui, "confirm_first_hint", lambda: True)
+    progress = ProgressTracker(str(tmp_path / "progress.json"))
+    first = Exercise(id="ex-1", prompt="Fix it.", hints=["a", "b", "c", "d"])
+    second = Exercise(id="ex-2", prompt="Fix that.")
+
+    def play(exercise, *keys):
+        answers = iter(keys)
+        monkeypatch.setattr(ui, "prompt", lambda *_args, **_kwargs: next(answers))
+        monkeypatch.setattr(ui, "prompt_next_exercise", lambda has_next: next(answers))
+        monkeypatch.setattr(ui, "clear", lambda: None)
+        main.run_exercise(exercise, cluster, validator=PassingValidator(), progress=progress)
+
+    play(first, "c", "b")  # first completion: Chapter 1, Mastered
+    play(second, "c", "b")  # Chapter 2
+    play(first, "c", "b")  # re-checking a finished Attempt plays nothing
+    play(first, "a", "", "h", "", "h", "", "c", "b")  # Reattempt with hint 2: Chapter 1 again
+    play(Exercise(id="ex-3", prompt="And this."), "c", "b")  # the Story carries on
+
+    assert played == [(1, 0), (2, 0), (1, 2), (3, 0)]

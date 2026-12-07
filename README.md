@@ -20,9 +20,11 @@ actual live cluster state through `kubectl`.
   without revealing any hints, **Assisted** (with the highest hint level
   you revealed) otherwise. You keep the best level you've reached.
 - Each pass plays a Reward: a short pixel-art Scene in a fantasy-quest or
-  starship vein. The fewer hints you revealed, the better its Ending: a
-  triumphant one if you used none, a small comic one after the Full answer.
-  Any key skips it.
+  starship vein. Together the Scenes tell one Story, a Chapter at a time:
+  your first completion of any Exercise plays the next Chapter, and that
+  Exercise keeps its Chapter, so a Reattempt replays it. The fewer hints you
+  revealed, the better its Ending: a triumphant one if you used none, a
+  small comic one after the Full answer. Any key skips it.
 
 Content is organized the same way the real exams are:
 
@@ -92,7 +94,7 @@ Useful flags:
 
 ```bash
 python main.py --kubeconfig /path/to/config   # point at a specific cluster
-python main.py --reset-progress               # wipe saved progress and exit
+python main.py --reset-progress               # wipe saved progress (and the Story) and exit
 python main.py --no-animations                # no Reward Scenes after a pass
 ```
 
@@ -140,7 +142,7 @@ game/
   cluster.py               # thin kubectl wrapper (get/list/jsonpath/run)
   validator.py              # dispatches declarative checks -> pass/fail
   progress.py                # JSON-backed Completion levels and attempts
-  rewards.py                 # loads Reward Scenes and picks one for a pass
+  rewards.py                 # loads Reward Scenes and picks the Story's Chapter for a pass
   ui.py                        # all rich-based terminal rendering
 content/
   cka/track.yaml            # the CKA Track's metadata
@@ -149,15 +151,16 @@ content/
   ckad/*.yaml                # one file per CKAD domain
 rewards/
   README.md                  # the pixel-art guideline and Scene file format
-  *.yaml                     # one pixel-art Scene per file, with an Ending per Reward level
+  NNN_<scene>.yaml           # one pixel-art Scene per file, numbered by Chapter, with an Ending per Reward level
 scripts/
   install_k0s.sh             # single-node k0s installer
   reset_environment.sh        # wipes the game-lab namespace
 ```
 
-Progress is stored at `~/.k8s_learning_game/progress.json`. Progress files
-from earlier versions (which only recorded "complete") load with those
-exercises as Assisted.
+Progress is stored at `~/.k8s_learning_game/progress.json`, along with how
+far the Story has reached and each Exercise's Chapter. Progress files from
+earlier versions (which only recorded "complete") load with those exercises
+as Assisted.
 
 ## Extending the content
 
@@ -240,11 +243,15 @@ doesn't).
 ### Adding a Reward
 
 Rewards are pixel-art Scenes, one YAML file each under `rewards/`; no Python
-changes are needed. Draw a new Scene with all five Endings, following the
-pixel-art guideline, copyright rule and file format in
+changes are needed. Each file name starts with its Chapter number
+(`001_wizard_spell.yaml` is Chapter 1), which sets its place in the Story;
+the Story needs one Chapter per Exercise. Draw a new Scene with all five
+Endings, following the pixel-art guideline, copyright rule and file format in
 [`rewards/README.md`](rewards/README.md), and watch it with
-`python scripts/preview_rewards.py --name <scene>`. The tests check every
-Scene against the canvas, palette and length limits.
+`python scripts/preview_rewards.py --name <scene>`;
+`python scripts/preview_rewards.py --status` lists the Chapters and how many
+more are needed. The tests check every Scene against the canvas, palette and
+length limits.
 
 ### Available check types (in `game/validator.py`)
 

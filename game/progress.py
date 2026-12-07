@@ -1,6 +1,6 @@
 """Tracks the learner's Progress: each Exercise's Completion level and the
-current Attempt's hints, persisted as JSON so progress survives across
-sessions."""
+current Attempt's hints, and the Story's place with the Chapter each Exercise
+earned, persisted as JSON so progress survives across sessions."""
 import json
 import os
 from datetime import datetime, timezone
@@ -38,10 +38,38 @@ def _migrate(entry: dict) -> dict:
     }
 
 
+def _load_story(raw) -> dict:
+    """The Story's place and each Exercise's Chapter, dropping anything
+    malformed."""
+    if not isinstance(raw, dict):
+        return _new_story()
+    reached = raw.get("reached")
+    chapters = raw.get("chapters")
+    return {
+        "reached": reached if isinstance(reached, int) and not isinstance(reached, bool) else 0,
+        "chapters": {
+            k: v for k, v in (chapters.items() if isinstance(chapters, dict) else ())
+            if isinstance(v, int) and not isinstance(v, bool)
+        },
+    }
+
+
+def _new_story() -> dict:
+    return {"reached": 0, "chapters": {}}
+
+
 class ProgressTracker:
+    """Each Exercise's Completion level and current Attempt, keyed by Exercise
+    id, plus the Story: how far it has reached (the number of the latest
+    Chapter a first completion played) and the Chapter each Exercise earned,
+    kept under the STORY_KEY entry of the JSON file."""
+
+    STORY_KEY = "_story"  # not an Exercise id: those are like cka-05-app-t1
+
     def __init__(self, path: str = DEFAULT_PATH):
         self.path = path
         os.makedirs(os.path.dirname(path), exist_ok=True)
+        self.story = _new_story()
         self.data = self._load()
 
     def _load(self) -> dict:
@@ -52,12 +80,16 @@ class ProgressTracker:
             except (json.JSONDecodeError, OSError):
                 return {}
             if isinstance(data, dict):
+                self.story = _load_story(data.pop(self.STORY_KEY, None))
                 return {k: _migrate(v) for k, v in data.items() if isinstance(v, dict)}
         return {}
 
     def save(self) -> None:
+        data = dict(self.data)
+        if self.story != _new_story():
+            data[self.STORY_KEY] = self.story
         with open(self.path, "w") as f:
-            json.dump(self.data, f, indent=2)
+            json.dump(data, f, indent=2)
 
     def _entry(self, exercise_id: str) -> dict:
         return self.data.setdefault(exercise_id, {})
@@ -139,8 +171,36 @@ class ProgressTracker:
         self._entry(exercise_id)["attempt"] = {"hints_revealed": 0, "passed": False}
         self.save()
 
+    def clear_exercises(self, exercise_ids: Iterable[str]) -> None:
+        """Forgets these Exercises' Completion levels and Attempts, so each
+        starts over as Not completed: the Progress half of a Track reset. The
+        Story's place and each Exercise's Chapter are kept, so passing one
+        again replays its Chapter."""
+        for exercise_id in exercise_ids:
+            self.data.pop(exercise_id, None)
+        self.save()
+
     def reset_all(self) -> None:
+        """Full reset: clears every Exercise's Progress and the Story."""
         self.data = {}
+        self.story = _new_story()
+        self.save()
+
+    def chapter(self, exercise_id: str) -> Optional[int]:
+        """The number of the Chapter this Exercise earned, if it has one."""
+        return self.story["chapters"].get(exercise_id)
+
+    def story_reached(self) -> int:
+        """The number of the latest Chapter a first completion played (0
+        before the Story starts)."""
+        return self.story["reached"]
+
+    def record_chapter(self, exercise_id: str, chapter: int, reached: Optional[int] = None) -> None:
+        """Records the Chapter an Exercise earned and, when a first completion
+        moved the Story forward, the Story's new place."""
+        self.story["chapters"][exercise_id] = chapter
+        if reached is not None:
+            self.story["reached"] = reached
         self.save()
 
     def level_counts(self, exercise_ids: Iterable[str]) -> LevelCounts:
