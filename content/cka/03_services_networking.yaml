@@ -101,7 +101,7 @@ competencies:
         hints:
           - "An Ingress rule maps a host+path to a backend Service+port — there's no imperative shorthand for hand-tuning this, so you'll write (or generate) YAML."
           - "Run `kubectl create ingress --help` — it can scaffold this from flags, or use `kubectl explain ingress.spec.rules` to write it by hand."
-          - >
+          - |
             apiVersion: networking.k8s.io/v1
             kind: Ingress
             metadata:
@@ -119,7 +119,7 @@ competencies:
                             name: ___
                             port:
                               number: ___
-          - >
+          - |
             apiVersion: networking.k8s.io/v1
             kind: Ingress
             metadata:
@@ -168,7 +168,7 @@ competencies:
         hints:
           - "A NetworkPolicy that selects every Pod in the namespace but allows nothing becomes a default-deny — think about what podSelector matches 'everything'."
           - "Run `kubectl explain networkpolicy.spec` to see podSelector and policyTypes."
-          - >
+          - |
             apiVersion: networking.k8s.io/v1
             kind: NetworkPolicy
             metadata:
@@ -177,7 +177,7 @@ competencies:
             spec:
               podSelector: ___
               policyTypes: ["___"]
-          - >
+          - |
             apiVersion: networking.k8s.io/v1
             kind: NetworkPolicy
             metadata:
@@ -209,7 +209,7 @@ competencies:
         hints:
           - "This time the podSelector picks a specific target (app=backend), and an ingress.from rule narrows down who's allowed to reach it, by their own labels."
           - "Run `kubectl explain networkpolicy.spec.ingress` to see the from/ports structure."
-          - >
+          - |
             apiVersion: networking.k8s.io/v1
             kind: NetworkPolicy
             metadata:
@@ -226,7 +226,7 @@ competencies:
                   ports:
                     - protocol: TCP
                       port: ___
-          - >
+          - |
             apiVersion: networking.k8s.io/v1
             kind: NetworkPolicy
             metadata:

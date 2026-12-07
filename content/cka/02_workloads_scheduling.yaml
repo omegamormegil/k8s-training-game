@@ -116,7 +116,7 @@ competencies:
         hints:
           - "A toleration is the counterpart to a taint — it lets a Pod land on a node carrying a matching taint, specified as key/operator/value/effect."
           - "Run `kubectl explain pod.spec.tolerations` to see the exact field names."
-          - >
+          - |
             apiVersion: v1
             kind: Pod
             metadata:
@@ -132,7 +132,7 @@ competencies:
                   operator: "___"
                   value: "___"
                   effect: "___"
-          - >
+          - |
             apiVersion: v1
             kind: Pod
             metadata:
@@ -204,7 +204,7 @@ competencies:
         hints:
           - "A DaemonSet has no replica count — it schedules exactly one Pod per matching node automatically, using a pod template and a selector just like a Deployment's shape."
           - "There's no 'kubectl create daemonset' shorthand. Run `kubectl explain daemonset.spec` to see the required fields."
-          - >
+          - |
             apiVersion: apps/v1
             kind: DaemonSet
             metadata:
@@ -221,7 +221,7 @@ competencies:
                     - name: agent
                       image: busybox:1.36
                       command: ["___", "___"]
-          - >
+          - |
             apiVersion: apps/v1
             kind: DaemonSet
             metadata:

@@ -1,6 +1,7 @@
 """Loads Tracks out of content/: each folder is a Track, described by its
 track.yaml, and every other *.yaml file in it is one of its Domains."""
 import os
+import re
 from typing import List, Set
 
 import yaml
@@ -124,7 +125,59 @@ def find_content_problems(tracks: List[Track]) -> List[str]:
                     )
                 for check in exercise.checks:
                     problems.extend(_check_problems(exercise.id, check, check_types))
+                problems.extend(_folded_text_problems(exercise))
     return problems
+
+
+# A YAML folded scalar ('>') joins lines with spaces, mangling a manifest or a
+# command sequence onto one line; a literal block ('|') keeps it as written.
+# The scalar style is gone once the YAML is parsed, so spot the damage in the
+# text itself. On any one line of a hint or command, report:
+#   - a manifest's 'apiVersion:' followed by 'kind:' or 'metadata:' (folded
+#     manifests lose the breaks between their top-level keys);
+#   - a heredoc start ('<<EOF') followed by anything but a shell operator,
+#     since its body must start on the next line;
+#   - two 'kubectl' commands with no '&&', '||', ';', '|' or '$(' between
+#     them, i.e. one command run on into the next. The run must also carry a
+#     flag (' -n', ' --image', ...) so a sentence that merely mentions two
+#     kubectl subcommands isn't mistaken for one.
+# A long single command or sentence wrapped with '>' for readability folds
+# into a correct line and isn't reported. A '#' comment is ignored for the
+# last rule, since it may mention kubectl.
+_FOLDED_MANIFEST = re.compile(r"\bapiVersion:.*\b(kind|metadata):")
+_HEREDOC_START = re.compile(r"<<-?\s*['\"]?\w+['\"]?(?P<rest>.*)")
+_SHELL_OPERATOR = re.compile(r"\s*($|[|&;>)])")
+_COMMAND_SEPARATOR = re.compile(r"&&|\|\||;|\||\$\(")
+_KUBECTL = re.compile(r"(^|\s)kubectl\s")
+_FLAG = re.compile(r"\s--?[A-Za-z]")
+
+
+def _looks_folded(text: str) -> bool:
+    for line in text.splitlines():
+        if _FOLDED_MANIFEST.search(line):
+            return True
+        heredoc = _HEREDOC_START.search(line)
+        if heredoc and not _SHELL_OPERATOR.match(heredoc.group("rest")):
+            return True
+        command = line.split(" #", 1)[0]
+        for part in _COMMAND_SEPARATOR.split(command):
+            if len(_KUBECTL.findall(part)) > 1 and _FLAG.search(part):
+                return True
+    return False
+
+
+def _folded_text_problems(exercise: Exercise) -> List[str]:
+    """Hints, setup and cleanup commands that look like a manifest or command
+    sequence folded onto one line by a '>' block scalar."""
+    texts = [(f"hint {n}", hint) for n, hint in enumerate(exercise.hints, 1)]
+    texts += [(f"setup command {n}", cmd) for n, cmd in enumerate(exercise.setup, 1)]
+    texts += [(f"cleanup command {n}", cmd) for n, cmd in enumerate(exercise.cleanup, 1)]
+    return [
+        f"{exercise.id}: {where} looks like a manifest or command sequence folded onto one line "
+        "(write it with '|', not '>')"
+        for where, text in texts
+        if isinstance(text, str) and _looks_folded(text)
+    ]
 
 
 def _check_problems(exercise_id: str, check: dict, check_types: Set[str]) -> List[str]:

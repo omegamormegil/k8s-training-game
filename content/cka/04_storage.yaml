@@ -12,7 +12,7 @@ competencies:
         hints:
           - "A PersistentVolume is a cluster-scoped storage object — for a single-node lab, hostPath is the simplest backend: it just points at a directory on the node's disk."
           - "Run `kubectl explain persistentvolume.spec` to see capacity, accessModes, and hostPath."
-          - >
+          - |
             apiVersion: v1
             kind: PersistentVolume
             metadata:
@@ -23,7 +23,7 @@ competencies:
               accessModes: ["___"]
               hostPath:
                 path: ___
-          - >
+          - |
             apiVersion: v1
             kind: PersistentVolume
             metadata:
@@ -73,7 +73,7 @@ competencies:
         hints:
           - "A PVC is a request for storage matching some size and access mode — the cluster's binder matches it against an available PV automatically, you don't reference game-pv by name."
           - "Run `kubectl explain persistentvolumeclaim.spec` to see accessModes and resources.requests."
-          - >
+          - |
             apiVersion: v1
             kind: PersistentVolumeClaim
             metadata:
@@ -84,7 +84,7 @@ competencies:
               resources:
                 requests:
                   storage: ___
-          - >
+          - |
             apiVersion: v1
             kind: PersistentVolumeClaim
             metadata:
@@ -147,7 +147,7 @@ competencies:
         hints:
           - "Mounting a PVC into a Pod is a two-part wiring job: declare the volume at the Pod level (pointing at the claim), then mount that volume into the container at a path."
           - "Run `kubectl explain pod.spec.volumes.persistentVolumeClaim` and `kubectl explain pod.spec.containers.volumeMounts`."
-          - >
+          - |
             apiVersion: v1
             kind: Pod
             metadata:
@@ -165,7 +165,7 @@ competencies:
                 - name: data
                   persistentVolumeClaim:
                     claimName: ___
-          - >
+          - |
             apiVersion: v1
             kind: Pod
             metadata:
@@ -261,7 +261,7 @@ competencies:
         hints:
           - "This combines two separate wiring patterns on one Pod: a ConfigMap-backed volume (declared at the Pod level, then mounted into the container, just like a PVC) and a single Secret key pulled in via env.valueFrom."
           - "Run `kubectl explain pod.spec.volumes.configMap` and `kubectl explain pod.spec.containers.env.valueFrom.secretKeyRef`."
-          - >
+          - |
             apiVersion: v1
             kind: Pod
             metadata:
@@ -285,7 +285,7 @@ competencies:
                 - name: config
                   configMap:
                     name: ___
-          - >
+          - |
             apiVersion: v1
             kind: Pod
             metadata:

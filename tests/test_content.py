@@ -201,3 +201,83 @@ def test_cleanup_given_as_some_other_word_fails_to_load(tmp_path):
     write_track(tmp_path, "fixture", domains=[domain(exercises=[exercise("vague", cleanup="nothing")], exam_weight=10)])
     with pytest.raises(RuntimeError, match="cleanup must be a list of commands or 'none'"):
         load_all_tracks(str(tmp_path))
+
+
+# A folded scalar ('>') joins lines with spaces, so a manifest or command
+# sequence written with one is mangled onto a single line; a literal block
+# ('|') keeps it exactly as written. Written as raw YAML so the scalar style
+# is the one an author would actually type.
+MULTI_LINE_DOMAIN = """\
+id: fixture-domain
+title: Fixture
+exam_weight: 10
+competencies:
+  - id: fixture-competency
+    title: Fixture
+    exercises:
+      - id: multi-line
+        prompt: Create the Pod.
+        setup:
+          - {style}
+            kubectl apply -n game-lab -f - <<'EOF'
+            kind: ConfigMap
+            metadata:
+              name: settings
+            EOF
+        hints:
+          - "concept"
+          - "discovery nudge"
+          - {style}
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              name: ___
+          - {style}
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              name: web
+        cleanup:
+          - {style}
+            kubectl delete pod web -n game-lab --ignore-not-found
+            kubectl delete configmap settings -n game-lab --ignore-not-found
+        checks:
+          - type: resource_exists
+            kind: pod
+            name: web
+            namespace: game-lab
+"""
+FOLDED = "looks like a manifest or command sequence folded onto one line (write it with '|', not '>')"
+
+
+def load_multi_line_fixture(tmp_path, style):
+    """Load MULTI_LINE_DOMAIN with every multi-line value written in the given block scalar style."""
+    write_track(tmp_path, "fixture")
+    (tmp_path / "fixture" / "fixture-domain.yaml").write_text(MULTI_LINE_DOMAIN.format(style=style))
+    return load_all_tracks(str(tmp_path))
+
+
+def test_reports_folded_manifest_hints_heredoc_setup_and_command_sequence_cleanup(tmp_path):
+    tracks = load_multi_line_fixture(tmp_path, ">")
+    assert find_content_problems(tracks) == [
+        f"multi-line: hint 3 {FOLDED}",
+        f"multi-line: hint 4 {FOLDED}",
+        f"multi-line: setup command 1 {FOLDED}",
+        f"multi-line: cleanup command 1 {FOLDED}",
+    ]
+
+
+def test_accepts_the_same_multi_line_content_written_as_literal_blocks(tmp_path):
+    tracks = load_multi_line_fixture(tmp_path, "|")
+    assert find_content_problems(tracks) == []
+    assert tracks[0].all_exercises()[0].hints[3] == "apiVersion: v1\nkind: Pod\nmetadata:\n  name: web\n"
+
+
+def test_accepts_a_long_single_command_or_sentence_folded_for_readability(tmp_path):
+    long_command = "kubectl run web --image=nginx:1.25 -n game-lab --restart=Never --command -- sleep 3600 2>/dev/null || true"
+    sequence = ("kubectl describe pod web -n game-lab   # read the Events\n"
+                "kubectl delete pod web -n game-lab && kubectl run web --image=nginx:1.25 -n game-lab")
+    prose = "kubectl exec runs a command in a running container, using the same double-dash separator as kubectl run."
+    hints = [prose, "Run `kubectl run --help`.", long_command, sequence]
+    tracks = load_fixture(tmp_path, exercise("readable", hints=hints))
+    assert find_content_problems(tracks) == []
