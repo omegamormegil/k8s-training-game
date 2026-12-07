@@ -212,10 +212,11 @@ shown and run exactly as written, indentation included:
 ```
 
 Don't use a folded block, `- >`: folding joins the lines with spaces, so a
-manifest or command sequence ends up mangled on one line. Folding is only for
-a single long sentence or command wrapped for readability. The content test
-reports a hint or command that looks like a folded manifest, heredoc or
-command sequence.
+manifest or command sequence ends up mangled on one line. The content test
+reports any hint written with `- >`; write a long one-sentence hint as a
+single quoted line instead. Setup and cleanup commands may fold one long
+command for readability, so for those the test reports only what looks like
+a folded manifest, heredoc or command sequence.
 
 ### Self-contained Exercises and cleanup
 

@@ -248,6 +248,7 @@ competencies:
             namespace: game-lab
 """
 FOLDED = "looks like a manifest or command sequence folded onto one line (write it with '|', not '>')"
+FOLDED_HINT = "is written with '>', which joins its lines into one; write it with '|' or as a single line"
 
 
 def load_multi_line_fixture(tmp_path, style):
@@ -260,8 +261,8 @@ def load_multi_line_fixture(tmp_path, style):
 def test_reports_folded_manifest_hints_heredoc_setup_and_command_sequence_cleanup(tmp_path):
     tracks = load_multi_line_fixture(tmp_path, ">")
     assert find_content_problems(tracks) == [
-        f"multi-line: hint 3 {FOLDED}",
-        f"multi-line: hint 4 {FOLDED}",
+        f"multi-line: hint 3 {FOLDED_HINT}",
+        f"multi-line: hint 4 {FOLDED_HINT}",
         f"multi-line: setup command 1 {FOLDED}",
         f"multi-line: cleanup command 1 {FOLDED}",
     ]
@@ -281,3 +282,15 @@ def test_accepts_a_long_single_command_or_sentence_folded_for_readability(tmp_pa
     hints = [prose, "Run `kubectl run --help`.", long_command, sequence]
     tracks = load_fixture(tmp_path, exercise("readable", hints=hints))
     assert find_content_problems(tracks) == []
+
+
+def test_reports_any_hint_written_with_a_folded_scalar(tmp_path):
+    # Read from the YAML itself, so it catches what text heuristics miss, such
+    # as a command with a '# comment' on its first line run into the next one.
+    hint = ("          - >\n"
+            "            kubectl describe pod web -n game-lab   # read the Events\n"
+            "            kubectl delete pod web -n game-lab\n")
+    domain = MULTI_LINE_DOMAIN.format(style="|").replace('          - "discovery nudge"\n', hint)
+    write_track(tmp_path, "fixture")
+    (tmp_path / "fixture" / "fixture-domain.yaml").write_text(domain)
+    assert find_content_problems(load_all_tracks(str(tmp_path))) == [f"multi-line: hint 2 {FOLDED_HINT}"]

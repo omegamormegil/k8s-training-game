@@ -2,7 +2,7 @@
 track.yaml, and every other *.yaml file in it is one of its Domains."""
 import os
 import re
-from typing import List, Set
+from typing import Dict, List, Set
 
 import yaml
 
@@ -16,7 +16,9 @@ NO_CLEANUP = "none"  # 'cleanup: none' declares an Exercise that only reads clus
 
 def load_domain(path: str) -> Domain:
     with open(path, "r") as f:
-        data = yaml.safe_load(f)
+        text = f.read()
+    data = yaml.safe_load(text)
+    folded = _folded_hints(yaml.compose(text))
 
     competencies = []
     for comp in data.get("competencies", []):
@@ -38,6 +40,7 @@ def load_domain(path: str) -> Domain:
                     cleanup=cleanup,
                     exam_tip=(e.get("exam_tip") or "").strip(),
                     needs_no_cleanup=needs_no_cleanup,
+                    folded_hints=folded.get(e["id"], []),
                 )
             )
         competencies.append(Competency(id=comp["id"], title=comp["title"], exercises=exercises))
@@ -48,6 +51,26 @@ def load_domain(path: str) -> Domain:
         competencies=competencies,
         exam_weight=data.get("exam_weight"),
     )
+
+
+def _folded_hints(root) -> Dict[str, List[int]]:
+    """Which hints (numbered from 1) each Exercise wrote as a folded '>'
+    scalar, read from the YAML node tree since parsing loses the style."""
+    def value(mapping, key):
+        if isinstance(mapping, yaml.MappingNode):
+            for k, v in mapping.value:
+                if k.value == key:
+                    return v
+        return None
+
+    folded: Dict[str, List[int]] = {}
+    for comp in getattr(value(root, "competencies"), "value", []):
+        for ex in getattr(value(comp, "exercises"), "value", []):
+            hints, ex_id = value(ex, "hints"), value(ex, "id")
+            numbers = [n for n, h in enumerate(getattr(hints, "value", []), 1) if getattr(h, "style", None) == ">"]
+            if numbers and ex_id is not None:
+                folded[ex_id.value] = numbers
+    return folded
 
 
 def load_track(track_dir: str) -> Track:
@@ -131,8 +154,9 @@ def find_content_problems(tracks: List[Track]) -> List[str]:
 
 # A YAML folded scalar ('>') joins lines with spaces, mangling a manifest or a
 # command sequence onto one line; a literal block ('|') keeps it as written.
-# The scalar style is gone once the YAML is parsed, so spot the damage in the
-# text itself. On any one line of a hint or command, report:
+# Hints are checked by their YAML style instead (see _folded_hints). Setup and
+# cleanup commands may legitimately fold one long command, so for those spot
+# the damage in the text itself. On any one line of a command, report:
 #   - a manifest's 'apiVersion:' followed by 'kind:' or 'metadata:' (folded
 #     manifests lose the breaks between their top-level keys);
 #   - a heredoc start ('<<EOF') followed by anything but a shell operator,
@@ -167,12 +191,18 @@ def _looks_folded(text: str) -> bool:
 
 
 def _folded_text_problems(exercise: Exercise) -> List[str]:
-    """Hints, setup and cleanup commands that look like a manifest or command
-    sequence folded onto one line by a '>' block scalar."""
-    texts = [(f"hint {n}", hint) for n, hint in enumerate(exercise.hints, 1)]
-    texts += [(f"setup command {n}", cmd) for n, cmd in enumerate(exercise.setup, 1)]
+    """Hints written with a folded '>' scalar (always a mistake: it joins a
+    hint's lines), and setup or cleanup commands that look like a manifest or
+    command sequence folded onto one line (a long single command may be
+    folded for readability, so those are judged by their text)."""
+    problems = [
+        f"{exercise.id}: hint {n} is written with '>', which joins its lines into one; "
+        "write it with '|' or as a single line"
+        for n in exercise.folded_hints
+    ]
+    texts = [(f"setup command {n}", cmd) for n, cmd in enumerate(exercise.setup, 1)]
     texts += [(f"cleanup command {n}", cmd) for n, cmd in enumerate(exercise.cleanup, 1)]
-    return [
+    return problems + [
         f"{exercise.id}: {where} looks like a manifest or command sequence folded onto one line "
         "(write it with '|', not '>')"
         for where, text in texts
