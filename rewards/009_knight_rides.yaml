@@ -1,0 +1,130 @@
+# The Knight gallops in on the horse, lance raised, pennant flapping.
+# 0: they gallop right past and away, then thunder back in; the armour gleams.
+# 1: a few proud strides forward, and a gleam on the helmet.
+# 2: a couple of strides, a jolt to a stop, and the pennant droops.
+# 3: the horse has opinions: it won't budge, frowns and snorts.
+# 4: the horse stops dead to sniff the ground; the Knight slides off over
+#    its neck and lands on the ground, seeing stars.
+# The Knight and the horse are from the Cast library: rewards/cast/knight.yaml
+# and rewards/cast/horse.yaml.
+theme: quest
+status: pending
+delay: 0.15
+palette:
+  G: "#b8b8b8"   # dust
+  g: "#8a8f94"   # dust shadow
+  Y: "#ffd43b"   # gleam
+  w: "#ffffff"   # gleam core, speed lines
+  C: "#74c0fc"   # sweat drop
+sprites:
+  dust: |
+    ..G..
+    .GgG.
+    GGGgG
+  bump: |
+    G.....G
+    .g...g.
+  speed: |
+    ww.....
+    .......
+    ...www.
+    .......
+    ww.....
+  sparkle: |
+    .Y.
+    YwY
+    .Y.
+  twinkle: |
+    Y.Y
+    .w.
+    Y.Y
+  sweat: |
+    .C
+    CC
+    CC
+  snort: |
+    .G.
+    GgG
+    .G.
+opening:
+  - horse.gallop_a@0,6 knight.lance_a@13,0 knight.riding@9,2
+  - horse.gallop_b@1,5 knight.lance_b@14,0 knight.riding@10,1
+  - horse.gallop_a@2,6 knight.lance_a@15,0 knight.riding@11,2 dust@0,21
+  - horse.gallop_b@3,5 knight.lance_b@16,0 knight.riding@12,1 dust@0,21
+  - horse.stand@3,6 knight.lance_a@16,0 knight.riding@12,2 dust@0,21
+  - horse.stand@3,6 knight.lance_b@16,0 knight.riding@12,2
+  - horse.stand@3,6 knight.lance_a@16,0 knight.riding@12,2 horse.blink@26,9
+  - horse.stand@3,6 knight.lance_b@16,0 knight.riding@12,2
+  - horse.stand@3,6 knight.lance_a@16,0 knight.riding@12,2
+endings:
+  0:
+    - horse.gallop_a@3,6 knight.lance_a@16,0 knight.riding@12,2 dust@0,21 speed@2,11
+    - horse.gallop_b@5,5 knight.lance_b@18,0 knight.riding@14,1 dust@2,21 speed@4,11
+    - horse.gallop_a@7,6 knight.lance_a@20,0 knight.riding@16,2 dust@4,21 speed@6,11
+    - horse.gallop_b@9,5 knight.lance_b@22,0 knight.riding@18,1 dust@6,21 speed@8,11
+    - horse.gallop_a@11,6 knight.lance_a@24,0 knight.riding@20,2 dust@8,21 speed@10,11
+    - horse.gallop_b@12,5 knight.lance_b@25,0 knight.riding@21,1 dust@9,21 speed@11,11
+    - speed@26,11 dust@31,21 dust@35,19
+    - dust@34,20
+    - ""
+    - horse.gallop_a@0,6 knight.lance_a@13,0 knight.riding@9,2
+    - horse.gallop_b@1,5 knight.lance_b@14,0 knight.riding@10,1 speed@0,11
+    - horse.gallop_a@2,6 knight.lance_a@15,0 knight.riding@11,2 speed@1,11
+    - horse.gallop_b@3,5 knight.lance_b@16,0 knight.riding@12,1 speed@2,11
+    - horse.gallop_a@4,6 knight.lance_a@17,0 knight.riding@13,2 speed@3,11
+    - horse.gallop_b@5,5 knight.lance_b@18,0 knight.riding@14,1 speed@4,11
+    - horse.gallop_a@6,6 knight.lance_a@19,0 knight.riding@15,2 speed@5,11
+    - horse.stand@6,6 knight.lance_a@19,0 knight.riding@15,2 dust@3,21
+    - horse.stand@6,6 knight.lance_b@19,0 knight.riding@15,2 sparkle@16,5
+    - horse.stand@6,6 knight.lance_a@19,0 knight.riding@15,2 twinkle@16,5 sparkle@35,1 horse.brow@28,8
+    - horse.stand@6,6 knight.lance_b@19,0 knight.riding@15,2 sparkle@16,5 twinkle@35,1 horse.brow@28,8
+    - horse.stand@6,6 knight.lance_a@19,0 knight.riding@15,2 twinkle@17,6 horse.brow@28,8
+    - horse.stand@6,6 knight.lance_b@19,0 knight.riding@15,2 horse.blink@29,9
+    - horse.stand@6,6 knight.lance_a@19,0 knight.riding@15,2 sparkle@25,13
+    - horse.stand@6,6 knight.lance_b@19,0 knight.riding@15,2
+  1:
+    - horse.gallop_a@3,6 knight.lance_a@16,0 knight.riding@12,2 dust@0,21
+    - horse.gallop_b@4,5 knight.lance_b@17,0 knight.riding@13,1 dust@1,21
+    - horse.gallop_a@5,6 knight.lance_a@18,0 knight.riding@14,2 dust@2,21
+    - horse.gallop_b@6,5 knight.lance_b@19,0 knight.riding@15,1 dust@3,21
+    - horse.gallop_a@7,6 knight.lance_a@20,0 knight.riding@16,2 dust@4,21
+    - horse.gallop_b@8,5 knight.lance_b@21,0 knight.riding@17,1 dust@5,21
+    - horse.stand@8,6 knight.lance_a@21,0 knight.riding@17,2 dust@5,21
+    - horse.stand@8,6 knight.lance_b@21,0 knight.riding@17,2 sparkle@18,5
+    - horse.stand@8,6 knight.lance_a@21,0 knight.riding@17,2 twinkle@18,5
+    - horse.stand@8,6 knight.lance_b@21,0 knight.riding@17,2 horse.blink@31,9
+    - horse.stand@8,6 knight.lance_a@21,0 knight.riding@17,2
+  2:
+    - horse.gallop_a@3,6 knight.lance_a@16,0 knight.riding@12,2
+    - horse.gallop_b@4,5 knight.lance_b@17,0 knight.riding@13,1
+    - horse.gallop_a@5,6 knight.lance_a@18,0 knight.riding@14,2
+    - horse.stand@5,6 knight.lance_a@18,0 knight.riding@14,3 dust@4,21
+    - horse.stand@5,6 knight.lance_limp@18,0 knight.riding@14,2
+    - horse.stand@5,6 knight.lance_limp@18,0 knight.riding@14,2 horse.blink@28,9
+    - horse.stand@5,6 knight.lance_limp@18,0 knight.riding@14,2
+    - horse.stand@5,6 knight.lance_limp@18,0 knight.riding@14,2 sweat@20,1
+    - horse.stand@5,6 knight.lance_limp@18,0 knight.riding@14,2 sweat@20,2
+    - horse.stand@5,6 knight.lance_limp@18,0 knight.riding@14,2
+  3:
+    - horse.stand@3,6 knight.lance_a@16,0 knight.riding@12,1
+    - horse.stand@3,6 knight.lance_a@16,0 knight.riding@12,2 horse.brow@25,8
+    - horse.stand@3,6 knight.lance_a@16,0 knight.riding@12,1 horse.brow@25,8
+    - horse.stand@3,6 knight.lance_a@16,0 knight.riding@12,2 horse.brow@25,8 snort@32,11
+    - horse.stand@3,6 knight.lance_a@16,0 knight.riding@12,2 horse.brow@25,8 snort@34,9
+    - horse.stand@3,6 knight.lance_limp@16,0 knight.riding@12,2 horse.brow@25,8 snort@36,7
+    - horse.stand@3,6 knight.lance_limp@16,0 knight.riding@12,2 horse.brow@25,8
+    - horse.stand@3,6 knight.lance_limp@16,0 knight.riding@12,2 horse.blink@26,9
+    - horse.stand@3,6 knight.lance_limp@16,0 knight.riding@12,2 horse.brow@25,8
+  4:
+    - horse.gallop_a@3,6 knight.lance_a@16,0 knight.riding@12,2
+    - horse.gallop_b@4,5 knight.lance_b@17,0 knight.riding@13,1
+    - horse.sniff@3,6 knight.riding@15,4 dust@1,21
+    - horse.sniff@3,6 knight.tumble@18,4
+    - horse.sniff@3,6 knight.tumble@22,9
+    - horse.sniff@3,6 knight.sitting@28,12 bump@28,21
+    - horse.sniff@3,6 knight.sitting@28,12 knight.dazed@30,10
+    - horse.sniff@3,6 knight.sitting@28,12 knight.dazed@31,10
+    - horse.sniff@3,6 knight.sitting@28,12 knight.dazed@30,10
+    - horse.stand@3,6 knight.sitting@28,12
+    - horse.stand@3,6 knight.sitting@28,12 horse.blink@26,9
+    - horse.stand@3,6 knight.sitting@28,12

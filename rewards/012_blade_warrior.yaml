@@ -1,0 +1,127 @@
+# The Blade Warrior strides in, crescent blade held high, and stands proud.
+# 0: it twirls the blade in a blur, leaps, lands and strikes a victory pose
+#    as the blade gleams.
+# 1: a neat twirl, and a victory pose.
+# 2: a twirl, a fumble, a catch, and a bead of sweat.
+# 3: the blade slips out of its hand and clatters to the floor.
+# 4: the blade gets stuck in the floor, and the Warrior tugs and tugs.
+# The Blade Warrior is from the Cast library: rewards/cast/blade_warrior.yaml.
+theme: starship
+status: pending
+delay: 0.16
+palette:
+  Y: "#ffd43b"   # sparkles
+  w: "#ffffff"   # gleam, swoosh
+  B: "#a5d8ff"   # swoosh
+  G: "#b8b8b8"   # dust
+  C: "#74c0fc"   # sweat drop
+sprites:
+  gleam: |
+    ..w..
+    .....
+    w.Y.w
+    .....
+    ..w..
+  sparkle: |
+    .Y.
+    YwY
+    .Y.
+  twinkle: |
+    Y.Y
+    .w.
+    Y.Y
+  swoosh: |
+    .B
+    B.
+    B.
+    .B
+  dust: |
+    .G.
+    GGG
+  clatter: |
+    w.w
+    .Y.
+    w.w
+  thunk: |
+    G...G
+    .G.G.
+  sweat: |
+    .C
+    CC
+    CC
+opening:
+  - blade_warrior.walk@0,3 blade_warrior.blade_up@8,2
+  - blade_warrior.standing@2,3 blade_warrior.blade_up@10,2
+  - blade_warrior.walk@4,3 blade_warrior.blade_up@12,2
+  - blade_warrior.standing@6,3 blade_warrior.blade_up@14,2
+  - blade_warrior.walk@8,3 blade_warrior.blade_up@16,2
+  - blade_warrior.standing@10,3 blade_warrior.blade_up@18,2
+  - blade_warrior.walk@11,3 blade_warrior.blade_up@19,2
+  - blade_warrior.standing@11,3 blade_warrior.blade_up@19,2
+  - blade_warrior.standing@11,3 blade_warrior.blade_up@19,2 blade_warrior.blink@18,8
+  - blade_warrior.standing@11,3 blade_warrior.blade_up@19,2
+  - blade_warrior.standing@11,3 blade_warrior.blade_up@19,2 gleam@19,1
+endings:
+  0:
+    - blade_warrior.standing@11,3 blade_warrior.blade_tilt@19,8
+    - blade_warrior.standing@11,3 blade_warrior.spin_a@17,10 swoosh@15,8
+    - blade_warrior.standing@11,3 blade_warrior.spin_b@17,10 swoosh@31,13
+    - blade_warrior.standing@11,1 blade_warrior.spin_a@17,8 swoosh@15,6
+    - blade_warrior.standing@11,0 blade_warrior.spin_b@17,7 swoosh@31,10
+    - blade_warrior.standing@11,1 blade_warrior.spin_a@17,8 swoosh@15,6
+    - blade_warrior.standing@11,3 blade_warrior.spin_b@17,10 swoosh@31,13
+    - blade_warrior.standing@11,3 blade_warrior.blade_tilt@19,8 dust@8,21 dust@20,21
+    - blade_warrior.victory@11,3 blade_warrior.blade_up@18,0 gleam@19,0
+    - blade_warrior.victory@11,3 blade_warrior.blade_up@18,0 sparkle@19,0 twinkle@5,4
+    - blade_warrior.victory@11,3 blade_warrior.blade_up@18,0 gleam@19,0 sparkle@5,4 twinkle@31,6
+    - blade_warrior.victory@11,3 blade_warrior.blade_up@18,0 twinkle@19,0 sparkle@31,6 sparkle@3,14
+    - blade_warrior.victory@11,3 blade_warrior.blade_up@18,0 sparkle@33,1 twinkle@3,14
+    - blade_warrior.victory@11,3 blade_warrior.blade_up@18,0 blade_warrior.blink@18,8 twinkle@33,1
+    - blade_warrior.victory@11,3 blade_warrior.blade_up@18,0 gleam@19,0
+    - blade_warrior.victory@11,3 blade_warrior.blade_up@18,0 sparkle@19,0
+    - blade_warrior.victory@11,3 blade_warrior.blade_up@18,0 gleam@19,0
+  1:
+    - blade_warrior.standing@11,3 blade_warrior.blade_tilt@19,8
+    - blade_warrior.standing@11,3 blade_warrior.spin_a@17,10 swoosh@15,8
+    - blade_warrior.standing@11,3 blade_warrior.spin_b@17,10 swoosh@31,13
+    - blade_warrior.standing@11,3 blade_warrior.blade_tilt@19,8
+    - blade_warrior.standing@11,3 blade_warrior.blade_up@19,2
+    - blade_warrior.victory@11,3 blade_warrior.blade_up@18,0
+    - blade_warrior.victory@11,3 blade_warrior.blade_up@18,0 gleam@19,0
+    - blade_warrior.victory@11,3 blade_warrior.blade_up@18,0 sparkle@19,0
+    - blade_warrior.victory@11,3 blade_warrior.blade_up@18,0 blade_warrior.blink@18,8
+    - blade_warrior.victory@11,3 blade_warrior.blade_up@18,0
+  2:
+    - blade_warrior.standing@11,3 blade_warrior.blade_tilt@19,8
+    - blade_warrior.standing@11,3 blade_warrior.spin_a@17,10 swoosh@15,8
+    - blade_warrior.standing@11,3 blade_warrior.blade_tilt@19,8
+    - blade_warrior.standing@11,3 blade_warrior.blade_up@21,1
+    - blade_warrior.standing@11,3 blade_warrior.blade_up@17,2
+    - blade_warrior.standing@11,3 blade_warrior.blade_up@20,1
+    - blade_warrior.standing@11,3 blade_warrior.blade_up@19,2
+    - blade_warrior.standing@11,3 blade_warrior.blade_up@19,2 sweat@23,3
+    - blade_warrior.standing@11,3 blade_warrior.blade_up@19,2 blade_warrior.blink@18,8 sweat@23,4
+    - blade_warrior.standing@11,3 blade_warrior.blade_up@19,2
+  3:
+    - blade_warrior.standing@11,3 blade_warrior.blade_tilt@19,8
+    - blade_warrior.standing@11,3 blade_warrior.spin_a@17,10 swoosh@15,8
+    - blade_warrior.standing@11,3 blade_warrior.blade_tilt@23,6
+    - blade_warrior.standing@11,3 blade_warrior.blade_tilt@27,10
+    - blade_warrior.standing@11,3 blade_warrior.blade_dropped@18,19 clatter@36,17
+    - blade_warrior.standing@11,3 blade_warrior.blade_dropped@18,19 clatter@35,16
+    - blade_warrior.standing@11,3 blade_warrior.blade_dropped@18,19 blade_warrior.blink@18,8
+    - blade_warrior.standing@11,3 blade_warrior.blade_dropped@18,19
+    - blade_warrior.standing@11,3 blade_warrior.blade_dropped@18,19 blade_warrior.blink@18,8
+  4:
+    - blade_warrior.standing@11,3 blade_warrior.blade_tilt@19,8
+    - blade_warrior.standing@11,3 blade_warrior.blade_tilt@21,11
+    - blade_warrior.blade_stuck@24,16 blade_warrior.tug@11,3 thunk@27,21
+    - blade_warrior.blade_stuck@24,16 blade_warrior.tug@11,3 thunk@26,20
+    - blade_warrior.blade_stuck@24,16 blade_warrior.tug@10,3
+    - blade_warrior.blade_stuck@24,16 blade_warrior.tug@11,3
+    - blade_warrior.blade_stuck@24,16 blade_warrior.tug@10,3 sweat@10,4
+    - blade_warrior.blade_stuck@24,16 blade_warrior.tug@11,3 sweat@11,5
+    - blade_warrior.blade_stuck@24,16 blade_warrior.tug@10,3
+    - blade_warrior.blade_stuck@24,16 blade_warrior.tug@11,3
+    - blade_warrior.blade_stuck@24,16 blade_warrior.tug@11,3 sweat@11,4
+    - blade_warrior.blade_stuck@24,16 blade_warrior.tug@11,3

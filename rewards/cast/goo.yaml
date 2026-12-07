@@ -1,0 +1,113 @@
+# Goo (see rewards/STORY.md): a gooey alien, a wobbly green blob that
+# leaves a trail and can stretch. Friendly, bouncy, easily splatted.
+# `idle` is the whole blob, facing right; `squash`, `stretch`, `heart`,
+# `splat` and `puddle` are Goo changing shape (each a whole figure).
+# Overlays: `blink` and `happy_eyes` sit over the eyes of `idle`, `squash`
+# and `heart` (two eyes seven pixels apart); `wave_up` and `wave_out` are a
+# little arm stretched out of Goo's right side; `trail` is the slime it
+# leaves behind, laid along the floor.
+palette:
+  G: "#51cf66"   # goo
+  D: "#2b8a3e"   # goo shadow, mouth
+  L: "#d3f9d8"   # shine
+  T: "#8ce99a"   # slime trail
+  P: "#ff8fab"   # blush
+  W: "#ffffff"   # eyes
+  K: "#1a1a1a"   # pupils
+poses:
+  idle: |
+    .......GGGG.......
+    .....GGGGGGGG.....
+    ....GLLGGGGGGG....
+    ...GLLGGGGGGGGG...
+    ..GGLGGGGGGGGGGG..
+    ..GGGWWGGGGGWWGG..
+    .GGGGWKGGGGGWKGGG.
+    .GGGGGGGGGGGGGGGG.
+    .GGPGGDGGGGGDGPGG.
+    GGGGGGGDDDDDGGGGGG
+    GGGGGGGGGGGGGGGGGG
+    GGGDGGGGGGGGGGDGGG
+    .DDDDDDDDDDDDDDDD.
+  squash: |
+    .......GGGGGG.......
+    ....GGGLLGGGGGGG....
+    ..GGGLLGGGGGGGGGGG..
+    .GGGGGWWGGGGGWWGGGG.
+    .GGGGGWKGGGGGWKGGGG.
+    GGGGPGGDGGGGGDGPGGGG
+    GGGGGGGGDDDDDGGGGGGG
+    GGGDGGGGGGGGGGGGDGGG
+    .DDDDDDDDDDDDDDDDDD.
+  stretch: |
+    ....GGGG....
+    ...GGGGGG...
+    ..GLLGGGGG..
+    ..GLGGGGGG..
+    .GGWWGGGWWG.
+    .GGWKGGGWKG.
+    .GGGGGGGGGG.
+    .GPGDGGGDPG.
+    .GGGGDDDGGG.
+    ..GGGGGGGG..
+    ..GGGGGGGG..
+    ...GGGGGG...
+    ...GGGGGG...
+    ...GGGGGG...
+    ..GGGGGGGG..
+    ..GGGGGGGG..
+    .GGGGGGGGGG.
+    GGGGGGGGGGGG
+    GGDGGGGGGDGG
+    .DDDDDDDDDD.
+  heart: |
+    ...GGGGG...GGGGG...
+    ..GGLLGGG.GGGGGGG..
+    .GGLLGGGGGGGGGGGGG.
+    GGGLGGGGGGGGGGGGGGG
+    GGGGGGGGGGGGGGGGGGG
+    GGGGGWWGGGGGWWGGGGG
+    GGGGGWKGGGGGWKGGGGG
+    GGGGGGGGGGGGGGGGGGG
+    .GGPGGDGGGGGDGGPGG.
+    .GGGGGGDDDDDGGGGGG.
+    ..GGGGGGGGGGGGGGG..
+    ...GGGGGGGGGGGGG...
+    ....GGGGGGGGGGG....
+    .....GGGGGGGGG.....
+    ......GGGGGGG......
+    .......GGGGG.......
+    ........GGG........
+    ......DDDGDDD......
+  splat: |
+    ......GGGGGGGGGGGG......
+    ...GGGGWWGGGGGWWGGGGG...
+    GGGGGGGKKGGGGGKKGGGGGGGG
+    .DDDDDDDDDDDDDDDDDDDDDD.
+  puddle: |
+    .........GGGG.........
+    .......GGGGGGGG.......
+    .....GGGWWGGWWGGG.....
+    ...GGGGGWKGGWKGGGGG...
+    GGGGGGGGGGGGGGGGGGGGGG
+    .DDDDDDDDDDDDDDDDDDDD.
+  blink: |
+    GG.....GG
+    KK.....KK
+  happy_eyes: |
+    KK.....KK
+    GG.....GG
+  wave_up: |
+    ...GG
+    ..GGG
+    .GGG.
+    GGG..
+    GG...
+  wave_out: |
+    .....
+    ...GG
+    GGGGG
+    GGGG.
+    GG...
+  trail: |
+    TTTTTT
