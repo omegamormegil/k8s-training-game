@@ -115,7 +115,7 @@ def test_a_reattempts_pass_replays_the_exercises_chapter_with_its_new_ending(tmp
     def chapter(n):
         dot = (Placement("dot", 0, 0),)
         return Scene(
-            name=f"ch{n}", theme="quest", palette={"Y": "#ffd43b"}, sprites={"dot": ["Y"]},
+            name=f"ch{n}", theme="quest", sprites={"dot": [["#ffd43b"]]},
             opening=[dot], endings={lv: [dot] for lv in range(5)}, chapter=n,
         )
 

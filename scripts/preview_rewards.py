@@ -8,6 +8,7 @@ Usage:
     python scripts/preview_rewards.py --review --all   # review every Scene, even ones already decided
     python scripts/preview_rewards.py --status     # list the Chapters in Story order, and how many more are needed
     python scripts/preview_rewards.py --name wizard_spell --ending 3   # narrow any of the above
+    python scripts/preview_rewards.py --cast wizard   # print every pose of a Cast member (rewards/cast/wizard.yaml)
 
 A Scene's name is its file name without the Chapter number: 001_wizard_spell.yaml
 is Chapter 1, wizard_spell.
@@ -25,12 +26,14 @@ from game import ui  # noqa: E402
 from game.content_loader import load_all_tracks  # noqa: E402
 from game.rewards import (  # noqa: E402
     APPROVED,
+    CAST_DIR,
     PENDING,
     REWARD_LEVELS,
     REWARDS_DIR,
     TOSSED,
     Reward,
     chapters_needed,
+    load_cast,
     load_scenes,
     record_review,
 )
@@ -84,6 +87,16 @@ def print_frames(scenes, args):
                 ui.console.print(ui.pixel_art(s.render(frame)))
 
 
+def print_cast(name):
+    cast = load_cast(CAST_DIR)
+    if name not in cast:
+        ui.warn(f"No Cast member named {name!r}. The Cast library has: {', '.join(sorted(cast)) or 'nobody yet'}.")
+        return
+    for pose, pixels in cast[name].poses.items():
+        ui.console.print(Rule(f"{name}.{pose} ({max(map(len, pixels))}x{len(pixels)})"))
+        ui.console.print(ui.pixel_art(pixels))
+
+
 def review(scenes, args):
     todo = [s for s in selected(scenes, args) if args.all or s.status == PENDING]
     if not todo:
@@ -122,7 +135,11 @@ def main():
     p.add_argument("--status", action="store_true", help="list the Chapters in Story order with their review status")
     p.add_argument("--name", help="only the Scene with this name (e.g. wizard_spell)")
     p.add_argument("--ending", type=int, choices=REWARD_LEVELS, help="only this Ending (Reward level 0-4)")
+    p.add_argument("--cast", metavar="NAME", help="print every pose of this Cast member (e.g. wizard)")
     args = p.parse_args()
+    if args.cast:
+        print_cast(args.cast)
+        return
     scenes = load_scenes(REWARDS_DIR)
 
     if args.status:

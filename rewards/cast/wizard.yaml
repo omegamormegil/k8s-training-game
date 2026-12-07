@@ -1,0 +1,132 @@
+# The Wizard (see rewards/STORY.md): blue robe, pointy hat with a gold star,
+# white beard, wooden staff. Earnest, a little absent-minded.
+# `standing` is the whole wizard; the other poses are drawn over it
+# (blink, eyes_down, brows, cough, soot_face over the face; shrug_left and
+# shrug_right over the sleeves) or beside it (the staff, held low or high or
+# let go, and the scroll he reads from).
+palette:
+  B: "#3b5bdb"   # robe and hat
+  D: "#24389c"   # robe shadow, hat brim
+  S: "#f1c27d"   # skin
+  K: "#1a1a1a"   # eyes, boots, ink
+  W: "#f2f2f2"   # beard, parchment
+  G: "#b8b8b8"   # beard shadow
+  R: "#7c838a"   # soot
+  N: "#8b5a2b"   # staff, scroll rods
+  Y: "#ffd43b"   # staff orb, hat star
+  w: "#ffffff"   # staff orb glow
+poses:
+  standing: |
+    ..........B.........
+    .........BB.........
+    ........BBB.........
+    .......BBYBB........
+    ......BBBBBBB.......
+    .....BBBBBBBBB......
+    ...DDDDDDDDDDDDD....
+    .....SSSSSSSSS......
+    .....SSKSSSKSSS.....
+    .....SSSSSSSSSS.....
+    ....WWWWWWWWWWW.....
+    ...BWWWGWWWGWWWB....
+    ..BBBWWWWWWWWWBBB...
+    .BBBBBWWWWWWWBBBBB..
+    .BBBBBBWWWWWBBBBBB..
+    .BBBBBBBWWWBBBBBBB..
+    .BDBBBBBBWBBBBBBDB..
+    .BDBBBBBBBBBBBBBDB..
+    ..BDBBBBBBBBBBBDB...
+    ..BBBBBBBBBBBBBBB...
+    ..DDDDDDDDDDDDDDD...
+    ...KKK.......KKK....
+  blink: |
+    S...S
+  eyes_down: |
+    S...S
+    K...K
+  cough: |
+    KK...KK
+    .......
+    ...K...
+  soot_face: |
+    R.......R
+    .........
+    ....R....
+  brows: |
+    K...K
+  staff_low: |
+    ..Y.
+    .YwY
+    ..Y.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    .SN.
+    .SN.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+  staff_high: |
+    ....Y.
+    ...YwY
+    ....Y.
+    ....N.
+    ....N.
+    ....N.
+    ....N.
+    ....N.
+    ...SN.
+    ...SN.
+    ..BDN.
+    .BBBN.
+    .BB.N.
+    ....N.
+    ....N.
+    ....N.
+    ....N.
+    ....N.
+  shrug_left: |
+    S..
+    SB.
+    .BB
+  shrug_right: |
+    ...S
+    ..BS
+    BBB.
+  staff_free: |
+    ..Y.
+    .YwY
+    ..Y.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+    ..N.
+  scroll: |
+    NNNNNNNN
+    .WWWWWW.
+    .WKKKKW.
+    .WWWWWW.
+    .WKKKWW.
+    .WWWWWW.
+    .WKKKKW.
+    NNNNNNNN

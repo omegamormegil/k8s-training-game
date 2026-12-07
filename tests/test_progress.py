@@ -234,7 +234,7 @@ def test_progress_keeps_the_storys_record(tmp_path):
     def chapter(n):
         dot = (Placement("dot", 0, 0),)
         return Scene(
-            name=f"ch{n}", theme="quest", palette={"Y": "#ffd43b"}, sprites={"dot": ["Y"]},
+            name=f"ch{n}", theme="quest", sprites={"dot": [["#ffd43b"]]},
             opening=[dot], endings={lv: [dot] for lv in range(5)}, chapter=n,
         )
 
