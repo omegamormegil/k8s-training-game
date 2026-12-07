@@ -238,13 +238,14 @@ def confirm_reattempt() -> bool:
 
 def confirm_track_reset(track: Track) -> bool:
     """Asked before a Track reset, since it removes resources and Progress.
-    Declining changes nothing."""
+    Like a Full reset it needs "yes" typed in full; anything else changes
+    nothing."""
     answer = console.input(
         f"[yellow]Resetting the {track.name} track runs every exercise's cleanup, removing "
         f"their resources from the cluster, and clears your {track.name} progress "
-        "(levels and attempts); other tracks are kept. Reset the track? (y/n)[/yellow] "
+        "(levels and attempts); other tracks are kept. Type 'yes' to reset the track:[/yellow] "
     )
-    return answer.strip().lower() in ("y", "yes")
+    return answer.strip().lower() == "yes"
 
 
 def show_completion_level(level: str, hint_level: Optional[int], best_level: str) -> None:

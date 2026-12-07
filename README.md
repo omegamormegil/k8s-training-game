@@ -128,7 +128,7 @@ If you get stuck between attempts and want a clean slate for one exercise's
 resources without losing overall progress, `r` (reset) is your friend.
 
 To start a whole Track over, press `r` at the Track's domain list. After you
-confirm, this Track reset runs every exercise's cleanup commands (removing
+confirm by typing `yes`, this Track reset runs every exercise's cleanup commands (removing
 their resources from the cluster) and clears that Track's progress, so every
 exercise in it is Not completed with no attempt under way; each one's setup
 runs again when you next open it. Other Tracks keep their progress, and the

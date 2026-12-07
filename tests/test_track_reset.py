@@ -145,3 +145,10 @@ def test_track_reset_does_nothing_when_the_cluster_is_unreachable(tmp_path):
 
     assert cluster.ran == []
     assert progress.completion_level("cka-1") == "assisted"
+
+
+def test_track_reset_confirmation_needs_yes_typed_in_full(monkeypatch):
+    cka, _ = tracks()
+    for answer, confirmed in (("yes", True), (" YES ", True), ("y", False), ("", False), ("no", False)):
+        monkeypatch.setattr(ui.console, "input", lambda *_a, answer=answer, **_k: answer)
+        assert ui.confirm_track_reset(cka) is confirmed, answer
