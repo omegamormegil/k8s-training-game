@@ -1,20 +1,26 @@
 """Rewards: the Story's Chapter and the Ending played for a pass, and the Scene
 files they're drawn from."""
 import random
+from pathlib import Path
 
 import pytest
 
 from game.rewards import (
     CANVAS_HEIGHT,
     CANVAS_WIDTH,
+    CAST_DIR,
     DEFAULT_DELAY,
     MAX_REWARD_SECONDS,
+    MAX_SCENE_COLOURS,
     REWARDS_DIR,
     Placement,
+    Reward,
     Scene,
     Story,
     chapters_needed,
+    load_cast,
     load_scenes,
+    parse_cast,
     parse_scene,
     record_review,
     reward_level,
@@ -27,8 +33,7 @@ def scene(name, status="pending"):
     return Scene(
         name=name,
         theme="quest",
-        palette={"Y": "#ffd43b"},
-        sprites={"dot": ["Y"]},
+        sprites={"dot": [["#ffd43b"]]},
         opening=[(Placement("dot", 0, 0),)],
         endings={level: [(Placement("dot", level, 0),)] for level in ENDINGS},
         delay=0.2,
@@ -203,8 +208,8 @@ def test_parses_a_scene_file():
     s = parse_scene(TINY, name="dots", path="dots.yaml")
     assert (s.name, s.theme, s.delay, s.path) == ("dots", "quest", 0.25, "dots.yaml")
     assert (s.status, s.note) == ("pending", "")
-    assert s.palette == {"R": R, "B": B}
-    assert s.sprites == {"red": ["RR", "R."], "blue": ["BB"]}
+    assert s.sprites == {"red": [[R, R], [R, O]], "blue": [[B, B]]}  # resolved to colours
+    assert s.colours == {R, B}
     assert s.opening == [(Placement("red", 0, 0),), (Placement("red", 1, 0),)]
     assert sorted(s.endings) == list(ENDINGS)
     assert s.endings[2] == [(Placement("red", 2, 2),)]
@@ -295,9 +300,151 @@ def test_a_bad_scene_file_names_itself(tmp_path):
         load_scenes(str(tmp_path))
 
 
+# --- The Cast library ------------------------------------------------------
+
+# A Cast member's palette and poses, defined once. Its `B` is green: palette
+# letters are local to each file, so it never clashes with a Scene's own `B`.
+ROBOT = """\
+# A robot.
+palette: { B: "#00ff00", K: "#111111" }
+poses:
+  standing: |
+    BB
+    BK
+  wave: |
+    K
+"""
+
+G, K = "#00ff00", "#111111"
+
+MEETS_ROBOT = """\
+theme: starship
+palette: { B: "#0000ff" }
+sprites:
+  blue: |
+    BB
+opening:
+  - robot.standing@0,0 blue@0,2
+endings:
+  0:
+    - robot.standing@0,0 robot.wave@1,1
+  1:
+    - robot.standing@1,1
+  2:
+    - blue@0,0
+  3:
+    - blue@0,0
+  4:
+    - blue@0,0
+"""
+
+
+def write_cast(tmp_path, **members):
+    cast_dir = tmp_path / "cast"
+    cast_dir.mkdir()
+    for name, text in members.items():
+        (cast_dir / f"{name}.yaml").write_text(text)
+    return cast_dir
+
+
+def test_parses_a_cast_file():
+    robot = parse_cast(ROBOT, name="robot", path="robot.yaml")
+    assert (robot.name, robot.path) == ("robot", "robot.yaml")
+    assert robot.poses == {"standing": [[G, G], [G, K]], "wave": [[K]]}
+
+
+def test_loads_every_cast_file_by_name(tmp_path):
+    cast_dir = write_cast(tmp_path, robot=ROBOT, droid=ROBOT)
+    (cast_dir / "README.md").write_text("not a Cast member")
+    assert sorted(load_cast(str(cast_dir))) == ["droid", "robot"]
+    assert load_cast(str(tmp_path / "nowhere")) == {}
+
+
+def test_a_scene_draws_cast_poses_with_the_cast_files_own_colours(tmp_path):
+    write_cast(tmp_path, robot=ROBOT)
+    (tmp_path / "001_meets_robot.yaml").write_text(MEETS_ROBOT)
+    (s,) = load_scenes(str(tmp_path))  # finds the Cast library in rewards/cast/
+    opening = s.render(s.opening[0])
+    assert opening[0][:3] == [G, G, O] and opening[1][:3] == [G, K, O]  # the robot's B is green
+    assert opening[2][:3] == [B, B, O]  # the Scene's B is blue
+    waving = s.render(s.endings[0][0])
+    assert waving[1][:3] == [G, K, O]
+    assert s.colours == {G, K, B}
+
+
+def test_the_cast_library_folder_holds_no_scenes(tmp_path):
+    write_cast(tmp_path, robot=ROBOT)
+    (tmp_path / "001_dots.yaml").write_text(TINY)
+    assert [s.name for s in load_scenes(str(tmp_path))] == ["dots"]
+
+
+@pytest.mark.parametrize(
+    "old, new, message",
+    [
+        ("robot.standing@1,1", "droid.standing@1,1", "no Cast member named 'droid'"),
+        ("robot.standing@1,1", "robot.dance@1,1", "robot has no pose 'dance'"),
+        ("robot.standing@1,1", "robot.standing@39,1", "doesn't fit"),
+    ],
+)
+def test_a_scene_with_an_unknown_cast_member_or_pose_names_its_file(tmp_path, old, new, message):
+    write_cast(tmp_path, robot=ROBOT)
+    (tmp_path / "001_meets_robot.yaml").write_text(MEETS_ROBOT.replace(old, new))
+    with pytest.raises(ValueError, match="001_meets_robot.yaml") as e:
+        load_scenes(str(tmp_path))
+    assert message in str(e.value)
+
+
+@pytest.mark.parametrize(
+    "old, new",
+    [
+        ("poses:", "sprites:"),  # unknown key (and no poses)
+        ('B: "#00ff00"', 'B: "green"'),  # palette colour not #rrggbb
+        ("    BK", "    BX"),  # a pose letter not in the palette
+        ("  wave: |\n    K\n", "  wave: 3\n"),  # a pose that isn't a letter grid
+    ],
+)
+def test_rejects_malformed_cast_files(old, new):
+    assert old in ROBOT
+    with pytest.raises(ValueError):
+        parse_cast(ROBOT.replace(old, new), name="bad")
+
+
+def test_a_bad_cast_file_names_itself(tmp_path):
+    write_cast(tmp_path, robot=ROBOT.replace("    BK", "    BX"))
+    (tmp_path / "001_dots.yaml").write_text(TINY)
+    with pytest.raises(ValueError, match=r"robot\.yaml"):
+        load_scenes(str(tmp_path))
+
+
+def rainbow_palette(n):
+    letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"[:n]
+    return letters, "{ " + ", ".join(f'{c}: "#0000{i:02x}"' for i, c in enumerate(letters)) + " }"
+
+
+def test_a_scene_may_resolve_to_about_two_dozen_colours_but_no_more():
+    assert MAX_SCENE_COLOURS == 24
+    for n in (MAX_SCENE_COLOURS, MAX_SCENE_COLOURS + 1):
+        letters, palette = rainbow_palette(n)
+        text = TINY.replace('{ R: "#ff0000", B: "#0000ff" }', palette).replace("  blue: |\n    BB\n", f"  blue: |\n    {letters}\n")
+        text = text.replace("    RR\n    R.\n", "    AA\n    A.\n")
+        if n <= MAX_SCENE_COLOURS:
+            assert len(parse_scene(text, name="rainbow").colours) == n
+        else:
+            with pytest.raises(ValueError, match="colours"):
+                parse_scene(text, name="rainbow")
+
+
+def test_colours_count_the_cast_poses_a_scene_uses_not_the_whole_cast(tmp_path):
+    letters, palette = rainbow_palette(MAX_SCENE_COLOURS)
+    robot = ROBOT.replace('{ B: "#00ff00", K: "#111111" }', palette) + f"  rainbow: |\n    {letters}\n"
+    write_cast(tmp_path, robot=robot)
+    (tmp_path / "001_meets_robot.yaml").write_text(MEETS_ROBOT)
+    (s,) = load_scenes(str(tmp_path))  # robot.rainbow is never placed, so it doesn't count
+    assert len(s.colours) == 3
+
+
 # --- The bundled Scenes ----------------------------------------------------
 
-MAX_COLOURS = 12
 MAX_FULL_ANSWER_ENDING_SECONDS = 2.0
 BUNDLED = load_scenes(REWARDS_DIR)  # parses every bundled Scene, or fails naming the file
 
@@ -313,7 +460,7 @@ def test_the_wizard_scene_is_chapter_one():
 @pytest.mark.parametrize("s", BUNDLED, ids=lambda s: s.name)
 def test_bundled_scene_fits_the_art_guideline(s):
     assert sorted(s.endings) == list(ENDINGS)
-    assert len(set(s.palette.values())) <= MAX_COLOURS
+    assert len(s.colours) <= MAX_SCENE_COLOURS
     for frame in s.opening + [f for level in ENDINGS for f in s.endings[level]]:
         for p in frame:
             rows = s.sprites[p.sprite]
@@ -322,6 +469,35 @@ def test_bundled_scene_fits_the_art_guideline(s):
     for level in ENDINGS:
         assert s.duration(level) <= MAX_REWARD_SECONDS, f"opening + Ending {level} runs {s.duration(level):.1f}s"
     assert s.ending_duration(4) <= MAX_FULL_ANSWER_ENDING_SECONDS, "the Full answer Ending is short"
+
+
+BUNDLED_CAST = load_cast(CAST_DIR)  # parses every Cast file, or fails naming the file
+
+
+def test_the_wizard_is_in_the_cast_library():
+    assert {"standing", "blink", "staff_low", "staff_high", "cough", "scroll", "shrug_left"} <= set(
+        BUNDLED_CAST["wizard"].poses
+    )
+
+
+@pytest.mark.parametrize("member", BUNDLED_CAST.values(), ids=lambda m: m.name)
+def test_bundled_cast_poses_fit_the_canvas(member):
+    for pose, rows in member.poses.items():
+        width, height = max(map(len, rows)), len(rows)
+        assert width <= CANVAS_WIDTH and height <= CANVAS_HEIGHT, f"{member.name}.{pose} is {width}x{height}"
+        assert any(colour for row in rows for colour in row), f"{member.name}.{pose} is blank"
+
+
+BEFORE_CAST = Path(__file__).parent / "fixtures" / "001_wizard_spell_before_cast.yaml"
+
+
+@pytest.mark.parametrize("level", ENDINGS)
+def test_chapter_one_renders_exactly_as_before_the_wizard_joined_the_cast(level):
+    before = parse_scene(BEFORE_CAST.read_text(encoding="utf-8"), name="wizard_spell")
+    after = next(s for s in BUNDLED if s.chapter == 1)
+    assert any("." in name for name in after.sprites), "Chapter 1 places the wizard from the Cast library"
+    assert after.delay == before.delay
+    assert Reward(after, level).frames == Reward(before, level).frames  # the opening, then this Ending
 
 
 # --- Half-block rendering --------------------------------------------------

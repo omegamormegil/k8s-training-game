@@ -30,7 +30,9 @@ The Story needs **one Chapter per Exercise** to play through without
 repeats: 58 for today's bundled content. `python scripts/preview_rewards.py
 --status` lists the Chapters in Story order and says how many more are
 needed. The Cast (see `GLOSSARY.md`) recurs across Chapters, so a Chapter
-can build on the ones before it.
+can build on the ones before it. `rewards/STORY.md` lists the Cast and plans
+every Chapter; each Cast member is drawn once, in the Cast library (see
+below), so it looks the same in every Chapter.
 
 ## How a Reward plays
 
@@ -57,7 +59,9 @@ resting pose. Players can turn Rewards off with `--no-animations`.
 - **Canvas: 40 × 24 pixels.** Each terminal cell shows two stacked pixels
   (half-block characters), so a Scene takes 12 lines × 40 columns. Every
   sprite placement must fit inside the canvas.
-- **Palette: at most 12 colours**, one letter each. Fewer is better.
+- **Colours: at most 24 per Scene**, counting the colours of every Cast pose
+  it places as well as its own sprites, so a Scene can bring several
+  characters together. Fewer is better.
 - **Transparent background.** No sky, ground, star field, border or
   full-screen fill: the Scene sits on the learner's own terminal background,
   light or dark. Leave everything that isn't a character or effect as `.`.
@@ -97,24 +101,20 @@ status: pending                           # pending (default), approved or tosse
 note: ""                                  # optional: why it was tossed, or any review note
 delay: 0.18                               # seconds per frame (default 0.18)
 palette:                                  # one letter per colour; '.' is transparent
-  B: "#3b5bdb"
   Y: "#ffd43b"
-sprites:                                  # each drawn once, as rows of palette letters
-  wizard: |
-    ..B..
-    .BBB.
-    BBBBB
+  C: "#66d9e8"
+sprites:                                  # this Scene's own props and effects, as rows of palette letters
   orb: |
     .Y.
-    YYY
+    YCY
     .Y.
 opening:                                  # frames shared by every Ending
-  - &stand wizard@0,10                    # a frame: sprite@x,y placements
-  - wizard@2,10
+  - &stand wizard.standing@0,2            # a frame: sprite@x,y placements; wizard.standing is a Cast pose
+  - wizard.standing@2,2
 endings:                                  # one list of frames per Reward level, 0 to 4
   0:
-    - wizard@4,10 orb@10,4
-    - wizard@4,8 orb@14,2
+    - wizard.standing@4,2 orb@24,4
+    - wizard.standing@4,0 orb@28,2
   1:
     - *stand                              # YAML anchors repeat a frame
   2: [...]
@@ -126,20 +126,71 @@ endings:                                  # one list of frames per Reward level,
   is the sprite's top-left pixel, from `0,0` at the canvas's top left.
   Placements are drawn in order, so later ones cover earlier ones, except
   where a sprite is transparent (`.`). An empty frame is `""`.
+- A placement names one of the Scene's own `sprites`, or a Cast member's
+  pose as `<member>.<pose>`, e.g. `wizard.staff_high`. Never redraw a Cast
+  member in a Scene file. A Scene drawn only from Cast poses can leave out
+  `palette` and `sprites`.
+- Palette letters belong to their own file: the Scene's `B` and a Cast
+  file's `B` can be different colours. Every sprite is turned into real
+  colours as it loads, so letters never clash.
 - Write each frame as its own `- ` line: inside `[...]` YAML splits on the
   comma in `x,y`.
-- Overlays are cheap: a two-pixel `blink` sprite placed over a character's
-  eyes, or a `cough` sprite over its mouth, saves redrawing the character.
+- Overlays are cheap: a two-pixel `blink` pose placed over a character's
+  eyes, or a `cough` pose over its mouth, saves redrawing the character.
+
+## The Cast library
+
+Each Cast member (the Story's recurring characters, listed in
+`rewards/STORY.md`) is drawn once, in `rewards/cast/<member>.yaml`, and
+every Scene it appears in places its poses by name. **A character joins the
+Cast library in the Chapter where it first appears, and every later Chapter
+reuses it** rather than drawing its own copy. One-off things (props, spell
+effects, a passing drone) stay in the Scene file's own `sprites`.
+
+```yaml
+# The Wizard: blue robe, pointy hat with a gold star, white beard, staff.
+palette:                                  # this file's own letters; '.' is transparent
+  B: "#3b5bdb"
+  K: "#1a1a1a"
+poses:                                    # the member's sprites, each as rows of palette letters
+  standing: |                             # placed as wizard.standing@x,y
+    ..B..
+    .BKB.
+    BBBBB
+  blink: |                                # an overlay, placed over the eyes
+    B.B
+```
+
+The file name, without `.yaml`, is the member's name (letters, digits and
+`_`). Poses are full figures or overlays drawn over one (a blink, a shrug, a
+held staff); give them names that say what they are. Every pose must fit the
+canvas.
+
+To add a Cast member:
+
+1. Check `rewards/STORY.md`: use the name and look it gives the character,
+   and add it there first if it's new.
+2. Draw it in `rewards/cast/<member>.yaml` with the poses its first Chapter
+   needs. Later Chapters add the poses they need to the same file; never
+   change an existing pose's look, because earlier Chapters use it too.
+3. Run `python scripts/preview_rewards.py --cast <member>` to print every
+   pose.
+
+A Scene that places an unknown Cast member or pose doesn't load: the error
+names the Scene file.
 
 ## Adding a Scene
 
 1. Draw it in a new `.yaml` file here, with all five Endings, named for the
-   next Chapter (e.g. `002_away_team.yaml`).
+   next Chapter (e.g. `002_away_team.yaml`). Place Cast members from the
+   Cast library; if a character appears for the first time, add it to the
+   library first (see above).
 2. Run `python scripts/preview_rewards.py --name <scene>` (the name without
    the Chapter number) to watch it, and `--frames` to print every frame.
 3. Run `python -m pytest`. `tests/test_rewards.py` checks every bundled
-   Scene parses, has all five Endings, fits the canvas, stays within the
-   palette limit, and keeps to the length limits.
+   Scene and Cast file parses, every Scene has all five Endings, fits the
+   canvas, stays within the colour limit, and keeps to the length limits,
+   and every Cast pose fits the canvas.
 4. Check it against the copyright rule above.
 
 ## Reviewing

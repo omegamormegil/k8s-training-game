@@ -4,23 +4,30 @@ Each Scene is a YAML file under rewards/ (see rewards/README.md for the
 format and the art guideline): a palette, sprites drawn as letter grids, an
 opening, and one Ending per Reward level, each frame placing sprites on a
 40 x 24 pixel canvas. The number its file name starts with is its Chapter:
-its place in the Story. This module loads Scenes and picks the Chapter for a
-pass; playing it in the terminal is ui.play_reward's job."""
+its place in the Story. The Cast, the Story's recurring characters, are
+defined once each in rewards/cast/<name>.yaml (a palette and poses), and a
+frame places one of their poses as `<name>.<pose>@x,y`. Palette letters are
+local to each file: every sprite is resolved to real colours as it loads.
+This module loads Scenes and the Cast and picks the Chapter for a pass;
+playing it in the terminal is ui.play_reward's job."""
 import json
 import os
 import random
 import re
 from dataclasses import dataclass, field
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Set, Tuple
 
 import yaml
 
 REWARDS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rewards")
+CAST_FOLDER = "cast"  # the Cast library: rewards/cast/<name>.yaml
+CAST_DIR = os.path.join(REWARDS_DIR, CAST_FOLDER)
 SCENE_SUFFIX = ".yaml"
 FULL_ANSWER_LEVEL = 4  # Reward level for a pass after the Full answer was revealed
 REWARD_LEVELS = tuple(range(FULL_ANSWER_LEVEL + 1))
 CANVAS_WIDTH, CANVAS_HEIGHT = 40, 24  # pixels; two pixels per terminal line
 MAX_REWARD_SECONDS = 6.0  # opening + Ending; a Reward is cut off after this, whatever its Scene says
+MAX_SCENE_COLOURS = 24  # distinct colours a Scene may show, its Cast's included
 THEMES = ("quest", "starship", "crossover")
 DEFAULT_DELAY = 0.18  # seconds per frame when a Scene doesn't say
 TRANSPARENT = "."
@@ -31,8 +38,10 @@ REVIEW_STATUSES = (PENDING, APPROVED, TOSSED)
 
 Pixels = List[List[Optional[str]]]  # rows of '#rrggbb' colours, None where transparent
 _KEYS = {"theme", "delay", "status", "note", "palette", "sprites", "opening", "endings"}
+_CAST_KEYS = {"palette", "poses"}
 _COLOUR = re.compile(r"#[0-9a-fA-F]{6}")
-_PLACEMENT = re.compile(r"(\w+)@(-?\d+),(-?\d+)")
+_NAME = re.compile(r"\w+")
+_PLACEMENT = re.compile(r"(\w+(?:\.\w+)?)@(-?\d+),(-?\d+)")  # sprite@x,y, or member.pose@x,y for the Cast
 _CHAPTER_FILE = re.compile(r"(\d+)_(\w+)")  # 001_wizard_spell: Chapter 1, the Scene wizard_spell
 
 
@@ -55,11 +64,22 @@ Frame = Tuple[Placement, ...]  # drawn in order: later placements cover earlier 
 
 
 @dataclass
+class CastMember:
+    """One of the Story's recurring characters, drawn once in the Cast
+    library and placed in any Scene by pose name."""
+
+    name: str
+    poses: Dict[str, Pixels]  # pose -> its pixels, resolved with the Cast file's own palette
+    path: str = field(default="", compare=False)
+
+
+@dataclass
 class Scene:
     name: str
     theme: str
-    palette: Dict[str, str]  # letter -> '#rrggbb'
-    sprites: Dict[str, List[str]]  # name -> rows of palette letters, '.' transparent
+    # name -> pixels, resolved to colours: the Scene's own sprites, and the
+    # Cast poses its frames place, named `<member>.<pose>`
+    sprites: Dict[str, Pixels]
     opening: List[Frame]  # shared by every Ending
     endings: Dict[int, List[Frame]]  # Reward level -> frames
     delay: float = DEFAULT_DELAY  # seconds each frame stays on screen
@@ -68,13 +88,18 @@ class Scene:
     note: str = ""  # why it was tossed, or anything else the reviewer noted
     chapter: Optional[int] = None  # its place in the Story, from the file name
 
+    @property
+    def colours(self) -> Set[str]:
+        """Every colour the Scene's sprites can show, its Cast's included."""
+        return {colour for rows in self.sprites.values() for row in rows for colour in row if colour}
+
     def render(self, frame: Frame) -> Pixels:
         pixels: Pixels = [[None] * CANVAS_WIDTH for _ in range(CANVAS_HEIGHT)]
         for p in frame:
             for dy, row in enumerate(self.sprites[p.sprite]):
-                for dx, letter in enumerate(row):
-                    if letter != TRANSPARENT:
-                        pixels[p.y + dy][p.x + dx] = self.palette[letter]
+                for dx, colour in enumerate(row):
+                    if colour:
+                        pixels[p.y + dy][p.x + dx] = colour
         return pixels
 
     def ending_duration(self, level: int) -> float:
@@ -155,11 +180,74 @@ def chapters_needed(chapters: List[Scene], exercises: int) -> Tuple[int, int]:
     return playable, max(0, exercises - playable)
 
 
-def _sprite_size(rows: List[str]) -> Tuple[int, int]:
+def _sprite_size(rows: Pixels) -> Tuple[int, int]:
     return max((len(r) for r in rows), default=0), len(rows)
 
 
-def _parse_frame(entry, sprites: Dict[str, List[str]], where: str) -> Frame:
+def _load_yaml(text: str, kind: str, keys: Set[str]) -> dict:
+    try:
+        data = yaml.safe_load(text)
+    except yaml.YAMLError as e:
+        raise ValueError(f"not valid YAML: {e}") from None
+    if not isinstance(data, dict):
+        raise ValueError(f"a {kind} file is a YAML mapping")
+    unknown = set(data) - keys
+    if unknown:
+        raise ValueError(f"unknown key(s): {', '.join(sorted(map(str, unknown)))}")
+    return data
+
+
+def _parse_palette(palette) -> Dict[str, str]:
+    """A file's palette, letter -> '#rrggbb'. Its letters mean something in
+    that file only."""
+    if not isinstance(palette, dict) or not palette:
+        raise ValueError("palette must map letters to '#rrggbb' colours")
+    for letter, colour in palette.items():
+        if not (isinstance(letter, str) and len(letter) == 1 and letter != TRANSPARENT and not letter.isspace()):
+            raise ValueError(f"palette keys are single letters (not '{TRANSPARENT}'), got {letter!r}")
+        if not (isinstance(colour, str) and _COLOUR.fullmatch(colour)):
+            raise ValueError(f"palette colour for {letter!r} must be '#rrggbb', got {colour!r}")
+    return dict(palette)
+
+
+def _parse_sprites(raw, palette: Dict[str, str], kind: str) -> Dict[str, Pixels]:
+    """Sprites (or a Cast member's poses) drawn as letter grids, resolved to
+    pixels with their own file's palette. Short rows are padded with
+    transparent pixels to the sprite's width."""
+    if not isinstance(raw, dict) or not raw:
+        raise ValueError(f"{kind}s must map names to letter grids")
+    sprites: Dict[str, Pixels] = {}
+    for name, grid in raw.items():
+        if not (isinstance(name, str) and _NAME.fullmatch(name)):
+            raise ValueError(f"{kind} names are letters, digits and _, got {name!r}")
+        if not isinstance(grid, str) or not grid.strip():
+            raise ValueError(f"{kind} {name!r} must be a block of letter rows")
+        rows = grid.rstrip("\n").split("\n")
+        for row in rows:
+            bad = sorted(set(row) - set(palette) - {TRANSPARENT})
+            if bad:
+                raise ValueError(f"{kind} {name!r} uses {', '.join(map(repr, bad))}, not in the palette")
+        width = max(len(row) for row in rows)
+        sprites[name] = [[palette.get(letter) for letter in row.ljust(width, TRANSPARENT)] for row in rows]
+    return sprites
+
+
+def _resolve(name: str, sprites: Dict[str, Pixels], cast: Dict[str, CastMember], where: str) -> Pixels:
+    """The pixels a placement's name stands for: one of the Scene's own
+    sprites, or a Cast member's pose, `<member>.<pose>`."""
+    if "." not in name:
+        if name not in sprites:
+            raise ValueError(f"{where}: no sprite named {name!r}")
+        return sprites[name]
+    member, pose = name.split(".")
+    if member not in cast:
+        raise ValueError(f"{where}: no Cast member named {member!r} (the Cast library is rewards/{CAST_FOLDER}/)")
+    if pose not in cast[member].poses:
+        raise ValueError(f"{where}: the Cast member {member} has no pose {pose!r}")
+    return cast[member].poses[pose]
+
+
+def _parse_frame(entry, sprites: Dict[str, Pixels], cast: Dict[str, CastMember], where: str) -> Frame:
     if entry is None:
         entry = ""
     if not isinstance(entry, str):
@@ -170,9 +258,7 @@ def _parse_frame(entry, sprites: Dict[str, List[str]], where: str) -> Frame:
         if not m:
             raise ValueError(f"{where}: expected `sprite@x,y`, got {token!r}")
         name, x, y = m.group(1), int(m.group(2)), int(m.group(3))
-        if name not in sprites:
-            raise ValueError(f"{where}: no sprite named {name!r}")
-        width, height = _sprite_size(sprites[name])
+        width, height = _sprite_size(_resolve(name, sprites, cast, where))
         if x < 0 or y < 0 or x + width > CANVAS_WIDTH or y + height > CANVAS_HEIGHT:
             raise ValueError(
                 f"{where}: {name} ({width}x{height}) at {x},{y} doesn't fit the "
@@ -182,23 +268,48 @@ def _parse_frame(entry, sprites: Dict[str, List[str]], where: str) -> Frame:
     return tuple(placements)
 
 
-def _parse_frames(entries, sprites: Dict[str, List[str]], where: str) -> List[Frame]:
+def _parse_frames(entries, sprites: Dict[str, Pixels], cast: Dict[str, CastMember], where: str) -> List[Frame]:
     if not isinstance(entries, list):
         raise ValueError(f"{where} must be a list of frames")
-    return [_parse_frame(e, sprites, f"{where}, frame {i}") for i, e in enumerate(entries, start=1)]
+    return [_parse_frame(e, sprites, cast, f"{where}, frame {i}") for i, e in enumerate(entries, start=1)]
 
 
-def parse_scene(text: str, name: str, path: str = "") -> Scene:
-    """Parses a Scene file's YAML; raises ValueError saying what's wrong."""
-    try:
-        data = yaml.safe_load(text)
-    except yaml.YAMLError as e:
-        raise ValueError(f"not valid YAML: {e}") from None
-    if not isinstance(data, dict):
-        raise ValueError("a Scene file is a YAML mapping")
-    unknown = set(data) - _KEYS
-    if unknown:
-        raise ValueError(f"unknown key(s): {', '.join(sorted(map(str, unknown)))}")
+def parse_cast(text: str, name: str, path: str = "") -> CastMember:
+    """Parses a Cast file's YAML (a palette and poses); raises ValueError
+    saying what's wrong."""
+    data = _load_yaml(text, "Cast", _CAST_KEYS)
+    palette = _parse_palette(data.get("palette"))
+    return CastMember(name=name, poses=_parse_sprites(data.get("poses"), palette, "pose"), path=path)
+
+
+def load_cast(cast_dir: str) -> Dict[str, CastMember]:
+    """Loads the Cast library: every Cast file (*.yaml) in cast_dir, by name
+    (the file name without .yaml, e.g. wizard.yaml is the wizard). No folder,
+    no Cast."""
+    if not os.path.isdir(cast_dir):
+        return {}
+    cast: Dict[str, CastMember] = {}
+    for filename in sorted(os.listdir(cast_dir)):
+        if not filename.endswith(SCENE_SUFFIX):
+            continue
+        path = os.path.join(cast_dir, filename)
+        name = filename[: -len(SCENE_SUFFIX)]
+        if not _NAME.fullmatch(name):
+            raise ValueError(f"Bad Cast file {path}: its name must be letters, digits and _, e.g. wizard.yaml")
+        with open(path, "r", encoding="utf-8") as f:
+            text = f.read()
+        try:
+            cast[name] = parse_cast(text, name=name, path=path)
+        except ValueError as e:
+            raise ValueError(f"Bad Cast file {path}: {e}") from e
+    return cast
+
+
+def parse_scene(text: str, name: str, path: str = "", cast: Optional[Dict[str, CastMember]] = None) -> Scene:
+    """Parses a Scene file's YAML, placing poses from the `cast` library;
+    raises ValueError saying what's wrong."""
+    cast = cast or {}
+    data = _load_yaml(text, "Scene", _KEYS)
 
     theme = data.get("theme")
     if theme not in THEMES:
@@ -210,53 +321,44 @@ def parse_scene(text: str, name: str, path: str = "") -> Scene:
     if status not in REVIEW_STATUSES:
         raise ValueError(f"status must be one of {', '.join(REVIEW_STATUSES)}, got {status!r}")
 
-    palette = data.get("palette")
-    if not isinstance(palette, dict) or not palette:
-        raise ValueError("palette must map letters to '#rrggbb' colours")
-    for letter, colour in palette.items():
-        if not (isinstance(letter, str) and len(letter) == 1 and letter != TRANSPARENT and not letter.isspace()):
-            raise ValueError(f"palette keys are single letters (not '{TRANSPARENT}'), got {letter!r}")
-        if not (isinstance(colour, str) and _COLOUR.fullmatch(colour)):
-            raise ValueError(f"palette colour for {letter!r} must be '#rrggbb', got {colour!r}")
+    # A Scene drawn only from the Cast needs no palette or sprites of its own.
+    has_own = "palette" in data or "sprites" in data
+    sprites = _parse_sprites(data.get("sprites"), _parse_palette(data.get("palette")), "sprite") if has_own else {}
 
-    raw_sprites = data.get("sprites")
-    if not isinstance(raw_sprites, dict) or not raw_sprites:
-        raise ValueError("sprites must map names to letter grids")
-    sprites: Dict[str, List[str]] = {}
-    for sprite, grid in raw_sprites.items():
-        if not (isinstance(sprite, str) and re.fullmatch(r"\w+", sprite)):
-            raise ValueError(f"sprite names are letters, digits and _, got {sprite!r}")
-        if not isinstance(grid, str) or not grid.strip():
-            raise ValueError(f"sprite {sprite!r} must be a block of letter rows")
-        rows = grid.rstrip("\n").split("\n")
-        for row in rows:
-            bad = sorted(set(row) - set(palette) - {TRANSPARENT})
-            if bad:
-                raise ValueError(f"sprite {sprite!r} uses {', '.join(map(repr, bad))}, not in the palette")
-        sprites[sprite] = rows
-
-    opening = _parse_frames(data.get("opening", []), sprites, "opening")
+    opening = _parse_frames(data.get("opening", []), sprites, cast, "opening")
     raw_endings = data.get("endings")
     if not isinstance(raw_endings, dict) or set(raw_endings) != set(REWARD_LEVELS):
         got = sorted(raw_endings) if isinstance(raw_endings, dict) else raw_endings
         raise ValueError(f"endings must have exactly one Ending per Reward level 0-4, got {got!r}")
     endings = {}
     for level in REWARD_LEVELS:
-        endings[level] = _parse_frames(raw_endings[level], sprites, f"Ending {level}")
+        endings[level] = _parse_frames(raw_endings[level], sprites, cast, f"Ending {level}")
         if not endings[level]:
             raise ValueError(f"Ending {level} has no frames")
 
+    # Add the Cast poses the frames place, already checked, to the Scene's sprites.
+    placed = {p.sprite for frame in opening + [f for lv in REWARD_LEVELS for f in endings[lv]] for p in frame}
+    for pose in sorted(placed - set(sprites)):
+        sprites[pose] = _resolve(pose, sprites, cast, "frames")
+
     note = data.get("note") or ""
-    return Scene(
-        name=name, theme=theme, palette=dict(palette), sprites=sprites, opening=opening, endings=endings,
+    scene = Scene(
+        name=name, theme=theme, sprites=sprites, opening=opening, endings=endings,
         delay=float(delay), path=path, status=status, note=str(note),
     )
+    if len(scene.colours) > MAX_SCENE_COLOURS:
+        raise ValueError(
+            f"it shows {len(scene.colours)} colours, its Cast's included; the limit is {MAX_SCENE_COLOURS}"
+        )
+    return scene
 
 
 def load_scenes(rewards_dir: str) -> List[Scene]:
     """Loads every Scene file (*.yaml) in rewards_dir, in Story order. Each
     file name starts with its Chapter number, e.g. 001_wizard_spell.yaml is
-    Chapter 1, the Scene named wizard_spell."""
+    Chapter 1, the Scene named wizard_spell. Their frames may place poses
+    from the Cast library in its cast/ folder."""
+    cast = load_cast(os.path.join(rewards_dir, CAST_FOLDER))
     scenes: Dict[int, Scene] = {}
     for filename in sorted(os.listdir(rewards_dir)):
         if not filename.endswith(SCENE_SUFFIX):
@@ -273,7 +375,7 @@ def load_scenes(rewards_dir: str) -> List[Scene]:
         with open(path, "r", encoding="utf-8") as f:
             text = f.read()
         try:
-            scene = parse_scene(text, name=m.group(2), path=path)
+            scene = parse_scene(text, name=m.group(2), path=path, cast=cast)
         except ValueError as e:
             raise ValueError(f"Bad Scene file {path}: {e}") from e
         scene.chapter = number
