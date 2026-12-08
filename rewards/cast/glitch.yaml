@@ -13,6 +13,7 @@
 # Added in Chapter 49: sulk (drooping spikes, a frown).
 # (both arms up, to hold something above its head). Chapter 57 adds point (an arm
 # out to the right, 9 wide) and thumbs_up (right arm up with a cyan thumb, 9 wide).
+# Chapter 40 adds worried, sweat (a drop beside it), raspberry (tongue out) and spit.
 palette:
   G: "#6741d9"   # body
   W: "#f8f9fa"   # eyes, teeth
@@ -201,3 +202,31 @@ poses:
     GKWWWKG..
     .GGGGG...
     CC...CC..
+  # Chapter 40: worried (eyes wide, a frown) and sweat (a drop, placed at x+6,y+1),
+  # raspberry (tongue out), spit (specks, placed at x+7,y+5).
+  worried: |
+    .M.C.M.
+    .G.G.G.
+    GGGGGGG
+    GWWGWWG
+    GKWGWKG
+    GGKKKGG
+    GKGGGKG
+    .GGGGG.
+    CC...CC
+  sweat: |
+    .C
+    CC
+  raspberry: |
+    .M.C.M.
+    .G.G.G.
+    GGGGGGG
+    GWWGWWG
+    GWKGWKG
+    GKKKKKG
+    GGMMMGG
+    .GGMGG.
+    CC...CC
+  spit: |
+    M.M
+    .M.

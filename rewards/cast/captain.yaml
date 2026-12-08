@@ -18,6 +18,7 @@
 # mouth_open (+5,+6). Chapter 57 adds hold_out (both arms out to the right,
 # hands cupped at x+12..17, y+9..10; 18 wide) and the eye overlays eyes_right
 # and eyes_left (8 wide, at +2,+4: pupils shifted, to follow something).
+# Chapter 40 adds wave_left (wave mirrored, a high five).
 palette:
   H: "#6b4423"   # hair
   S: "#e8ad84"   # skin
@@ -516,3 +517,23 @@ poses:
     SSSKSSKS
   eyes_left: |
     SKSSKSSS
+  # Chapter 40: wave_left, wave mirrored (the raised hand on his left, for a high five).
+  wave_left: |
+    ............
+    ..HHHHHH....
+    .HHHHHHHHH..
+    SSHSSSSSSH..
+    YYSSKSSKSS..
+    YYSSSSSSSS..
+    YY.SmmmmS...
+    YY..YSSY....
+    .YYYYYYYYY..
+    ..YYYYYYYYY.
+    ..DYYYYYYDY.
+    ..DYYYYYYDY.
+    ..DYYYYYYDS.
+    ...PPPPPP...
+    ...PPPPPP...
+    ...PP..PP...
+    ...PP..PP...
+    ..KKK..KKK..
