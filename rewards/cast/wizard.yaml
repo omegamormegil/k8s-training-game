@@ -8,7 +8,9 @@
 # Chapter 28 adds star_gone (a blue pixel over the hat star) and hand_to_hat_thin
 # (a raised hand touching the hat), drawn over `standing`. Chapter 36 adds
 # standing_beardless (placed where `standing` goes), gasp, clap_open and
-# clap_shut.
+# clap_shut. Chapter 46 adds staff_low_left (the staff held in his left hand,
+# placed at x-1 of `standing`) and dusty (the whole wizard covered in white
+# chalk dust, placed where `standing` goes).
 palette:
   B: "#3b5bdb"   # robe and hat
   D: "#24389c"   # robe shadow, hat brim
@@ -208,3 +210,49 @@ poses:
   clap_shut: |
     ..BSSSSB..
     ...BBBB...
+  # Chapter 46: the staff held low in his LEFT hand (the mirror of staff_low),
+  # tip at x+1; placed at the wizard's x-1 so the hand rests on his sleeve.
+  staff_low_left: |
+    .Y..
+    YwY.
+    .Y..
+    .N..
+    .N..
+    .N..
+    .N..
+    .N..
+    .N..
+    .N..
+    .N..
+    .NS.
+    .NS.
+    .N..
+    .N..
+    .N..
+    .N..
+    .N..
+    .N..
+  # Chapter 46: covered head to toe in chalk dust (only the eyes show).
+  dusty: |
+    ..........G.........
+    .........GG.........
+    ........GWG.........
+    .......GWGWG........
+    ......GWWWWWG.......
+    .....GWWGWWWWG......
+    ...GGWWWWWWGWWGG....
+    .....GWGWWWWWG......
+    .....GWKWWGKWWG.....
+    .....GGWWWWWWGG.....
+    ....GWWWWGWWWWG.....
+    ...GWGWWWWWWGWWG....
+    ..GWWWWWGWWWWWWGG...
+    .GWWGWWWWWWGWWWWWG..
+    .GWWWWWGWWWWWWGWWG..
+    .GWGWWWWWWGWWWWWWG..
+    .GWWWWGWWWWWWGWWWG..
+    .GGWWWWWWGWWWWWWGG..
+    ..GWWGWWWWWWGWWWG...
+    ..GWWWWWGWWWWWWGG...
+    ..GWGWGGGGGGGWWWG...
+    ...GGG.......GGG....
