@@ -1,16 +1,16 @@
 # Chapter 31, Fuzz in the Forest: Fuzz rolls into a clearing under an apple tree,
 # where the always-hungry Halfling stands. They notice each other.
-# big: the Halfling picks an apple and tosses it; Fuzz catches it neatly, and they
-#   sit side by side munching apples, Fuzz's eyes up on their stalks.
-# moderate: the Halfling offers an apple; Fuzz fumbles it, it bounces, and Fuzz
-#   grabs it on the second try; they eat, a little awkwardly apart.
+# big: the Halfling picks apples from the tree and tosses one; Fuzz catches it
+#   neatly, and they sit side by side munching, each with two apples (one in
+#   hand, one at their feet), Fuzz's eyes up on their stalks.
+# moderate: there is only one apple. The Halfling picks it, breaks it in half
+#   and shares it; each holds a half and they eat, a little awkwardly apart.
 # poor: the Halfling mistakes Fuzz for a hedgehog, jumps back and chases it with
 #   a stick; Fuzz sheds tufts as it flees off screen.
 # Fuzz and the Halfling are from the Cast library. The portal is Chapter 29's, so
 # Fuzz simply rolls in from the left edge.
 theme: crossover
-status: approved
-note: "for big success both characters get two apples, for moderate success they split one."
+status: pending
 delay: 0.15
 palette:
   L: "#2f9e44"   # leaves
@@ -62,6 +62,26 @@ sprites:
     .lL.
     .CC.
     .C..
+  half_l: |
+    .lL
+    RwC
+    RRC
+    .RC
+  half_r: |
+    Ll.
+    CRR
+    CRr
+    CR.
+  half_lb: |
+    .lL
+    Rw.
+    RR.
+    .R.
+  half_rb: |
+    Ll.
+    .RR
+    .Rr
+    .R.
   stick: |
     Tt
     Tt
@@ -85,38 +105,35 @@ opening:
     - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 apple@30,8 halfling.standing@20,7 fuzz.standing@5,8 fuzz.look_right@15,9
 endings:
   big:
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 apple@30,8 halfling.arms_up@20,7 fuzz.standing@5,8 fuzz.look_right@15,9
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.arms_up@20,7 apple@30,10 fuzz.standing@5,8 fuzz.look_right@15,9
+    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 apple@30,8 apple@32,3 halfling.arms_up@20,7 fuzz.standing@5,8 fuzz.look_right@15,9
+    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 apple@30,8 halfling.arms_up@20,7 apple@31,12 fuzz.standing@5,8 fuzz.look_right@15,9
+    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 apple@30,8 halfling.standing@20,7 fuzz.standing@5,8 fuzz.look_right@15,9
+    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.arms_up@20,7 apple@31,12 fuzz.standing@5,8 fuzz.look_right@15,9
     - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.juggle_a@20,7 apple@16,9 fuzz.standing@5,8 fuzz.look_right@15,9
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.standing@20,7 apple@12,5 fuzz.standing@5,8 fuzz.look_right@15,9
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.standing@20,7 apple@9,4 fuzz.stretch@5,6
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.standing@20,7 fuzz.stretch@5,6 apple@8,12
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.standing@20,7 fuzz.squash@4,14 apple@8,16
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.standing@20,7 fuzz.proud@5,5 apple@10,17
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.step_a@21,7 fuzz.proud@6,5 apple@11,17
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.step_b@22,7 fuzz.proud@7,5 apple@12,17
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.sit_eat@23,10 apple@27,17 fuzz.proud@8,5 apple@13,17
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.sit_eat@23,10 bite@27,17 fuzz.proud@8,5 bite@13,17
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.sit_eat@23,10 bite@27,17 fuzz.proud@8,5 fuzz.blink@10,6 bite@13,17
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.sit_eat@23,10 apple@27,17 fuzz.proud@8,5 apple@13,17
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.sit_eat@23,10 bite@27,17 fuzz.proud@8,5 bite@13,17
+    - canopy@22,0 trunk@34,7 halfling.standing@20,7 apple@12,5 fuzz.standing@5,8 fuzz.look_right@15,9
+    - canopy@22,0 trunk@34,7 halfling.standing@20,7 apple@9,4 fuzz.stretch@5,6
+    - canopy@22,0 trunk@34,7 halfling.standing@20,7 fuzz.stretch@5,6 apple@8,12
+    - canopy@22,0 trunk@34,7 halfling.standing@20,7 fuzz.squash@4,14 apple@8,16
+    - canopy@22,0 trunk@34,7 halfling.standing@20,7 fuzz.proud@5,5 apple@10,17
+    - canopy@22,0 trunk@34,7 halfling.step_a@21,7 fuzz.proud@6,5 apple@11,17
+    - canopy@22,0 trunk@34,7 halfling.step_b@22,7 fuzz.proud@7,5 apple@12,17
+    - canopy@22,0 trunk@34,7 halfling.sit_eat@23,10 apple@27,17 fuzz.proud@8,5 apple@13,17 apple@35,20 apple@4,20
+    - canopy@22,0 trunk@34,7 halfling.sit_eat@23,10 bite@27,17 fuzz.proud@8,5 bite@13,17 apple@35,20 apple@4,20
+    - canopy@22,0 trunk@34,7 halfling.sit_eat@23,10 bite@27,17 fuzz.proud@8,5 fuzz.blink@10,6 bite@13,17 apple@35,20 apple@4,20
+    - canopy@22,0 trunk@34,7 halfling.sit_eat@23,10 apple@27,17 fuzz.proud@8,5 apple@13,17 apple@35,20 apple@4,20
+    - canopy@22,0 trunk@34,7 halfling.sit_eat@23,10 bite@27,17 fuzz.proud@8,5 bite@13,17 apple@35,20 apple@4,20
   moderate:
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 apple@30,8 halfling.juggle_a@23,7 apple@19,10 fuzz.standing@5,8 fuzz.look_right@15,9
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.juggle_a@23,7 apple@19,10 fuzz.standing@5,8 fuzz.blink@7,9
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.standing@23,7 apple@16,9 fuzz.standing@5,8 fuzz.look_right@15,9
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.standing@23,7 fuzz.squash@4,14 apple@13,12
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.standing@23,7 fuzz.stretch@5,6 apple@16,5
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.standing@23,7 fuzz.standing@6,8 apple@19,11
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.standing@23,7 fuzz.standing@7,8 apple@19,19
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.standing@23,7 fuzz.standing@7,8 fuzz.look_right@17,9 apple@20,14
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.standing@23,7 fuzz.stretch@8,6 apple@19,17
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.standing@23,7 fuzz.stretch@8,6 apple@12,15
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.standing@24,7 fuzz.standing@4,8 apple@9,17
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.eat@25,7 apple@29,14 fuzz.standing@3,8 apple@8,17
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.eat@25,7 bite@29,14 fuzz.standing@3,8 bite@8,17
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.eat@25,7 bite@29,14 fuzz.standing@3,8 fuzz.look_left@5,9 bite@8,17
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.eat@25,7 apple@29,14 fuzz.standing@3,8 apple@8,17
-    - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 halfling.eat@25,7 bite@29,14 fuzz.standing@3,8 bite@8,17
+    - canopy@22,0 trunk@34,7 halfling.arms_up@20,7 apple@30,8 fuzz.standing@5,8 fuzz.look_right@15,9
+    - canopy@22,0 trunk@34,7 halfling.arms_up@20,7 apple@30,11 fuzz.standing@5,8 fuzz.look_right@15,9
+    - canopy@22,0 trunk@34,7 halfling.eat@23,7 apple@27,14 fuzz.standing@6,8 fuzz.look_right@16,9
+    - canopy@22,0 trunk@34,7 halfling.eat@23,7 half_l@25,14 half_r@30,14 fuzz.standing@6,8 fuzz.look_right@16,9
+    - canopy@22,0 trunk@34,7 halfling.juggle_a@23,7 half_l@20,12 half_r@31,15 fuzz.standing@8,8 fuzz.look_right@18,9
+    - canopy@22,0 trunk@34,7 halfling.eat@22,7 fuzz.standing@6,8 half_r@26,14 half_l@17,14
+    - canopy@22,0 trunk@34,7 halfling.eat@22,7 fuzz.standing@6,8 half_r@26,14 half_l@11,17
+    - canopy@22,0 trunk@34,7 halfling.eat@22,7 fuzz.standing@6,8 half_rb@26,14 half_lb@11,17
+    - canopy@22,0 trunk@34,7 halfling.eat@22,7 fuzz.standing@6,8 fuzz.look_right@16,9 half_rb@26,14 half_lb@11,17
+    - canopy@22,0 trunk@34,7 halfling.eat@22,7 fuzz.standing@6,8 half_r@26,14 half_l@11,17
+    - canopy@22,0 trunk@34,7 halfling.eat@22,7 fuzz.standing@6,8 half_rb@26,14 half_lb@11,17
   poor:
     - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 apple@30,8 halfling.hop@20,5 fuzz.standing@5,8 fuzz.tuft@3,6 fuzz.tuft@18,5
     - canopy@22,0 trunk@34,7 apple@25,3 apple@36,4 apple@30,8 halfling.hop@23,6 fuzz.standing@5,8 fuzz.tuft@2,9 fuzz.tuft@18,10 fuzz.tuft@10,4
