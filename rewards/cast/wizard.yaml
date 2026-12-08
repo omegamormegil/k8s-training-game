@@ -154,3 +154,17 @@ poses:
     ..BBBBBBBBBBBBBBB...
     ..DDDDDDDDDDDDDDD...
     ...KKK.......KKK....
+  # Chapter 28: the gold star gone from the hat (a single blue pixel, placed
+  # at x+9,y+3 over `standing`), and a hand raised to touch the hat (6 wide,
+  # placed at x+11,y+3 over `standing` or `standing_hatless`).
+  star_gone: |
+    B
+  hand_to_hat: |
+    SS....
+    .SB...
+    ..BB..
+    ...BB.
+    ....BB
+    ....BB
+    ....BB
+    ....BB
