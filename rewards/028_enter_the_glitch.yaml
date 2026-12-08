@@ -12,7 +12,7 @@
 #      off wearing the hat (comically big on it) and carrying the mug; the
 #      bald Wizard and the Captain just stare.
 # The Glitch joins the Cast library here (rewards/cast/glitch.yaml), and the
-# Wizard gains standing_hatless, star_gone and hand_to_hat.
+# Wizard gains standing_hatless, star_gone and hand_to_hat_thin.
 theme: crossover
 status: pending
 delay: 0.15
