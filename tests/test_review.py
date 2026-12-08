@@ -245,3 +245,96 @@ def test_status_prints_the_table_and_exits_without_starting_the_game(tmp_path):
     assert "cka-01-rbac-t2" in result.stdout
     assert "cka-01-rbac-t1" not in result.stdout
     assert "ckad-" not in result.stdout
+
+
+def test_passing_an_exercise_opened_from_review_doesnt_talk_about_its_competency(tmp_path, monkeypatch):
+    # Review isn't walking through a Competency, so there's no "next" or "last" exercise.
+    cluster = FakeCluster()
+    cluster.check_connection = lambda: True
+    progress = played(ProgressTracker(str(tmp_path / "progress.json")))
+    answers = iter(["3", "c", "b"])
+    asked = []
+    monkeypatch.setattr(main, "rewards", None)
+    monkeypatch.setattr(ui, "console", Console(file=io.StringIO()))
+    monkeypatch.setattr(ui, "prompt", lambda *_args, **_kwargs: next(answers))
+    monkeypatch.setattr(ui.console, "input", lambda text, **_kwargs: asked.append(text) or "")
+    monkeypatch.setattr(ui, "clear", lambda: None)
+    monkeypatch.setattr(ui, "show_check_results", lambda results: True)
+
+    class PassingValidator:
+        def run_checks(self, checks):
+            return []
+
+    main.run_review(tracks(), cluster, validator=PassingValidator(), progress=progress)
+
+    assert progress.completion_level("cka-3") == "mastered"
+    assert len(asked) == 1
+    assert "competency" not in asked[0] and "next exercise" not in asked[0]
+
+
+def test_the_exercise_list_shows_an_assisted_hint_level_the_way_review_does(tmp_path, monkeypatch):
+    progress = played(ProgressTracker(str(tmp_path / "progress.json")))
+    rbac = tracks()[0].domains[0].competencies[0]
+
+    text = rendered(monkeypatch, lambda: ui.exercise_menu(rbac, progress))
+
+    assert "2 (Discovery nudge)" in text
+
+
+def run_main_menu(monkeypatch, *keys):
+    """Runs the game's main menu with the fake Tracks and types the given keys;
+    records which screens they open."""
+    answers = iter(keys)
+    opened = []
+
+    class Cluster:
+        kubeconfig = None
+
+        def __init__(self, **_kwargs):
+            pass
+
+        def current_context(self):
+            return "test"
+
+        def ensure_namespace(self, _namespace):
+            pass
+
+        def get_nodes_summary(self):
+            return ""
+
+    args = main.argparse.Namespace(
+        kubeconfig=None, reset_progress=False, content_dir="unused", no_animations=True, command=None,
+    )
+    monkeypatch.setattr(main, "parse_args", lambda: args)
+    monkeypatch.setattr(main, "ProgressTracker", lambda: None)
+    monkeypatch.setattr(main, "load_all_tracks", lambda _dir: tracks())
+    monkeypatch.setattr(main, "ClusterClient", Cluster)
+    monkeypatch.setattr(main, "run_diagnostics", lambda _cluster: [])
+    monkeypatch.setattr(main, "is_connected", lambda _diag: True)
+    monkeypatch.setattr(main, "run_track", lambda track, *_a: opened.append(track.id))
+    monkeypatch.setattr(main, "run_review", lambda *_a: opened.append("review"))
+    monkeypatch.setattr(ui, "diagnostics_report", lambda _diag: opened.append("cluster status"))
+    monkeypatch.setattr(ui, "console", Console(file=io.StringIO()))
+    monkeypatch.setattr(ui, "prompt", lambda *_args, **_kwargs: next(answers))
+    for screen in ("clear", "banner", "connection_status", "main_menu"):
+        monkeypatch.setattr(ui, screen, lambda *_a, **_k: None)
+    try:
+        main.main()
+    except SystemExit:
+        pass
+    return opened
+
+
+def test_review_comes_after_the_existing_main_menu_options(monkeypatch):
+    # Tracks 1-2, then Cluster status (3) and Reset all progress (4) keep
+    # their keys; Review is 5.
+    assert run_main_menu(monkeypatch, "1", "3", "", "5", "q") == ["cka", "cluster status", "review"]
+
+
+def test_the_main_menu_lists_review_last(tmp_path, monkeypatch):
+    progress = ProgressTracker(str(tmp_path / "progress.json"))
+
+    text = rendered(monkeypatch, lambda: ui.main_menu(tracks(), progress))
+    options = [line.split()[:2] for line in text.splitlines() if line.strip()]
+
+    assert options[2:] == [["3", "Cluster"], ["4", "Reset"], ["5", "Review"], ["q", "Quit"]]

@@ -128,13 +128,15 @@ and offers `a` to Reattempt: to master an exercise you passed with hints,
 Reattempt it and pass without revealing any. A Reattempt never lowers your
 level — a Reattempt that uses hints leaves Mastered as Mastered.
 
-To see which exercises aren't Mastered yet, choose Review on the main menu. It
+To see which exercises aren't Mastered yet, choose Review, the last option on
+the main menu (after "Cluster status" and "Reset all progress"). It
 lists every exercise, Track by Track and Competency by Competency, with its
 Completion level and the highest Hint level revealed in the pass that earned
 it. Press `f` to show only the exercises not yet Mastered (and again to show
 all), or type an exercise's number to go back to it: if its attempt has
 passed, that starts a Reattempt (after the same confirmation as `a`);
-otherwise the exercise just opens. `python main.py status` prints the same
+otherwise the exercise just opens. Once it passes, Enter takes you back to
+Review. `python main.py status` prints the same
 table without starting the game; `--track` limits it to one Track and
 `--not-mastered` to the exercises not yet Mastered.
 

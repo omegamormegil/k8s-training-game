@@ -96,10 +96,24 @@ def reset_track(track: Track, cluster: ClusterClient, progress: ProgressTracker)
     return True
 
 
-def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validator, progress: ProgressTracker, has_next: bool = False):
-    """Runs the interactive loop for a single exercise. Returns "next" if the
-    learner asked to advance straight to the next exercise in this competency,
-    or None if they backed out to the exercise list normally."""
+def confirm_and_reattempt(exercise: Exercise, cluster: ClusterClient, progress: ProgressTracker) -> bool:
+    """Asks before a Reattempt of an Exercise whose Attempt has passed and, if
+    the learner agrees, starts it. Returns False (changing nothing) if they
+    decline."""
+    if not ui.confirm_reattempt():
+        return False
+    start_reattempt(exercise, cluster, progress)
+    ui.info("Reattempt started — the exercise is back at its starting state, with no hints revealed.")
+    ui.prompt("\n(press enter to continue)")
+    return True
+
+
+def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validator, progress: ProgressTracker, has_next: Optional[bool] = None):
+    """Runs the interactive loop for a single exercise. has_next says whether
+    another exercise follows in the competency being worked through (None
+    when it wasn't opened from its competency, e.g. from Review). Returns
+    "next" if the learner asked to advance straight to that next exercise,
+    or None if they backed out normally."""
     # The Attempt (and the hints revealed in it) lives in progress, so
     # leaving and re-opening the exercise doesn't wipe them. Setup runs only
     # when a new Attempt starts from the starting state, so re-opening
@@ -137,14 +151,11 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
             ui.prompt("\n(press enter to continue)")
             continue
         if choice in ("a", "again"):
-            if not progress.attempt_passed(exercise.id):
-                ui.warn("Nothing to reattempt yet — this attempt hasn't passed. (r resets the exercise.)")
-            elif ui.confirm_reattempt():
-                start_reattempt(exercise, cluster, progress)
-                ui.info("Reattempt started — the exercise is back at its starting state, with no hints revealed.")
+            if progress.attempt_passed(exercise.id):
+                confirm_and_reattempt(exercise, cluster, progress)
             else:
-                continue
-            ui.prompt("\n(press enter to continue)")
+                ui.warn("Nothing to reattempt yet — this attempt hasn't passed. (r resets the exercise.)")
+                ui.prompt("\n(press enter to continue)")
             continue
         if choice in ("c", "check", ""):
             if not cluster.check_connection():
@@ -255,12 +266,8 @@ def run_review(tracks: List[Track], cluster: ClusterClient, validator: Validator
             continue
         if choice.isdigit() and 1 <= int(choice) <= len(entries):
             exercise = entries[int(choice) - 1].exercise
-            if progress.attempt_passed(exercise.id):
-                if not ui.confirm_reattempt():
-                    continue
-                start_reattempt(exercise, cluster, progress)
-                ui.info("Reattempt started — the exercise is back at its starting state, with no hints revealed.")
-                ui.prompt("\n(press enter to continue)")
+            if progress.attempt_passed(exercise.id) and not confirm_and_reattempt(exercise, cluster, progress):
+                continue
             run_exercise(exercise, cluster, validator, progress)
             continue
         ui.warn(f"Unrecognized selection: {choice}")
@@ -336,7 +343,7 @@ def main():
         # Tracks are numbered 1..n, followed by the fixed options
         ui.main_menu(tracks, progress)
         choice = ui.prompt(">").strip().lower()
-        review_choice, status_choice, reset_choice = (str(len(tracks) + n) for n in (1, 2, 3))
+        status_choice, reset_choice, review_choice = (str(len(tracks) + n) for n in (1, 2, 3))
 
         if choice.isdigit() and 1 <= int(choice) <= len(tracks):
             run_track(tracks[int(choice) - 1], cluster, validator, progress)
