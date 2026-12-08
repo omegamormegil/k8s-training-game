@@ -1,0 +1,247 @@
+# Chapter 25, Wizard Duel: the Wizard faces a rival wizard and they cast at each other.
+# Opening: the two wizards face each other, blink, and raise their staffs
+# (cyan sparks for ours, pink for the rival).
+# 0: both cast; the Wizard's beam is bigger and pushes the rival's beam back
+#    and over the rival's head in a burst of sparkles; the rival drops its
+#    staff and tips its hat.
+# 1: the beams meet and cancel evenly; both lower their staffs and nod.
+# 2: both beams sputter out in a puff of smoke; the two wizards shrug.
+# The Wizard is from the Cast library. The rival (purple robe, no star, a
+# floppy bent hat with a band) is a one-off, so it is drawn here, with
+# this Scene's beams and effects.
+theme: quest
+status: pending
+delay: 0.15
+palette:
+  P: "#7b2cbf"   # rival robe and hat
+  p: "#4b1c78"   # rival shadow, hat brim
+  O: "#e8590c"   # rival hat band
+  S: "#f1c27d"   # rival skin
+  K: "#1a1a1a"   # rival eyes, boots
+  G: "#b8b8b8"   # rival goatee
+  N: "#8b5a2b"   # rival staff
+  Y: "#ffd43b"   # clash star
+  w: "#ffffff"   # beam core, sparkle core
+  C: "#66d9e8"   # the Wizard's beam and sparkles
+  M: "#f06595"   # the rival's beam, orb and sparkles
+  m: "#ffd6e7"   # rival beam core
+  T: "#868e96"   # smoke
+  t: "#ced4da"   # smoke, light
+sprites:
+  r_hat: |
+    .......PP..
+    ......PPP..
+    .....PPPP..
+    ....POOPP..
+    .pppppppppp
+  r_body: |
+    ...SSSSS...
+    ...SKSSKS..
+    ...SSSSSS..
+    ....GGGG...
+    ..PPPPPPP..
+    .PPPPPPPPP.
+    .PpPPPPPpP.
+    .PpPPPPPpP.
+    PPpPPPPPpPP
+    PPPPPPPPPPP
+    PPPPPPPPPPP
+    PPPPPPPPPPP
+    ppppppppppp
+    .KKK...KKK.
+  r_blink: |
+    S..S
+  r_brows: |
+    K..K
+  r_eyes_down: |
+    S..S
+    K..K
+  r_staff_low: |
+    .M...
+    MwM..
+    .M...
+    .N...
+    .N...
+    .N...
+    .N...
+    .N...
+    .N...
+    .N...
+    .NS..
+    .NS..
+    .N...
+    .N...
+    .N...
+    .N...
+    .N...
+    .N...
+    .N...
+  r_staff_up: |
+    .M....
+    MwM...
+    .M....
+    .N....
+    .N....
+    .N....
+    .N....
+    .N....
+    .NS...
+    .NS...
+    .NpP..
+    .NPPP.
+    .NPPPP
+    .N....
+    .N....
+    .N....
+    .N....
+    .N....
+  r_staff_free: |
+    .M.
+    MwM
+    .M.
+    .N.
+    .N.
+    .N.
+    .N.
+    .N.
+    .N.
+    .N.
+    .N.
+    .N.
+    .N.
+    .N.
+    .N.
+    .N.
+    .N.
+    .N.
+  r_hatarm: |
+    S.
+    S.
+    P.
+    P.
+    P.
+    P.
+    PP
+  r_shrug: |
+    S.........S
+    PS.......SP
+    PP.......PP
+  wb: |
+    C
+    w
+    C
+  wbt: |
+    C
+    C
+    w
+    C
+    C
+  rb: |
+    M
+    m
+    M
+  clash: |
+    .YY.
+    YwwY
+    wwww
+    YwwY
+    .YY.
+  clash_b: |
+    Y.YY
+    .wwY
+    wwww
+    Yww.
+    YY.Y
+  clash_s: |
+    .YY.
+    YwwY
+    .YY.
+  tw: |
+    w
+  spk_c: |
+    .C.
+    CwC
+    .C.
+  spk_m: |
+    .M.
+    MwM
+    .M.
+  burst: |
+    M..C..Y..M
+    .M.C.w.C.M
+    ..CwwwwC..
+    CCwwwwwwCC
+    ..CwwwwC..
+    .M.C.Y.M.C
+  burst_b: |
+    .C..M..Y..
+    ..M.w.C.M.
+    .YwwwwwwC.
+    M.wwwwwwwM
+    .C.wwwww.Y
+    ..M.C.M.C.
+  smoke_s: |
+    .tTt.
+    tTTTt
+    .TTT.
+  smoke_m: |
+    ..tTTt..
+    .tTTTTt.
+    tTTTTTTt
+    .TTTTTT.
+    ..TTTT..
+  smoke_l: |
+    ...tTTTt...
+    ..tTTTTTTt.
+    .tTTTTTTTTt
+    tTTTTTTTTTT
+    .TTTTTTTTT.
+    ..TTTTTTT..
+    ...TTTTT...
+opening:
+  - wizard.standing@1,2 wizard.staff_low@18,5 r_body@29,10 r_hat@29,5 r_staff_low@27,5
+  - wizard.standing@1,2 wizard.staff_low@18,5 wizard.blink@8,10 r_body@29,10 r_hat@29,5 r_staff_low@27,5 r_blink@33,11
+  - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,5 r_staff_low@27,5
+  - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,5 r_staff_up@26,2
+  - wizard.standing@1,2 wizard.staff_high@16,2 wizard.brows@8,9 r_body@29,10 r_hat@29,5 r_staff_up@26,2 r_brows@33,10
+  - wizard.standing@1,2 wizard.staff_high@16,2 wizard.brows@8,9 tw@18,1 r_body@29,10 r_hat@29,5 r_staff_up@26,2 r_brows@33,10 tw@28,1
+  - wizard.standing@1,2 wizard.staff_high@16,2 wizard.brows@8,9 spk_c@19,2 r_body@29,10 r_hat@29,5 r_staff_up@26,2 r_brows@33,10 spk_m@26,2
+  - wizard.standing@1,2 wizard.staff_high@16,2 wizard.brows@8,9 spk_c@19,1 tw@22,3 r_body@29,10 r_hat@29,5 r_staff_up@26,2 r_brows@33,10 spk_m@26,1 tw@25,3
+endings:
+  big:
+    - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,5 r_staff_up@26,2 wb@20,2 wb@21,2 rb@26,2 rb@27,2 clash@22,1
+    - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,5 r_staff_up@26,2 wbt@20,1 wbt@21,1 rb@26,2 rb@27,2 clash@22,1
+    - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,5 r_staff_up@26,2 wbt@20,1 wbt@21,1 rb@26,2 rb@27,2 clash_b@22,1
+    - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,5 r_staff_up@26,2 wbt@20,1 wbt@21,1 wbt@22,1 rb@27,2 clash@23,1
+    - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,4 r_staff_up@26,2 wbt@20,1 wbt@21,1 wbt@22,1 wbt@23,1 clash_b@24,1
+    - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,4 r_staff_up@26,2 wbt@20,1 wbt@21,1 wbt@22,1 wbt@23,1 wbt@24,1 wbt@25,1 clash@26,1
+    - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,4 r_staff_up@26,2 r_eyes_down@33,11 wbt@20,1 wbt@21,1 wbt@22,1 wbt@23,1 wbt@24,1 wbt@25,1 wbt@26,1 wbt@27,1 wbt@28,1 clash_b@29,1
+    - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,4 r_staff_up@26,2 wbt@20,1 wbt@21,1 wbt@22,1 wbt@23,1 wbt@24,1 wbt@25,1 wbt@26,1 wbt@27,1 wbt@28,1 wbt@29,1 wbt@30,1 clash@31,1
+    - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,4 r_staff_up@26,2 burst@30,0
+    - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,4 r_staff_up@26,2 burst_b@30,0 tw@29,3
+    - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,5 r_staff_free@26,2 spk_c@30,1 spk_m@36,0 tw@34,3 tw@31,6
+    - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,5 r_staff_free@26,2 spk_m@31,0 tw@38,2 spk_c@34,1
+    - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,2 r_staff_free@26,2 r_hatarm@30,7 tw@32,0 spk_c@36,0
+    - wizard.standing@1,2 wizard.staff_high@16,2 wizard.blink@8,10 r_body@29,10 r_hat@29,2 r_staff_free@26,2 r_hatarm@30,7 spk_m@32,0 tw@38,1
+  moderate:
+    - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,5 r_staff_up@26,2 wb@20,2 wb@21,2 rb@26,2 rb@27,2 clash@22,1
+    - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,5 r_staff_up@26,2 wb@20,2 wb@21,2 rb@26,2 rb@27,2 clash_b@22,1
+    - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,5 r_staff_up@26,2 wb@20,2 wb@21,2 rb@26,2 rb@27,2 clash@22,1
+    - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,5 r_staff_up@26,2 wb@20,2 wb@21,2 rb@26,2 rb@27,2 clash_b@22,1
+    - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,5 r_staff_up@26,2 wb@20,2 wb@21,2 rb@26,2 rb@27,2 clash_s@22,2
+    - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,5 r_staff_up@26,2 wb@20,2 rb@27,2 tw@23,3 tw@24,3
+    - wizard.standing@1,2 wizard.staff_low@18,5 r_body@29,10 r_hat@29,5 r_staff_low@27,5 tw@23,3 wizard.blink@8,10 r_blink@33,11
+    - wizard.standing@1,2 wizard.staff_low@18,5 wizard.eyes_down@8,10 r_body@29,10 r_hat@29,5 r_staff_low@27,5 r_eyes_down@33,11
+    - wizard.standing@1,2 wizard.staff_low@18,5 wizard.eyes_down@8,10 r_body@29,10 r_hat@29,6 r_staff_low@27,5 r_eyes_down@33,11
+    - wizard.standing@1,2 wizard.staff_low@18,5 wizard.eyes_down@8,10 r_body@29,10 r_hat@29,6 r_staff_low@27,5 r_eyes_down@33,11
+  poor:
+    - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,5 r_staff_up@26,2 wb@20,2 wb@21,2 rb@26,2 rb@27,2 tw@23,3
+    - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,5 r_staff_up@26,2 wb@20,2 rb@27,2 tw@22,2 tw@25,4
+    - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,5 r_staff_up@26,2 smoke_s@21,1
+    - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,5 r_staff_up@26,2 smoke_m@19,0 tw@28,0
+    - wizard.standing@1,2 wizard.staff_low@18,5 r_body@29,10 r_hat@29,5 r_staff_low@27,5 smoke_l@18,0
+    - wizard.standing@1,2 wizard.staff_low@18,5 r_body@29,10 r_hat@29,5 r_staff_low@27,5 smoke_m@20,1 wizard.eyes_down@8,10 r_eyes_down@33,11
+    - wizard.standing@1,2 wizard.staff_low@18,5 r_body@29,10 r_hat@29,5 r_staff_low@27,5 smoke_s@22,2 wizard.brows@8,9 r_brows@33,10
+    - wizard.standing@1,2 wizard.staff_free@18,5 wizard.shrug_left@0,12 wizard.shrug_right@18,12 wizard.brows@8,9 r_body@29,10 r_hat@29,5 r_staff_free@26,2 r_shrug@29,13 r_brows@33,10
+    - wizard.standing@1,2 wizard.staff_free@18,5 wizard.shrug_left@0,12 wizard.shrug_right@18,12 wizard.brows@8,9 r_body@29,10 r_hat@29,5 r_staff_free@26,2 r_shrug@29,13 r_brows@33,10
+    - wizard.standing@1,2 wizard.staff_free@18,5 wizard.shrug_left@0,12 wizard.shrug_right@18,12 wizard.brows@8,9 wizard.blink@8,10 r_body@29,10 r_hat@29,5 r_staff_free@26,2 r_shrug@29,13 r_blink@33,11
