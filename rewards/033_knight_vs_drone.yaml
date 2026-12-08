@@ -7,14 +7,14 @@
 # Moderate success: the first charge goes under the drone; the pair vanish
 #   off the right and thunder back in for a second pass that clips it, and the
 #   drone wobbles down and lands crookedly.
-# Poor outcome: the drone pops upward at the last moment, the Knight and horse
-#   charge straight on and off screen, and the drone hovers, then a crash
-#   puff sounds from off screen.
+# Poor outcome: the drone pops upward at the last moment; the Knight and horse
+#   pull up, he swings the lance wildly at it, fumbles it, and it falls and
+#   clatters flat on the ground. He looks down at it (a question mark) while
+#   the drone hovers cheekily above.
 # The Knight and the horse are from the Cast library; the drone (matching
 # Chapter 18's, but smaller) and the effects are this Scene's own.
 theme: crossover
-status: approved
-note: "poor outcome should have knight dropping his lance"
+status: pending
 delay: 0.15
 palette:
   g: "#8c96a3"   # drone body
@@ -24,6 +24,8 @@ palette:
   Y: "#ffd43b"   # sparks
   w: "#ffffff"   # sparks core
   G: "#b8b8b8"   # puff
+  N: "#f5e6b8"   # swung and fallen lance shaft (pale wood)
+  A: "#ced4da"   # fallen lance tip
 sprites:
   drone_a: |
     c.R.c
@@ -79,6 +81,49 @@ sprites:
     ..www.
     ......
     ww....
+  lance_fwd: |
+    ........wA
+    ......YYN.
+    ......YN..
+    ......N...
+    .....N....
+    ....N.....
+    ...N......
+    ..N.......
+    .N........
+  lance_down: |
+    N.........
+    .N........
+    ..N.......
+    ...N......
+    ....N.....
+    .....NY...
+    ......NYY.
+    .......N..
+    ........Aw
+  lance_fall1: |
+    N.......
+    N.......
+    .N......
+    .N......
+    ..N.....
+    ..NY....
+    ...NY...
+    ...N....
+    ....N...
+    ....N...
+    .....N..
+    .....Aw.
+  lance_flat: |
+    .......YYY..
+    NNNNNNNNNNAw
+  query: |
+    .Y.
+    Y.Y
+    ..Y
+    .Y.
+    ...
+    .Y.
 opening:
     - horse.stand@0,6 knight.lance_a@13,0 knight.riding@9,2 drone_a@35,0
     - horse.stand@0,6 knight.lance_a@13,0 knight.riding@9,2 drone_b@34,2
@@ -143,12 +188,16 @@ endings:
     - horse.gallop_b@2,5 knight.lance_level_b@19,9 knight.riding@11,1 drone_b@34,12
     - horse.gallop_a@3,6 knight.lance_level_a@20,10 knight.riding@12,2 speed@0,12 drone_a@35,11
     - horse.gallop_b@5,5 knight.lance_level_b@22,9 knight.riding@14,1 speed@2,12 drone_b@35,7
-    - horse.gallop_a@6,6 knight.lance_level_a@23,10 knight.riding@15,2 speed@3,12 drone_a@34,2
-    - horse.gallop_b@8,5 knight.lance_level_b@25,9 knight.riding@17,1 speed@5,12 drone_b@35,0
-    - dust@0,19 dust@3,17 drone_a@34,1
-    - drone_b@35,0
-    - drone_b@35,0
-    - drone_a@34,1 puff@35,19
-    - drone_b@35,0 puff2@34,17 bang@33,17 spark@30,19
-    - drone_a@34,1 bang@33,18
-    - drone_b@35,0 bang@33,18
+    - horse.gallop_a@6,6 knight.lance_level_a@23,10 knight.riding@15,2 speed@3,12 drone_a@34,1
+    - horse.stand@6,6 knight.lance_a@19,0 knight.riding@15,2 dust@1,21 drone_b@34,0
+    - horse.stand@6,6 lance_fwd@23,3 knight.riding@15,2 drone_a@35,0
+    - horse.stand@6,6 knight.lance_b@19,0 knight.riding@15,3 drone_b@35,1
+    - horse.stand@6,6 lance_fwd@23,3 knight.riding@16,2 drone_tilt@35,0
+    - horse.stand@6,6 lance_down@24,11 knight.riding@15,2 drone_a@35,0
+    - horse.stand@6,6 lance_fall1@30,11 knight.riding@15,2 drone_b@35,1
+    - horse.stand@6,6 lance_down@28,14 knight.riding@15,2 drone_a@35,0
+    - horse.stand@6,6 lance_flat@28,21 dust@33,19 knight.riding@15,2 drone_b@35,1
+    - horse.stand@6,6 lance_flat@28,22 knight.riding@15,2 query@12,1 drone_a@35,0
+    - horse.stand@6,6 lance_flat@28,22 knight.riding@15,2 query@12,1 drone_tilt@35,1
+    - horse.stand@6,6 lance_flat@28,22 knight.riding@15,2 query@12,1 drone_b@35,0
+    - horse.stand@6,6 lance_flat@28,22 knight.riding@15,2 query@12,1 drone_tilt@35,1
