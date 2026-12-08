@@ -9,6 +9,9 @@
 # (pilot_captain, steady; pilot_captain_wince, small tense
 # mouth; pilot_captain_grin, pleased). Engine puffs are the Scene's own
 # sprites, placed at x+13; pilots use the Captain's colours.
+# Added in Chapter 39: fly_r, tilt_r (nose right), flip, flip_r (upside down) and
+# the Halfling at the controls: pilot_halfling, pilot_halfling_wide, and the
+# upside-down pilot_halfling_up, pilot_halfling_wide_up (placement in comments).
 palette:
   W: "#dfe5ec"   # hull
   g: "#93a0b1"   # hull shadow, landing feet
@@ -19,6 +22,8 @@ palette:
   H: "#6b4423"   # pilot hair
   S: "#e8ad84"   # pilot skin
   K: "#1a1a1a"   # pilot eyes and mouth
+  G: "#2f9e44"   # the Halfling's hood
+  w: "#f1f8ff"   # wide eyes
 poses:
   fly: |
     ...WWWWWWf...
@@ -53,3 +58,59 @@ poses:
     SKSKS
     SSSSS
     CKKKC
+  fly_r: |  # Chapter 39: nose to the right; pilot overlay at +6,+1
+    ...fWWWWWW...
+    .fWWWWCCCCCW.
+    NWWWWWCCCCCWW
+    NAAAAACCCCCWW
+    NWWWWWCCCCCWW
+    NWWWWWWWWWWW.
+    .gggggggggg..
+    ..gg.....gg..
+  tilt_r: |
+    ...fWWWWWW...
+    .fWWWWCCCCCW.
+    NWWWWWCCCCCWW
+    NAAAAACCCCCWW
+    NWWWWWCCCCCW.
+    NWWWWWWWWWW..
+    .ggggggggg...
+    ..gg....gg...
+  flip: |  # upside down, nose left; pilot overlay (pilot_halfling_up) at +2,+3
+    ..gg.....gg..
+    ..gggggggggg.
+    .WWWWWWWWWWWN
+    WWCCCCCWWWWWN
+    WWCCCCCAAAAAN
+    WWCCCCCWWWWWN
+    .WCCCCCWWWWf.
+    ...WWWWWWf...
+  flip_r: |  # upside down, nose right; pilot overlay at +6,+3
+    ..gg.....gg..
+    .gggggggggg..
+    NWWWWWWWWWWW.
+    NWWWWWCCCCCWW
+    NAAAAACCCCCWW
+    NWWWWWCCCCCWW
+    .fWWWWCCCCCW.
+    ...fWWWWWW...
+  pilot_halfling: |  # the Halfling at the controls (steady); at +2,+1 on fly, +6,+1 on fly_r
+    GGGGG
+    GKSKG
+    GSSSG
+    CSSSC
+  pilot_halfling_wide: |  # wide eyes, mouth open: bumped or oops
+    GGGGG
+    wKwKw
+    GSKSG
+    CSSSC
+  pilot_halfling_up: |  # upside-down faces, for flip (+2,+3) and flip_r (+6,+3)
+    CSSSC
+    GSSSG
+    GKSKG
+    GGGGG
+  pilot_halfling_wide_up: |
+    CSSSC
+    GSKSG
+    wKwKw
+    GGGGG
