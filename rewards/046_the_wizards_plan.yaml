@@ -1,0 +1,448 @@
+# The Wizard draws a big chalk spell circle on the Starship's deck (Chapter 46,
+# "The Wizard's Plan"), the Science Officer watching with folded arms. The deck
+# isn't drawn: the circle is a flat chalk ellipse on the floor around both of
+# them. He walks around it dragging his staff tip (left-handed along the front
+# and back-left, then he strides back and finishes right-handed), so the chalk
+# line appears behind the tip a stretch at a time.
+# big: he raises the staff in a flourish; the runes light up one by one around
+#      the circle, a column of light shoots up between the two of them, and the
+#      Science Officer, arms unfolded, gives an impressed thumbs up.
+# moderate: only the left half of the circle glows, and it flickers; he taps
+#      the floor with the staff and it steadies as a dim, plain glow (no
+#      column, one rune); the Science Officer shrugs.
+# poor: he draws the centre mark upside down (compare the plan in his hand,
+#      point up, with the chalk mark, point down), the circle sneezes a big
+#      puff of chalk dust, it covers him white, and the Science Officer
+#      facepalms.
+# Chapter 46 adds wizard.staff_low_left and wizard.dusty, and
+# science_officer.thumbs_up and science_officer.arms_crossed.
+theme: crossover
+status: pending
+delay: 0.15
+palette:
+  c: "#b0bccb"   # chalk line
+  C: "#22d3ee"   # lit circle, column edge
+  d: "#2b8a9b"   # dim glow
+  L: "#e3fafc"   # bright light
+  M: "#da77f2"   # runes
+  W: "#f2f2f2"   # chalk dust, scroll paper
+  G: "#b8b8b8"   # dust shadow
+  N: "#8b5a2b"   # scroll rods
+  K: "#1a1a1a"   # ink
+  Y: "#ffd43b"   # sparks
+sprites:
+  r005: |
+    .....................................
+    .....................................
+    .....................................
+    .....................................
+    .................cc..................
+    .................cc..................
+  r040: |
+    .....................................
+    .....................................
+    .....................................
+    .....................................
+    ...........cccccccc..................
+    ...........cccccccc..................
+  r080: |
+    .....................................
+    .....................................
+    .....................................
+    .....................................
+    .....cccccccccccccc..................
+    .......cccccccccccc..................
+  r120: |
+    .....................................
+    .....................................
+    .....................................
+    .c...................................
+    ..ccccccccccccccccc..................
+    .......cccccccccccc..................
+  r157: |
+    .....................................
+    .....................................
+    .....................................
+    cc...................................
+    ..ccccccccccccccccc..................
+    .......cccccccccccc..................
+  r200: |
+    .....................................
+    ..c..................................
+    cc...................................
+    cc...................................
+    ..ccccccccccccccccc..................
+    .......cccccccccccc..................
+  r240: |
+    .....................................
+    ..ccccc..............................
+    cc...................................
+    cc...................................
+    ..ccccccccccccccccc..................
+    .......cccccccccccc..................
+  r280: |
+    .......cccccc........................
+    ..cccccc.............................
+    cc...................................
+    cc...................................
+    ..ccccccccccccccccc..................
+    .......cccccccccccc..................
+  r314: |
+    .......cccccccccccc..................
+    ..cccccc.............................
+    cc...................................
+    cc...................................
+    ..ccccccccccccccccc..................
+    .......cccccccccccc..................
+  r350: |
+    .......cccccccccccccccccc............
+    ..cccccc.............................
+    cc...................................
+    cc...................................
+    ..ccccccccccccccccc..................
+    .......cccccccccccc..................
+  r395: |
+    .......ccccccccccccccccccccccc.......
+    ..cccccc.....................ccc.....
+    cc...................................
+    cc...................................
+    ..ccccccccccccccccc..................
+    .......cccccccccccc..................
+  r445: |
+    .......ccccccccccccccccccccccc.......
+    ..cccccc.....................cccccc..
+    cc.................................c.
+    cc...................................
+    ..ccccccccccccccccc..................
+    .......cccccccccccc..................
+  r471: |
+    .......ccccccccccccccccccccccc.......
+    ..cccccc.....................cccccc..
+    cc.................................cc
+    cc...................................
+    ..ccccccccccccccccc..................
+    .......cccccccccccc..................
+  r509: |
+    .......ccccccccccccccccccccccc.......
+    ..cccccc.....................cccccc..
+    cc.................................cc
+    cc.................................cc
+    ..ccccccccccccccccc..................
+    .......cccccccccccc..................
+  r555: |
+    .......ccccccccccccccccccccccc.......
+    ..cccccc.....................cccccc..
+    cc.................................cc
+    cc.................................cc
+    ..ccccccccccccccccc...........ccccc..
+    .......cccccccccccc..................
+  r595: |
+    .......ccccccccccccccccccccccc.......
+    ..cccccc.....................cccccc..
+    cc.................................cc
+    cc.................................cc
+    ..ccccccccccccccccc.....ccccccccccc..
+    .......cccccccccccc.....cccccc.......
+  r629: |
+    .......ccccccccccccccccccccccc.......
+    ..cccccc.....................cccccc..
+    cc.................................cc
+    cc.................................cc
+    ..ccccccccccccccccccccccccccccccccc..
+    .......ccccccccccccccccccccccc.......
+  ring: |
+    .......ccccccccccccccccccccccc.......
+    ..cccccc.....................cccccc..
+    cc.................................cc
+    cc.................................cc
+    ..ccccccccccccccccccccccccccccccccc..
+    .......ccccccccccccccccccccccc.......
+  ring_half: |
+    .......CCCCCCCCCCCCccccccccccc.......
+    ..CCCCCC.....................cccccc..
+    CC.................................cc
+    CC.................................cc
+    ..CCCCCCCCCCCCCCCCCcccccccccccccccc..
+    .......CCCCCCCCCCCCccccccccccc.......
+  ring_dim: |
+    .......ddddddddddddddddddddddd.......
+    ..dddddd.....................dddddd..
+    dd.................................dd
+    dd.................................dd
+    ..ddddddddddddddddddddddddddddddddd..
+    .......ddddddddddddddddddddddd.......
+  ring_lit: |
+    .......CCCCCCCCCCCCCCCCCCCCCCC.......
+    ..CCCCCC.....................CCCCCC..
+    CC.................................CC
+    CC.................................CC
+    ..CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC..
+    .......CCCCCCCCCCCCCCCCCCCCCCC.......
+  ring_glow: |
+    .......LLLLLLLLLLLLLLLLLLLLLLL.......
+    ..LLLLLL.....................LLLLLL..
+    LL.................................LL
+    LL.................................LL
+    ..LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL..
+    .......LLLLLLLLLLLLLLLLLLLLLLL.......
+  rune1: |
+    .M.
+    MLM
+    .M.
+  rune2: |
+    M.M
+    .L.
+    M.M
+  rune3: |
+    .L.
+    MLM
+    MMM
+  rune4: |
+    MLM
+    M.M
+    MLM
+  rune5: |
+    .MM
+    .L.
+    MM.
+  col7_a: |
+    CWWWWC
+    CLLLLC
+    CLLLLC
+    CWWWWC
+    CLLLLC
+    CLLLLC
+    CWWWWC
+  col7_b: |
+    CLLLLC
+    CLLLLC
+    CWWWWC
+    CLLLLC
+    CLLLLC
+    CWWWWC
+    CLLLLC
+  col14_a: |
+    CWWWWC
+    CLLLLC
+    CLLLLC
+    CWWWWC
+    CLLLLC
+    CLLLLC
+    CWWWWC
+    CLLLLC
+    CLLLLC
+    CWWWWC
+    CLLLLC
+    CLLLLC
+    CWWWWC
+    CLLLLC
+  col14_b: |
+    CLLLLC
+    CLLLLC
+    CWWWWC
+    CLLLLC
+    CLLLLC
+    CWWWWC
+    CLLLLC
+    CLLLLC
+    CWWWWC
+    CLLLLC
+    CLLLLC
+    CWWWWC
+    CLLLLC
+    CLLLLC
+  col23_a: |
+    CWWWWC
+    CLLLLC
+    CLLLLC
+    CWWWWC
+    CLLLLC
+    CLLLLC
+    CWWWWC
+    CLLLLC
+    CLLLLC
+    CWWWWC
+    CLLLLC
+    CLLLLC
+    CWWWWC
+    CLLLLC
+    CLLLLC
+    CWWWWC
+    CLLLLC
+    CLLLLC
+    CWWWWC
+    CLLLLC
+    CLLLLC
+    CWWWWC
+    CLLLLC
+  col23_b: |
+    CLLLLC
+    CLLLLC
+    CWWWWC
+    CLLLLC
+    CLLLLC
+    CWWWWC
+    CLLLLC
+    CLLLLC
+    CWWWWC
+    CLLLLC
+    CLLLLC
+    CWWWWC
+    CLLLLC
+    CLLLLC
+    CWWWWC
+    CLLLLC
+    CLLLLC
+    CWWWWC
+    CLLLLC
+    CLLLLC
+    CWWWWC
+    CLLLLC
+    CLLLLC
+  mote: |
+    L
+  star: |
+    .L.
+    LWL
+    .L.
+  spark: |
+    .Y.
+    YWY
+    .Y.
+  dot: |
+    Y
+  plan_up: |
+    NNNNNNNN
+    .WWWWWW.
+    .WWKWWW.
+    .WKKKWW.
+    .KKKKKW.
+    .WWWWWW.
+    NNNNNNNN
+  plan_down: |
+    NNNNNNNN
+    .WWWWWW.
+    .KKKKKW.
+    .WKKKWW.
+    .WWKWWW.
+    .WWWWWW.
+    NNNNNNNN
+  mark_down: |
+    cccccccc
+    .cccccc.
+    ..cccc..
+  c1: |
+    ..GG..
+    .GWWWG
+    .GWWWG
+    .GGGGG
+  c2: |
+    ........G.....
+    ......GWWWG...
+    ...GWWWWWWWG..
+    ..GWWWWGWWWG..
+    .GGWWWWWWWWWWG
+    .GWWWWWWGWWWWG
+    .GWGWWWWWWWWWG
+    ..GWWWGGWGWWWG
+    ...GGG..GGGGGG
+  c3: |
+    ...........GWWWWWG......
+    ......G...GWWWWWWGG.....
+    ...GWWWWWWWWGWWWWWWG....
+    ..GWWWWGWWWWWWWWWWGG....
+    .GGWWWWWWWWWWGWWWWWG....
+    .GWWWWWWGWWWWWWWWWWGWG..
+    .GWGWWWWWWWWWWGWWWWWWWG.
+    GWWWWWWWWGWWWWWWWWWWGWWG
+    .GWWGWWWWWWWWWWGWWWWWWWG
+    .GWWWWWWWWGWWWWWWWWWWGWG
+    .GWWWGWWWWWWWWWWGWWWWWWG
+    .GWWWWWWWWWGWWWWWWWWWWGG
+    .GWWWWGWWWWWWWWWWGWWWWWG
+    .GWWWWWWWWWWGWWWWWWWWWWG
+    GWWWWWWGWWWWWWWWWWGWWWG.
+    .GGWWWWWWWWWWGWWWWWWWWWG
+    .GWWWWWWGWWWWWWWWWWGWWG.
+    .GWGWWWWWWWWWWGWWWWWWWG.
+    ..GWWWWWWGWWWWWWWWWWGWG.
+    .GWWGWWWWWWWWWWGWWWWWWWG
+    ..GWWWWWWWGWWWWWWWWWWGG.
+    ..GWWGWWWWWWWWWWGWWWWWG.
+    ...GGGGGGGGGGGGGGGGGGG..
+  c4: |
+    ............
+    ...G...GWG..
+    .GWWWWWWWWG.
+    .GWWWWWGWWWG
+    GWGWWWWWWWWG
+    .GWWWWWWGWWG
+    .GGGGGGWWWG.
+    ...G...GGG..
+  puffl: |
+    ...G...
+    .GWWWG.
+    .GWWWG.
+    GWWWWWG
+    .GGWWG.
+    .GGGGG.
+  moteg: |
+    G
+  motew: |
+    W
+opening:
+    - science_officer.arms_crossed@28,4 r005@1,18 wizard.standing@18,0 wizard.staff_low_left@17,5
+    - science_officer.arms_crossed@28,4 r040@1,18 wizard.standing@12,0 wizard.staff_low_left@11,5
+    - science_officer.arms_crossed@28,4 r080@1,18 wizard.standing@6,0 wizard.staff_low_left@5,4
+    - science_officer.arms_crossed@28,4 r120@1,18 wizard.standing@2,0 wizard.staff_low_left@1,3
+    - science_officer.arms_crossed@28,4 r157@1,18 wizard.standing@1,0 wizard.staff_low_left@0,3
+    - science_officer.arms_crossed@28,4 r200@1,18 wizard.standing@3,0 wizard.staff_low_left@2,1
+    - science_officer.arms_crossed@28,4 r240@1,18 wizard.standing@7,0 wizard.staff_low_left@6,1
+    - science_officer.arms_crossed@28,4 r280@1,18 wizard.standing@13,0 wizard.staff_low_left@12,0
+    - science_officer.arms_crossed@28,4 r314@1,18 wizard.standing@19,0 wizard.staff_low_left@18,0
+    - science_officer.arms_crossed@28,4 r314@1,18 wizard.standing@11,0 wizard.staff_high@24,6
+    - science_officer.arms_crossed@28,4 r314@1,18 wizard.standing@5,0 wizard.staff_high@18,6
+    - science_officer.arms_crossed@28,4 r350@1,18 wizard.standing@8,0 wizard.staff_low@23,0
+    - science_officer.arms_crossed@28,4 r395@1,18 wizard.standing@15,0 wizard.staff_low@30,1
+    - science_officer.arms_crossed@28,4 r445@1,18 wizard.standing@19,0 wizard.staff_low@34,2
+    - science_officer.arms_crossed@28,4 r471@1,18 wizard.standing@20,0 wizard.staff_low@35,2
+    - science_officer.arms_crossed@28,4 r509@1,18 wizard.standing@19,0 wizard.staff_low@34,3
+    - science_officer.arms_crossed@28,4 r555@1,18 wizard.standing@14,0 wizard.staff_low@29,4
+    - science_officer.arms_crossed@28,4 r595@1,18 wizard.standing@8,0 wizard.staff_low@23,5
+    - science_officer.arms_crossed@28,4 ring@1,18 wizard.standing@3,0 wizard.staff_low@18,5
+endings:
+  big:
+    - science_officer.arms_crossed@28,4 ring@1,18 wizard.standing@2,0 wizard.staff_high@15,6
+    - science_officer.arms_crossed@28,4 ring_lit@1,18 rune1@4,20 wizard.standing@2,0 wizard.staff_high@15,6 spark@17,3
+    - science_officer.arms_crossed@28,4 ring_lit@1,18 rune1@4,20 rune2@10,21 wizard.standing@2,0 wizard.staff_high@15,6 star@19,2
+    - science_officer.arms_crossed@28,4 ring_lit@1,18 rune1@4,20 rune2@10,21 rune3@18,21 wizard.standing@2,0 wizard.staff_high@15,6 spark@17,3
+    - science_officer.arms_crossed@28,4 ring_lit@1,18 rune1@4,20 rune2@10,21 rune3@18,21 rune4@26,21 wizard.standing@2,0 wizard.staff_high@15,6 star@19,2 col7_a@22,16
+    - science_officer.arms_crossed@28,4 ring_glow@1,18 rune1@4,20 rune2@10,21 rune3@18,21 rune4@26,21 rune5@32,20 wizard.standing@2,0 wizard.staff_high@15,6 spark@17,3 col14_a@22,9
+    - science_officer.standing@28,4 ring_lit@1,18 rune1@4,20 rune2@10,21 rune3@18,21 rune4@26,21 rune5@32,20 wizard.standing@2,0 wizard.staff_high@15,6 star@19,2 col23_b@22,0 mote@24,6 mote@26,12
+    - science_officer.thumbs_up@28,4 ring_glow@1,18 rune1@4,20 rune2@10,21 rune3@18,21 rune4@26,21 rune5@32,20 wizard.standing@2,0 wizard.staff_high@15,6 spark@17,3 col23_a@22,0 mote@25,4 mote@23,9 mote@26,15
+    - science_officer.thumbs_up@28,4 ring_lit@1,18 rune1@4,20 rune2@10,21 rune3@18,21 rune4@26,21 rune5@32,20 wizard.standing@2,0 wizard.staff_high@15,6 star@19,2 col23_b@22,0 mote@23,3 mote@26,8 mote@24,14
+    - science_officer.thumbs_up@28,4 ring_glow@1,18 rune1@4,20 rune2@10,21 rune3@18,21 rune4@26,21 rune5@32,20 wizard.standing@2,0 wizard.staff_high@15,6 spark@17,3 col23_a@22,0 mote@26,2 mote@24,7 mote@23,13
+  moderate:
+    - science_officer.arms_crossed@28,4 ring_half@1,18 rune1@4,20 rune2@10,21 wizard.standing@2,0 wizard.staff_high@15,6
+    - science_officer.arms_crossed@28,4 ring@1,18 wizard.standing@2,0 wizard.staff_high@15,6
+    - science_officer.arms_crossed@28,4 ring_half@1,18 rune1@4,20 rune2@10,21 wizard.standing@2,0 wizard.staff_high@15,6
+    - science_officer.arms_crossed@28,4 ring@1,18 wizard.standing@2,0 wizard.staff_high@15,6
+    - science_officer.arms_crossed@28,4 ring_half@1,18 rune1@4,20 rune2@10,21 wizard.standing@2,0 wizard.staff_high@15,6
+    - science_officer.arms_crossed@28,4 ring@1,18 wizard.standing@2,0 wizard.brows@9,8 wizard.staff_high@15,6
+    - science_officer.arms_crossed@28,4 ring_half@1,18 rune1@4,20 rune2@10,21 wizard.standing@2,0 wizard.brows@9,8 wizard.staff_low@17,5 dot@19,22
+    - science_officer.arms_crossed@28,4 ring_dim@1,18 wizard.standing@2,0 wizard.staff_low@17,5 dot@20,21 rune1@4,20
+    - science_officer.shrug@28,4 ring_dim@1,18 wizard.standing@2,0 wizard.staff_low@17,5
+    - science_officer.shrug@28,4 ring_dim@1,18 wizard.standing@2,0 wizard.staff_low@17,5 wizard.blink@9,9
+  poor:
+    - science_officer.arms_crossed@28,4 ring@1,18 wizard.standing@2,0 wizard.staff_low@17,5 mark_down@22,19 dot@23,18
+    - science_officer.arms_crossed@28,4 ring@1,18 wizard.standing@2,0 wizard.eyes_down@9,8 plan_up@8,12 wizard.staff_low@17,5 mark_down@22,19
+    - science_officer.arms_crossed@28,4 ring@1,18 wizard.standing@2,0 wizard.eyes_down@9,8 plan_up@8,12 wizard.staff_low@17,5 mark_down@22,19
+    - science_officer.arms_crossed@28,4 ring@1,18 wizard.standing@2,0 wizard.brows@9,8 plan_down@8,12 wizard.staff_low@17,5 mark_down@22,19
+    - science_officer.arms_crossed@28,4 ring@0,18 wizard.standing@2,0 wizard.brows@9,8 plan_down@8,12 wizard.staff_low@17,5 mark_down@22,19 moteg@24,16 motew@26,17
+    - science_officer.scratch_head@28,4 ring@2,18 wizard.standing@2,0 wizard.brows@9,8 wizard.staff_low@17,5 mark_down@22,19 c1@22,15
+    - science_officer.scratch_head@28,4 ring@1,18 wizard.standing@2,0 wizard.brows@9,8 wizard.staff_low@17,5 c2@12,13
+    - science_officer.arms_crossed@28,4 ring@1,18 wizard.standing@2,0  wizard.staff_low@17,5 c3@0,0
+    - science_officer.arms_crossed@28,4 ring@1,18 wizard.standing@2,0  c3@0,0 c4@24,16
+    - science_officer.arms_crossed@28,4 ring@1,18 wizard.dusty@2,0 c4@10,16 puffl@24,16 moteg@4,6 motew@18,3 moteg@8,14
+    - science_officer.facepalm@28,4 ring@1,18 wizard.dusty@2,0 puffl@20,17 moteg@3,10 motew@19,8 moteg@10,16
+    - science_officer.facepalm@28,4 ring@1,18 wizard.dusty@2,0 wizard.blink@9,9 moteg@4,13 motew@18,11 moteg@12,19
