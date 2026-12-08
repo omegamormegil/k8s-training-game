@@ -1,0 +1,278 @@
+# The Dragon breathes fire into the Starship's shield: dragon fire plus ship
+# shield make a beam. A big static storm cloud (the Glitch's) crackles on the right.
+# Opening: the Starship raises a glowing bubble shield in front of itself; the Dragon
+#   flies alongside and takes a deep breath (eyes shut).
+# Big success: the Dragon breathes fire into the shield, which focuses it into one
+#   dazzling rainbow beam that blasts the storm cloud into sparkles; both do a victory swoop.
+# Moderate success: a thinner, flickering beam takes two pulses to break the cloud up;
+#   they hover, relieved (a puff of relief).
+# Poor outcome: the beam comes out as POPCORN, kernels popping everywhere; the Dragon
+#   catches some in its mouth; the storm cloud is untouched.
+# The Dragon uses its fly_up/fly_down poses; its fly_sneeze overlay stands in for
+# an open mouth while breathing fire.
+theme: crossover
+status: pending
+delay: 0.18
+palette:
+  w: "#f1f8ff"   # sparkle, popcorn, glint
+  C: "#4dabf7"   # shield, blue band
+  Y: "#ffe066"   # flame, yellow band, static, popcorn butter
+  E: "#ff922b"   # flame, orange band
+  r: "#fa5252"   # red band
+  f: "#0ca678"   # green band
+  P: "#845ef7"   # violet band
+  R: "#868e96"   # storm edge, puff
+  N: "#5c6470"   # storm body
+  D: "#343a40"   # storm dark
+sprites:
+  shield_s: |
+    CC.
+    .Cw
+    .wC
+    ..C
+    ..C
+    ..C
+    .Cw
+    CC.
+  shield_m: |
+    CC.
+    .Cw
+    .wC
+    ..C
+    ..C
+    ..C
+    .wC
+    ..C
+    ..C
+    ..C
+    .wC
+    ..C
+    .Cw
+    CC.
+  shield: |
+    CC.
+    .Cw
+    .wC
+    ..C
+    ..C
+    ..C
+    .wC
+    ..C
+    ..C
+    ..C
+    .wC
+    ..C
+    ..C
+    ..C
+    .wC
+    ..C
+    ..C
+    ..C
+    .wC
+    .Cw
+    CC.
+  shield_hit: |
+    CC.
+    .Cw
+    .wC
+    ..C
+    ..C
+    ..C
+    CwY
+    CwY
+    CwY
+    CwY
+    CwY
+    CwY
+    CwY
+    CwY
+    CwY
+    ..C
+    ..C
+    ..C
+    .wC
+    .Cw
+    CC.
+  fire: |
+    .EE
+    EYY
+    YYw
+    .EY
+  fire_s: |
+    EYY
+    YYw
+  beam_a: |
+    rrr
+    EEE
+    YYY
+    fff
+    CCC
+    PPP
+  beam_b: |
+    rrrrrrr
+    EEEEEEE
+    YYYYYYY
+    fffffff
+    CCCCCCC
+    PPPPPPP
+  beam_full: |
+    rrrrrrrrrrr
+    EEEEEEEEEEE
+    YYYYYYYYYYY
+    fffffffffff
+    CCCCCCCCCCC
+    PPPPPPPPPPP
+  beam_thin_a: |
+    EE.EEE.EEEE
+    YYY.YY.YYY.
+  beam_thin_b: |
+    EEE.EE.EEEE
+    ..YYY.YY.YY
+  storm_a: |
+    ...RRR...
+    .RRNNNRR.
+    RNNNNNNNR
+    NNDDNDDNN
+    NDDDYDDDN
+    NDDYYDYDN
+    NDDDYYDDN
+    NNDDDYDNN
+    RNNDDDNNR
+    RRNNNNNRR
+    .RRRRRRR.
+  storm_b: |
+    ...RRR...
+    .RRNNNRR.
+    RNNNNNNNR
+    NNDDNDDNN
+    NDDYDDDDN
+    NDDDYYDDN
+    NDDYYDDDN
+    NNDDYYDNN
+    RNNDDYNNR
+    RRNNNNNRR
+    .RRRRRRR.
+  storm_crack: |
+    ...RR.R..
+    .RRN.NRR.
+    RNNN.NNNR
+    NNDD.DDNN
+    NDDDY.DDN
+    NDDYY.YDN
+    NDDD.YDDN
+    NNDD.DDNN
+    RNND.DNNR
+    RRN.NNRR.
+    .RR.RRR..
+  storm_bits: |
+    .........
+    .NN......
+    NDDN..N..
+    .NN..NDN.
+    ......N..
+    ..N......
+    .NDN.NN..
+    ..N.NDDN.
+    .....NN..
+    ...N.....
+    .........
+  burst_1: |
+    ...w...
+    ..wYw..
+    .w.w.w.
+    w.Yw.Yw
+    ..w.w..
+    .Yw.wY.
+    w..Y..w
+    .wY.Yw.
+    ..w.w..
+    w.w.w.w
+    .Y.w.Y.
+    ..w.w..
+    ...Y...
+  burst_2: |
+    w.....Y.w
+    ...Y.w...
+    .w.....w.
+    ....Y....
+    Y...w...Y
+    .w.....w.
+    ...Y.Y...
+    w..w.w..Y
+    .Y..w..w.
+    ....Y....
+    w.w...Y.w
+    ..Y.w....
+    Y.......w
+  burst_3: |
+    .........
+    ....Y....
+    ..w......
+    ......w..
+    .........
+    Y........
+    ....w...Y
+    .........
+    ..Y......
+    .......w.
+    ...w.....
+    .........
+    w.....Y..
+  spark_a: |
+    .w.
+    wYw
+    .w.
+  kern: |
+    .ww.
+    wwww
+    wwwY
+    .YY.
+  puff: |
+    .ww.
+    wRRw
+opening:
+  - starship.thrust@0,2 storm_a@31,11 dragon.fly_up@1,13
+  - starship.glow@0,2 shield_s@26,9 storm_b@31,11 dragon.fly_down@1,12
+  - starship.glow@0,2 shield_m@26,5 storm_a@31,11 dragon.fly_up@1,13
+  - starship.glow@0,2 shield@26,2 storm_b@31,11 dragon.fly_down@1,12
+  - starship.glow@0,2 shield@26,2 storm_a@31,11 dragon.fly_up@1,13 dragon.fly_eyes_shut@18,16
+  - starship.glow@0,2 shield@26,2 storm_b@31,11 dragon.fly_down@1,12 dragon.fly_eyes_shut@18,14
+endings:
+  big:
+    - starship.glow@0,2 shield@26,2 storm_a@31,11 fire_s@23,16 dragon.fly_up@1,13 dragon.fly_sneeze@18,16
+    - starship.glow@0,2 shield_hit@26,2 storm_b@31,11 fire@23,15 dragon.fly_down@1,12 dragon.fly_sneeze@18,14
+    - starship.thrust@0,2 shield_hit@26,2 storm_a@31,11 fire@23,15 beam_a@29,14 dragon.fly_up@1,13 dragon.fly_sneeze@18,16
+    - starship.thrust@0,2 shield_hit@26,2 storm_b@31,11 fire@23,15 beam_b@29,14 dragon.fly_down@1,12 dragon.fly_sneeze@18,14
+    - starship.thrust@0,2 shield_hit@26,2 storm_a@31,11 fire@23,15 beam_full@29,14 dragon.fly_up@1,13 dragon.fly_sneeze@18,16
+    - starship.thrust@0,2 shield_hit@26,2 storm_crack@31,11 fire@23,15 beam_full@29,14 spark_a@31,10 spark_a@36,19 dragon.fly_down@1,12 dragon.fly_sneeze@18,14
+    - starship.thrust@0,2 shield_hit@26,2 burst_1@31,10 fire@23,15 beam_full@29,14 dragon.fly_up@1,13 dragon.fly_sneeze@18,16
+    - starship.thrust@0,2 shield@26,2 burst_2@31,9 dragon.fly_down@1,12 dragon.fly_eyes_shut@18,14
+    - starship.glow@0,2 shield_m@26,5 burst_3@31,9 dragon.fly_up@1,13
+    - starship.nose_up@2,1 burst_3@31,9 spark_a@34,12 dragon.fly_down@3,12
+    - starship.nose_up@6,0 burst_2@31,9 dragon.fly_up@7,12
+    - starship.thrust@10,0 burst_3@31,9 dragon.fly_down@11,11
+    - starship.nose_down@13,2 burst_2@31,9 dragon.fly_up@14,13
+    - starship.nose_up@14,1 burst_3@31,9 spark_a@35,13 dragon.fly_down@15,12
+    - starship.idle@14,2 burst_3@31,9 spark_a@36,14 dragon.fly_up@15,13 fire_s@37,17
+  moderate:
+    - starship.glow@0,2 shield@26,2 storm_a@31,11 fire_s@23,16 dragon.fly_up@1,13 dragon.fly_sneeze@18,16
+    - starship.glow@0,2 shield_hit@26,2 storm_a@31,11 fire_s@23,16 beam_thin_a@29,16 dragon.fly_down@1,12 dragon.fly_sneeze@18,14
+    - starship.glow@0,2 shield@26,2 storm_b@31,11 fire_s@23,16 dragon.fly_up@1,13 dragon.fly_sneeze@18,16
+    - starship.glow@0,2 shield_hit@26,2 storm_b@31,11 fire_s@23,16 beam_thin_b@29,16 dragon.fly_down@1,12 dragon.fly_sneeze@18,14
+    - starship.glow@0,2 shield@26,2 storm_crack@31,11 dragon.fly_up@1,13 dragon.fly_eyes_shut@18,16
+    - starship.glow@0,2 shield@26,2 storm_bits@31,11 dragon.fly_down@1,12
+    - starship.idle@0,2 shield_m@26,5 burst_3@31,9 dragon.fly_up@1,13
+    - starship.idle@0,2 shield_s@26,9 burst_3@31,9 dragon.fly_down@1,12 dragon.fly_eyes_shut@18,14
+    - starship.idle@0,2 dragon.fly_up@1,13 dragon.fly_eyes_shut@18,16 puff@23,14
+    - starship.idle@0,2 dragon.fly_down@1,12 puff@24,15
+  poor:
+    - starship.glow@0,2 shield@26,2 storm_a@31,11 fire_s@23,16 dragon.fly_up@1,13 dragon.fly_sneeze@18,16
+    - starship.glow@0,2 shield_hit@26,2 storm_b@31,11 fire@23,15 dragon.fly_down@1,12 dragon.fly_sneeze@18,14
+    - starship.glow@0,2 shield_hit@26,2 storm_a@31,11 fire@23,15 dragon.fly_up@1,13 dragon.fly_sneeze@18,16 kern@29,14
+    - starship.glow@0,2 shield_hit@26,2 storm_b@31,11 fire@23,15 dragon.fly_down@1,12 dragon.fly_sneeze@18,14 kern@30,8 kern@30,18
+    - starship.glow@0,2 shield@26,2 storm_a@31,11 dragon.fly_up@1,13 kern@29,3 kern@33,13 kern@27,19 kern@25,12
+    - starship.glow@0,2 shield@26,2 storm_b@31,11 dragon.fly_down@1,12 kern@24,11 kern@32,2 kern@28,16 kern@35,18 kern@23,14
+    - starship.glow@0,2 shield@26,2 storm_a@31,11 dragon.fly_up@1,13 kern@30,1 kern@34,6 kern@28,20 kern@36,15 kern@23,16
+    - starship.glow@0,2 shield@26,2 storm_b@31,11 dragon.fly_down@1,12 dragon.fly_eyes_shut@18,14 kern@23,14 kern@36,1 kern@31,19 kern@34,9
+    - starship.glow@0,2 shield@26,2 storm_a@31,11 dragon.fly_up@1,13 dragon.fly_eyes_shut@18,16 kern@34,2 kern@29,20 kern@36,19 kern@27,13
+    - starship.idle@0,2 shield@26,2 storm_b@31,11 dragon.fly_down@1,12 dragon.fly_eyes_shut@18,14 kern@34,20 kern@28,20 kern@36,1 kern@30,5
