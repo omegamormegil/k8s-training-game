@@ -1,22 +1,25 @@
 # Chapter 2, Beam Down: the Crew step onto the transporter pads and shimmer away.
-# 0: all three materialise together and strike a pose: the Captain points,
-#    the Science Officer waves, the Red Shirt cheers; they hop, sparkles fly.
-# 1: all three arrive together and wave.
-# 2: they arrive one at a time, the Red Shirt last, and simply stand there.
-# 3: the Red Shirt arrives a little too high, drops with a bump and scratches his head.
-# 4: only two go; the Red Shirt is left on the pad, confused.
+# big: all three materialise cleanly, together, and strike a triumphant pose:
+#      the Captain points, the Science Officer waves, the Red Shirt cheers;
+#      they hop while sparkles fly.
+# moderate: the Captain and the Science Officer arrive, but the Red Shirt's
+#      beam comes late and he materialises upside down. He flips the right
+#      way up with a bump and scratches his head; the other two shrug it off.
+# poor: back on the ship, only two go. The Red Shirt's pad sputters out in a
+#      puff of smoke and he stays put. On the planet the two who arrived see
+#      the gap beside them and facepalm; back on the dark pad the Red Shirt
+#      stands alone, confused (a "?").
 # The Crew are from the Cast library: rewards/cast/captain.yaml,
 # science_officer.yaml and red_shirt.yaml. The pads stay behind on the ship,
-# so they're gone when the Crew arrive.
+# so a frame with pads is the ship and one without is the planet.
 theme: starship
-status: tossed
-note: "It isn't clear what \"went wrong\" in the stor for endings 2 and 3. Ending 4 was apparently better. Also, the face of the yellow guy looks odd."
+status: pending
 delay: 0.15
 palette:
   C: "#66d9e8"   # transporter shimmer, lit pad
   w: "#ffffff"   # shimmer sparks, question mark
   G: "#4a4f5c"   # pad base
-  L: "#868e96"   # unlit pad, dust
+  L: "#868e96"   # unlit pad, dust, smoke
 sprites:
   pad_off: |
     .LLLLLLLLLL.
@@ -134,6 +137,23 @@ sprites:
   dust: |
     .L..L.
     L.LL.L
+  puff_small: |
+    .LL.
+    LLLL
+    .LL.
+  puff_big: |
+    ..LL...
+    .LLLLL.
+    LLLLLLL
+    .LLLLL.
+    ..L.L..
+  wisp: |
+    .L
+    L.
+    .L
+  pad_fizz: |
+    .C.L.C..L.C.
+    GGGGGGGGGGGG
 opening:
   - pad_off@0,21 pad_off@13,21 pad_off@27,21 science_officer.standing@0,3 captain.standing@13,3 red_shirt.standing@27,3
   - pad_lit@0,21 pad_lit@13,21 pad_lit@27,21 science_officer.standing@0,3 captain.standing@13,3 red_shirt.standing@27,3
@@ -163,26 +183,37 @@ endings:
     - science_officer.wave@0,3 captain.point@13,3 red_shirt.arms_up@27,3 captain.blink@17,7 red_shirt.blink@31,7 twinkle@25,1
     - science_officer.wave@0,3 captain.point@13,3 red_shirt.arms_up@27,3
   moderate:
-    - beam_thin@0,3 beam_thin@13,3 beam_thin@27,3
-    - ghost_a@13,3 beam_a@13,3 beam_thin@0,3 beam_thin@27,3
-    - captain.standing@13,3 ghost_b@0,3 beam_b@0,3 beam_thin@27,3
-    - captain.standing@13,3 science_officer.standing@0,3 beam_a@27,3
-    - captain.standing@13,3 science_officer.standing@0,3 beam_thin@27,3
-    - captain.standing@13,3 science_officer.standing@0,3 ghost_a@27,3 beam_b@27,3
-    - captain.standing@13,3 science_officer.standing@0,3 ghost_b@27,3 beam_thin@27,3
-    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.standing@27,3
-    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.standing@27,3 red_shirt.blink@31,7
-    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.standing@27,3 captain.mouth_open@18,9
-    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.standing@27,3
+    - beam_thin@0,3 beam_thin@13,3
+    - ghost_b@0,3 ghost_b@13,3 beam_b@0,3 beam_b@13,3
+    - science_officer.standing@0,3 captain.standing@13,3 beam_thin@0,3 beam_thin@13,3
+    - science_officer.standing@0,3 captain.standing@13,3
+    - science_officer.standing@0,3 captain.standing@13,3 science_officer.blink@4,7 captain.blink@17,7
+    - science_officer.standing@0,3 captain.standing@13,3 beam_thin@27,3
+    - science_officer.standing@0,3 captain.standing@13,3 beam_a@27,3
+    - science_officer.standing@0,3 captain.standing@13,3 ghost_a@27,3 beam_b@27,3
+    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.upside_down@27,3 beam_thin@27,3
+    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.upside_down@27,3 captain.mouth_open@18,9
+    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.upside_down@27,3 captain.mouth_open@18,9
+    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.upside_down@27,1
+    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.standing@27,1
+    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.standing@27,3 dust@26,20 dust@34,20
+    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.scratch_head@27,3
+    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.scratch_head@27,3 red_shirt.blink@31,7
+    - science_officer.shrug@0,3 captain.shrug@13,3 red_shirt.scratch_head@27,3
+    - science_officer.shrug@0,3 captain.shrug@13,3 red_shirt.scratch_head@27,3
+    - science_officer.shrug@0,3 captain.shrug@13,3 red_shirt.scratch_head@27,3 captain.blink@17,7
+    - science_officer.shrug@0,3 captain.shrug@13,3 red_shirt.scratch_head@27,3
   poor:
-    - pad_lit@0,21 pad_lit@13,21 pad_lit@27,21 ghost_b@0,3 ghost_b@13,3 beam_b@0,3 beam_b@13,3 beam_b@27,3 red_shirt.standing@27,3
-    - pad_lit@0,21 pad_lit@13,21 pad_lit@27,21 beam_a@0,3 beam_a@13,3 red_shirt.standing@27,3 beam_thin@27,3
-    - pad_lit@0,21 pad_lit@13,21 pad_lit@27,21 beam_thin@0,3 beam_thin@13,3 red_shirt.standing@27,3
-    - pad_lit@0,21 pad_lit@13,21 pad_lit@27,21 red_shirt.standing@27,3
-    - pad_lit@0,21 pad_lit@13,21 pad_lit@27,21 red_shirt.standing@27,3 red_shirt.blink@31,7
-    - pad_lit@0,21 pad_lit@13,21 pad_lit@27,21 red_shirt.standing@27,3 red_shirt.mouth_open@32,9
-    - pad_lit@0,21 pad_lit@13,21 pad_lit@27,21 red_shirt.scratch_head@27,3
-    - pad_lit@0,21 pad_lit@13,21 pad_lit@27,21 red_shirt.scratch_head@27,3 question@23,1
-    - pad_lit@0,21 pad_lit@13,21 pad_lit@27,21 red_shirt.scratch_head@27,3 question@23,0
-    - pad_lit@0,21 pad_lit@13,21 pad_lit@27,21 red_shirt.standing@27,3 question@23,0 red_shirt.blink@31,7
-    - pad_lit@0,21 pad_lit@13,21 pad_lit@27,21 red_shirt.standing@27,3 question@23,0
+    - pad_lit@0,21 pad_lit@13,21 pad_lit@27,21 ghost_b@0,3 ghost_b@13,3 beam_b@0,3 beam_b@13,3 red_shirt.standing@27,3 beam_thin@27,3
+    - pad_lit@0,21 pad_lit@13,21 pad_fizz@27,21 beam_thin@0,3 beam_thin@13,3 red_shirt.standing@27,3
+    - pad_off@0,21 pad_off@13,21 pad_fizz@27,21 red_shirt.standing@27,3 puff_small@27,18 puff_small@35,19
+    - pad_off@0,21 pad_off@13,21 pad_off@27,21 red_shirt.standing@27,3 puff_big@26,15 puff_big@33,16 red_shirt.mouth_open@32,9
+    - pad_off@0,21 pad_off@13,21 pad_off@27,21 red_shirt.standing@27,3 puff_small@27,13 wisp@37,11 red_shirt.blink@31,7
+    - science_officer.standing@0,3 captain.standing@13,3
+    - science_officer.standing@0,3 captain.standing@13,3 captain.mouth_open@18,9
+    - science_officer.facepalm@0,3 captain.facepalm@13,3
+    - science_officer.facepalm@0,3 captain.facepalm@13,3
+    - pad_off@0,21 pad_off@13,21 pad_off@27,21 red_shirt.scratch_head@27,3 question@23,1 wisp@37,8
+    - pad_off@0,21 pad_off@13,21 pad_off@27,21 red_shirt.scratch_head@27,3 question@23,2 wisp@24,15
+    - pad_off@0,21 pad_off@13,21 pad_off@27,21 red_shirt.standing@27,3 question@23,1 red_shirt.blink@31,7 wisp@24,14
+    - pad_off@0,21 pad_off@13,21 pad_off@27,21 red_shirt.standing@27,3 question@23,1 wisp@24,15

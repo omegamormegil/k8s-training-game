@@ -1,17 +1,19 @@
 # The Captain (see rewards/STORY.md): one of the Crew, in a plain gold shirt
-# (a colour, nothing on it). Brown hair swept to one side.
+# (a colour, nothing on it). Short brown hair swept to one side, a friendly
+# grin; warm tan skin, kept well apart from the gold of the shirt.
 #
 # The three Crew members (captain, science_officer, red_shirt) share one
 # body, so their poses line up: same size (12x18, 14x18 for `point`),
 # same eyes, feet and hands. Full figures: standing, step_a and step_b
 # (walking: one foot lifted), arms_up (a cheer), wave (right hand up),
-# point (right arm out, 14 wide), scratch_head (puzzled). Overlays,
+# point (right arm out, 14 wide), scratch_head (puzzled), shrug (both
+# hands up: "oh well"), facepalm (right hand over the eyes). Overlays,
 # placed at the figure's x,y plus: blink (+4,+4) closes the eyes,
 # mouth_open (+5,+6).
 palette:
-  H: "#7a4a21"   # hair
-  S: "#f1c27d"   # skin
-  m: "#c98c55"   # mouth
+  H: "#6b4423"   # hair
+  S: "#e8ad84"   # skin
+  m: "#a8603a"   # mouth, hand shading
   K: "#1a1a1a"   # eyes, boots
   Y: "#f2c12e"   # gold shirt
   D: "#b8860b"   # shirt shadow
@@ -21,10 +23,10 @@ poses:
     ............
     ....HHHHHH..
     ..HHHHHHHHH.
-    ..HHHSSSSH..
+    ..HSSSSSSH..
     ..SSKSSKSS..
     ..SSSSSSSS..
-    ...SSmmSS...
+    ...SmmmmS...
     ....YSSY....
     ..YYYYYYYY..
     .YYYYYYYYYY.
@@ -40,10 +42,10 @@ poses:
     ............
     ....HHHHHH..
     ..HHHHHHHHH.
-    ..HHHSSSSH..
+    ..HSSSSSSH..
     ..SSKSSKSS..
     ..SSSSSSSS..
-    ...SSmmSS...
+    ...SmmmmS...
     ....YSSY....
     ..YYYYYYYY..
     .YYYYYYYYYY.
@@ -59,10 +61,10 @@ poses:
     ............
     ....HHHHHH..
     ..HHHHHHHHH.
-    ..HHHSSSSH..
+    ..HSSSSSSH..
     ..SSKSSKSS..
     ..SSSSSSSS..
-    ...SSmmSS...
+    ...SmmmmS...
     ....YSSY....
     ..YYYYYYYY..
     .YYYYYYYYYY.
@@ -78,10 +80,10 @@ poses:
     ............
     ....HHHHHH..
     ..HHHHHHHHH.
-    SSHHHSSSSHSS
+    SSHSSSSSSHSS
     YYSSKSSKSSYY
     YYSSSSSSSSYY
-    YY.SSmmSS.YY
+    YY.SmmmmS.YY
     YY..YSSY..YY
     .YYYYYYYYYY.
     .YYYYYYYYYY.
@@ -97,10 +99,10 @@ poses:
     ............
     ....HHHHHH..
     ..HHHHHHHHH.
-    ..HHHSSSSHSS
+    ..HSSSSSSHSS
     ..SSKSSKSSYY
     ..SSSSSSSSYY
-    ...SSmmSS.YY
+    ...SmmmmS.YY
     ....YSSY..YY
     ..YYYYYYYYY.
     .YYYYYYYYYY.
@@ -116,10 +118,10 @@ poses:
     ..............
     ....HHHHHH....
     ..HHHHHHHHH...
-    ..HHHSSSSH....
+    ..HSSSSSSH....
     ..SSKSSKSS....
     ..SSSSSSSS....
-    ...SSmmSS.....
+    ...SmmmmS.....
     ....YSSY......
     ..YYYYYYYY....
     .YYYYYYYYYYYSS
@@ -135,16 +137,54 @@ poses:
     ............
     ....HHHHHSS.
     ..HHHHHHHSS.
-    ..HHHSSSSHYY
+    ..HSSSSSSHYY
     ..SSKSSKSSYY
     ..SSSSSSSSYY
-    ...SSmmSS.YY
+    ...SmmmmS.YY
     ....YSSY..YY
     ..YYYYYYYYY.
     .YYYYYYYYYY.
     .YDYYYYYYDY.
     .YDYYYYYYDY.
     .SDYYYYYYDS.
+    ...PPPPPP...
+    ...PPPPPP...
+    ...PP..PP...
+    ...PP..PP...
+    ..KKK..KKK..
+  shrug: |
+    ............
+    ....HHHHHH..
+    ..HHHHHHHHH.
+    ..HSSSSSSH..
+    ..SSKSSKSS..
+    ..SSSSSSSS..
+    ...SmmmmS...
+    S...YSSY...S
+    Y.YYYYYYYY.Y
+    YYYYYYYYYYYY
+    ..YYYYYYYY..
+    ..DYYYYYYD..
+    ..DYYYYYYD..
+    ...PPPPPP...
+    ...PPPPPP...
+    ...PP..PP...
+    ...PP..PP...
+    ..KKK..KKK..
+  facepalm: |
+    ............
+    ....HHHHHH..
+    ..HHHHHHHHH.
+    ..HSSSSSSH..
+    ..SmmmmmmY..
+    ..SSSSSSYY..
+    ...SmmSYY...
+    ....YSSYY...
+    ..YYYYYYYY..
+    .YYYYYYYYY..
+    .YDYYYYYYD..
+    .YDYYYYYYD..
+    .SDYYYYYYD..
     ...PPPPPP...
     ...PPPPPP...
     ...PP..PP...

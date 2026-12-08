@@ -2,7 +2,8 @@
 # shirt (a colour, nothing on it). Ginger hair with a cowlick, freckles.
 # Unlucky, but always comes back.
 #
-# Same body and poses as rewards/cast/captain.yaml (see the notes there).
+# Same body and poses as rewards/cast/captain.yaml (see the notes there),
+# plus upside_down: standing, flipped top to bottom (a bad beam-in).
 palette:
   H: "#d9692b"   # hair
   S: "#f6cfae"   # skin
@@ -150,3 +151,22 @@ poses:
     S..S
   mouth_open: |
     KK
+  upside_down: |
+    ..KKK..KKK..
+    ...PP..PP...
+    ...PP..PP...
+    ...PPPPPP...
+    ...PPPPPP...
+    .SDYYYYYYDS.
+    .YDYYYYYYDY.
+    .YDYYYYYYDY.
+    .YYYYYYYYYY.
+    ..YYYYYYYY..
+    ....YSSY....
+    ...SSmmSS...
+    ..SFSSSSFS..
+    ..SSKSSKSS..
+    ..HSSSSSSH..
+    ..HHHHHHHH..
+    ...HHHHHH...
+    .......H....

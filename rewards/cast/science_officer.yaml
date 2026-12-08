@@ -1,7 +1,8 @@
 # The Science Officer (see rewards/STORY.md): one of the Crew, in a plain
 # blue shirt (a colour, nothing on it). Dark shoulder-length hair.
 #
-# Same body and poses as rewards/cast/captain.yaml (see the notes there).
+# Same body and poses as rewards/cast/captain.yaml (see the notes there),
+# shrug and facepalm included.
 palette:
   H: "#4d3560"   # hair
   S: "#a86b3c"   # skin
@@ -148,3 +149,41 @@ poses:
     S..S
   mouth_open: |
     KK
+  shrug: |
+    ............
+    ...HHHHHH...
+    ..HHHHHHHH..
+    .HHSSSSSSHH.
+    .HSSKSSKSSH.
+    .HSSSSSSSSH.
+    .HHSSmmSSHH.
+    S...YSSY...S
+    Y.YYYYYYYY.Y
+    YYYYYYYYYYYY
+    ..YYYYYYYY..
+    ..DYYYYYYD..
+    ..DYYYYYYD..
+    ...PPPPPP...
+    ...PPPPPP...
+    ...PP..PP...
+    ...PP..PP...
+    ..KKK..KKK..
+  facepalm: |
+    ............
+    ...HHHHHH...
+    ..HHHHHHHH..
+    .HHSSSSSSHH.
+    .HSmmmmmmY..
+    .HSSSSSSYY..
+    .HHSmmSYY...
+    ....YSSYY...
+    ..YYYYYYYY..
+    .YYYYYYYYY..
+    .YDYYYYYYD..
+    .YDYYYYYYD..
+    .SDYYYYYYD..
+    ...PPPPPP...
+    ...PPPPPP...
+    ...PP..PP...
+    ...PP..PP...
+    ..KKK..KKK..
