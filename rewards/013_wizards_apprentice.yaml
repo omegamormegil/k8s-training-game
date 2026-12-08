@@ -1,0 +1,120 @@
+# Chapter 13, Wizard's Apprentice: the Wizard teaches the Halfling a sparkle spell.
+# The Halfling walks up in its new hat, the Wizard shows the spell, and the
+# Halfling raises a wand to try.
+# 0: it flicks the wand and a swirl of sparkles bursts over its head; it
+#    hops with each flick and the Wizard raises his staff in delight.
+# 1: one flick, one plain sparkle; the Wizard nods.
+# 2: the spell goes wrong: the zap hits the Halfling's own hat, which
+#    becomes a frog, hops about and lands back on its head; the Wizard shrugs.
+# The Wizard and Halfling are from the Cast library; the hat, wand and frog
+# are this Scene's own.
+theme: quest
+status: pending
+delay: 0.15
+palette:
+  P: "#9c36b5"   # hat
+  p: "#6f2488"   # hat brim
+  Y: "#ffd43b"   # hat buckle, wand tip
+  N: "#8b5a2b"   # wand
+  C: "#66d9e8"   # sparkles
+  M: "#e599f7"   # sparkles
+  w: "#ffffff"   # sparkle core
+  F: "#69db7c"   # frog
+  f: "#2b8a3e"   # frog shade
+  K: "#1a1a1a"   # frog eyes
+sprites:
+  hat: |
+    ..PP..
+    .PPPP.
+    ppppYp
+  wand: |
+    ..Y
+    .N.
+    N..
+  spark_c: |
+    .C.
+    CwC
+    .C.
+  spark_m: |
+    .M.
+    MwM
+    .M.
+  tw: |
+    w
+  burst_s: |
+    .M.C.M.
+    M..w..C
+    .C.M.M.
+  burst: |
+    M..C..M
+    .M.C.M.
+    ..CwC..
+    CCwwwCC
+    ..CwC..
+    .M.C.M.
+    M..C..M
+  zap: |
+    ....Y
+    ...Y.
+    ..YY.
+    .Y...
+    Y....
+  puff_m: |
+    M.M.M
+    .MwM.
+    M.M.M
+  frog_sit: |
+    wKFFFKw
+    FFFFFFF
+    FfFFFfF
+    FFFFFFF
+    FF...FF
+  frog_jump: |
+    wKFFFKw
+    FFFFFFF
+    FFFFFFf
+    .f...f.
+    f.....f
+opening:
+  - wizard.standing@1,2 wizard.staff_low@18,5 halfling.step_a@28,7 hat@31,6
+  - wizard.standing@1,2 wizard.staff_low@18,5 halfling.step_b@26,7 hat@29,6
+  - wizard.standing@1,2 wizard.staff_low@18,5 halfling.step_a@24,7 hat@27,6
+  - wizard.standing@1,2 wizard.staff_low@18,5 halfling.standing@23,7 hat@26,6
+  - wizard.standing@1,2 wizard.staff_high@16,2 halfling.standing@23,7 hat@26,6 spark_c@17,0
+  - wizard.standing@1,2 wizard.staff_high@16,2 halfling.standing@23,7 hat@26,6 burst_s@15,0
+  - wizard.standing@1,2 wizard.staff_high@16,2 halfling.standing@23,7 hat@26,6 tw@14,2 tw@22,1 halfling.blink@27,12
+  - wizard.standing@1,2 wizard.staff_low@18,5 halfling.juggle_b@23,7 hat@26,6 wand@34,11 wizard.blink@8,10
+  - wizard.standing@1,2 wizard.staff_low@18,5 halfling.juggle_b@23,7 hat@26,6 wand@34,11
+endings:
+  big:
+    - wizard.standing@1,2 wizard.staff_low@18,5 halfling.arms_up@23,7 hat@26,6 wand@34,10 tw@37,8
+    - wizard.standing@1,2 wizard.staff_low@18,5 halfling.arms_up@23,7 hat@26,6 wand@34,10 spark_c@36,8
+    - wizard.standing@1,2 wizard.staff_low@18,5 halfling.juggle_b@23,7 hat@26,6 wand@34,11 spark_m@33,3 spark_c@36,7
+    - wizard.standing@1,2 wizard.staff_high@16,2 halfling.arms_up@23,5 hat@26,4 wand@34,8 spark_c@28,0 spark_m@35,3
+    - wizard.standing@1,2 wizard.staff_high@16,2 halfling.arms_up@23,3 hat@26,2 wand@34,6 spark_m@25,0 spark_c@31,0 spark_c@36,0
+    - wizard.standing@1,2 wizard.staff_high@16,2 halfling.arms_up@23,3 hat@26,2 wand@34,6 burst@26,0 tw@22,1 tw@37,6
+    - wizard.standing@1,2 wizard.staff_high@16,2 halfling.arms_up@23,5 hat@26,4 wand@34,8 burst@30,0 spark_c@22,2 spark_m@37,6
+    - wizard.standing@1,2 wizard.staff_high@16,2 halfling.arms_up@23,7 hat@26,6 wand@34,10 burst@27,0 spark_m@23,1 spark_c@36,1
+    - wizard.standing@1,2 wizard.staff_high@16,2 halfling.juggle_b@23,7 hat@26,6 wand@34,11 spark_m@24,0 spark_c@30,0 tw@36,4 tw@21,4
+    - wizard.standing@1,1 wizard.staff_high@16,1 halfling.arms_up@23,7 hat@26,6 wand@34,10 spark_c@25,1 spark_m@33,1
+    - wizard.standing@1,2 wizard.staff_high@16,2 halfling.arms_up@23,7 hat@26,6 wand@34,10 spark_c@26,1 spark_m@31,0 tw@36,5 tw@23,3
+    - wizard.standing@1,2 wizard.staff_high@16,2 halfling.arms_up@23,7 hat@26,6 wand@34,10 spark_m@26,0 spark_c@32,1 tw@37,4 tw@22,2 wizard.blink@8,10
+  moderate:
+    - wizard.standing@1,2 wizard.staff_low@18,5 halfling.arms_up@23,7 hat@26,6 wand@34,10
+    - wizard.standing@1,2 wizard.staff_low@18,5 halfling.arms_up@23,7 hat@26,6 wand@34,10 spark_c@36,8
+    - wizard.standing@1,2 wizard.staff_low@18,5 halfling.juggle_b@23,7 hat@26,6 wand@34,11 spark_c@37,6
+    - wizard.standing@1,2 wizard.staff_low@18,5 halfling.juggle_b@23,7 hat@26,6 wand@34,11 wizard.eyes_down@8,10 tw@38,4
+    - wizard.standing@1,2 wizard.staff_low@18,5 halfling.standing@23,7 hat@26,6 wand@34,11 wizard.eyes_down@8,10 tw@37,3
+    - wizard.standing@1,2 wizard.staff_low@18,5 halfling.standing@23,7 hat@26,6 wand@34,11 wizard.blink@8,10
+    - wizard.standing@1,2 wizard.staff_low@18,5 halfling.standing@23,7 hat@26,6 wand@34,11
+  poor:
+    - wizard.standing@1,2 wizard.staff_low@18,5 halfling.juggle_b@23,7 hat@26,6 wand@34,11
+    - wizard.standing@1,2 wizard.staff_low@18,5 halfling.arms_up@23,7 hat@26,6 wand@34,10 zap@30,8
+    - wizard.standing@1,2 wizard.staff_low@18,5 halfling.arms_up@23,7 hat@26,6 wand@34,10 zap@30,8 puff_m@26,3
+    - wizard.standing@1,2 wizard.staff_low@18,5 halfling.standing@23,7 frog_sit@26,4 puff_m@27,1
+    - wizard.standing@1,2 wizard.staff_low@18,5 halfling.standing@23,7 halfling.dizzy_eyes@27,12 frog_jump@26,1 wizard.brows@8,9
+    - wizard.standing@1,2 wizard.staff_low@18,5 halfling.standing@23,7 halfling.dizzy_eyes@27,12 frog_jump@32,0
+    - wizard.standing@1,2 wizard.staff_low@18,5 halfling.standing@23,7 halfling.dizzy_eyes@27,12 frog_jump@29,1 wizard.brows@8,9
+    - wizard.standing@1,2 wizard.staff_low@18,5 halfling.standing@23,7 halfling.dizzy_eyes@27,12 frog_sit@26,4
+    - wizard.standing@1,2 wizard.staff_free@18,5 wizard.shrug_left@0,12 wizard.shrug_right@18,12 wizard.brows@8,9 halfling.standing@23,7 halfling.dizzy_eyes@27,12 frog_sit@26,4
+    - wizard.standing@1,2 wizard.staff_free@18,5 wizard.shrug_left@0,12 wizard.shrug_right@18,12 wizard.brows@8,9 halfling.standing@23,7 halfling.blink@27,12 frog_sit@26,4
