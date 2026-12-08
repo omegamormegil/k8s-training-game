@@ -274,7 +274,9 @@ competencies:
             EOF
           - "kubectl wait --for=condition=Ready pod/etcd-lab -n game-lab --timeout=150s"
           - "kubectl exec -n game-lab etcd-lab -- etcdctl put k8s-quest/greeting hello"
-          - "kubectl exec -n game-lab etcd-lab -- etcdctl snapshot save /backup/etcd-snapshot.db"
+          # etcdctl logs its progress on stderr, which the game would show as a setup warning;
+          # a failed save still shows, by its exit status
+          - "kubectl exec -n game-lab etcd-lab -- etcdctl snapshot save /backup/etcd-snapshot.db 2>/dev/null"
         hints:
           - "Restoring doesn't touch the running member: it builds a brand-new data directory from the snapshot file, which etcd can then be started from. All it needs is the snapshot file and where to put the new directory."
           - "Run `kubectl exec -n game-lab etcd-lab -- etcdutl snapshot restore --help` to find the flag that sets the new data directory."

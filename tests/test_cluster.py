@@ -63,3 +63,26 @@ def test_setup_and_cleanup_commands_time_out_after_the_setup_timeout(tmp_path):
     out_file = tmp_path / "done"
     ClusterClient(timeout=5, setup_timeout=1).run_commands([f'sleep 2 && echo done > "{out_file}"'])
     assert not out_file.exists()
+
+
+def test_setup_and_cleanup_commands_report_what_they_write_to_stderr():
+    # Normal output stays hidden; stderr is how a setup step warns the learner.
+    problems = ClusterClient().run_commands(["echo pod/x created", "echo 'metrics-server is slow' >&2; echo 'try later' >&2"])
+    assert problems == ["metrics-server is slow", "try later"]
+
+
+def test_quiet_successful_commands_report_nothing():
+    assert ClusterClient().run_commands(["echo pod/x created", "true"]) == []
+
+
+def test_a_failing_command_is_reported_and_the_rest_still_run(tmp_path):
+    out_file = tmp_path / "done"
+    problems = ClusterClient().run_commands(["exit 3", "echo 'no such pod' >&2; exit 1", f'echo done > "{out_file}"'])
+    # A failure that explains itself on stderr is shown as that; a silent one by its exit status.
+    assert problems == ["'exit 3' exited with status 3", "no such pod"]
+    assert out_file.read_text().strip() == "done"
+
+
+def test_a_command_that_times_out_is_reported():
+    problems = ClusterClient(setup_timeout=1).run_commands(["sleep 2"])
+    assert problems == ["'sleep 2' timed out after 1s"]

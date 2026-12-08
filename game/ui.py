@@ -274,6 +274,14 @@ def show_passed_attempt(best_level: str, best_hint_level: Optional[int]) -> None
         console.print(f"{label} [cyan]— press [bold]a[/bold] to Reattempt for Mastery.[/cyan]")
 
 
+def show_setup_problems(problems: List[str]) -> None:
+    """What went wrong while setting the Exercise up, e.g. a warning a setup
+    step wrote to stderr, shown as written (not read as markup)."""
+    console.print("[yellow]Setup reported a problem; the exercise may not start as described:[/yellow]")
+    for line in problems:
+        console.print(Text(f"  {line}", style="yellow"), soft_wrap=True)
+
+
 def show_hint(exercise: Exercise, hint_index: int) -> None:
     if not exercise.hints:
         console.print("[yellow]No hints available for this exercise.[/yellow]")

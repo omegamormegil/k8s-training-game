@@ -72,12 +72,18 @@ def parse_args():
     return p.parse_args()
 
 
-def set_up(exercise: Exercise, cluster: ClusterClient) -> None:
+def set_up(exercise: Exercise, cluster: ClusterClient) -> bool:
     """Runs the Exercise's setup, if it has any. Setup may wait a while (e.g.
-    for a Pod's image to pull), so the learner is told it's running."""
-    if exercise.setup:
-        ui.info("Setting up the lab…")
-        cluster.run_commands(exercise.setup)
+    for a Pod's image to pull), so the learner is told it's running. Anything
+    a setup step reports (a warning on stderr, or a failure) is shown, but
+    setup carries on; returns whether there was any."""
+    if not exercise.setup:
+        return False
+    ui.info("Setting up the lab…")
+    problems = cluster.run_commands(exercise.setup)
+    if problems:
+        ui.show_setup_problems(problems)
+    return bool(problems)
 
 
 def start_reattempt(exercise: Exercise, cluster: ClusterClient, progress: ProgressTracker) -> None:
@@ -158,8 +164,9 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
     # leaving and re-opening the exercise doesn't wipe them. Setup runs only
     # when a new Attempt starts from the starting state, so re-opening
     # doesn't undo the learner's work.
-    if progress.start_attempt(exercise.id):
-        set_up(exercise, cluster)
+    if progress.start_attempt(exercise.id) and set_up(exercise, cluster):
+        # Let the learner read the setup problems before the exercise screen clears them.
+        ui.prompt("\n(press enter to continue)")
 
     while True:
         ui.clear()

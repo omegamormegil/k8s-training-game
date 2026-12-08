@@ -7,7 +7,7 @@ between the learner's terminal and the cluster.
 import json
 import os
 import subprocess
-from typing import Any, Optional
+from typing import Any, List, Optional
 
 
 class ClusterClient:
@@ -38,23 +38,18 @@ class ClusterClient:
         learner's environment (and any exported KUBECONFIG) is used as is.
         """
         try:
-            env = None
-            if self.kubeconfig:
-                env = dict(os.environ, KUBECONFIG=self.kubeconfig)
-            result = subprocess.run(
-                command,
-                shell=True,
-                capture_output=True,
-                text=True,
-                timeout=timeout or self.timeout,
-                env=env,
-            )
-            out = (result.stdout or "") + (result.stderr or "")
-            return out
+            result = self._shell(command, timeout or self.timeout)
+            return (result.stdout or "") + (result.stderr or "")
         except subprocess.TimeoutExpired:
             return "ERROR: command timed out"
         except Exception as e:  # noqa: BLE001
             return f"ERROR: {e}"
+
+    def _shell(self, command: str, timeout: int) -> subprocess.CompletedProcess:
+        env = None
+        if self.kubeconfig:
+            env = dict(os.environ, KUBECONFIG=self.kubeconfig)
+        return subprocess.run(command, shell=True, capture_output=True, text=True, timeout=timeout, env=env)
 
     # ---- structured access ----------------------------------------------
 
@@ -183,10 +178,29 @@ class ClusterClient:
         except Exception as e:  # noqa: BLE001
             return f"ERROR: {e}"
 
-    def run_commands(self, commands) -> None:
-        """Run a list of setup/cleanup shell commands, ignoring individual failures
-        (e.g. 'delete if exists' patterns) so partial state never blocks the learner.
-        Each command may run for up to setup_timeout seconds.
+    def run_commands(self, commands) -> List[str]:
+        """Run a list of setup/cleanup shell commands, carrying on past individual
+        failures (e.g. 'delete if exists' patterns) so partial state never blocks
+        the learner. Each command may run for up to setup_timeout seconds.
+
+        Normal output is discarded. Returns what went wrong, for the game to
+        warn about: every line a command wrote to stderr, or, for one that
+        failed or timed out without saying why, a line naming it.
         """
+        problems = []
         for cmd in commands or []:
-            self.run_raw(cmd, timeout=self.setup_timeout)
+            label = cmd.strip().splitlines()[0] + (" …" if "\n" in cmd.strip() else "")
+            try:
+                result = self._shell(cmd, self.setup_timeout)
+            except subprocess.TimeoutExpired:
+                problems.append(f"'{label}' timed out after {self.setup_timeout}s")
+                continue
+            except Exception as e:  # noqa: BLE001
+                problems.append(f"'{label}' couldn't run: {e}")
+                continue
+            stderr = [line.strip() for line in (result.stderr or "").splitlines() if line.strip()]
+            if stderr:
+                problems.extend(stderr)
+            elif result.returncode != 0:
+                problems.append(f"'{label}' exited with status {result.returncode}")
+        return problems
