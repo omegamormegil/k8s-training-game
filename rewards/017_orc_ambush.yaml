@@ -9,7 +9,7 @@
 # The Knight and the Orc Trio are from the Cast library:
 # rewards/cast/knight.yaml and rewards/cast/orc_trio.yaml.
 theme: quest
-status: pending
+status: approved
 delay: 0.15
 palette:
   D: "#adb5bd"   # dust

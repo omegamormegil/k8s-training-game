@@ -9,7 +9,7 @@
 # The Wizard and Halfling are from the Cast library; the hat, wand and frog
 # are this Scene's own.
 theme: quest
-status: pending
+status: approved
 delay: 0.15
 palette:
   P: "#9c36b5"   # hat

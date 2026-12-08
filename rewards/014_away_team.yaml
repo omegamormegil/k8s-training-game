@@ -12,7 +12,8 @@
 # The Crew and Bolt are from the Cast library (captain, red_shirt and bolt;
 # the Science Officer is left out to stay within the 24-colour limit). Bolt's `scan` pose is new.
 theme: starship
-status: pending
+status: tossed
+note: "this doesn't make any sense - they are scanning a flower?"
 delay: 0.15
 palette:
   Y: "#fcc419"   # petals, sparkle

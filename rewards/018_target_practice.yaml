@@ -10,7 +10,7 @@
 # The Captain is from the Cast library: rewards/cast/captain.yaml. The gun and
 # the drones are this Scene's own props.
 theme: starship
-status: pending
+status: approved
 delay: 0.15
 palette:
   g: "#8c96a3"   # drone body, gun barrel
