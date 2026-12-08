@@ -1,0 +1,248 @@
+# Chapter 44, Glitch Strikes: both worlds. The Wizard (left) holds a big glass
+# jar and the Captain (right) holds its lid, with the Portal between them; the
+# Glitch crackles in, hops on top of the portal and flings static sparks about.
+# big: the Wizard darts left and right scooping every spark into the jar, the
+#      Captain runs over and slams the lid on, the jar blazes bright, and the two
+#      hold it up together while the Glitch sits in front of the portal pouting.
+# moderate: the Wizard catches three sparks standing nearly still; two zip away
+#      before the Captain reaches over and puts the lid on. The jar glows dimly
+#      and the two look at each other, half pleased (a nod, a shrug).
+# poor: the Glitch thumps the portal, which swirls wildly and sucks both of them
+#      in. They pop out on swapped sides: the Wizard (hatless) holding the
+#      Captain's ray gun and the Captain wearing the Wizard's hat, both baffled.
+# The Glitch gains one pose, pout. The jar, lid, hat, gun and sparks are this
+# Scene's own sprites.
+theme: crossover
+status: pending
+delay: 0.15
+palette:
+  S: "#f1c27d"   # the Wizard's hands
+  T: "#e8ad84"   # the Captain's hand
+  y: "#f2c12e"   # the Captain's sleeve
+  B: "#3b5bdb"   # the Wizard's hat and sleeve
+  D: "#24389c"   # hat brim
+  k: "#868e96"   # lid, rim
+  a: "#a5d8ff"   # glass edge
+  i: "#e7f5ff"   # glass inside
+  q: "#a68b2c"   # dim glow
+  Y: "#ffd43b"   # sparks, bright glow
+  M: "#f06595"   # sparks
+  C: "#22d3ee"   # sparks, muzzle
+  W: "#f8f9fa"   # spark cores, bright glow
+  d: "#4a4f5c"   # gun
+sprites:
+  jar: |
+    .kkkkkkkk.
+    ..aiiiia..
+    .aiiiiiia.
+    .aiiiiiia.
+    .aiiiiiia.
+    SaiiiiiiaS
+    SaiiiiiiaS
+    .aiiiiiia.
+    ..aaaaaa..
+  in_1: |
+    ......
+    ......
+    ......
+    ......
+    .Y....
+    ......
+  in_2: |
+    ......
+    ......
+    ......
+    ....C.
+    .YW...
+    ......
+  in_3: |
+    ......
+    ......
+    ..M...
+    ....C.
+    .YW...
+    ......
+  in_4: |
+    ......
+    ......
+    ..M...
+    ....C.
+    .YW...
+    ....Y.
+  in_5: |
+    ......
+    ......
+    ..M...
+    ....C.
+    .YWW..
+    ....Y.
+  in_dim: |
+    qqqqqq
+    qqqqqq
+    qqCqqq
+    qqqqCq
+    qCqqqq
+    qqqqqq
+  in_full: |
+    YMYYCY
+    YWWWWY
+    CWWWWM
+    YWWWWY
+    YWCWMY
+    YYYYYY
+  lid_held: |
+    ..kk..
+    kkkkkk
+  lid: |
+    .kkkkkkkk.
+    kkkkkkkkkk
+  arm_c: |
+    T..
+    yT.
+    .yy
+    ..y
+  arm_w: |
+    S.
+    BS
+    B.
+    B.
+  arm_c_up: |
+    T.
+    yy
+    .y
+    .y
+  hat: |
+    .....BB....
+    ....BBBB...
+    ...BBYBBB..
+    ..BBBBBBBB.
+    .BBBBBBBBBB
+    DDDDDDDDDDD
+  gun_l: |
+    .kkkkk..
+    Ckdddddd
+    ...d..dd
+    ......SS
+  sp_m: |
+    .M.
+    MWM
+    .M.
+  sp_c: |
+    .C.
+    CWC
+    .C.
+  sp_y: |
+    .Y.
+    YWY
+    .Y.
+  dot_y: |
+    Y
+  dot_c: |
+    C
+  dot_m: |
+    M
+  rays_a: |
+    Y.....W.......
+    ............Y.
+    ..............
+    ..............
+    ..............
+    ..............
+    W............W
+    ..............
+    ..............
+    ..............
+    ..............
+    Y...........Y.
+    ......W.......
+  rays_b: |
+    W.....Y.......
+    ............W.
+    ..............
+    ..............
+    ..............
+    ..............
+    Y............Y
+    ..............
+    ..............
+    ..............
+    ..............
+    W...........W.
+    ......Y.......
+  flash: |
+    .W.
+    WYW
+    .W.
+  puff: |
+    ..W..
+    .WWW.
+    WWWWW
+    .WWW.
+  px_y: |
+    y
+  px_t: |
+    T
+  px_b: |
+    B
+  px_s: |
+    S
+  pop: |
+    M...W...C
+    .W.....W.
+    ..C.M.C..
+    W...W...M
+    ..C.M.C..
+    .W.....W.
+    C...W...M
+opening:
+  - portal.open_c@18,9 wizard.standing@0,1 jar@8,11 captain.hold@26,5 lid_held@34,12
+  - portal.shrink_a@18,9 wizard.standing@0,1 jar@8,11 captain.hold@26,5 lid_held@34,12 glitch.crackle_a@17,0
+  - portal.open_c@18,9 wizard.standing@0,1 jar@8,11 captain.hold@26,5 lid_held@34,12 glitch.crackle_b@17,0
+  - portal.shrink_a@18,9 wizard.standing@0,1 jar@8,11 captain.hold@26,5 lid_held@34,12 glitch.hop@19,0
+  - portal.open_c@18,9 wizard.standing@0,1 jar@8,11 captain.hold@26,5 lid_held@34,12 glitch.grin@19,0
+  - portal.shrink_a@18,9 wizard.standing@0,1 wizard.brows@7,8 jar@8,11 captain.hold@26,5 lid_held@34,12 glitch.hands_up@19,0 sp_m@17,3 sp_c@26,3
+  - portal.open_c@18,9 wizard.standing@0,1 wizard.brows@7,8 jar@8,11 captain.hold@26,5 lid_held@34,12 glitch.hands_up@19,0 sp_m@15,3 sp_c@28,2 sp_y@31,7 sp_y@24,10
+  - portal.shrink_a@18,9 wizard.standing@0,1 wizard.brows@7,8 jar@8,11 captain.hold@26,5 lid_held@34,12 glitch.hands_up@19,0 sp_m@15,2 sp_c@30,2 sp_y@29,11 sp_m@13,9 sp_y@35,6
+endings:
+  big:
+    - portal.open_c@18,9 wizard.standing@1,1 jar@9,11 captain.hold@26,5 lid_held@34,12 glitch.hop@19,0 sp_m@14,6 sp_c@31,4 sp_y@27,10 sp_m@13,10 sp_y@34,8
+    - portal.shrink_a@18,9 wizard.standing@2,0 jar@10,10 in_1@12,12 captain.hold@26,5 lid_held@34,12 glitch.hands_up@19,0 sp_m@14,10 sp_c@29,6 sp_y@24,10 sp_y@32,9
+    - portal.open_c@18,9 wizard.standing@4,1 jar@12,11 in_2@14,13 captain.hold@26,5 lid_held@34,12 glitch.hop@19,0 sp_c@25,8 sp_y@20,10 sp_y@29,10
+    - portal.shrink_a@18,9 wizard.standing@6,0 jar@14,10 in_2@16,12 captain.hold@26,5 lid_held@34,12 glitch.hands_up@19,0 sp_c@22,9 sp_y@18,10 sp_y@26,10
+    - portal.open_c@18,9 wizard.standing@7,1 jar@15,11 in_3@17,13 captain.hold@26,5 lid_held@34,12 glitch.hop@19,0 sp_c@20,10 sp_y@23,10
+    - portal.shrink_a@18,9 wizard.standing@8,0 jar@16,10 in_4@18,12 captain.hold@26,5 lid_held@34,12 glitch.hands_up@19,0 sp_y@21,10
+    - portal.open_c@18,9 wizard.standing@8,1 jar@16,11 in_5@18,13 captain.hold@26,5 lid_held@34,12 glitch.grin@19,0
+    - portal.open_c@18,9 wizard.standing@8,1 jar@16,11 in_5@18,13 captain.standing@26,5 lid@16,6 px_t@26,7 px_y@26,8 px_y@26,9 px_y@26,10 px_y@26,11 px_y@26,12 glitch.standing@19,0
+    - portal.open_c@18,9 wizard.standing@8,1 jar@16,11 in_5@18,13 captain.standing@26,5 lid@16,8 px_t@26,9 px_y@26,10 px_y@26,11 px_y@26,12 glitch.standing@19,0
+    - portal.open_c@18,9 wizard.standing@8,1 jar@16,11 in_5@18,13 captain.standing@26,5 lid@16,10 px_t@26,11 px_y@26,12 glitch.standing@19,0 puff@19,7
+    - portal.shrink_a@18,9 wizard.standing@8,1 jar@16,11 in_full@18,13 lid@16,10 rays_a@14,9 captain.standing@26,5 glitch.grin@19,0
+    - portal.open_c@18,9 wizard.standing@6,1 captain.standing@26,5 jar@16,8 in_full@18,10 lid@16,7 px_t@26,15 px_t@26,16 rays_a@14,6 glitch.standing@19,3
+    - portal.shrink_a@18,9 wizard.standing@3,1 captain.standing@26,5 jar@16,5 in_full@18,7 lid@16,4 px_t@26,12 px_t@26,13 rays_b@14,3 glitch.standing@19,9
+    - portal.open_c@18,9 wizard.standing@0,1 px_b@16,9 px_b@16,10 px_b@16,11 captain.standing@26,5 px_y@26,11 px_y@26,12 jar@16,2 in_full@18,4 lid@16,1 px_t@26,9 px_t@26,10 rays_a@14,0 glitch.standing@18,14 glitch.pout@19,20
+    - portal.shrink_a@18,9 wizard.standing@0,1 px_b@16,9 px_b@16,10 px_b@16,11 captain.standing@26,5 px_y@26,11 px_y@26,12 jar@16,2 in_full@18,4 lid@16,1 px_t@26,9 px_t@26,10 rays_b@14,0 glitch.standing@18,14 glitch.pout@19,20
+    - portal.open_c@18,9 wizard.standing@0,1 px_b@16,9 px_b@16,10 px_b@16,11 captain.standing@26,5 px_y@26,11 px_y@26,12 jar@16,2 in_full@18,4 lid@16,1 px_t@26,9 px_t@26,10 rays_a@14,0 glitch.standing@18,14 glitch.pout@19,20
+    - portal.shrink_a@18,9 wizard.standing@0,1 px_b@16,9 px_b@16,10 px_b@16,11 captain.standing@26,5 px_y@26,11 px_y@26,12 jar@16,2 in_full@18,4 lid@16,1 px_t@26,9 px_t@26,10 rays_b@14,0 glitch.standing@18,14 glitch.pout@19,20
+  moderate:
+    - portal.open_c@18,9 wizard.standing@1,1 jar@9,11 captain.hold@26,5 lid_held@34,12 glitch.hands_up@19,0 sp_m@14,6 sp_c@31,4 sp_y@28,10 sp_m@13,10 sp_y@34,8
+    - portal.shrink_a@18,9 wizard.standing@2,1 jar@10,11 in_1@12,13 captain.hold@26,5 lid_held@34,12 glitch.hands_up@19,0 sp_m@14,10 sp_c@34,2 sp_y@25,10 sp_y@36,5
+    - portal.open_c@18,9 wizard.standing@3,1 jar@11,11 in_2@13,13 captain.hold@26,5 lid_held@34,12 glitch.standing@19,0 sp_c@36,0 sp_y@21,10 sp_y@37,2
+    - portal.shrink_a@18,9 wizard.standing@5,1 jar@13,11 in_2@15,13 captain.hold@26,5 lid_held@34,12 glitch.standing@19,0 sp_y@17,10
+    - portal.open_c@18,9 wizard.standing@5,1 jar@13,11 in_3@15,13 captain.hold@26,5 lid_held@34,12 glitch.grin@19,0 dot_c@38,0 dot_y@39,1
+    - portal.open_c@18,9 wizard.standing@5,1 jar@13,11 in_3@15,13 captain.step_a@25,5 lid_held@33,12 glitch.standing@19,0
+    - portal.shrink_a@18,9 wizard.standing@5,1 jar@13,11 in_3@15,13 captain.step_b@24,5 lid_held@32,12 glitch.standing@19,0
+    - portal.open_c@18,9 wizard.standing@5,1 jar@13,11 in_3@15,13 captain.standing@24,5 lid@13,8 px_t@23,9 px_y@23,10 px_y@23,11 px_y@23,12 glitch.standing@19,0
+    - portal.shrink_a@18,9 wizard.standing@5,1 jar@13,11 in_dim@15,13 captain.standing@24,5 lid@13,10 px_t@23,11 px_y@23,12 glitch.standing@19,0
+    - portal.open_c@18,9 wizard.standing@5,1 wizard.blink@12,9 jar@13,11 in_dim@15,13 lid@13,10 captain.nod@24,5 glitch.grin@19,0
+    - portal.shrink_a@18,9 wizard.standing@5,1 wizard.brows@12,8 jar@13,11 in_dim@15,13 lid@13,10 captain.shrug@24,5 glitch.standing@19,0
+  poor:
+    - portal.open_c@18,9 wizard.standing@0,1 wizard.brows@7,8 jar@8,11 captain.hold@26,5 lid_held@34,12 glitch.hands_up@19,0
+    - wizard.standing@0,1 wizard.brows@7,8 jar@8,11 captain.hold@26,5 lid_held@34,12 portal.swirl_a@16,3 glitch.standing@19,2
+    - wizard.standing@2,1 wizard.brows@9,8 jar@10,11 captain.standing@24,5 captain.mouth_open@29,11 portal.swirl_b@16,3 glitch.hop@19,0
+    - wizard.standing@6,1 jar@14,11 captain.standing@21,5 portal.swirl_c@16,3 glitch.standing@19,2
+    - wizard.standing@11,1 captain.standing@18,5 portal.swirl_a@16,3 glitch.hop@19,0
+    - portal.swirl_b@16,3 glitch.grin@19,0
+    - wizard.standing_hatless@17,1 captain.standing@9,5 hat@9,2 portal.shrink_a@18,9 pop@16,12 glitch.hop@19,0
+    - wizard.standing_hatless@20,1 wizard.brows@27,8 gun_l@14,11 captain.shrug@3,5 hat@3,2 portal.shrink_b@19,15 glitch.hop@12,4
+    - wizard.standing_hatless@20,1 wizard.brows@27,8 gun_l@14,11 captain.shrug@1,5 hat@1,2 portal.shrink_c@20,19 glitch.grin@13,15
+    - wizard.standing_hatless@20,1 wizard.blink@27,9 gun_l@14,11 captain.shrug@1,5 hat@1,2 glitch.grin@13,15
+    - wizard.standing_hatless@20,1 wizard.brows@27,8 gun_l@14,11 captain.shrug@1,5 hat@1,2 glitch.standing@13,15

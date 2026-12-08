@@ -6,7 +6,8 @@
 # static flicker as it pops in or out: rows shifted and sparkling, 9 wide),
 # grin (a bigger grin), hop (feet tucked, mid-jump), run_a / run_b (running),
 # fallen (flat on its back, face up, feet in the air, 12 wide, 5 tall) and hands_up
-# (both arms up, to hold something above its head).
+# (both arms up, to hold something above its head). Chapter 44 adds pout (a
+# frown, 5 wide, drawn over standing's mouth at x+1,y+6).
 palette:
   G: "#6741d9"   # body
   W: "#f8f9fa"   # eyes, teeth
@@ -100,3 +101,7 @@ poses:
     GKWWWKG
     .GGGGG.
     CC...CC
+  # Chapter 44: a sulky frown, placed at x+1,y+6 over `standing`.
+  pout: |
+    GKKKG
+    KGGGK
