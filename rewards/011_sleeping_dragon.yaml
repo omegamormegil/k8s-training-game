@@ -8,7 +8,7 @@
 #   drifting up from its nose.
 # The Dragon is from the Cast library: rewards/cast/dragon.yaml.
 theme: quest
-status: pending
+status: approved
 delay: 0.18
 palette:
   G: "#ced4da"   # smoke

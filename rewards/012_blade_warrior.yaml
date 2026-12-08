@@ -8,7 +8,7 @@
 #   clatters to the floor, and it stands there blushing.
 # The Blade Warrior is from the Cast library: rewards/cast/blade_warrior.yaml.
 theme: starship
-status: pending
+status: approved
 delay: 0.16
 palette:
   Y: "#ffd43b"   # sparkle

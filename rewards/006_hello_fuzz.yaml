@@ -7,7 +7,7 @@
 # poor: a huge sneeze: fur everywhere, and Fuzz is left half-bald.
 # Fuzz is from the Cast library: rewards/cast/fuzz.yaml.
 theme: starship
-status: pending
+status: approved
 delay: 0.15
 palette:
   G: "#868e96"   # rock
