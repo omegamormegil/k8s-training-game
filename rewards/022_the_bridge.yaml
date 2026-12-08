@@ -9,10 +9,10 @@
 # poor: the mug lands upside down on the Captain's head, coffee dripping; the
 #      Science Officer winces (facepalm).
 # The Captain gains two poses (seated, seated_raise) and the Science Officer
-# one (dive).
+# three (dive, hold, lunge). She runs, lunges and slides along the floor (the
+# dive pose placed low) to catch the mug: no flying.
 theme: starship
-status: approved
-note: "needs revision because it looks strange how the science officer flies into the air."
+status: pending
 delay: 0.18
 palette:
   L: "#868e96"   # window frame, table top, steam
@@ -106,20 +106,22 @@ opening:
   - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 mug@16,0 science_officer.step_b@3,5
 endings:
   big:
-    - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 mug@18,2 science_officer.dive@4,6
-    - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 mug@19,5 science_officer.dive@6,6
+    - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 mug@16,4 science_officer.lunge@2,10
+    - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 mug@16,12 science_officer.dive@2,15
+    - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 science_officer.dive@3,15 mug@16,17
     - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 science_officer.hold@7,5 mug@13,13
     - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 science_officer.point@7,5 mug_l@19,13
     - window@0,0 table@12,17 chair@22,6 captain.seated_raise@22,3 mug@18,4 steam_a@19,2 science_officer.arms_up@6,5
     - window@0,0 table@12,17 chair@22,6 captain.seated_raise@22,3 mug@18,4 steam_b@19,2 science_officer.arms_up@6,5
   moderate:
-    - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 mug@18,2 science_officer.dive@4,6
-    - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 mug@19,5 splash@16,8 splash@12,10 science_officer.dive@6,6
+    - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 mug@16,4 science_officer.lunge@2,10
+    - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 mug@16,12 splash@14,13 science_officer.dive@2,15
+    - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 science_officer.dive@3,15 mug@16,17 splash@12,15 splash@23,17
     - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 science_officer.hold@6,5 mug@12,13 splash@10,16 splash@8,19
     - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 science_officer.hold@6,5 mug@12,13 puddle@5,23
   poor:
-    - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 mug@21,0 science_officer.dive@4,6
-    - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 mug_up@25,0 science_officer.dive@3,12
-    - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 mug_up@26,0 drips_a@27,5 science_officer.dive@1,15
+    - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 mug@21,0 science_officer.lunge@2,10
+    - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 mug_up@25,0 science_officer.dive@3,15
+    - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 mug_up@26,0 drips_a@27,5 science_officer.dive@3,15
     - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 mug_up@26,0 drips_b@27,5 science_officer.facepalm@7,5
     - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 mug_up@26,0 drips_b@27,5 science_officer.facepalm@7,5
