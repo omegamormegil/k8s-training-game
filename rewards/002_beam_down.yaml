@@ -14,7 +14,7 @@
 # so a frame with pads is the ship and one without is the planet.
 theme: starship
 status: approved
-note: "When the crew swings their arms up, it doesn't remove the arms at their sides so it looks odd. Needs to be fixed"
+note: ""
 delay: 0.15
 palette:
   C: "#66d9e8"   # transporter shimmer, lit pad
