@@ -2,7 +2,9 @@
 # Opening: the Starship flies in from the left; the Dragon flaps up from below;
 #   they eye each other and both lean forward as if at a starting line.
 # Big success: they race side by side, swooping together, clouds whooshing
-#   past, and finish abreast, the Dragon puffing a happy smoke ring.
+#   past; then, abreast, the Dragon breathes a long jet of fire forward while
+#   the Starship fires bright laser bolts forward, and they finish abreast,
+#   the Dragon puffing a happy smoke ring.
 # Moderate success: the Dragon falls behind, puffing hard; the Starship
 #   circles back and they finish together, slowly.
 # Poor outcome: mid-race the Dragon sneezes a big black soot cloud; the
@@ -10,8 +12,7 @@
 # The Dragon and the Starship are from the Cast library (the Dragon's small
 # flying poses are new in this Chapter).
 theme: crossover
-status: approved
-note: "dragon's wings are coming out of it's hips, should be further up it's back. big victory should include fire breating from the dragon and laser blasts from the ship"
+status: pending
 delay: 0.18
 palette:
   w: "#ffffff"   # cloud
@@ -20,6 +21,10 @@ palette:
   K: "#1a1a1a"   # soot
   S: "#495057"   # soot edge
   D: "#343a40"   # soot body
+  R: "#c92a2a"   # fire edge
+  O: "#ff922b"   # fire
+  Y: "#ffe066"   # fire core
+  C: "#4dabf7"   # laser glow
 sprites:
   cloud_a: |
     ..cwwc....
@@ -59,6 +64,26 @@ sprites:
     .SDDDDDDDDDDDDDDS...
     ..SSDDDDDDDDDDSS....
     ....SSSSSSSSSS......
+  fire_m: |
+    OOORR.
+    YYYOOR
+    OOORR.
+  fire_l: |
+    ...RROORR.
+    .OOOOOOORR
+    YYYYOOOOOR
+    .OOOOOOORR
+    ...RROORR.
+  fire_l2: |
+    ..RROORR..
+    OOOOOOOORR
+    YYYYYOOOOR
+    OOOOOOOORR
+    ..RROORR..
+  bolt: |
+    CCCC
+    wwww
+    CCCC
   smudges: |
     .........................
     ...........SS............
@@ -83,16 +108,20 @@ endings:
     - cloud_a@29,11 cloud_b@1,0 cloud_b@14,21 cloud_a@3,0 starship.thrust@13,2 dragon.fly_up@16,12
     - cloud_a@22,11 cloud_b@28,0 cloud_b@7,21 cloud_a@27,0 starship.nose_up@13,1 dragon.fly_down@16,11
     - cloud_a@15,11 cloud_b@21,0 cloud_b@0,21 cloud_a@20,0 starship.nose_up@13,0 dragon.fly_up@16,11
-    - cloud_a@8,11 cloud_b@14,0 cloud_b@27,21 cloud_a@13,0 starship.thrust@13,2 dragon.fly_down@16,12
-    - cloud_a@1,11 cloud_b@7,0 cloud_b@20,21 cloud_a@6,0 starship.nose_down@13,3 dragon.fly_up@16,12
-    - cloud_a@25,11 cloud_b@0,0 cloud_b@13,21 cloud_a@30,0 starship.nose_down@13,3 dragon.fly_down@16,12
-    - cloud_a@18,11 cloud_b@27,0 cloud_b@6,21 cloud_a@23,0 starship.nose_up@13,1 dragon.fly_up@16,11
-    - cloud_a@11,11 cloud_b@20,0 cloud_b@33,21 cloud_a@16,0 starship.thrust@13,2 dragon.fly_down@16,12
-    - cloud_a@4,11 cloud_b@13,0 cloud_b@26,21 cloud_a@9,0 starship.thrust@13,3 dragon.fly_up@16,12
-    - cloud_a@28,11 cloud_b@6,0 cloud_b@19,21 cloud_a@2,0 starship.idle@14,2 dragon.fly_up@13,13
-    - starship.idle@14,2 dragon.fly_down@12,12 ring_m@35,13
-    - starship.idle@14,2 dragon.fly_up@11,12 ring_m@34,11
-    - starship.idle@14,2 dragon.fly_down@11,12 ring_l@33,12 starship.window_blink@29,4
+    - cloud_a@8,11 cloud_b@14,0 cloud_b@27,21 cloud_a@13,0 starship.thrust@12,2 dragon.fly_down@15,12
+    - cloud_a@1,11 cloud_b@7,0 cloud_b@20,21 cloud_a@6,0 starship.nose_down@11,3 dragon.fly_up@14,12
+    - cloud_a@25,11 cloud_b@0,0 cloud_b@13,21 cloud_a@30,0 starship.nose_down@10,3 dragon.fly_down@13,12
+    - cloud_a@18,11 cloud_b@27,0 cloud_b@6,21 cloud_a@23,0 starship.nose_up@9,1 dragon.fly_up@12,11
+    - cloud_a@11,11 cloud_b@20,0 cloud_b@33,21 cloud_a@16,0 starship.thrust@7,2 dragon.fly_down@10,12
+    - cloud_a@4,11 cloud_b@13,0 cloud_b@26,21 cloud_a@9,0 starship.thrust@5,2 dragon.fly_up@8,11
+    - cloud_a@28,11 cloud_b@6,0 cloud_b@19,21 cloud_a@2,0 starship.thrust@5,2 dragon.fly_down@8,12 fire_m@30,14 bolt@30,6
+    - cloud_a@21,11 cloud_b@33,0 cloud_b@12,21 cloud_a@26,0 starship.thrust@5,2 dragon.fly_up@8,11 fire_l@30,13 bolt@31,6 bolt@36,6
+    - cloud_a@14,11 cloud_b@26,0 cloud_b@5,21 cloud_a@19,0 starship.thrust@5,2 dragon.fly_down@8,12 fire_l2@30,13 bolt@30,6 bolt@35,6
+    - cloud_a@7,11 cloud_b@19,0 cloud_b@32,21 cloud_a@12,0 starship.thrust@5,2 dragon.fly_up@8,11 fire_l@30,13 bolt@31,6 bolt@36,6
+    - cloud_a@0,11 cloud_b@12,0 cloud_b@25,21 cloud_a@5,0 starship.thrust@5,2 dragon.fly_down@8,12 fire_m@30,14 bolt@30,6 bolt@35,6
+    - starship.idle@5,3 dragon.fly_up@8,11 ring_m@31,13
+    - starship.idle@5,3 dragon.fly_down@8,12 ring_m@33,11
+    - starship.idle@5,3 dragon.fly_down@8,12 ring_l@32,12 starship.window_blink@20,5
   moderate:
     - cloud_a@29,11 cloud_b@1,0 cloud_b@14,21 cloud_a@3,0 starship.thrust@13,2 dragon.fly_up@16,12
     - cloud_a@22,11 cloud_b@28,0 cloud_b@7,21 cloud_a@27,0 starship.thrust@13,2 dragon.fly_down@13,12
