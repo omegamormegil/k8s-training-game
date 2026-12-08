@@ -9,7 +9,7 @@
 #   Wizard stands clean-shaven and shocked, Goo wobbles with a beard inside it.
 # Goo and the Wizard are from the Cast library (rewards/cast/).
 theme: crossover
-status: pending
+status: approved
 delay: 0.15
 palette:
   R: "#ff6b6b"   # rainbow red

@@ -14,7 +14,8 @@
 # The Glitch joins the Cast library here (rewards/cast/glitch.yaml), and the
 # Wizard gains standing_hatless, star_gone and hand_to_hat_thin.
 theme: crossover
-status: pending
+status: approved
+note: "needs revision because the captain is holding the mug oddly instead of by the handle"
 delay: 0.15
 palette:
   B: "#3b5bdb"   # hat (the Wizard's blue)

@@ -12,7 +12,8 @@
 # rewards/cast/orc_trio.yaml and rewards/cast/captain.yaml. The clubs, the ray
 # gun and the light show are this Scene's own props.
 theme: crossover
-status: pending
+status: approved
+note: "needs revision because the captain is oddly shooting over his head, this isn't how you shoot a laser gun"
 delay: 0.15
 palette:
   T: "#8b5a2b"   # club

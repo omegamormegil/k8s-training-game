@@ -6,7 +6,8 @@
 # The Warrior and the Captain are from the Cast library; the Captain's practice
 # weapon, a glowing magenta energy baton with a gold guard, is this Scene's own.
 theme: starship
-status: pending
+status: approved
+note: "needs revision because the sci fi guy isn't holding the sword, it's floating"
 delay: 0.16
 palette:
   P: "#ff2bd6"   # energy baton glow

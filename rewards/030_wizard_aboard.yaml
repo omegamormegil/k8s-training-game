@@ -16,8 +16,8 @@
 #      simply arrives by beam.)
 # The Captain gains one pose, thumbs_up.
 theme: crossover
-status: pending
-note: ""
+status: approved
+note: "the moderate success animation needs to be more distinct from the big success"
 delay: 0.18
 palette:
   L: "#868e96"   # panel frame, chair frame

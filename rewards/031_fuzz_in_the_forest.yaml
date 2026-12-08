@@ -9,7 +9,8 @@
 # Fuzz and the Halfling are from the Cast library. The portal is Chapter 29's, so
 # Fuzz simply rolls in from the left edge.
 theme: crossover
-status: pending
+status: approved
+note: "for big success both characters get two apples, for moderate success they split one."
 delay: 0.15
 palette:
   L: "#2f9e44"   # leaves

@@ -16,8 +16,7 @@
 #      blinks and the Captain covers his eyes.
 # The Red Shirt gains two poses, legs_kick_a and legs_kick_b.
 theme: crossover
-status: pending
-note: ""
+status: approved
 delay: 0.15
 palette:
   B: "#3b5bdb"   # the Wizard's sleeve

@@ -10,7 +10,8 @@
 # The Dragon and the Starship are from the Cast library (the Dragon's small
 # flying poses are new in this Chapter).
 theme: crossover
-status: pending
+status: approved
+note: "dragon's wings are coming out of it's hips, should be further up it's back. big victory should include fire breating from the dragon and laser blasts from the ship"
 delay: 0.18
 palette:
   w: "#ffffff"   # cloud

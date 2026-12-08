@@ -11,7 +11,8 @@
 # The Wizard and Bolt are from the Cast library; the lantern, stump and
 # effects are this Scene's own.
 theme: crossover
-status: pending
+status: approved
+note: "poor outcome should make the robot's screen go black with smoke"
 delay: 0.15
 palette:
   Y: "#fcc419"   # sparkle, lit glass

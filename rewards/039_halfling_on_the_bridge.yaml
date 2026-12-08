@@ -15,8 +15,8 @@
 #      screen frame and light spots cycle bright colours); the Captain looks
 #      around, then the pair do a little dancing shrug.
 theme: crossover
-status: pending
-note: ""
+status: tossed
+note: "unclear what's happening here"
 delay: 0.18
 palette:
   L: "#868e96"   # screen frame, wheel hub, pole, pillar top, ball
