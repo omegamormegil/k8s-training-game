@@ -1,9 +1,10 @@
 # Goo (see rewards/STORY.md): a gooey alien, a wobbly green blob that
 # leaves a trail and can stretch. Friendly, bouncy, easily splatted.
-# `idle` is the whole blob, facing right; `squash`, `stretch`, `heart`,
-# `splat` and `puddle` are Goo changing shape (each a whole figure).
-# Overlays: `blink` and `happy_eyes` sit over the eyes of `idle`, `squash`
-# and `heart` (two eyes seven pixels apart); `wave_up` and `wave_out` are a
+# `idle` is the whole blob, facing right; `squash`, `stretch`, `ball`
+# (curled up in mid-air), `splat` and `puddle` are Goo changing shape
+# (each a whole figure).
+# Overlays: `blink` and `happy_eyes` sit over the eyes of `idle` and `squash`
+# (two eyes seven pixels apart); `wave_up` and `wave_out` are a
 # little arm stretched out of Goo's right side; `trail` is the slime it
 # leaves behind, laid along the floor.
 palette:
@@ -60,25 +61,17 @@ poses:
     GGGGGGGGGGGG
     GGDGGGGGGDGG
     .DDDDDDDDDD.
-  heart: |
-    ...GGGGG...GGGGG...
-    ..GGLLGGG.GGGGGGG..
-    .GGLLGGGGGGGGGGGGG.
-    GGGLGGGGGGGGGGGGGGG
-    GGGGGGGGGGGGGGGGGGG
-    GGGGGWWGGGGGWWGGGGG
-    GGGGGWKGGGGGWKGGGGG
-    GGGGGGGGGGGGGGGGGGG
-    .GGPGGDGGGGGDGGPGG.
-    .GGGGGGDDDDDGGGGGG.
-    ..GGGGGGGGGGGGGGG..
-    ...GGGGGGGGGGGGG...
-    ....GGGGGGGGGGG....
-    .....GGGGGGGGG.....
-    ......GGGGGGG......
-    .......GGGGG.......
-    ........GGG........
-    ......DDDGDDD......
+  ball: |
+    ....GGGG....
+    ..GGLLGGGG..
+    .GLLGGGGGGG.
+    .GLGWWGGWWG.
+    GGGGWKGGWKGG
+    GGPGGGGGGPGG
+    GGGGGDDDGGGG
+    .GGGGGGGGGG.
+    ..GDGGGGDG..
+    ....DDDD....
   splat: |
     ......GGGGGGGGGGGG......
     ...GGGGWWGGGGGWWGGGGG...

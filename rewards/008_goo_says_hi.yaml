@@ -1,23 +1,18 @@
 # Goo slides in, leaving a slime trail, and waves hello.
-# 0: Goo stretches up tall and into a heart shape; little hearts float up.
-# 1: Goo bounces for joy, twice, and one little heart pops out.
-# 2: Goo stretches up, wobbles, and sinks back down with a sweat drop.
-# 3: Goo stretches too far, sways, and flops down dizzy.
-# 4: Goo hops, splats flat on the floor, and slowly re-forms.
+# Big success: Goo stretches tall like a spring, slingshots itself in a big
+#   arc across the screen, lands perfectly with a satisfying squash, and waves.
+# Moderate success: Goo does one plain hop and lands fine, without flair.
+# Poor outcome: Goo hops, splats flat on the floor, and slowly re-forms.
 # Goo is from the Cast library: rewards/cast/goo.yaml.
 theme: starship
-status: approved
-note: "We should avoid hearts unless there is a specific love interest intended in the story."
+status: pending
 delay: 0.16
 palette:
-  B: "#e9ecef"   # speech bubble
+  B: "#e9ecef"   # speech bubble, landing dust
   D: "#2b8a3e"   # bubble letters, goo shadow
   G: "#51cf66"   # goo droplets
-  H: "#ff6b9d"   # hearts
-  h: "#ffc2d6"   # heart shine
-  Y: "#ffd43b"   # sparkles, dizzy stars
+  Y: "#ffd43b"   # sparkles
   w: "#ffffff"   # sparkle core
-  C: "#74c0fc"   # sweat drop
 sprites:
   bubble: |
     .BBBBBBBB.
@@ -29,32 +24,16 @@ sprites:
     .BBBBBBBB.
     ..BB......
     ..B.......
-  heart_s: |
-    HH.HH
-    HhHHH
-    .HHH.
-    ..H..
-  heart_t: |
-    H.H
-    .H.
   sparkle: |
     .Y.
     YwY
     .Y.
-  twinkle: |
-    Y.Y
-    .w.
-    Y.Y
   spark: |
     w
-  sweat: |
-    .C
-    CC
-    CC
-  dizzy: |
-    Y...Y...Y
-    .........
-    ..Y...Y..
+  dust: |
+    .B..
+    B.B.
+    ...B
   drops_big: |
     G......................G
     ..G..................G..
@@ -81,31 +60,29 @@ endings:
     - goo.squash@10,15 goo.trail@0,23 goo.trail@4,23
     - goo.stretch@14,4 goo.trail@0,23 goo.trail@6,23
     - goo.stretch@14,4 goo.trail@0,23 goo.trail@6,23 spark@12,3 spark@28,6
-    - &heart goo.heart@10,6 goo.trail@0,23 goo.trail@6,23
-    - goo.heart@10,6 goo.trail@0,23 goo.trail@6,23 sparkle@6,4 sparkle@31,3
-    - goo.heart@10,6 goo.trail@0,23 goo.trail@6,23 goo.happy_eyes@15,11 twinkle@6,4 twinkle@31,3 heart_s@32,12
-    - goo.heart@10,6 goo.trail@0,23 goo.trail@6,23 goo.happy_eyes@15,11 sparkle@8,1 heart_s@32,9 heart_s@3,13
-    - goo.heart@10,6 goo.trail@0,23 goo.trail@6,23 goo.happy_eyes@15,11 twinkle@8,1 heart_s@33,6 heart_s@2,10 sparkle@35,15
-    - goo.heart@10,6 goo.trail@0,23 goo.trail@6,23 goo.happy_eyes@15,11 heart_s@32,3 heart_s@3,7 twinkle@35,15 heart_t@27,14
-    - goo.heart@10,6 goo.trail@0,23 goo.trail@6,23 goo.happy_eyes@15,11 heart_s@33,0 heart_s@2,4 heart_t@28,11 sparkle@5,16
-    - goo.heart@10,6 goo.trail@0,23 goo.trail@6,23 goo.blink@15,11 heart_s@3,1 heart_t@27,8 twinkle@5,16
-    - goo.heart@10,6 goo.trail@0,23 goo.trail@6,23 heart_t@28,5 heart_s@30,13 spark@8,2
-    - goo.heart@10,6 goo.trail@0,23 goo.trail@6,23 goo.happy_eyes@15,11 heart_t@27,2 heart_s@31,10 sparkle@6,10
-    - goo.heart@10,6 goo.trail@0,23 goo.trail@6,23 goo.happy_eyes@15,11 heart_s@32,7 twinkle@6,10
-    - goo.heart@10,6 goo.trail@0,23 goo.trail@6,23 goo.happy_eyes@15,11 heart_s@33,4
-    - goo.heart@10,6 goo.trail@0,23 goo.trail@6,23 heart_s@32,1
-    - goo.heart@10,6 goo.trail@0,23 goo.trail@6,23 goo.blink@15,11 sparkle@32,2
-    - goo.heart@10,6 goo.trail@0,23 goo.trail@6,23 goo.happy_eyes@15,11 heart_s@32,2
+    - goo.stretch@14,0 goo.trail@0,23 goo.trail@6,23
+    - goo.ball@14,1 goo.trail@0,23 goo.trail@6,23
+    - goo.ball@17,0 goo.trail@0,23 goo.trail@6,23 sparkle@10,4
+    - goo.ball@20,0 goo.trail@0,23 goo.trail@6,23
+    - goo.ball@22,2 goo.trail@0,23 goo.trail@6,23
+    - goo.ball@24,7 goo.trail@0,23 goo.trail@6,23
+    - goo.ball@24,12 goo.trail@0,23 goo.trail@6,23
+    - goo.squash@19,15 goo.trail@0,23 goo.trail@6,23 dust@14,20
+    - goo.squash@19,15 goo.trail@0,23 goo.trail@6,23 dust@13,19
+    - goo.idle@20,11 goo.trail@0,23 goo.trail@6,23 goo.happy_eyes@25,16
+    - goo.idle@20,11 goo.trail@0,23 goo.trail@6,23 goo.happy_eyes@25,16
+    - goo.idle@20,11 goo.trail@0,23 goo.trail@6,23 goo.wave_up@35,12
+    - goo.idle@20,11 goo.trail@0,23 goo.trail@6,23 goo.wave_out@35,12
+    - goo.idle@20,11 goo.trail@0,23 goo.trail@6,23 goo.wave_up@35,12
+    - goo.idle@20,11 goo.trail@0,23 goo.trail@6,23 goo.wave_out@35,12 goo.happy_eyes@25,16
   moderate:
     - goo.squash@10,15 goo.trail@0,23 goo.trail@4,23
-    - goo.stretch@14,4 goo.trail@0,23 goo.trail@6,23
-    - goo.stretch@15,4 goo.trail@0,23 goo.trail@6,23
-    - goo.stretch@13,4 goo.trail@0,23 goo.trail@6,23
-    - goo.stretch@15,4 goo.trail@0,23 goo.trail@6,23 heart_t@28,6
-    - goo.stretch@14,4 goo.trail@0,23 goo.trail@6,23
-    - goo.squash@10,15 goo.trail@0,23 goo.trail@4,23 sweat@27,13
-    - goo.idle@11,11 goo.trail@0,23 goo.trail@6,23 sweat@27,12
-    - goo.idle@11,11 goo.trail@0,23 goo.trail@6,23 goo.blink@16,16 sweat@27,13
+    - goo.idle@11,8 goo.trail@0,23 goo.trail@6,23
+    - goo.idle@11,6 goo.trail@0,23 goo.trail@6,23
+    - goo.idle@11,8 goo.trail@0,23 goo.trail@6,23
+    - goo.squash@10,15 goo.trail@0,23 goo.trail@4,23
+    - goo.idle@11,11 goo.trail@0,23 goo.trail@6,23
+    - goo.idle@11,11 goo.trail@0,23 goo.trail@6,23 goo.blink@16,16
     - goo.idle@11,11 goo.trail@0,23 goo.trail@6,23
   poor:
     - goo.squash@10,15 goo.trail@0,23 goo.trail@4,23
