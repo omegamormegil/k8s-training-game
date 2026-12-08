@@ -7,7 +7,8 @@
 # same eyes, feet and hands. Full figures: standing, step_a and step_b
 # (walking: one foot lifted), arms_up (a cheer), wave (right hand up),
 # point (right arm out, 14 wide), scratch_head (puzzled), shrug (both
-# hands up: "oh well"), facepalm (right hand over the eyes). Overlays,
+# hands up: "oh well"), facepalm (right hand over the eyes), hold (right hand bent up to chest
+# height, at x+11, y+9..10, to show something small). Overlays,
 # placed at the figure's x,y plus: blink (+4,+4) closes the eyes,
 # mouth_open (+5,+6).
 palette:
@@ -183,6 +184,25 @@ poses:
     ..YYYYYYYY..
     .YYYYYYYYY..
     .YDYYYYYYD..
+    .YDYYYYYYD..
+    .SDYYYYYYD..
+    ...PPPPPP...
+    ...PPPPPP...
+    ...PP..PP...
+    ...PP..PP...
+    ..KKK..KKK..
+  hold: |
+    ............
+    ....HHHHHH..
+    ..HHHHHHHHH.
+    ..HSSSSSSH..
+    ..SSKSSKSS..
+    ..SSSSSSSS..
+    ...SmmmmS...
+    ....YSSY....
+    ..YYYYYYYY..
+    .YYYYYYYYYYS
+    .YDYYYYYYDYS
     .YDYYYYYYD..
     .SDYYYYYYD..
     ...PPPPPP...
