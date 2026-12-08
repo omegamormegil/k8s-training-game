@@ -108,8 +108,15 @@ competencies:
     exercises:
       - id: cka-01-node-t1
         prompt: |
-          List your cluster's nodes and note the name of one worker/control node.
-          Then cordon that node so it is marked unschedulable.
+          List your cluster's nodes, find the name of a node, and cordon it
+          so it is marked unschedulable for maintenance.
+
+          Your lab has only one node, so while it stays cordoned no new Pods
+          can be scheduled anywhere. Uncordon it when you're done (that's the
+          next Exercise), or press `r` to reset this one.
+        setup:
+          # start with every node schedulable, so the cordon is the learner's
+          - "for n in $(kubectl get nodes -o jsonpath='{.items[*].metadata.name}'); do kubectl uncordon \"$n\"; done"
         hints:
           - "Cordoning marks a node unschedulable for NEW pods without touching pods already running there. First find a node name, then cordon it."
           - "Run `kubectl get nodes` to find a name, then `kubectl cordon --help` for the cordon syntax."
@@ -118,8 +125,10 @@ competencies:
         cleanup:
           - "for n in $(kubectl get nodes -o jsonpath='{.items[*].metadata.name}'); do kubectl uncordon \"$n\"; done"
         checks:
-          - type: manual
-            prompt: "Did you run 'kubectl cordon <node>' on a real node in your cluster?"
+          # a cordoned node has spec.unschedulable: true (any node name will do)
+          - type: command_output_contains
+            command: "kubectl get nodes -o jsonpath='{.items[*].spec.unschedulable}'"
+            expected: "true"
         exam_tip: "cordon only stops new Pods scheduling — it does not evict existing ones. drain does both."
 
       - id: cka-01-node-t2
