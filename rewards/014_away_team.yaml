@@ -1,11 +1,11 @@
-# Chapter 14, Away Team: the Crew and Bolt land on a planet and find a glowing
-# crystal in a rock.
+# Chapter 14, Away Team: the Crew and Bolt land on a planet and find a big
+# glowing crystal set in a rock.
 # opening: the three beam down in a shimmer; the Red Shirt and the Captain
-#   walk over to the rock while Bolt, already in place, holds its drill arm
-#   out to the crystal.
+#   step over to stand a little way from the rock while Bolt, in side view
+#   so there is room, holds its drill out to the crystal, which twinkles.
 # big: Bolt drills the crystal out cleanly in one flowing motion; it pops up
-#   and arcs across to the Captain, who holds it high while sparkles fly and
-#   the Red Shirt cheers.
+#   and arcs high over the Red Shirt to the Captain, who holds it up while
+#   sparkles fly and the Red Shirt cheers.
 # moderate: one plain pass of the drill and a small chip comes loose; it
 #   arcs to the Captain, who holds it up at chest height, mildly pleased.
 # poor: the crystal cracks under the drill and shatters; glitter showers the
@@ -13,14 +13,15 @@
 # The Crew and Bolt are from the Cast library (captain, red_shirt and bolt;
 # the Science Officer is left out to stay within the 24-colour limit). The
 # rock and crystal reuse Bolt's greys and cyan so they cost no new colours.
+# Revised after review (issue #46): the crystal is now big (9 x 13 pixels)
+# and faceted, and sits clear of the Crew.
 theme: starship
-status: approved
-note: "Lets make the crystal bigger, with more space between the characters and the crystal. It's hard to tell what it is."
+status: pending
 delay: 0.15
 palette:
   A: "#adb5bd"   # rock, dust
   S: "#6c757d"   # rock shadow
-  D: "#343a40"   # rock outline, crack, socket
+  D: "#343a40"   # rock and crystal outline, crack, socket
   C: "#3bc9db"   # crystal, shimmer
   B: "#1098ad"   # crystal shadow
   w: "#ffffff"   # glint
@@ -28,48 +29,85 @@ palette:
   P: "#f783ac"   # glitter
 sprites:
   rock: |
-    .DDD.
-    DAAAD
-    DAAAS
-    DAASS
-    DASSS
-    DSSSD
-    DDDDD
+    A.......A
+    DA.....AD
+    DAA...AAD
+    DAAAAAASD
+    DAAAAASSD
+    DAAASSSSD
+    DASSSSSSD
+    DDDDDDDDD
+  rock_empty: |
+    A.DDDDD.A
+    DADSSSDAD
+    DAADDDAAD
+    DAAAAAASD
+    DAAAAASSD
+    DAAASSSSD
+    DASSSSSSD
+    DDDDDDDDD
   crystal: |
-    .C.
-    .wC
-    CwC
-    CCB
-    CCB
-    CBB
-    BBB
+    ....D....
+    ...DwD...
+    ..DwCBD..
+    ..DwCCBD.
+    .DwCCCCBD
+    .DwCCCCBD
+    .DwCCCBBD
+    DwCCCCBBD
+    DwCCCCBBD
+    DCCCCCBBD
+    .DCCCBBD.
+    ..DCCBD..
+    ...DDD...
   crystal_nicked: |
-    ...
-    .wC
-    CwC
-    CCB
-    CCB
-    CBB
-    BBB
+    .........
+    ....DD...
+    ...DCBD..
+    ..DCCCBD.
+    .DwCCCCBD
+    .DwCCCCBD
+    .DwCCCBBD
+    DwCCCCBBD
+    DwCCCCBBD
+    DCCCCCBBD
+    .DCCCBBD.
+    ..DCCBD..
+    ...DDD...
   crystal_cracked: |
-    .C.
-    .wC
-    CDC
-    CDB
-    CDB
-    CBB
-    BBB
+    ....D....
+    ...DwD...
+    ..DwDBD..
+    ..DwDCBD.
+    .DwCDCCBD
+    .DwCCDCBD
+    .DwCCDBBD
+    DwCCDCBBD
+    DwCCDCBBD
+    DCCCCDBBD
+    .DCCDBBD.
+    ..DCCBD..
+    ...DDD...
   crystal_free: |
-    .C.
-    .wC
-    CwC
+    ..D..
+    .DwD.
+    DwCCD
+    DwCBD
+    .DBD.
+    ..D..
+  chip: |
+    .Cw
     CCB
     .B.
-  socket: |
-    SDS
-  chip: |
-    Cw
-    BC
+  twinkle: |
+    .w.
+    wCw
+    .w.
+  twinkle_s: |
+    w
+  rubble: |
+    .w.C.C.
+    CBwBwBC
   spark: |
     w.w
     .Y.
@@ -94,9 +132,6 @@ sprites:
   shard: |
     Cw
     .B
-  rubble: |
-    .w.C.
-    CBwB.
   shim_a: |
     C.....C.....
     ...wC.w.....
@@ -298,60 +333,61 @@ sprites:
     ..YPCwY.P.Y.
     ..PC..wY.PY.
 opening:
-  - rock@16,17 crystal@17,11 bshim_a@0,2 shim_a@11,6 shim_a@19,6
-  - rock@16,17 crystal@17,11 bshim_b@0,2 shim_b@11,6 shim_b@19,6
-  - rock@16,17 crystal@17,11 captain.standing@19,6 red_shirt.standing@11,6 bolt.standing@0,2 bshim_thin@0,2 shim_thin@11,6 shim_thin@19,6
-  - rock@16,17 crystal@17,11 captain.step_a@21,6 red_shirt.step_a@13,6 bolt.standing@0,2 bolt.face_eyes@4,6
-  - rock@16,17 crystal@17,11 captain.step_b@23,6 red_shirt.step_b@15,6 bolt.standing@0,2 bolt.face_eyes@4,6 bolt.antenna_green@6,2
-  - rock@16,17 crystal@17,11 captain.step_a@25,6 red_shirt.step_a@17,6 bolt.standing@0,2 bolt.face_eyes@4,6
-  - rock@16,17 crystal@17,11 captain.step_b@27,6 red_shirt.step_b@19,6 bolt.standing@0,2 bolt.face_eyes@4,6 bolt.antenna_green@6,2
-  - rock@16,17 crystal@17,11 captain.standing@28,6 red_shirt.standing@19,6 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2
-  - rock@16,17 crystal@17,11 captain.standing@28,6 red_shirt.standing@19,6 bolt.standing@0,2 bolt.face_eyes@4,6
-  - rock@16,17 crystal@17,11 captain.standing@28,6 red_shirt.standing@19,6 bolt.drill_a@0,2 bolt.face_eyes@4,6
-  - rock@16,17 crystal@17,11 captain.standing@28,6 red_shirt.standing@19,6 bolt.drill_b@0,2 bolt.face_squint@4,6 spark@19,13
+    - crystal@8,6 rock@8,16 bshim_a@0,2 shim_a@16,6 shim_a@26,6
+    - crystal@8,6 rock@8,16 bshim_b@0,2 shim_b@16,6 shim_b@26,6
+    - crystal@8,6 rock@8,16 captain.standing@26,6 red_shirt.standing@16,6 bolt.profile@0,2 bshim_thin@0,2 shim_thin@16,6 shim_thin@26,6
+    - crystal@8,6 rock@8,16 captain.step_a@27,6 red_shirt.step_a@17,6 bolt.profile@0,2 bolt.profile_face_eyes@3,6
+    - crystal@8,6 rock@8,16 captain.step_b@28,6 red_shirt.step_b@18,6 bolt.profile@0,2 bolt.profile_face_eyes@3,6 bolt.antenna_green@2,2
+    - crystal@8,6 rock@8,16 captain.standing@28,6 red_shirt.standing@18,6 bolt.profile@0,2 bolt.profile_face_eyes@3,6 twinkle@14,4
+    - crystal@8,6 rock@8,16 captain.standing@28,6 red_shirt.standing@18,6 bolt.profile@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 twinkle_s@15,5
+    - crystal@8,6 rock@8,16 captain.standing@28,6 red_shirt.standing@18,6 bolt.profile@0,2 bolt.profile_face_eyes@3,6 twinkle@14,4
+    - crystal@8,6 rock@8,16 captain.standing@28,6 red_shirt.standing@18,6 bolt.profile_drill_a@0,2 bolt.profile_face_eyes@3,6 twinkle_s@15,5
+    - crystal@8,6 rock@8,16 captain.standing@28,6 red_shirt.standing@18,6 bolt.profile_drill_a@0,2 bolt.profile_face_eyes@3,6 twinkle@14,4
+    - crystal@8,6 rock@8,16 captain.standing@28,6 red_shirt.standing@18,6 bolt.profile_drill_b@0,2 bolt.profile_face_squint@3,6 spark@10,12
 endings:
   big:
-    - rock@16,17 crystal@17,11 captain.standing@28,6 red_shirt.standing@19,6 bolt.drill_b@0,2 bolt.face_squint@4,6 spark@19,13
-    - rock@16,17 crystal@18,11 captain.standing@28,6 red_shirt.standing@19,6 bolt.drill_a@0,2 bolt.face_squint@4,6 spark@19,16
-    - rock@16,17 crystal@17,11 captain.standing@28,6 red_shirt.standing@19,6 bolt.drill_b@0,2 bolt.face_squint@4,6 spark@19,13 puff@13,21
-    - rock@16,17 crystal@18,10 captain.standing@28,6 red_shirt.standing@19,6 bolt.drill_a@0,2 bolt.face_squint@4,6 spark@19,16
-    - rock@16,17 crystal@17,10 captain.standing@28,6 red_shirt.standing@19,6 bolt.drill_b@0,2 bolt.face_squint@4,6 spark@19,13 puff@13,21
-    - rock@16,17 crystal_free@17,9 socket@17,17 captain.standing@28,6 red_shirt.standing@19,6 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 puff@17,15
-    - rock@16,17 socket@17,17 captain.standing@28,6 red_shirt.standing@19,6 bolt.standing@0,2 crystal_free@20,5 bolt.face_happy@4,6
-    - rock@16,17 socket@17,17 captain.wave@28,6 red_shirt.standing@19,6 bolt.standing@0,2 crystal_free@25,2 bolt.face_happy@4,6
-    - rock@16,17 socket@17,17 captain.wave@28,6 red_shirt.standing@19,6 bolt.standing@0,2 crystal_free@31,1 bolt.face_happy@4,6
-    - rock@16,17 socket@17,17 captain.wave@28,6 red_shirt.standing@19,6 bolt.standing@0,2 crystal_free@36,3 bolt.face_happy@4,6 sparkle@33,4
-    - rock@16,17 socket@17,17 captain.wave@28,6 red_shirt.arms_up@19,6 bolt.salute@0,2 crystal_free@37,4 sparkle@33,2 bolt.face_happy@4,6 bolt.antenna_green@6,2
-    - rock@16,17 socket@17,17 captain.wave@28,6 red_shirt.standing@19,6 bolt.salute@0,2 crystal_free@37,4 sparkle@37,0 bolt.face_happy@4,6 bolt.antenna_green@6,2
-    - rock@16,17 socket@17,17 captain.wave@28,6 red_shirt.arms_up@19,6 bolt.salute@0,2 crystal_free@37,4 sparkle@34,6 bolt.face_happy@4,6 bolt.antenna_green@6,2
-    - rock@16,17 socket@17,17 captain.wave@28,6 red_shirt.standing@19,6 bolt.salute@0,2 crystal_free@37,4 sparkle@36,0 bolt.face_happy@4,6 bolt.antenna_green@6,2
-    - rock@16,17 socket@17,17 captain.wave@28,6 red_shirt.arms_up@19,6 bolt.salute@0,2 crystal_free@37,4 sparkle@33,2 bolt.face_happy@4,6 bolt.antenna_green@6,2
-    - rock@16,17 socket@17,17 captain.wave@28,6 red_shirt.standing@19,6 bolt.salute@0,2 crystal_free@37,4 sparkle@37,0 bolt.face_happy@4,6 bolt.antenna_green@6,2
-    - rock@16,17 socket@17,17 captain.wave@28,6 red_shirt.arms_up@19,6 bolt.salute@0,2 crystal_free@37,4 bolt.face_happy@4,6 bolt.antenna_green@6,2
+    - crystal@8,6 rock@8,16 captain.standing@28,6 red_shirt.standing@18,6 bolt.profile_drill_b@0,2 bolt.profile_face_squint@3,6 spark@10,12
+    - crystal@9,6 rock@8,16 captain.standing@28,6 red_shirt.standing@18,6 bolt.profile_drill_a@0,2 bolt.profile_face_squint@3,6 spark@10,17
+    - crystal@8,5 rock@8,16 captain.standing@28,6 red_shirt.standing@18,6 bolt.profile_drill_b@0,2 bolt.profile_face_squint@3,6 spark@10,12 puff@6,21
+    - crystal@9,5 rock@8,16 captain.standing@28,6 red_shirt.standing@18,6 bolt.profile_drill_a@0,2 bolt.profile_face_squint@3,6 spark@10,17
+    - crystal@8,5 rock@8,16 captain.standing@28,6 red_shirt.standing@18,6 bolt.profile_drill_b@0,2 bolt.profile_face_squint@3,6 spark@10,12 puff@6,21
+    - rock_empty@8,16 crystal_free@10,8 captain.standing@28,6 red_shirt.standing@18,6 bolt.profile@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 puff@10,14
+    - rock_empty@8,16 captain.standing@28,6 red_shirt.standing@18,6 bolt.profile@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 crystal_free@13,3
+    - rock_empty@8,16 captain.wave@28,6 red_shirt.standing@18,6 bolt.profile@0,2 bolt.profile_face_happy@3,6 crystal_free@18,0
+    - rock_empty@8,16 captain.wave@28,6 red_shirt.standing@18,6 bolt.profile@0,2 bolt.profile_face_happy@3,6 crystal_free@24,0
+    - rock_empty@8,16 captain.wave@28,6 red_shirt.standing@18,6 bolt.profile@0,2 bolt.profile_face_happy@3,6 crystal_free@30,0 sparkle@26,1
+    - rock_empty@8,16 captain.wave@28,6 red_shirt.arms_up@18,6 bolt.profile_cheer@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 crystal_free@35,1 sparkle@29,1
+    - rock_empty@8,16 captain.wave@28,6 red_shirt.arms_up@18,6 bolt.profile_cheer@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 crystal_free@35,1 sparkle@30,0
+    - rock_empty@8,16 captain.wave@28,6 red_shirt.standing@18,6 bolt.profile_cheer@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 crystal_free@35,1 sparkle@36,2
+    - rock_empty@8,16 captain.wave@28,6 red_shirt.arms_up@18,6 bolt.profile_cheer@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 crystal_free@35,1 sparkle@31,4
+    - rock_empty@8,16 captain.wave@28,6 red_shirt.standing@18,6 bolt.profile_cheer@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 crystal_free@35,1 sparkle@30,0
+    - rock_empty@8,16 captain.wave@28,6 red_shirt.arms_up@18,6 bolt.profile_cheer@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 crystal_free@35,1 sparkle@36,2
+    - rock_empty@8,16 captain.wave@28,6 red_shirt.standing@18,6 bolt.profile_cheer@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 crystal_free@35,1 sparkle@31,4
+    - rock_empty@8,16 captain.wave@28,6 red_shirt.arms_up@18,6 bolt.profile_cheer@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 crystal_free@35,1
   moderate:
-    - rock@16,17 crystal@17,11 captain.standing@28,6 red_shirt.standing@19,6 bolt.drill_a@0,2 bolt.face_eyes@4,6 spark@19,13
-    - rock@16,17 crystal@18,11 captain.standing@28,6 red_shirt.standing@19,6 bolt.drill_b@0,2 bolt.face_eyes@4,6 spark@19,13
-    - rock@16,17 crystal@17,11 captain.standing@28,6 red_shirt.standing@19,6 bolt.drill_a@0,2 bolt.face_eyes@4,6 spark@19,13 chip@19,12
-    - rock@16,17 crystal_nicked@17,11 captain.standing@28,6 red_shirt.standing@19,6 bolt.standing@0,2 bolt.face_eyes@4,6 chip@21,8
-    - rock@16,17 crystal_nicked@17,11 captain.standing@28,6 red_shirt.standing@19,6 bolt.standing@0,2 chip@24,5 bolt.face_eyes@4,6
-    - rock@16,17 crystal_nicked@17,11 captain.standing@28,6 red_shirt.standing@19,6 bolt.standing@0,2 chip@29,3 bolt.face_eyes@4,6
-    - rock@16,17 crystal_nicked@17,11 captain.hold@28,6 red_shirt.standing@19,6 bolt.standing@0,2 chip@34,5 bolt.face_eyes@4,6
-    - rock@16,17 crystal_nicked@17,11 captain.hold@28,6 red_shirt.standing@19,6 bolt.standing@0,2 chip@37,10 bolt.face_eyes@4,6
-    - rock@16,17 crystal_nicked@17,11 captain.hold@28,6 red_shirt.standing@19,6 bolt.standing@0,2 chip@38,13 bolt.face_happy@4,6
-    - rock@16,17 crystal_nicked@17,11 captain.hold@28,6 red_shirt.standing@19,6 bolt.standing@0,2 chip@38,13 bolt.face_happy@4,6 captain.blink@32,10
-    - rock@16,17 crystal_nicked@17,11 captain.hold@28,6 red_shirt.standing@19,6 bolt.standing@0,2 chip@38,13 bolt.face_happy@4,6 bolt.antenna_green@6,2
-    - rock@16,17 crystal_nicked@17,11 captain.hold@28,6 red_shirt.standing@19,6 bolt.standing@0,2 chip@38,13 bolt.face_happy@4,6 bolt.antenna_green@6,2
+    - crystal@8,6 rock@8,16 captain.standing@28,6 red_shirt.standing@18,6 bolt.profile_drill_a@0,2 bolt.profile_face_eyes@3,6 spark@10,12
+    - crystal@8,6 rock@8,16 captain.standing@28,6 red_shirt.standing@18,6 bolt.profile_drill_b@0,2 bolt.profile_face_eyes@3,6 spark@10,17
+    - crystal@8,6 rock@8,16 captain.standing@28,6 red_shirt.standing@18,6 bolt.profile_drill_a@0,2 bolt.profile_face_eyes@3,6 spark@10,12 chip@10,7
+    - crystal_nicked@8,6 rock@8,16 captain.standing@28,6 red_shirt.standing@18,6 bolt.profile@0,2 bolt.profile_face_eyes@3,6 chip@12,3
+    - crystal_nicked@8,6 rock@8,16 captain.standing@28,6 red_shirt.standing@18,6 bolt.profile@0,2 bolt.profile_face_eyes@3,6 chip@18,0
+    - crystal_nicked@8,6 rock@8,16 captain.standing@28,6 red_shirt.standing@18,6 bolt.profile@0,2 bolt.profile_face_eyes@3,6 chip@24,0
+    - crystal_nicked@8,6 rock@8,16 captain.hold@28,6 red_shirt.standing@18,6 bolt.profile@0,2 bolt.profile_face_eyes@3,6 chip@30,2
+    - crystal_nicked@8,6 rock@8,16 captain.hold@28,6 red_shirt.standing@18,6 bolt.profile@0,2 bolt.profile_face_eyes@3,6 chip@33,8
+    - crystal_nicked@8,6 rock@8,16 captain.hold@28,6 red_shirt.standing@18,6 bolt.profile@0,2 bolt.profile_face_happy@3,6 chip@36,13
+    - crystal_nicked@8,6 rock@8,16 captain.hold@28,6 red_shirt.standing@18,6 bolt.profile@0,2 bolt.profile_face_happy@3,6 chip@36,13 captain.blink@32,10
+    - crystal_nicked@8,6 rock@8,16 captain.hold@28,6 red_shirt.standing@18,6 bolt.profile@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 chip@36,13
+    - crystal_nicked@8,6 rock@8,16 captain.hold@28,6 red_shirt.standing@18,6 bolt.profile@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 chip@36,13
   poor:
-    - rock@16,17 crystal_cracked@17,11 captain.standing@28,6 red_shirt.standing@19,6 bolt.drill_a@0,2 bolt.face_squint@4,6 spark@19,13
-    - rock@16,17 crystal_cracked@18,11 captain.standing@28,6 red_shirt.standing@19,6 bolt.drill_b@0,2 bolt.face_squint@4,6 spark@19,16
-    - rock@16,17 crystal_cracked@16,11 captain.standing@28,6 red_shirt.standing@19,6 bolt.drill_a@0,2 bolt.face_error@4,6 spark@19,13
-    - rock@16,17 captain.arms_up@28,6 red_shirt.arms_up@19,6 bolt.standing@0,2 burst@14,10 bolt.face_error@4,6
-    - rock@16,17 rubble@16,16 captain.arms_up@28,6 red_shirt.arms_up@19,6 bolt.standing@0,2 shard@11,6 shard@24,2 shard@7,14 shard@33,11 rain_a@19,0 bolt.face_error@4,6
-    - rock@16,17 rubble@16,16 captain.shrug@28,6 red_shirt.arms_up@19,6 bolt.standing@0,2 glit_a@19,6 rain_b@19,3 bolt.face_error@4,6
-    - rock@16,17 rubble@16,16 captain.shrug@28,6 red_shirt.standing@19,6 bolt.standing@0,2 glit_b@19,6 rain_a@19,6 bolt.face_error@4,6
-    - rock@16,17 rubble@16,16 captain.facepalm@28,6 red_shirt.standing@19,6 bolt.standing@0,2 glit_c@19,6 bolt.face_error@4,6
-    - rock@16,17 rubble@16,16 captain.facepalm@28,6 red_shirt.standing@19,6 bolt.standing@0,2 glit_d@19,6 bolt.face_error@4,6
-    - rock@16,17 rubble@16,16 captain.facepalm@28,6 red_shirt.step_a@19,6 bolt.standing@0,2 glit_c@19,6 bolt.face_error@4,6 sparkle@24,2
-    - rock@16,17 rubble@16,16 captain.facepalm@28,6 red_shirt.standing@19,6 bolt.standing@0,2 glit_d@19,6 bolt.face_sleepy@4,6
-    - rock@16,17 rubble@16,16 captain.facepalm@28,6 red_shirt.step_a@19,6 bolt.standing@0,2 glit_c@19,6 bolt.face_sleepy@4,6 sparkle@24,2
-    - rock@16,17 rubble@16,16 captain.facepalm@28,6 red_shirt.standing@19,6 bolt.standing@0,2 glit_d@19,6 bolt.face_sleepy@4,6
+    - crystal_cracked@8,6 rock@8,16 captain.standing@28,6 red_shirt.standing@18,6 bolt.profile_drill_a@0,2 bolt.profile_face_squint@3,6 spark@10,12
+    - crystal_cracked@9,6 rock@8,16 captain.standing@28,6 red_shirt.standing@18,6 bolt.profile_drill_b@0,2 bolt.profile_face_squint@3,6 spark@10,17
+    - crystal_cracked@7,6 rock@8,16 captain.standing@28,6 red_shirt.standing@18,6 bolt.profile_drill_a@0,2 bolt.profile_face_error@3,6 spark@10,12
+    - rock_empty@8,16 captain.arms_up@28,6 red_shirt.arms_up@18,6 bolt.profile@0,2 burst@8,6 bolt.profile_face_error@3,6
+    - rock_empty@8,16 rubble@9,15 captain.arms_up@28,6 red_shirt.arms_up@18,6 bolt.profile@0,2 shard@14,3 shard@23,1 shard@7,1 shard@31,2 rain_a@18,0 bolt.profile_face_error@3,6
+    - rock_empty@8,16 rubble@9,15 captain.shrug@28,6 red_shirt.arms_up@18,6 bolt.profile@0,2 glit_a@18,6 rain_b@18,3 bolt.profile_face_error@3,6
+    - rock_empty@8,16 rubble@9,15 captain.shrug@28,6 red_shirt.standing@18,6 bolt.profile@0,2 glit_b@18,6 rain_a@18,6 bolt.profile_face_error@3,6
+    - rock_empty@8,16 rubble@9,15 captain.facepalm@28,6 red_shirt.standing@18,6 bolt.profile@0,2 glit_c@18,6 bolt.profile_face_error@3,6
+    - rock_empty@8,16 rubble@9,15 captain.facepalm@28,6 red_shirt.standing@18,6 bolt.profile@0,2 glit_d@18,6 bolt.profile_face_error@3,6
+    - rock_empty@8,16 rubble@9,15 captain.facepalm@28,6 red_shirt.step_a@18,6 bolt.profile@0,2 glit_c@18,6 bolt.profile_face_error@3,6 sparkle@24,2
+    - rock_empty@8,16 rubble@9,15 captain.facepalm@28,6 red_shirt.standing@18,6 bolt.profile@0,2 glit_d@18,6 bolt.profile_face_squint@3,6
+    - rock_empty@8,16 rubble@9,15 captain.facepalm@28,6 red_shirt.step_a@18,6 bolt.profile@0,2 glit_c@18,6 bolt.profile_face_squint@3,6 sparkle@24,2
+    - rock_empty@8,16 rubble@9,15 captain.facepalm@28,6 red_shirt.standing@18,6 bolt.profile@0,2 glit_d@18,6 bolt.profile_face_squint@3,6
