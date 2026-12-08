@@ -12,6 +12,7 @@
 # height, at x+11, y+9..10, to show something small). Overlays,
 # placed at the figure's x,y plus: blink (+4,+4) closes the eyes,
 # mouth_open (+5,+6).
+# Added in Chapter 45: reach_down and reach_right (overlays: an arm reaching out over a table to point).
 palette:
   H: "#6b4423"   # hair
   S: "#e8ad84"   # skin
@@ -329,3 +330,18 @@ poses:
     ...PP..PP...
     ...PP..PP...
     ..KKK..KKK..
+
+  # Chapter 45: arms reaching out over a table (overlays, drawn over `standing`).
+  # reach_down (2x5, placed at x,y+12): the left arm reaching down-left to point.
+  # reach_right (4x4, placed at x+11,y+13): the right arm reaching down-right.
+  reach_down: |
+    .Y
+    .Y
+    Y.
+    S.
+    S.
+  reach_right: |
+    Y...
+    .Y..
+    ..Y.
+    ...S

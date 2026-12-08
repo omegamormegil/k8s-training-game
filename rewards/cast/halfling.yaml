@@ -14,6 +14,7 @@
 # hand at column 14, to hold a bow).
 # Added in Chapter 31: sit and sit_eat (12x14, sitting with feet out front; the
 # second with both hands at the mouth).
+# Added in Chapter 45: reach_down (an overlay: the left arm reaching down to point).
 palette:
   G: "#2f9e44"   # cloak
   g: "#1e6b2f"   # cloak shadow
@@ -262,3 +263,13 @@ poses:
     GgGbbbNbbGgG
     .GGGGGGGGGG.
     FFFFTTTTFFFF
+
+  # Chapter 45: reach_down (7x6, placed at x-6,y+9): the left arm reaching
+  # down-left over a table to point; an overlay drawn over `standing`.
+  reach_down: |
+    .....GG
+    ....GG.
+    ...GG..
+    ..GG...
+    .SG....
+    S......
