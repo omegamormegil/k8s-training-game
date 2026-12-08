@@ -1,11 +1,11 @@
-# The Dragon sleeps, snoring smoke rings. It wakes, lifts its head and
-# breathes in.
-# 0: it blows a perfect smoke ring, then a little one that sails through the
-#    middle, and blushes with pride.
-# 1: a good ring floats up and fades.
-# 2: a wobbly ring that breaks into two puffs.
-# 3: just a cloud of smoke; it coughs and goes back to sleep.
-# 4: it sneezes fire and singes its own tail.
+# The Dragon sleeps curled up, snoring smoke rings, and stirs: one eye
+# half opens, then shuts again.
+# Big success: the Dragon wakes, lifts its head, then stands up on its
+#   haunches, wings half open, and breathes a long jet of fire.
+# Moderate success: the Dragon lifts its head, gives a huge yawn, and lays
+#   its head back down to sleep.
+# Poor outcome: the Dragon doesn't wake: it keeps snoring, smoke rings
+#   drifting up from its nose.
 # The Dragon is from the Cast library: rewards/cast/dragon.yaml.
 theme: quest
 status: pending
@@ -14,12 +14,10 @@ palette:
   G: "#ced4da"   # smoke
   g: "#868e96"   # smoke shadow
   Z: "#a5d8ff"   # snores
-  Y: "#ffd43b"   # sparkles, flame
+  Y: "#ffd43b"   # flame
   O: "#ff922b"   # flame
   r: "#f03e3e"   # flame
-  w: "#ffffff"   # sparkle and flame core
-  H: "#f783ac"   # heart
-  C: "#74c0fc"   # sweat drop
+  w: "#ffffff"   # flame core
 sprites:
   ring_s: |
     .G.
@@ -29,45 +27,7 @@ sprites:
     .GGG.
     G...G
     G...G
-    g...g
     .ggg.
-  ring_l: |
-    ..GGG..
-    .G...G.
-    G.....G
-    G.....G
-    g.....g
-    .g...g.
-    ..ggg..
-  ring_fade: |
-    .G.G.
-    .....
-    G...G
-    .....
-    .g.g.
-  wobble: |
-    .GG...
-    G..GG.
-    G....G
-    .g..g.
-    ..gg..
-  puff: |
-    .GG.
-    GgGG
-    .GG.
-  wisp: |
-    .G
-    G.
-  cloud: |
-    ..GGG....
-    .GGgGGG..
-    GGGGGgGG.
-    GgGGGGGGG
-    .GGGgGGG.
-    ..GG.GG..
-  cough: |
-    g.g
-    .g.
   z_s: |
     ZZZ
     ..Z
@@ -78,87 +38,76 @@ sprites:
     ..Z.
     .Z..
     ZZZZ
-  fire: |
-    .Y..O.
-    YOY.O.
-    .OYYO.
-    OYwYOr
-    .OOYO.
-    ..r.O.
-  fire_big: |
-    ..Y...O.
-    .YOY.OO.
-    YOYwYOr.
-    .OYwwYOO
-    OYwwYOr.
-    .OYYOOr.
-    ..rO.r..
-  sparkle: |
-    .Y.
-    YwY
-    .Y.
-  twinkle: |
-    Y.Y
-    .w.
-    Y.Y
-  heart: |
-    HH.HH
-    HHHHH
-    .HHH.
-    ..H..
-  sweat: |
-    .C
-    CC
-    CC
+  fire_s: |
+    .YO...
+    YwYOr.
+    .YO...
+  fire_m: |
+    ...O.r....
+    .YYOOrO...
+    YwwYYOOrr.
+    .YYOOrO...
+    ...O..r...
+  fire_l: |
+    ....O..r....r.
+    .YYOOYOOrrO..r
+    YwwwYYYOOOrrrr
+    .YYOOYOOrrO.r.
+    ....O...r...r.
+  fire_l2: |
+    ...O...r..r...
+    .YYOYOOrrO..r.
+    YwwwYYYOOOrrrr
+    .YYOOYOOrOr..r
+    ...O..r....r..
 opening:
   - dragon.sleeping@1,4
-  - dragon.sleeping@1,4 ring_s@34,13
-  - dragon.sleeping@1,4 ring_s@33,10 z_s@29,9
-  - dragon.sleeping@1,4 ring_s@32,7 z_s@28,6 z_b@31,3
-  - dragon.sleeping@1,4 z_s@27,4 z_b@30,1 ring_s@34,13
-  - dragon.sleeping@1,4 z_b@29,0 ring_s@33,10
-  - dragon.sleeping@1,4 dragon.eye_half@26,15 ring_s@32,7
-  - dragon.awake@1,4
-  - dragon.awake@1,4 dragon.eye_shut@26,15
-  - dragon.awake@1,4
-  - dragon.head_up@1,4
-  - dragon.head_up@1,4 wisp@35,2
+  - dragon.sleeping@1,4 ring_s@33,14
+  - dragon.sleeping@1,4 ring_s@32,10 z_s@27,9
+  - dragon.sleeping@1,4 ring_m@30,5 z_s@26,6 z_b@30,2
+  - dragon.sleeping@1,4 dragon.eye_half@26,15 z_b@29,0
+  - dragon.sleeping@1,4 dragon.eye_half@26,15
+  - dragon.sleeping@1,4
+  - dragon.sleeping@1,4 ring_s@33,14
 endings:
   big:
-    - dragon.head_up@1,4 ring_s@33,2
-    - dragon.head_up@1,4 ring_m@31,0
-    - dragon.head_up@1,4 ring_l@27,0
-    - dragon.head_up@1,4 ring_l@23,0
-    - dragon.head_up@1,4 dragon.up_eye_happy@27,11 ring_l@19,0 ring_s@33,2
-    - dragon.head_up@1,4 dragon.up_eye_happy@27,11 ring_l@16,0 ring_s@29,2
-    - dragon.head_up@1,4 dragon.up_eye_happy@27,11 ring_l@13,0 ring_s@23,2
-    - dragon.head_up@1,4 dragon.up_eye_happy@27,11 dragon.blush@27,13 ring_l@11,0 ring_s@18,2 sparkle@8,1
-    - dragon.head_up@1,4 dragon.up_eye_happy@27,11 dragon.blush@27,13 ring_l@10,0 ring_s@13,2 twinkle@8,1 sparkle@20,4
-    - dragon.head_up@1,4 dragon.up_eye_happy@27,11 dragon.blush@27,13 ring_l@9,0 ring_s@6,2 sparkle@15,0 twinkle@20,4
-    - dragon.head_up@1,4 dragon.up_eye_happy@27,11 dragon.blush@27,13 ring_l@9,0 ring_s@2,2 twinkle@15,0 heart@31,1
-    - dragon.head_up@1,4 dragon.up_eye_happy@27,11 dragon.blush@27,13 ring_l@9,0 sparkle@4,0 heart@32,0
-    - dragon.head_up@1,4 dragon.blush@27,13 ring_l@9,0 twinkle@4,0 sparkle@19,3
-    - dragon.head_up@1,4 dragon.up_eye_happy@27,11 dragon.blush@27,13 ring_l@9,0 twinkle@19,3
-    - dragon.head_up@1,4 dragon.up_eye_happy@27,11 dragon.blush@27,13 ring_l@9,0 heart@31,1
-    - dragon.head_up@1,4 dragon.up_eye_happy@27,11 dragon.blush@27,13 ring_l@9,0
-  moderate:
-    - dragon.head_up@1,4 ring_s@33,2
-    - dragon.head_up@1,4 wobble@30,0
-    - dragon.head_up@1,4 wobble@26,0
-    - dragon.head_up@1,4 puff@22,1 puff@27,0
-    - dragon.head_up@1,4 dragon.up_eye_shut@27,11 puff@20,2 puff@28,0
-    - dragon.head_up@1,4 wisp@19,2 wisp@29,0
-    - dragon.head_up@1,4 dragon.up_eye_shut@27,11
+    - dragon.awake@1,4
+    - dragon.awake@1,4
     - dragon.head_up@1,4
+    - dragon.head_up@1,4
+    - dragon.standing@1,0
+    - dragon.standing@1,0
+    - dragon.standing@1,0 fire_s@26,4
+    - dragon.standing@1,0 fire_m@26,3
+    - dragon.standing@1,0 fire_l@26,3
+    - dragon.standing@1,0 fire_l2@26,3
+    - dragon.standing@1,0 fire_l@26,3
+    - dragon.standing@1,0 fire_l2@26,3
+    - dragon.standing@1,0 fire_l@26,3
+    - dragon.standing@1,0 fire_l2@26,3
+    - dragon.standing@1,0 fire_m@30,3
+    - dragon.standing@1,0 fire_s@34,4
+    - dragon.standing@1,0
+    - dragon.standing@1,0
+  moderate:
+    - dragon.awake@1,4
+    - dragon.head_up@1,4
+    - dragon.head_up@1,4 dragon.up_eye_shut@27,11 dragon.up_yawn@33,7
+    - dragon.head_up@1,4 dragon.up_eye_shut@27,11 dragon.up_yawn@33,7
+    - dragon.head_up@1,4 dragon.up_eye_shut@27,11 dragon.up_yawn@33,7
+    - dragon.head_up@1,4 dragon.up_eye_shut@27,11
+    - dragon.head_up@1,4 dragon.up_eye_shut@27,11
+    - dragon.awake@1,4 dragon.eye_half@26,15
+    - dragon.sleeping@1,4
+    - dragon.sleeping@1,4 z_s@27,9
+    - dragon.sleeping@1,4 z_s@26,6 z_b@30,2
+    - dragon.sleeping@1,4 z_b@29,0
   poor:
-    - dragon.head_up@1,4 dragon.up_eye_squint@27,11
-    - dragon.head_up@1,4 dragon.up_eye_shut@27,11 wisp@35,2
-    - dragon.head_up@1,4 dragon.up_eye_squint@27,11
-    - dragon.awake@1,4 dragon.eye_shut@26,15 fire@32,17
-    - dragon.awake@1,4 dragon.eye_shut@26,15 fire_big@31,15
-    - dragon.awake@1,4 dragon.eye_shut@26,15 dragon.tail_singed@35,18 fire@33,17
-    - dragon.awake@1,4 dragon.tail_singed@35,18 puff@34,13
-    - dragon.awake@1,4 dragon.tail_singed@35,18 puff@35,10
-    - dragon.awake@1,4 dragon.tail_singed@35,18 sweat@22,9
-    - dragon.awake@1,4 dragon.eye_shut@26,15 dragon.tail_singed@35,18 sweat@22,10
-    - dragon.awake@1,4 dragon.tail_singed@35,18
+    - dragon.sleeping@1,4 ring_s@32,10
+    - dragon.sleeping@1,4 ring_m@30,5 ring_s@33,14
+    - dragon.sleeping@1,4 ring_m@29,1 ring_s@32,10
+    - dragon.sleeping@1,4 ring_m@30,5 z_s@25,7
+    - dragon.sleeping@1,4 ring_m@29,1 z_b@24,3
+    - dragon.sleeping@1,4 ring_s@33,14
+    - dragon.sleeping@1,4 ring_s@32,10
+    - dragon.sleeping@1,4 ring_m@30,5

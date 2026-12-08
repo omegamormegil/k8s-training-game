@@ -1,15 +1,17 @@
 # The Dragon (see rewards/STORY.md): big, sleepy and secretly
 # soft-hearted, a purple dragon with a cream belly, horns and folded wings.
-# It lies curled up facing right, its tail wrapped round under its chin, so
-# it fits the 40 x 24 canvas: every whole pose is 38 x 20, with the same
-# body. `sleeping` (head on its paws, eyes shut), `awake` (head on its paws,
-# eye open) and `head_up` (head and neck raised, snout to the sky).
+# Curled up, it lies facing right, its tail wrapped round under its chin, so
+# it fits the 40 x 24 canvas: `sleeping` (head on its paws, eyes shut),
+# `awake` (head on its paws, eye open) and `head_up` (head and neck raised,
+# snout to the sky) are 38 x 20, with the same body.
+# `standing` (26 x 24): sat up on its haunches facing right, wings half
+# open, head raised and jaws open, ready to breathe fire out of the right
+# edge of its mouth at dx+25, dy+5.
 # Overlays, for a Dragon at dx,dy:
 # - on `sleeping`/`awake`, the eye, at dx+25, dy+11: `eye_open`,
 #   `eye_shut`, `eye_half`;
-# - on `head_up`, the eye, at dx+26, dy+7: `up_eye_squint`, and
-#   `up_eye_shut`, `up_eye_happy` (two rows each); `blush` on the cheek at dx+26, dy+9;
-# - `tail_singed`, the tail tip burnt black and smoking, at dx+34, dy+14.
+# - on `head_up`, the eye, at dx+26, dy+7: `up_eye_shut` (two rows);
+#   `up_yawn`, its jaw dropped open in a yawn, at dx+32, dy+3.
 palette:
   P: "#845ef7"   # scales
   p: "#5f3dc4"   # scale shadow, outline
@@ -19,8 +21,7 @@ palette:
   K: "#1a1a1a"   # eye, soot
   w: "#ffffff"   # eye shine
   R: "#3b1f8f"   # nostril
-  B: "#f783ac"   # blush
-  G: "#8a8f94"   # singe smoke
+  M: "#c92a2a"   # mouth
 poses:
   sleeping: |
     ......................................
@@ -94,15 +95,34 @@ poses:
   up_eye_shut: |
     PP
     KK
-  up_eye_happy: |
-    KK
-    PP
-  up_eye_squint: |
-    pK
-  blush: |
-    BB
-  tail_singed: |
-    ...G
-    ..G.
-    ..K.
-    .KKK
+  up_yawn: |
+    ..Mp...
+    .MMMp..
+    .MwMMp.
+    .pPPPPp
+    ..pppp.
+  standing: |
+    ..............HH..........
+    ...............HHpppp.....
+    ....p..........pPPPPPpp...
+    ...pWp........pPPwKPPPPRp.
+    ..pWWWp.......pPPPPPPPPPPp
+    ..pWpWWp......pPPPPPMMMMM.
+    .pWWpWWWp......pPPYYYYYp..
+    .pWpWWpWWp....pPPPYYpp....
+    pWWpWWpWWWp...pPPPYp......
+    pWpWWpWWpWWp.pPPPYYp......
+    pWWWpWWWpWWWpPPPPYYp......
+    .pppppppppppPPPPYYYYp.....
+    ..........pPPPPPYYYYpp....
+    .........pPPPPPPYYYpPPp...
+    .........pPPPPPPYYYYpHp...
+    ........pPPPPPPPYYYYYp....
+    ........pPPPPPPPYYYYYp....
+    .......pPPPppPPPPYYYYp....
+    .......pPPpPPpPPPYYYp.....
+    ..pp...pPPpPPPpPPPPPp.....
+    .pPPp..pPPPpPPPpPPPPPpp...
+    pPpp....pPPPpPPPPPPPPPPp..
+    pPPpppppppPPPPpHpHpHpp....
+    .pPPPPPPPPPPppppppppp.....
