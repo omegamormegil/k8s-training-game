@@ -1,0 +1,133 @@
+# Chapter 22, The Bridge: the Captain and the Science Officer power up the bridge.
+# The Captain strolls in to his post at the right and the Science Officer
+# follows to the row of consoles (the consoles stand in front of the crew).
+# big: the Science Officer works the consoles expertly, flipping switches in
+#      a rhythm and sidestepping along the row; each console lights up in a
+#      cascade, and the Captain points forward as the whole row glows.
+# moderate: one plain switch-flip lights the first console, and that is that.
+# poor: the first console sparks and smokes after a flip; the Science Officer
+#      pats it sheepishly, then scratches her head while the Captain shrugs.
+# The Crew are from the Cast library; the Science Officer gains three
+# console-working poses (switch_up, switch_down, pat_low).
+theme: starship
+status: pending
+note: ""
+delay: 0.15
+palette:
+  L: "#868e96"   # console top edge
+  G: "#4a4f5c"   # console body
+  N: "#2b2f3a"   # unlit lamps
+  C: "#66d9e8"   # lit lamps
+  g: "#51cf66"   # lit lamps
+  A: "#ffa94d"   # lit lamps
+  w: "#ffffff"   # switches
+  R: "#ff6b6b"   # hot lamps
+  T: "#ffd43b"   # sparks
+sprites:
+  seg_off: |
+    LLLLL
+    GNGNG
+    GwGwG
+    GNNNG
+    GGGGG
+    GGGGG
+  seg_lit_a: |
+    LLLLL
+    GCgCG
+    GwGwG
+    GAGAG
+    GGGGG
+    GGGGG
+  seg_lit_b: |
+    LLLLL
+    GgCgG
+    GwGwG
+    GGAGG
+    GGGGG
+    GGGGG
+  seg_hot: |
+    LLLLL
+    GRGRG
+    GwGwG
+    GNNNG
+    GGGGG
+    GGGGG
+  spark_a: |
+    T..T.
+    .T.T.
+    ..T..
+  spark_b: |
+    .T..T
+    ..T..
+    T.T..
+  smoke_a: |
+    .LL..
+    L..L.
+    .L...
+  smoke_b: |
+    ..L..
+    .LL..
+    ...L.
+opening:
+  - captain.step_a@4,6 seg_off@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18
+  - captain.step_b@7,6 seg_off@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18
+  - captain.step_a@10,6 seg_off@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18
+  - captain.step_b@13,6 seg_off@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18
+  - captain.step_a@16,6 science_officer.step_a@0,6 seg_off@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18
+  - captain.step_b@19,6 science_officer.step_b@1,6 seg_off@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18
+  - captain.step_a@22,6 science_officer.step_a@2,6 seg_off@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18
+  - captain.step_b@24,6 science_officer.step_b@2,6 seg_off@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18
+  - captain.step_a@26,6 science_officer.step_a@2,6 seg_off@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18
+  - captain.standing@26,6 science_officer.standing@2,6 seg_off@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18
+endings:
+  big:
+    - captain.standing@26,6 science_officer.switch_up@2,6 seg_off@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18
+    - captain.standing@26,6 science_officer.switch_down@2,6 seg_lit_b@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18
+    - captain.standing@26,6 science_officer.switch_up@2,6 seg_lit_a@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18
+    - captain.standing@26,6 science_officer.switch_down@2,6 seg_lit_b@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18
+    - captain.standing@26,6 science_officer.step_a@4,6 seg_lit_a@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18
+    - captain.standing@26,6 science_officer.step_b@7,6 seg_lit_b@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18
+    - captain.standing@26,6 science_officer.switch_up@7,6 seg_lit_a@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18
+    - captain.standing@26,6 science_officer.switch_down@7,6 seg_lit_b@15,18 seg_lit_a@20,18 seg_off@25,18 seg_off@30,18
+    - captain.standing@26,6 science_officer.switch_up@7,6 seg_lit_a@15,18 seg_lit_b@20,18 seg_off@25,18 seg_off@30,18
+    - captain.standing@26,6 science_officer.switch_down@7,6 seg_lit_b@15,18 seg_lit_a@20,18 seg_off@25,18 seg_off@30,18
+    - captain.standing@26,6 science_officer.step_a@9,6 seg_lit_a@15,18 seg_lit_b@20,18 seg_off@25,18 seg_off@30,18
+    - captain.standing@26,6 science_officer.step_b@12,6 seg_lit_b@15,18 seg_lit_a@20,18 seg_off@25,18 seg_off@30,18
+    - captain.standing@26,6 science_officer.switch_up@12,6 seg_lit_a@15,18 seg_lit_b@20,18 seg_off@25,18 seg_off@30,18
+    - captain.standing@26,6 science_officer.switch_down@12,6 seg_lit_b@15,18 seg_lit_a@20,18 seg_lit_b@25,18 seg_off@30,18
+    - captain.standing@26,6 science_officer.switch_up@12,6 seg_lit_a@15,18 seg_lit_b@20,18 seg_lit_a@25,18 seg_off@30,18
+    - captain.standing@26,6 science_officer.switch_down@12,6 seg_lit_b@15,18 seg_lit_a@20,18 seg_lit_b@25,18 seg_off@30,18
+    - captain.point@26,6 science_officer.standing@12,6 seg_lit_a@15,18 seg_lit_b@20,18 seg_lit_a@25,18 seg_off@30,18
+    - captain.point@26,6 science_officer.standing@12,6 seg_lit_b@15,18 seg_lit_a@20,18 seg_lit_b@25,18 seg_lit_a@30,18
+    - captain.point@26,6 science_officer.wave@12,6 seg_lit_a@15,18 seg_lit_b@20,18 seg_lit_a@25,18 seg_lit_b@30,18
+    - captain.point@26,6 science_officer.wave@12,6 seg_lit_b@15,18 seg_lit_a@20,18 seg_lit_b@25,18 seg_lit_a@30,18
+    - captain.point@26,6 science_officer.standing@12,6 seg_lit_a@15,18 seg_lit_b@20,18 seg_lit_a@25,18 seg_lit_b@30,18
+    - captain.point@26,6 science_officer.wave@12,6 seg_lit_b@15,18 seg_lit_a@20,18 seg_lit_b@25,18 seg_lit_a@30,18
+    - captain.point@26,6 science_officer.wave@12,6 seg_lit_a@15,18 seg_lit_b@20,18 seg_lit_a@25,18 seg_lit_b@30,18
+    - captain.point@26,6 science_officer.wave@12,6 seg_lit_b@15,18 seg_lit_a@20,18 seg_lit_b@25,18 seg_lit_a@30,18
+    - captain.point@26,6 science_officer.wave@12,6 seg_lit_a@15,18 seg_lit_a@20,18 seg_lit_a@25,18 seg_lit_a@30,18
+  moderate:
+    - captain.standing@26,6 science_officer.switch_up@2,6 seg_off@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18
+    - captain.standing@26,6 science_officer.switch_down@2,6 seg_lit_b@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18
+    - captain.standing@26,6 science_officer.standing@2,6 seg_lit_a@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18
+    - captain.standing@26,6 science_officer.standing@2,6 seg_lit_a@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18
+    - captain.standing@26,6 science_officer.standing@2,6 seg_lit_a@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18
+    - captain.standing@26,6 captain.blink@30,10 science_officer.standing@2,6 seg_lit_a@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18
+    - captain.standing@26,6 science_officer.standing@2,6 seg_lit_a@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18
+    - captain.standing@26,6 science_officer.standing@2,6 seg_lit_a@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18
+    - captain.standing@26,6 science_officer.standing@2,6 seg_lit_a@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18
+    - captain.standing@26,6 science_officer.standing@2,6 seg_lit_a@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18
+  poor:
+    - captain.standing@26,6 science_officer.switch_up@2,6 seg_off@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18
+    - captain.standing@26,6 science_officer.switch_down@2,6 seg_hot@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18 spark_a@15,14
+    - captain.standing@26,6 science_officer.switch_up@2,6 seg_hot@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18 spark_b@15,14
+    - captain.standing@26,6 science_officer.switch_down@2,6 seg_hot@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18 spark_a@15,14
+    - captain.standing@26,6 science_officer.switch_down@2,6 seg_hot@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18 smoke_b@15,12
+    - captain.standing@26,6 science_officer.pat_low@2,6 seg_hot@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18 smoke_a@15,13
+    - captain.standing@26,6 science_officer.switch_down@2,6 seg_hot@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18 smoke_b@15,12
+    - captain.standing@26,6 science_officer.pat_low@2,6 seg_hot@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18 smoke_a@15,13
+    - captain.standing@26,6 science_officer.scratch_head@2,6 seg_hot@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18 smoke_b@15,12
+    - captain.standing@26,6 science_officer.scratch_head@2,6 seg_hot@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18 smoke_a@15,13
+    - captain.shrug@26,6 science_officer.scratch_head@2,6 seg_hot@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18 smoke_b@15,12
+    - captain.shrug@26,6 science_officer.scratch_head@2,6 seg_hot@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18 smoke_a@15,13
+    - captain.shrug@26,6 science_officer.scratch_head@2,6 seg_hot@15,18 seg_off@20,18 seg_off@25,18 seg_off@30,18 smoke_b@15,12
