@@ -7,10 +7,13 @@ Usage:
     python main.py --reset-progress
     python main.py --kubeconfig ~/.kube/k0s.config
     python main.py --no-animations # no Reward Scenes after a pass
+    python main.py status [--track cka] [--not-mastered]
+                                   # print the Review table and exit
 """
 import argparse
 import os
 import sys
+from typing import List, Optional
 
 from game import ui, __version__
 from game.cluster import ClusterClient
@@ -18,6 +21,7 @@ from game.content_loader import load_all_tracks
 from game.diagnostics import is_connected, run_diagnostics
 from game.models import Competency, Domain, Exercise, Track
 from game.progress import ProgressTracker
+from game.review import review_entries
 from game.rewards import REWARDS_DIR, Story, load_scenes, reward_level
 from game.validator import Validator
 
@@ -44,6 +48,13 @@ def parse_args():
     p.add_argument("--reset-progress", action="store_true", help="wipe all saved progress and exit")
     p.add_argument("--content-dir", default=CONTENT_DIR, help="override content directory")
     p.add_argument("--no-animations", action="store_true", help="don't play Reward Scenes after a pass")
+    commands = p.add_subparsers(dest="command", metavar="command")
+    status = commands.add_parser(
+        "status", help="print every exercise's Completion level and Hint level, then exit",
+        description="Print the Review table (each exercise's Completion level and Hint level) and exit.",
+    )
+    status.add_argument("--track", help="only this Track (its folder name, e.g. cka, or its name)")
+    status.add_argument("--not-mastered", action="store_true", help="only exercises not yet Mastered")
     return p.parse_args()
 
 
@@ -85,10 +96,24 @@ def reset_track(track: Track, cluster: ClusterClient, progress: ProgressTracker)
     return True
 
 
-def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validator, progress: ProgressTracker, has_next: bool = False):
-    """Runs the interactive loop for a single exercise. Returns "next" if the
-    learner asked to advance straight to the next exercise in this competency,
-    or None if they backed out to the exercise list normally."""
+def confirm_and_reattempt(exercise: Exercise, cluster: ClusterClient, progress: ProgressTracker) -> bool:
+    """Asks before a Reattempt of an Exercise whose Attempt has passed and, if
+    the learner agrees, starts it. Returns False (changing nothing) if they
+    decline."""
+    if not ui.confirm_reattempt():
+        return False
+    start_reattempt(exercise, cluster, progress)
+    ui.info("Reattempt started — the exercise is back at its starting state, with no hints revealed.")
+    ui.prompt("\n(press enter to continue)")
+    return True
+
+
+def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validator, progress: ProgressTracker, has_next: Optional[bool] = None):
+    """Runs the interactive loop for a single exercise. has_next says whether
+    another exercise follows in the competency being worked through (None
+    when it wasn't opened from its competency, e.g. from Review). Returns
+    "next" if the learner asked to advance straight to that next exercise,
+    or None if they backed out normally."""
     # The Attempt (and the hints revealed in it) lives in progress, so
     # leaving and re-opening the exercise doesn't wipe them. Setup runs only
     # when a new Attempt starts from the starting state, so re-opening
@@ -126,14 +151,11 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
             ui.prompt("\n(press enter to continue)")
             continue
         if choice in ("a", "again"):
-            if not progress.attempt_passed(exercise.id):
-                ui.warn("Nothing to reattempt yet — this attempt hasn't passed. (r resets the exercise.)")
-            elif ui.confirm_reattempt():
-                start_reattempt(exercise, cluster, progress)
-                ui.info("Reattempt started — the exercise is back at its starting state, with no hints revealed.")
+            if progress.attempt_passed(exercise.id):
+                confirm_and_reattempt(exercise, cluster, progress)
             else:
-                continue
-            ui.prompt("\n(press enter to continue)")
+                ui.warn("Nothing to reattempt yet — this attempt hasn't passed. (r resets the exercise.)")
+                ui.prompt("\n(press enter to continue)")
             continue
         if choice in ("c", "check", ""):
             if not cluster.check_connection():
@@ -211,6 +233,47 @@ def run_domain(domain: Domain, cluster: ClusterClient, validator: Validator, pro
         ui.prompt("(press enter to continue)")
 
 
+def show_status(tracks: List[Track], progress: ProgressTracker, track: Optional[str] = None, not_mastered: bool = False) -> int:
+    """The `status` command: prints the Review table, optionally for one Track
+    (matched by folder name or name) and only Exercises not yet Mastered.
+    Returns the exit code."""
+    if track is not None:
+        chosen = [t for t in tracks if track.lower() in (t.id.lower(), t.name.lower())]
+        if not chosen:
+            ui.error(f"No track called {track!r}. Tracks: {', '.join(t.id for t in tracks)}")
+            return 2
+        tracks = chosen
+    ui.show_review(review_entries(tracks, progress, not_mastered), progress, not_mastered)
+    return 0
+
+
+def run_review(tracks: List[Track], cluster: ClusterClient, validator: Validator, progress: ProgressTracker):
+    """The Review screen. Choosing an Exercise whose Attempt has passed starts
+    a Reattempt (after the same confirmation as `a`); any other Exercise just
+    opens, keeping an Attempt under way."""
+    not_mastered = False
+    while True:
+        entries = review_entries(tracks, progress, not_mastered)
+        ui.clear()
+        ui.review_screen(entries, progress, not_mastered)
+        choice = ui.prompt(">").strip().lower()
+        if choice in ("b", "back"):
+            return
+        if choice in ("q", "quit"):
+            sys.exit(0)
+        if choice in ("f", "filter"):
+            not_mastered = not not_mastered
+            continue
+        if choice.isdigit() and 1 <= int(choice) <= len(entries):
+            exercise = entries[int(choice) - 1].exercise
+            if progress.attempt_passed(exercise.id) and not confirm_and_reattempt(exercise, cluster, progress):
+                continue
+            run_exercise(exercise, cluster, validator, progress)
+            continue
+        ui.warn(f"Unrecognized selection: {choice}")
+        ui.prompt("(press enter to continue)")
+
+
 def run_track(track: Track, cluster: ClusterClient, validator: Validator, progress: ProgressTracker):
     domains = track.domains
     while True:
@@ -246,14 +309,17 @@ def main():
         print("Progress reset.")
         return
 
-    cluster = ClusterClient(kubeconfig=args.kubeconfig)
-    validator = Validator(cluster)
-
     try:
         tracks = load_all_tracks(args.content_dir)
     except (RuntimeError, OSError) as e:
         print(f"Error loading content: {e}")
         sys.exit(1)
+
+    if args.command == "status":
+        sys.exit(show_status(tracks, progress, args.track, args.not_mastered))
+
+    cluster = ClusterClient(kubeconfig=args.kubeconfig)
+    validator = Validator(cluster)
 
     global rewards
     if not args.no_animations:
@@ -277,10 +343,12 @@ def main():
         # Tracks are numbered 1..n, followed by the fixed options
         ui.main_menu(tracks, progress)
         choice = ui.prompt(">").strip().lower()
-        status_choice, reset_choice = str(len(tracks) + 1), str(len(tracks) + 2)
+        status_choice, reset_choice, review_choice = (str(len(tracks) + n) for n in (1, 2, 3))
 
         if choice.isdigit() and 1 <= int(choice) <= len(tracks):
             run_track(tracks[int(choice) - 1], cluster, validator, progress)
+        elif choice == review_choice:
+            run_review(tracks, cluster, validator, progress)
         elif choice == status_choice:
             ui.clear()
             diag = run_diagnostics(cluster)

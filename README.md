@@ -98,6 +98,8 @@ Useful flags:
 python main.py --kubeconfig /path/to/config   # point at a specific cluster
 python main.py --reset-progress               # wipe saved progress (and the Story) and exit
 python main.py --no-animations                # no Reward Scenes after a pass
+python main.py status                         # print every exercise's Completion level and Hint level, then exit
+python main.py status --track cka --not-mastered   # just the CKA exercises not yet Mastered
 ```
 
 In-game, at an exercise screen:
@@ -125,6 +127,18 @@ again won't change its level. The exercise screen then shows your best level
 and offers `a` to Reattempt: to master an exercise you passed with hints,
 Reattempt it and pass without revealing any. A Reattempt never lowers your
 level — a Reattempt that uses hints leaves Mastered as Mastered.
+
+To see which exercises aren't Mastered yet, choose Review, the last option on
+the main menu (after "Cluster status" and "Reset all progress"). It
+lists every exercise, Track by Track and Competency by Competency, with its
+Completion level and the highest Hint level revealed in the pass that earned
+it. Press `f` to show only the exercises not yet Mastered (and again to show
+all), or type an exercise's number to go back to it: if its attempt has
+passed, that starts a Reattempt (after the same confirmation as `a`);
+otherwise the exercise just opens. Once it passes, Enter takes you back to
+Review. `python main.py status` prints the same
+table without starting the game; `--track` limits it to one Track and
+`--not-mastered` to the exercises not yet Mastered.
 
 If you get stuck between attempts and want a clean slate for one exercise's
 resources without losing overall progress, `r` (reset) is your friend.
@@ -154,6 +168,7 @@ game/
   cluster.py               # thin kubectl wrapper (get/list/jsonpath/run)
   validator.py              # dispatches declarative checks -> pass/fail
   progress.py                # JSON-backed Completion levels and attempts
+  review.py                  # which exercises the Review screen and `status` list
   rewards.py                 # loads Reward Scenes and picks the Story's Chapter for a pass
   ui.py                        # all rich-based terminal rendering
 content/

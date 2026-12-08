@@ -16,8 +16,9 @@ from rich.progress import BarColumn, Progress, TextColumn
 from rich.table import Table
 from rich.text import Text
 
-from .models import Competency, Domain, Exercise, Track
-from .progress import ASSISTED, MASTERED, LevelCounts, ProgressTracker
+from .models import HINT_LADDER, Competency, Domain, Exercise, Track
+from .progress import ASSISTED, MASTERED, NOT_COMPLETED, LevelCounts, ProgressTracker
+from .review import ReviewEntry
 from .rewards import MAX_REWARD_SECONDS, Pixels, Reward
 from .validator import CheckResult
 
@@ -117,13 +118,15 @@ def _level_progress(counts: LevelCounts) -> Text:
 
 
 def main_menu(tracks: List[Track], progress: ProgressTracker) -> None:
-    """Tracks are numbered 1..n; cluster status and reset follow as n+1 and n+2."""
+    """Tracks are numbered 1..n; cluster status, reset and Review follow as
+    n+1, n+2 and n+3."""
     table = Table(show_header=False, box=None, padding=(0, 2))
     for i, t in enumerate(tracks, start=1):
         done, total = progress.stats(e.id for e in t.all_exercises())
         table.add_row(f"[bold]{i}[/bold]", f"{t.name} track", _progress_bar(done, total), f"[dim]{t.description}[/dim]")
     table.add_row(f"[bold]{len(tracks) + 1}[/bold]", "Cluster status")
     table.add_row(f"[bold]{len(tracks) + 2}[/bold]", "Reset all progress")
+    table.add_row(f"[bold]{len(tracks) + 3}[/bold]", "Review", "", "[dim]every exercise's level; reattempt any not yet Mastered[/dim]")
     table.add_row("[bold]q[/bold]", "Quit")
     console.print(table)
 
@@ -166,22 +169,81 @@ def exercise_menu(competency: Competency, progress: ProgressTracker) -> None:
     table.add_column("Exercise")
     table.add_column("Level")
     for i, e in enumerate(competency.exercises, start=1):
-        mark, label = _level_mark(progress.completion_level(e.id), progress.best_hint_level(e.id))
+        level = progress.completion_level(e.id)
         first_line = e.prompt.strip().splitlines()[0]
-        table.add_row(str(i), mark, first_line, label)
+        table.add_row(str(i), _LEVEL_MARKS[level][0], first_line, _level_label(level, progress.best_hint_level(e.id)))
     console.print(table)
     console.print("[bold green]★[/bold green] mastered (no hints)   [yellow]✔[/yellow] assisted   [dim]○[/dim] not completed")
     console.print("[dim]b[/dim] back    [dim]q[/dim] quit")
 
 
-def _level_mark(level: str, hint_level: Optional[int]):
-    """The (mark, label) pair the exercise list shows for a Completion level."""
+# Each Completion level's (mark, label).
+_LEVEL_MARKS = {
+    MASTERED: ("[bold green]★[/bold green]", "[bold green]Mastered[/bold green]"),
+    ASSISTED: ("[yellow]✔[/yellow]", "[yellow]Assisted[/yellow]"),
+    NOT_COMPLETED: ("[dim]○[/dim]", "[dim]Not completed[/dim]"),
+}
+
+
+def _hint_level(level: str, hint_level: Optional[int]) -> str:
+    """The highest Hint level revealed in the pass that earned the Completion
+    level: e.g. `2 (Discovery nudge)` when Assisted, `none` when Mastered,
+    blank when Not completed."""
     if level == MASTERED:
-        return "[bold green]★[/bold green]", "[bold green]Mastered[/bold green]"
-    if level == ASSISTED:
-        suffix = f" (hint {hint_level})" if hint_level else ""
-        return "[yellow]✔[/yellow]", f"[yellow]Assisted{suffix}[/yellow]"
-    return "[dim]○[/dim]", ""
+        return "none"
+    if level == NOT_COMPLETED:
+        return ""
+    if hint_level is None:
+        return "unknown"  # progress saved before hints were tracked
+    return f"{hint_level} ({HINT_LADDER[hint_level - 1]})"
+
+
+def _level_label(level: str, hint_level: Optional[int]) -> str:
+    """A Completion level's label, with its Hint level when Assisted, e.g.
+    `Assisted — hint 2 (Discovery nudge)`."""
+    label = _LEVEL_MARKS[level][1]
+    if level == ASSISTED and hint_level is not None:
+        label += f" [yellow]— hint {_hint_level(level, hint_level)}[/yellow]"
+    return label
+
+
+def show_review(entries: List[ReviewEntry], progress: ProgressTracker, not_mastered: bool = False) -> None:
+    """The Review table: each Exercise, numbered, with its Completion level and
+    highest Hint level, under a heading row for its Track and one for its
+    Competency (rows rather than columns, so the table fits 80 columns when
+    `status` is piped). The Review screen and the `status` command both print
+    exactly this."""
+    if not entries:
+        console.print("[bold green]Every exercise is Mastered.[/bold green]" if not_mastered else "[dim]No exercises.[/dim]")
+        return
+    table = Table(show_header=True, header_style="bold magenta")
+    table.add_column("#", justify="right")
+    table.add_column("Track / Competency / Exercise")
+    table.add_column("Completion level", no_wrap=True)
+    table.add_column("Hint level", no_wrap=True)
+    shown_track = shown_competency = None
+    for i, (track, competency, exercise) in enumerate(entries, start=1):
+        if track is not shown_track:
+            table.add_row("", f"[bold cyan]{track.name}[/bold cyan]")
+        if competency is not shown_competency:
+            table.add_row("", Padding(f"[bold]{competency.title}[/bold]", (0, 0, 0, 2)))
+        shown_track, shown_competency = track, competency
+        level, hint_level = progress.completion_level(exercise.id), progress.best_hint_level(exercise.id)
+        mark, label = _LEVEL_MARKS[level]
+        table.add_row(str(i), Padding(exercise.id, (0, 0, 0, 4)), f"{mark} {label}", _hint_level(level, hint_level))
+    console.print(table)
+
+
+def review_screen(entries: List[ReviewEntry], progress: ProgressTracker, not_mastered: bool = False) -> None:
+    """The in-game Review screen: the Review table and its keys."""
+    shown = "exercises not yet Mastered" if not_mastered else "every exercise"
+    console.print(f"\n[bold]Review[/bold] [dim]— {shown}[/dim]\n")
+    show_review(entries, progress, not_mastered)
+    filter_key = "show all" if not_mastered else "show only not Mastered"
+    console.print(
+        "[dim]#[/dim] open the exercise (a passed one starts a Reattempt)    "
+        f"[dim]f[/dim] {filter_key}    [dim]b[/dim] back    [dim]q[/dim] quit"
+    )
 
 
 def exercise_screen(exercise: Exercise, namespace_hint: Optional[str] = None, passed: bool = False) -> None:
@@ -203,7 +265,7 @@ def show_passed_attempt(best_level: str, best_hint_level: Optional[int]) -> None
     """Shown on the screen of an Exercise whose current Attempt has passed:
     the best Completion level so far, and an invitation to Reattempt it if
     it isn't Mastered yet."""
-    _, label = _level_mark(best_level, best_hint_level)
+    label = _level_label(best_level, best_hint_level)
     if best_level == MASTERED:
         console.print(f"{label} [cyan]— this attempt passed; checking again just confirms it still holds.[/cyan]")
     else:
@@ -387,7 +449,14 @@ def prompt(text: str) -> str:
     return console.input(f"[bold]{text}[/bold] ")
 
 
-def prompt_next_exercise(has_next: bool) -> str:
+def prompt_next_exercise(has_next: Optional[bool]) -> str:
+    """Asked after a pass. has_next says whether another Exercise follows in
+    the Competency being worked through; None means the Exercise wasn't
+    opened from its Competency (e.g. from Review), so neither is mentioned."""
+    if has_next is None:
+        return console.input(
+            "\n[bold green]Exercise complete![/bold green] Press [bold]Enter[/bold] to go back: "
+        )
     if has_next:
         return console.input(
             "\n[bold green]Exercise complete![/bold green] "

@@ -6,10 +6,10 @@ from typing import Dict, List, Set
 
 import yaml
 
-from .models import Competency, Domain, Exercise, Track
+from .models import HINT_LADDER, Competency, Domain, Exercise, Track
 from .validator import check_fields, known_check_types
 
-HINT_LADDER_LENGTH = 4  # concept, discovery nudge, partial answer, full answer
+HINT_LADDER_LENGTH = len(HINT_LADDER)
 TRACK_METADATA_FILE = "track.yaml"
 NO_CLEANUP = "none"  # 'cleanup: none' declares an Exercise that only reads cluster state
 

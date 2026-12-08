@@ -8,6 +8,10 @@ Hierarchy:  Track (a curriculum, e.g. "CKA"; one folder under content/)
 from dataclasses import dataclass, field
 from typing import List, Dict, Any, Optional
 
+# The Hint ladder: every Exercise's hints, least to most help. Hint level n
+# is HINT_LADDER[n - 1].
+HINT_LADDER = ("Concept", "Discovery nudge", "Partial answer", "Full answer")
+
 
 @dataclass
 class Exercise:
