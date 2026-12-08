@@ -1,0 +1,32 @@
+# Launch teaser: the quest begins. The Halfling hurries up to the Wizard,
+# who raises his staff; the orb flares and the Halfling hops and cheers.
+# The Wizard and the Halfling are from the Cast library: rewards/cast/.
+theme: quest
+status: pending
+delay: 0.15
+palette:
+  Y: "#ffd43b"   # orb flare, sparks (the Wizard's gold)
+  w: "#ffffff"   # flare core
+sprites:
+  flare: |
+    ..Y..
+    .YwY.
+    YwwwY
+    .YwY.
+    ..Y..
+  spark: |
+    Y
+frames:
+  - wizard.standing@18,2 wizard.staff_low@35,5 halfling.step_a@0,7
+  - wizard.standing@18,2 wizard.staff_low@35,5 halfling.step_b@2,7
+  - wizard.standing@18,2 wizard.staff_low@35,5 halfling.step_a@4,7
+  - wizard.standing@18,2 wizard.staff_low@35,5 halfling.step_b@6,7
+  - wizard.standing@18,2 wizard.staff_low@35,5 wizard.blink@25,10 halfling.standing@6,7
+  - wizard.standing@18,2 wizard.staff_high@33,2 halfling.standing@6,7
+  - wizard.standing@18,2 wizard.staff_high@33,2 flare@35,1 halfling.standing@6,7
+  - wizard.standing@18,2 wizard.staff_high@33,2 flare@35,1 spark@32,0 spark@39,5 halfling.arms_up@6,7
+  - wizard.standing@18,2 wizard.staff_high@33,2 flare@35,1 spark@31,3 spark@38,0 halfling.arms_up@6,4
+  - wizard.standing@18,2 wizard.staff_high@33,2 flare@35,1 spark@30,1 halfling.arms_up@6,7
+  - wizard.standing@18,2 wizard.staff_high@33,2 flare@35,1 spark@39,2 halfling.arms_up@6,4
+  - wizard.standing@18,2 wizard.staff_high@33,2 flare@35,1 halfling.standing@6,7 halfling.blink@10,12
+  - wizard.standing@18,2 wizard.staff_high@33,2 flare@35,1 halfling.standing@6,7

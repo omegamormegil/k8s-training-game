@@ -6,7 +6,7 @@ Usage:
     python main.py                 # normal play
     python main.py --reset-progress
     python main.py --kubeconfig ~/.kube/k0s.config
-    python main.py --no-animations # no Reward Scenes after a pass
+    python main.py --no-animations # no Launch teaser, and no Reward Scenes after a pass
     python main.py status [--track cka] [--not-mastered]
                                    # print the Review table and exit
 """
@@ -22,14 +22,14 @@ from game.diagnostics import is_connected, run_diagnostics
 from game.models import Competency, Domain, Exercise, Track
 from game.progress import ProgressTracker
 from game.review import review_entries
-from game.rewards import REWARDS_DIR, Story, load_scenes, reward_level
+from game.rewards import REWARDS_DIR, TEASERS_DIR, Pool, Story, load_pool, load_scenes, reward_level
 from game.validator import Validator
 
 CONTENT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "content")
 GAME_NAMESPACE = "game-lab"
 
-# The Story whose Chapters play as Rewards after a pass; set up in main(), and
-# left None when --no-animations is given.
+# The Story whose Chapters play as Rewards after a pass; set up by
+# start_animations(), and left None when --no-animations is given.
 rewards = None
 
 
@@ -47,7 +47,7 @@ def parse_args():
     p.add_argument("--kubeconfig", default=default_kubeconfig, help="path to kubeconfig for the k0s cluster")
     p.add_argument("--reset-progress", action="store_true", help="wipe all saved progress and exit")
     p.add_argument("--content-dir", default=CONTENT_DIR, help="override content directory")
-    p.add_argument("--no-animations", action="store_true", help="don't play Reward Scenes after a pass")
+    p.add_argument("--no-animations", action="store_true", help="don't play the Launch teaser, or Reward Scenes after a pass")
     commands = p.add_subparsers(dest="command", metavar="command")
     status = commands.add_parser(
         "status", help="print every exercise's Completion level and Hint level, then exit",
@@ -307,6 +307,33 @@ def run_track(track: Track, cluster: ClusterClient, validator: Validator, progre
         ui.prompt("(press enter to continue)")
 
 
+def start_animations(no_animations: bool) -> None:
+    """Sets up the Story whose Chapters play as Rewards, and plays a Launch
+    teaser; with --no-animations, neither."""
+    global rewards
+    if no_animations:
+        return
+    try:
+        rewards = Story(load_scenes(REWARDS_DIR))
+    except (ValueError, OSError) as e:
+        ui.warn(f"Rewards are off: {e}")
+        ui.prompt("(press enter to continue)")
+    play_launch_teaser()
+
+
+def play_launch_teaser(teasers_dir: str = TEASERS_DIR) -> None:
+    """Plays a Launch teaser picked at random from its Pool (tossed ones never
+    play). A bad teaser file is reported, and the game carries on."""
+    try:
+        teaser = Pool(load_pool(teasers_dir)).pick()
+    except (ValueError, OSError) as e:
+        ui.warn(f"Launch teasers are off: {e}")
+        ui.prompt("(press enter to continue)")
+        return
+    ui.clear()
+    ui.play_teaser(teaser)
+
+
 def main():
     args = parse_args()
     progress = ProgressTracker()
@@ -328,13 +355,7 @@ def main():
     cluster = ClusterClient(kubeconfig=args.kubeconfig)
     validator = Validator(cluster)
 
-    global rewards
-    if not args.no_animations:
-        try:
-            rewards = Story(load_scenes(REWARDS_DIR))
-        except (ValueError, OSError) as e:
-            ui.warn(f"Rewards are off: {e}")
-            ui.prompt("(press enter to continue)")
+    start_animations(args.no_animations)
 
     while True:
         ui.clear()

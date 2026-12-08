@@ -84,7 +84,7 @@ _Avoid_: campaign, plot
 A Scene's place in the Story. The learner's nth first-time completion plays Chapter n, and that Exercise keeps its Chapter, so a Reattempt replays the same Scene with the new Ending.
 
 **Scene**:
-A short pixel-art story, such as a wizard casting a spell or an away team beaming down, with one Ending for each Reward level. Characters move around within it.
+A short pixel-art story, such as a wizard casting a spell or an away team beaming down. Characters move around within it. A Chapter of the Story has one Ending for each Reward level; a Scene in a Pool has none.
 _Avoid_: animation (as the name of the unit), clip
 
 **Cast**:
@@ -99,7 +99,7 @@ One drawing of a Cast member, such as standing, blinking or coughing, that a Sce
 _Avoid_: frame (a frame is a whole picture of the Scene), sprite
 
 **Ending**:
-How a Scene turns out. Every Scene has three: a **Big success**, a **Moderate success** and a **Poor outcome**, each clearly different from the others.
+How a Scene in the Story turns out. Every Scene in the Story has three: a **Big success**, a **Moderate success** and a **Poor outcome**, each clearly different from the others.
 
 **Reward level**:
 Which Ending the learner's pass earns, set by how many hints they revealed: none (Mastered) earns the Big success, one or two earn the Moderate success, and three or four (up to the Full answer) earn the Poor outcome.
@@ -108,4 +108,8 @@ Which Ending the learner's pass earns, set by how many hints they revealed: none
 A longer animation shown when the learner masters a Competency or a whole Track.
 
 **Launch teaser**:
-A brief animation shown when the game starts.
+A brief Scene, about 2 seconds, shown when the game starts, picked at random from the Launch teasers' Pool.
+
+**Pool**:
+A folder of Scenes outside the Story, such as the Launch teasers, that plays one of them at random each time. Its Scenes have no Endings and no Chapter, and are reviewed like the Story's: tossed ones never play.
+_Avoid_: playlist, set

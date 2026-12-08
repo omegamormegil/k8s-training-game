@@ -4,6 +4,10 @@ A Reward is the pixel-art Scene played when the learner passes an Exercise,
 shown with the Ending their Reward level earned (see `GLOSSARY.md`). Each
 Scene is one YAML file in this folder; adding one needs no code change.
 
+The same guideline covers every other pixel-art Scene in the game, such as
+the Launch teasers, which come in Pools (see "Pools: Launch teasers" at the
+end).
+
 ## The Story
 
 The Scenes tell one **Story**, shared by every Track, a **Chapter** at a
@@ -37,7 +41,7 @@ below), so it looks the same in every Chapter.
 ## How a Reward plays
 
 When an Exercise passes, the game plays its Chapter's **opening**, then the
-**Ending** the learner's Reward level earned. Every Scene has three:
+**Ending** the learner's Reward level earned. Every Scene in the Story has three:
 
 | Hints revealed | Ending | Key in the file | What it looks like |
 |----------------|--------|-----------------|--------------------|
@@ -200,7 +204,7 @@ names the Scene file.
 2. Run `python scripts/preview_rewards.py --name <scene>` (the name without
    the Chapter number) to watch it, and `--frames` to print every frame.
 3. Run `python -m pytest`. `tests/test_rewards.py` checks every bundled
-   Scene and Cast file parses, every Scene has all three Endings, fits the
+   Scene and Cast file parses, every Scene in the Story has all three Endings, fits the
    canvas, stays within the colour limit, and keeps to the length limits,
    and every Cast pose fits the canvas.
 4. Check it against the copyright rule above.
@@ -245,3 +249,43 @@ Moderate success or the Poor outcome, or `a` to replay all three. Outside a
 review, `--ending big` (or `moderate`, `poor`) narrows playing or `--frames`
 to one Ending. The decision is written into the file's `status:` and `note:` lines,
 leaving everything else as it was; commit those changes like any other.
+
+## Pools: Launch teasers
+
+Scenes outside the Story come in **Pools**: a folder of Scenes that plays
+one at random each time (see `docs/adr/0002-scenes-outside-the-story-come-in-pools.md`).
+The Launch teasers are the Pool in `rewards/teasers/`: one plays when the
+game starts. Any key skips it, and `--no-animations` turns it off.
+
+A Pool Scene follows everything above (canvas, colours, transparent
+background, movement, story first, themes, the copyright rule and the Cast
+library) with two differences:
+
+- **No Endings and no Chapter.** It has a `frames:` list instead of
+  `opening:` and `endings:`, and its file is named for the Scene alone, e.g.
+  `rewards/teasers/quest_begins.yaml` is the teaser `quest_begins`.
+- **Length:** a Launch teaser runs about 2 seconds (1.5 to 2.5), and is cut
+  off after 2.5.
+
+```yaml
+# The Halfling hurries up to the Wizard, who raises his staff.
+theme: quest
+status: pending
+delay: 0.15
+frames:
+  - wizard.standing@18,2 halfling.step_a@0,7
+  - wizard.standing@18,2 halfling.step_b@2,7
+```
+
+A new one starts `pending` and plays; tossed ones never play. Check it with
+one contact sheet as in "Checking the art": a Pool Scene has no Endings, so
+use its first and last frames and two from the action in between. Review
+and preview it with the same tool, adding `--pool`:
+
+```bash
+python scripts/preview_rewards.py --pool teasers            # play each teaser
+python scripts/preview_rewards.py --pool teasers --review   # play each pending teaser, then keep or toss it
+python scripts/preview_rewards.py --pool teasers --status   # every teaser and its review status
+```
+
+During a review, `a` plays it again.
