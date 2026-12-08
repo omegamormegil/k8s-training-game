@@ -30,6 +30,10 @@
 # `blade_cross_l` (9x8, crescent up-left, grip down-right, for crossing
 # weapons). `left_fallen` (19x14, short-legged) lies on its back, head to the
 # right.
+# Chapter 54: `arm_out_l` (3x2) is the free arm stretched out behind a Warrior
+# facing left: place it at wx+13, wy+11 over `left_standing`. `left_lean` (17x21,
+# place at wx-3, wy) tips head and shoulders forward to the left, hand and feet
+# unmoved.
 palette:
   T: "#38d9a9"   # skin
   t: "#0ca678"   # skin shadow, antennae, mouth
@@ -470,3 +474,29 @@ poses:
     .....N.N.
     ......N.N
     .......NN
+  # Chapter 54, Cornering the Glitch
+  arm_out_l: |
+    OOT
+    .TT
+  left_lean: |
+    .....Y.....Y.....
+    ......t...t......
+    .......t.t.......
+    ......TTTT.......
+    ......TTTTTT.....
+    .....TKwTTTT.....
+    .....TKKTTTT.....
+    ......TTTTTTT....
+    .......ttTTT.....
+    ........TTT......
+    .......OOOOOOOM..
+    ......OOOOOOOOOM.
+    .....OOOOOOOYOOM.
+    ....TT.OOOOOOOOM.
+    .......YYYYYYYMM.
+    .......OOOoOOOMM.
+    .......OOO.OOOMM.
+    ........DD..DDM..
+    ........DD..DD...
+    ........DD..DD...
+    .......DDD..DDD..

@@ -14,6 +14,7 @@
 # (both arms up, to hold something above its head). Chapter 57 adds point (an arm
 # out to the right, 9 wide) and thumbs_up (right arm up with a cyan thumb, 9 wide).
 # Chapter 40 adds worried, sweat (a drop beside it), raspberry (tongue out) and spit.
+# Chapter 54: `worried_wavy` (7x9) is `standing` looking up, pupils high, a wobbly mouth.
 palette:
   G: "#6741d9"   # body
   W: "#f8f9fa"   # eyes, teeth
@@ -230,3 +231,14 @@ poses:
   spit: |
     M.M
     .M.
+  # Chapter 54, Cornering the Glitch
+  worried_wavy: |
+    .M.C.M.
+    .G.G.G.
+    GGGGGGG
+    GWKGWKG
+    GWWGWWG
+    GGGGGGG
+    GKGKGKG
+    .GGGGG.
+    CC...CC
