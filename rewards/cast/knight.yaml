@@ -8,6 +8,12 @@
 # `standing`, `tumble` (head first over the horse's neck) and `sitting`
 # (bumped down on the ground, plume flopped) are whole figures; `dazed` is a
 # ring of stars drawn over the helmet of `sitting` (place it at sit_x+2, sit_y-2).
+# `shield` is the round shield (steel rim, red face, gold boss) held out at
+# the front of `standing`: place it at stand_x+10, stand_y+6. `crouch` is the
+# Knight ducked down (head and shoulders, 12x13), and `shield_big` the shield
+# held up like a wall (12x12): place the shield over the crouch, e.g. crouch
+# at x,y and shield_big at x,12 so only the top of the helmet shows (hiding),
+# or the eyes too (peeking, crouch 4 rows higher).
 palette:
   A: "#ced4da"   # steel
   S: "#868e96"   # steel shadow
@@ -133,3 +139,41 @@ poses:
   dazed: |
     Y...Y...Y
     ..Y...Y..
+  shield: |
+    .DDDD.
+    DAAAAD
+    DARRrD
+    DAYYrD
+    DAYYrD
+    DARRrD
+    DARRrD
+    DARRrD
+    .DRrD.
+    ..DD..
+  crouch: |
+    ...RRR......
+    ..RRrRR.....
+    .RR.RAA.....
+    .R.AAAAA....
+    ..AwAAAAA...
+    ..AAAKKKK...
+    ..AAAAAAA...
+    ..SAAAAAS...
+    ...SSSSS....
+    .AAAAAAAAA..
+    AAAAAAAAAAA.
+    SSAAAAAAASS.
+    DDDDDDDDDDD.
+  shield_big: |
+    .DDDDDDDDDD.
+    DAAAAAAAAAAD
+    DARRRRRRRRrD
+    DARRRRRRRRrD
+    DARRRRRRRRrD
+    DARRRYYRRRrD
+    DARRRYYRRRrD
+    DARRRRRRRRrD
+    DARRRRRRRRrD
+    DARRRRRRRRrD
+    .DARRRRRRrD.
+    ..DDDDDDDD..
