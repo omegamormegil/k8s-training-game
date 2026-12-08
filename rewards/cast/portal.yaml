@@ -1,0 +1,200 @@
+# The Portal (see rewards/STORY.md, Chapter 29): a glowing swirling oval
+# between the worlds. A bright white-and-cyan rim around a spiral of violet,
+# magenta and cyan that winds into a white eye, so it reads as a vortex, never
+# a door or a mirror. The Glitch tears it open in Chapter 29; later Chapters
+# (people tumbling through, the Glitch's escape, closing it) reuse it.
+#
+# Every pose is drawn to centre on one point: the full portal (swirl_*, 12x20)
+# placed at x,y has its centre at x+6, y+10, so to centre a smaller pose on
+# the same spot place it at x + 6 - width//2, y + 10 - height//2.
+# Poses: swirl_a / swirl_b / swirl_c (full size, 12x20, the spiral at three
+# phases: cycle them to make it turn), glow (14x22, a steady bright rim with
+# a halo of sparkles: place it 1 left and 1 up of a swirl), open_a (3x3),
+# open_b (6x8) and open_c (9x14) (opening up), spark (5x5, the tear before it
+# opens), flicker (12x20, dim and ragged: it's failing), shrink_a (9x14),
+# shrink_b (6x8) and shrink_c (3x3) (closing down) and pop (9x7, the burst as
+# it shuts).
+palette:
+  W: "#f8f9fa"   # bright rim, eye of the swirl
+  C: "#22d3ee"   # cyan
+  M: "#f06595"   # magenta
+  G: "#6741d9"   # violet
+  P: "#3b1f8c"   # deep violet
+poses:
+  swirl_a: |
+    ....WWWC....
+    ...CWWWCC...
+    ..CCCCCPCW..
+    .WCMMMCCPWW.
+    .WMGGGMCPGW.
+    .WGPPPGMCGW.
+    WWGPCCPGCPWW
+    WGPCMMCGCPMC
+    WGCMGGCGCPMC
+    CPCGPWWGCPMC
+    CPMGCWWMCGMC
+    WPMGCGCCPGCC
+    WPMGCGPPGMCC
+    WWMGCMGGMCWW
+    .WCGPCMMMCW.
+    .WCMGPCCCPW.
+    .WCMGGPPPWW.
+    ..CCMGGGCW..
+    ...CWWWCC...
+    ....WWWC....
+  swirl_b: |
+    ....WCCW....
+    ...WWWCWW...
+    ..WWPPGGWW..
+    .CWPCCPGMWW.
+    .CCCMMCPGMC.
+    .CCMGGMCGMC.
+    WWMGPGGCPMCC
+    WMGPCPGMPMCC
+    WMGCMMPMPMCC
+    WMPCGWWCPMCC
+    WGPMGWWCGMPW
+    CGPMPMPPGCPW
+    CGPMPCMGMCPW
+    CCPMGCCMCPWW
+    .WPCGPCCPGW.
+    .WPCMGPPGGW.
+    .WWPCMGGMCC.
+    ..WWCCMMWC..
+    ...WCWWWW...
+    ....CWWW....
+  swirl_c: |
+    ....CWWW....
+    ...WCCWWW...
+    ..WWGMMCWC..
+    .WWGGGGMCCC.
+    .WGPPPPGMPC.
+    .WPCCCPGMCC.
+    CCCMMMCPMCCC
+    CPMGGGMPGCPW
+    CCMGPPMPGCPW
+    WCGPCWWPMCGW
+    WCGPMWWGMCGW
+    WMGCMPMMCPGW
+    WMGCMPCCCPMW
+    WWGPMGPPPGCC
+    .CGPCMGGGMC.
+    .CMPCMMMMCC.
+    .CWGPCCCCWW.
+    ..WWGPPCWW..
+    ...WWCCWW...
+    ....WCCW....
+  open_c: |
+    ...WWC...
+    ..WWWCW..
+    .CWCCPWW.
+    .CMGMCGW.
+    WMGPPMPMC
+    WGCMCMPMC
+    WPCGWMPMC
+    CPMPWCGMC
+    CPMPGPGCW
+    WPMPMMCPW
+    .WCGPCPW.
+    .WWMGGCW.
+    ..CCWWC..
+    ...CWW...
+  open_b: |
+    ..WC..
+    .CWCW.
+    WGPGPC
+    WCGGPC
+    CMCCGC
+    WMCMCW
+    .WWWW.
+    ..WW..
+  open_a: |
+    .C.
+    CWC
+    .C.
+  spark: |
+    ..W..
+    ..C..
+    WCMCW
+    ..C..
+    ..W..
+  flicker: |
+    ....PGPG....
+    ...PGPGPG...
+    ..PGPGPPPG..
+    .PGPGPPGPPG.
+    .GPGPPGPPGP.
+    .PGPPGPPGPG.
+    PGPPGPPGPPPG
+    GPPGPPGPPGPP
+    PPGPPGPPGPPG
+    GGPPGPPGPPGP
+    PPPGPPGPPGPG
+    GPGPPGPPGPPP
+    PGPPGPPGPPGG
+    GPPGPPGPPGGP
+    .GGPPGPPGPP.
+    .PPPGPPGPPG.
+    .GPGPPGPPGP.
+    ..GPPGPPGP..
+    ...GPGPGP...
+    ....GPGP....
+  shrink_a: |
+    ...CWW...
+    ..WCWWW..
+    .WWGGMCC.
+    .WPCPGCC.
+    CPCMMPMPC
+    CCGPGPMPW
+    WMGCWPMPW
+    WMPMWGCPW
+    WMPMCMCGW
+    WMPMPPGMC
+    .CGCMGMW.
+    .CWPCCWW.
+    ..WWCWW..
+    ...WCC...
+  shrink_b: |
+    ..WW..
+    .WWWW.
+    CMGCGC
+    WPMMGC
+    WCPPMW
+    CCGCPW
+    .WCWC.
+    ..CW..
+  shrink_c: |
+    .C.
+    CWC
+    .C.
+  pop: |
+    M...W...C
+    .W.....W.
+    ..C.M.C..
+    W...W...M
+    ..C.M.C..
+    .W.....W.
+    C...W...M
+  glow: |
+    ...C...W...M..
+    .....WWWW.....
+    C...WWWWWW....
+    ...WWCPPGWW..M
+    ..WWCCCCPGWW..
+    ..WCMMMMCPMW..
+    ..WMGGGGCPGW..
+    .WWGPPPGMPGWW.
+    .WMPCCCPMCGMW.
+    .WGPCMMPMCGMW.
+    MWGCMGWWMPGCW.
+    .WGCMPWWCPGCWC
+    .WPCGPMPPGMCW.
+    .WPCGPMGGGMPW.
+    .WWCMPCMMMCWW.
+    ..WCMGCCCCPW..
+    ..WPMGPPPPGW..
+    ..WWCMGGGGWW..
+    ...WWCMMGWW..M
+    C...WWWWWW....
+    .....WWWW.....
+    ....M...W...C.
