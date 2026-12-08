@@ -66,6 +66,14 @@ resting pose. Players can turn Rewards off with `--no-animations`.
   light or dark. Leave everything that isn't a character or effect as `.`.
 - **Movement, not poses.** Characters should enter, walk, jump, chase, wave.
   A sprite moves by changing its coordinates from frame to frame.
+- **Story first, effects second.** Each Ending shows a character *doing
+  something*, and how well they do it is the outcome. The pattern: the Big
+  success does the thing expertly (swings a spear in a flowing combo), the
+  Moderate success does it once, plainly (one clean swing), and the Poor
+  outcome tries and fails (swings and drops it). A few sparks or fireworks
+  can accent an action, but never replace it.
+- **No hearts,** unless the Scene is deliberately about a love interest
+  (allowed, but not needed).
 - **Length:** the opening plus the Big success runs at most 6 seconds;
   the Poor outcome alone at most about 2 seconds. Duration is frames ×
   `delay`.

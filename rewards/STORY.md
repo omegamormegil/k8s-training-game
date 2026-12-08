@@ -46,13 +46,13 @@ Introductions that alternate between the quest world and the starship world.
 | 3 | The Halfling's Breakfast | quest | The Halfling juggles three apples and eats them all | An apple bonks it on the head |
 | 4 | First Light | starship | The Starship powers up and zooms off in a streak | The engine coughs a smoke ring and the ship lurches |
 | 5 | Bones Before Breakfast | quest | The Skeleton skitters across the screen without losing a limb | It loses an arm, then a leg, and hops off holding them |
-| 6 | Hello, Fuzz | starship | Fuzz rolls in and boings with delight | Fuzz sneezes and is left half-bald |
+| 6 | Hello, Fuzz | starship | Fuzz takes a run-up and bounces in a big somersault, landing with its eyes popping up proudly | A huge sneeze leaves Fuzz half-bald |
 | 7 | The Orcs Arrive | quest | The Orc Trio march in perfect step | They trip over each other in a heap |
-| 8 | Goo Says Hi | starship | Goo stretches into a heart shape | Goo splats flat and slowly re-forms |
+| 8 | Goo Says Hi | starship | Goo stretches tall, slingshots itself in a big arc and lands perfectly, then waves | Goo splats flat and slowly re-forms |
 | 9 | The Knight Rides | quest | The Knight gallops past, pennant waving | The horse stops dead and the Knight slides off |
 | 10 | Bolt Online | starship | Bolt boots up, spins and salutes | Bolt reboots three times and blinks an error face |
-| 11 | The Sleeping Dragon | quest | The Dragon blows a perfect smoke ring | The Dragon sneezes fire and singes its own tail |
-| 12 | The Blade Warrior | starship | The Warrior twirls the crescent blade and poses | The blade gets stuck in the floor |
+| 11 | The Sleeping Dragon | quest | The Dragon stands up and breathes a jet of fire | The Dragon doesn't wake; it just snores (the Moderate success: it lifts its head, yawns and goes back to sleep) |
+| 12 | The Blade Warrior | starship | The Warrior swings the crescent blade in an expert, flowing combo (the Moderate success: one clean swing) | The Warrior tries to swing it and drops it |
 
 ## Act II — Strange Neighbours (Chapters 13–28)
 
@@ -122,4 +122,4 @@ party.
 | 55 | Understanding the Glitch | both | The heroes realise the Glitch is lonely, and the Halfling offers an apple | The Glitch eats the apple and the satchel |
 | 56 | Closing the Portal | crossover | The Wizard and the Captain seal the portal together | It closes on the Red Shirt's shirt tail |
 | 57 | A New Friend | both | The Glitch, now calm, fixes the ship's engine with a happy crackle | It fixes the engine, then un-fixes it, then fixes it again |
-| 58 | The Great Party | both | All the Cast dance under fireworks from spells and ray guns | The Skeleton loses its head on the dance floor, and everyone laughs |
+| 58 | The Great Party | both | All the Cast dance together, each showing off their signature move, as spells and ray guns light the sky | The Skeleton loses its head on the dance floor, and everyone laughs |
