@@ -7,8 +7,7 @@
 # The Shuttle is new in this Chapter: rewards/cast/shuttle.yaml (the Captain at
 # the controls); the Starship is from rewards/cast/starship.yaml.
 theme: starship
-status: approved
-note: "make the larger vessel wider with more room for the shuttle to land."
+status: pending
 delay: 0.16
 palette:
   G: "#40c057"   # docking light, go
@@ -47,52 +46,52 @@ sprites:
     w.w.w
     ..w..
 opening:
-  - starship.idle@0,15 shuttle.fly@27,1 shuttle.pilot_captain@29,2
-  - starship.idle@0,15 shuttle.fly@23,1 shuttle.pilot_captain@25,2 puff_l@36,3
-  - starship.idle@0,15 shuttle.fly@19,1 shuttle.pilot_captain@21,2 puff_l@32,3
-  - starship.idle@0,15 shuttle.fly@15,1 shuttle.pilot_captain@17,2 puff_s@28,4
+  - starship.wide@0,15 shuttle.fly@27,1 shuttle.pilot_captain@29,2
+  - starship.wide@0,15 shuttle.fly@23,1 shuttle.pilot_captain@25,2 puff_l@36,3
+  - starship.wide@0,15 shuttle.fly@19,1 shuttle.pilot_captain@21,2 puff_l@32,3
+  - starship.wide@0,15 shuttle.fly@15,1 shuttle.pilot_captain@17,2 puff_s@28,4
 endings:
   big:
-  - starship.idle@0,15 shuttle.fly@11,1 shuttle.pilot_captain@13,2 puff_s@24,4
-  - starship.idle@0,15 shuttle.fly@8,1 shuttle.pilot_captain@10,2 puff_s@5,4
-  - starship.idle@0,15 shuttle.fly@5,1 shuttle.pilot_captain@7,2 puff_s@2,4
-  - starship.idle@0,15 shuttle.fly@3,1 shuttle.pilot_captain@5,2 puff_s@0,4
-  - starship.idle@0,15 shuttle.fly@3,2 shuttle.pilot_captain@5,3 puff_dn@8,10
-  - starship.idle@0,15 shuttle.fly@3,4 shuttle.pilot_captain@5,5 puff_dn@8,12
-  - starship.idle@0,15 shuttle.fly@3,6 shuttle.pilot_captain@5,7 puff_dn@8,14
-  - starship.idle@0,15 shuttle.fly@3,8 shuttle.pilot_captain@5,9 puff_dn@8,16
-  - starship.idle@0,15 shuttle.fly@3,9 shuttle.pilot_captain_grin@5,10
-  - starship.idle@0,15 shuttle.fly@3,9 shuttle.pilot_captain_grin@5,10 lg@6,15 lo@9,15 lo@12,15
-  - starship.idle@0,15 shuttle.fly@3,9 shuttle.pilot_captain_grin@5,10 lo@6,15 lg@9,15 lo@12,15
-  - starship.idle@0,15 shuttle.fly@3,9 shuttle.pilot_captain_grin@5,10 lo@6,15 lo@9,15 lg@12,15
-  - starship.idle@0,15 shuttle.fly@3,9 shuttle.pilot_captain_grin@5,10 lg@6,15 lg@9,15 lg@12,15
-  - starship.idle@0,15 shuttle.fly@3,9 shuttle.pilot_captain_grin@5,10 lo@6,15 lo@9,15 lo@12,15
-  - starship.idle@0,15 shuttle.fly@3,9 shuttle.pilot_captain_grin@5,10 lg@6,15 lg@9,15 lg@12,15
-  - starship.idle@0,15 shuttle.fly@3,9 shuttle.pilot_captain_grin@5,10 lg@6,15 lg@9,15 lg@12,15
+  - starship.wide@0,15 shuttle.fly@15,1 shuttle.pilot_captain@17,2 puff_s@28,4
+  - starship.wide@0,15 shuttle.fly@13,1 shuttle.pilot_captain@15,2 puff_s@10,4
+  - starship.wide@0,15 shuttle.fly@11,1 shuttle.pilot_captain@13,2 puff_s@8,4
+  - starship.wide@0,15 shuttle.fly@10,1 shuttle.pilot_captain@12,2 puff_s@7,4
+  - starship.wide@0,15 shuttle.fly@10,2 shuttle.pilot_captain@12,3 puff_dn@15,10
+  - starship.wide@0,15 shuttle.fly@10,4 shuttle.pilot_captain@12,5 puff_dn@15,12
+  - starship.wide@0,15 shuttle.fly@10,6 shuttle.pilot_captain@12,7 puff_dn@15,14
+  - starship.wide@0,15 shuttle.fly@10,8 shuttle.pilot_captain@12,9 puff_dn@15,16
+  - starship.wide@0,15 shuttle.fly@10,8 shuttle.pilot_captain_grin@12,9
+  - starship.wide@0,15 shuttle.fly@10,8 shuttle.pilot_captain_grin@12,9 lg@10,16 lo@16,16 lo@22,16
+  - starship.wide@0,15 shuttle.fly@10,8 shuttle.pilot_captain_grin@12,9 lo@10,16 lg@16,16 lo@22,16
+  - starship.wide@0,15 shuttle.fly@10,8 shuttle.pilot_captain_grin@12,9 lo@10,16 lo@16,16 lg@22,16
+  - starship.wide@0,15 shuttle.fly@10,8 shuttle.pilot_captain_grin@12,9 lg@10,16 lg@16,16 lg@22,16
+  - starship.wide@0,15 shuttle.fly@10,8 shuttle.pilot_captain_grin@12,9 lo@10,16 lo@16,16 lo@22,16
+  - starship.wide@0,15 shuttle.fly@10,8 shuttle.pilot_captain_grin@12,9 lg@10,16 lg@16,16 lg@22,16
+  - starship.wide@0,15 shuttle.fly@10,8 shuttle.pilot_captain_grin@12,9 lg@10,16 lg@16,16 lg@22,16
   moderate:
-  - starship.idle@0,15 shuttle.fly@11,1 shuttle.pilot_captain@13,2 puff_s@24,4
-  - starship.idle@0,15 shuttle.fly@8,1 shuttle.pilot_captain@10,2 puff_s@5,4
-  - starship.idle@0,15 shuttle.fly@6,1 shuttle.pilot_captain@8,2 puff_s@3,4
-  - starship.idle@0,15 shuttle.fly@6,3 shuttle.pilot_captain@8,4 puff_dn@11,11
-  - starship.idle@0,15 shuttle.tilt@6,5 shuttle.pilot_captain_wince@8,5 puff_dn@11,13
-  - starship.idle@0,15 shuttle.tilt@5,5 shuttle.pilot_captain_wince@7,5 puff_s@2,8
-  - starship.idle@0,15 shuttle.tilt@4,5 shuttle.pilot_captain_wince@6,5 puff_s@1,8
-  - starship.idle@0,15 shuttle.fly@3,5 shuttle.pilot_captain@5,6 puff_s@0,8
-  - starship.idle@0,15 shuttle.fly@3,7 shuttle.pilot_captain@5,8 puff_dn@8,15
-  - starship.idle@0,15 shuttle.fly@3,9 shuttle.pilot_captain@5,10
-  - starship.idle@0,15 shuttle.fly@3,9 shuttle.pilot_captain_grin@5,10 ly@6,15 ly@9,15 ly@12,15
-  - starship.idle@0,15 shuttle.fly@3,9 shuttle.pilot_captain_grin@5,10 lo@6,15 lo@9,15 lo@12,15
-  - starship.idle@0,15 shuttle.fly@3,9 shuttle.pilot_captain_grin@5,10 ly@6,15 ly@9,15 ly@12,15
+  - starship.wide@0,15 shuttle.fly@15,1 shuttle.pilot_captain@17,2 puff_s@28,4
+  - starship.wide@0,15 shuttle.fly@13,1 shuttle.pilot_captain@15,2 puff_s@10,4
+  - starship.wide@0,15 shuttle.fly@12,1 shuttle.pilot_captain@14,2 puff_s@9,4
+  - starship.wide@0,15 shuttle.fly@12,3 shuttle.pilot_captain@14,4 puff_dn@17,11
+  - starship.wide@0,15 shuttle.tilt@12,5 shuttle.pilot_captain_wince@14,5 puff_dn@17,13
+  - starship.wide@0,15 shuttle.tilt@11,5 shuttle.pilot_captain_wince@13,5 puff_s@8,8
+  - starship.wide@0,15 shuttle.tilt@11,5 shuttle.pilot_captain_wince@13,5 puff_s@8,8
+  - starship.wide@0,15 shuttle.fly@10,5 shuttle.pilot_captain@12,6 puff_s@7,8
+  - starship.wide@0,15 shuttle.fly@10,7 shuttle.pilot_captain@12,8 puff_dn@15,15
+  - starship.wide@0,15 shuttle.fly@10,8 shuttle.pilot_captain@12,9
+  - starship.wide@0,15 shuttle.fly@10,8 shuttle.pilot_captain_grin@12,9 ly@10,16 ly@16,16 ly@22,16
+  - starship.wide@0,15 shuttle.fly@10,8 shuttle.pilot_captain_grin@12,9 lo@10,16 lo@16,16 lo@22,16
+  - starship.wide@0,15 shuttle.fly@10,8 shuttle.pilot_captain_grin@12,9 ly@10,16 ly@16,16 ly@22,16
   poor:
-  - starship.idle@0,15 shuttle.fly@11,1 shuttle.pilot_captain@13,2 puff_s@24,4
-  - starship.idle@0,15 shuttle.fly@9,3 shuttle.pilot_captain@11,4 puff_s@22,6
-  - starship.idle@0,15 shuttle.fly@8,5 shuttle.pilot_captain@10,6 puff_dn@13,13
-  - starship.idle@0,15 shuttle.tilt@8,7 shuttle.pilot_captain_wince@10,7 puff_dn@13,15
-  - starship.idle@0,15 shuttle.tilt@8,8 shuttle.pilot_captain_wince@10,8 bump@16,13
-  - starship.idle@0,15 shuttle.tilt@8,8 shuttle.pilot_captain_wince@10,8 bump_big@15,12
-  - starship.idle@0,15 shuttle.tilt@9,5 shuttle.pilot_captain_wince@11,5
-  - starship.idle@0,15 shuttle.fly@10,3 shuttle.pilot_captain_wince@12,4 puff_dn@15,11
-  - starship.idle@0,15 shuttle.fly@11,2 shuttle.pilot_captain_wince@13,3 puff_dn@16,10
-  - starship.idle@0,15 shuttle.fly@10,2 shuttle.pilot_captain_wince@12,3 lr@6,15 lo@9,15 lo@12,15
-  - starship.idle@0,15 shuttle.fly@10,2 shuttle.pilot_captain_wince@12,3 lo@6,15 lo@9,15 lo@12,15
-  - starship.idle@0,15 shuttle.fly@10,2 shuttle.pilot_captain_wince@12,3 lr@6,15 lo@9,15 lo@12,15
+  - starship.wide@0,15 shuttle.fly@15,1 shuttle.pilot_captain@17,2 puff_s@28,4
+  - starship.wide@0,15 shuttle.fly@14,3 shuttle.pilot_captain@16,4 puff_s@27,6
+  - starship.wide@0,15 shuttle.fly@13,5 shuttle.pilot_captain@15,6 puff_dn@18,13
+  - starship.wide@0,15 shuttle.tilt@13,7 shuttle.pilot_captain_wince@15,7 puff_dn@18,15
+  - starship.wide@0,15 shuttle.tilt@13,8 shuttle.pilot_captain_wince@15,8 bump@21,13
+  - starship.wide@0,15 shuttle.tilt@13,8 shuttle.pilot_captain_wince@15,8 bump_big@20,12
+  - starship.wide@0,15 shuttle.tilt@14,5 shuttle.pilot_captain_wince@16,5
+  - starship.wide@0,15 shuttle.fly@14,3 shuttle.pilot_captain_wince@16,4 puff_dn@19,11
+  - starship.wide@0,15 shuttle.fly@15,2 shuttle.pilot_captain_wince@17,3 puff_dn@20,10
+  - starship.wide@0,15 shuttle.fly@14,2 shuttle.pilot_captain_wince@16,3 lr@10,16 lo@16,16 lo@22,16
+  - starship.wide@0,15 shuttle.fly@14,2 shuttle.pilot_captain_wince@16,3 lo@10,16 lo@16,16 lo@22,16
+  - starship.wide@0,15 shuttle.fly@14,2 shuttle.pilot_captain_wince@16,3 lr@10,16 lo@16,16 lo@22,16
