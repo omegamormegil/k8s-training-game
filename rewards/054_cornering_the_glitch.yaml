@@ -73,10 +73,10 @@ endings:
   big:
     - knight.standing@3,4 knight.shield@13,10 blade_warrior.left_walk@23,2 blade_warrior.blade_up@20,1 glitch.standing@17,15
     - knight.standing@3,5 knight.shield@13,11 blade_warrior.left_standing@23,3 blade_warrior.blade_up@20,2 glitch.standing@17,15
-    - knight.standing@3,5 knight.shield@13,11 blade_warrior.left_standing@23,3 blade_warrior.blade_up@20,2 glitch.worried@17,15
-    - knight.standing@3,5 knight.shield@13,11 blade_warrior.left_standing@23,3 blade_warrior.blade_up@20,2 glitch.worried@17,15 sweat@15,17
-    - knight.standing@3,5 knight.shield@13,11 blade_warrior.left_standing@23,3 blade_warrior.blade_up@20,2 glitch.worried@17,15 sweat_b@15,18
-    - knight.nod@3,5 knight.shield@13,11 blade_warrior.left_nod@23,3 blade_warrior.blade_up@20,2 glitch.worried@17,15 sweat@15,18
+    - knight.standing@3,5 knight.shield@13,11 blade_warrior.left_standing@23,3 blade_warrior.blade_up@20,2 glitch.worried_wavy@17,15
+    - knight.standing@3,5 knight.shield@13,11 blade_warrior.left_standing@23,3 blade_warrior.blade_up@20,2 glitch.worried_wavy@17,15 sweat@15,17
+    - knight.standing@3,5 knight.shield@13,11 blade_warrior.left_standing@23,3 blade_warrior.blade_up@20,2 glitch.worried_wavy@17,15 sweat_b@15,18
+    - knight.nod@3,5 knight.shield@13,11 blade_warrior.left_nod@23,3 blade_warrior.blade_up@20,2 glitch.worried_wavy@17,15 sweat@15,18
     - knight.standing@3,5 knight.shield@13,11 blade_warrior.left_standing@23,3 blade_warrior.blade_up@20,2 glitch.hands_up@17,15
     - knight.nod@3,5 knight.shield@13,11 blade_warrior.left_nod@23,3 blade_warrior.blade_up@20,2 glitch.hands_up@17,15
     - knight.nod@3,5 knight.shield@13,11 blade_warrior.left_nod@23,3 blade_warrior.blade_up@20,2 glitch.hands_up@17,15
