@@ -6,7 +6,9 @@
 # let go, and the scroll he reads from). standing_hatless is the whole wizard
 # with his hat gone (a bald head, a few wisps), placed where `standing` goes.
 # Chapter 28 adds star_gone (a blue pixel over the hat star) and hand_to_hat_thin
-# (a raised hand touching the hat), drawn over `standing`.
+# (a raised hand touching the hat), drawn over `standing`. Chapter 36 adds
+# standing_beardless (placed where `standing` goes), gasp, clap_open and
+# clap_shut.
 palette:
   B: "#3b5bdb"   # robe and hat
   D: "#24389c"   # robe shadow, hat brim
