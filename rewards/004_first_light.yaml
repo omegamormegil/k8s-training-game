@@ -73,7 +73,7 @@ opening:
   - starship.thrust@8,11
   - starship.thrust@7,11
 endings:
-  0:
+  big:
     - starship.thrust@7,10 streak_thin@1,15
     - starship.nose_up@8,7 streak_mid@0,13
     - starship.nose_up@10,5 streak_long@0,11
@@ -88,19 +88,7 @@ endings:
     - twinkle@35,0 spark@20,7
     - sparkle@36,0
     - twinkle@35,0
-  1:
-    - starship.thrust@7,10
-    - starship.thrust@8,9
-    - starship.nose_up@9,6
-    - starship.nose_up@11,4
-    - starship.nose_up@13,2 streak_thin@7,9
-    - starship.far@25,3 streak_thin@18,5
-    - starship.far@27,2
-    - starship.farther@33,1
-    - starship.speck@37,1
-    - sparkle@36,0
-    - starship.speck@37,1
-  2:
+  moderate:
     - starship.thrust@7,10
     - starship.thrust@8,8
     - starship.glow@9,6
@@ -112,17 +100,7 @@ endings:
     - starship.glow@12,6
     - starship.glow@12,5 starship.window_blink@27,7
     - starship.glow@12,6
-  3:
-    - starship.thrust@7,10
-    - starship.thrust@7,8
-    - starship.sputter@7,8 puff@6,11
-    - starship.sputter@7,9 puff@4,10
-    - starship.idle@7,11 dust@11,20 dust@21,20
-    - starship.idle@7,12 dust@9,19 dust@23,19
-    - starship.idle@7,11 puff@8,14
-    - starship.idle@7,11 starship.window_blink@22,13
-    - starship.idle@7,11
-  4:
+  poor:
     - starship.sputter@7,11
     - starship.sputter@7,11 ring_s@8,15
     - starship.nose_down@8,11 ring_m@5,13

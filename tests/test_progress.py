@@ -229,17 +229,17 @@ def test_a_full_reset_clears_the_story(tmp_path):
 
 
 def test_progress_keeps_the_storys_record(tmp_path):
-    from game.rewards import Placement, Scene, Story
+    from game.rewards import BIG, ENDINGS, POOR, Placement, Scene, Story
 
     def chapter(n):
         dot = (Placement("dot", 0, 0),)
         return Scene(
             name=f"ch{n}", theme="quest", sprites={"dot": [["#ffd43b"]]},
-            opening=[dot], endings={lv: [dot] for lv in range(5)}, chapter=n,
+            opening=[dot], endings={ending: [dot] for ending in ENDINGS}, chapter=n,
         )
 
     story = Story([chapter(1), chapter(2)])
     p = tracker(tmp_path)
-    assert story.pick("ex-1", 0, p).scene.chapter == 1
-    assert story.pick("ex-2", 0, p).scene.chapter == 2
-    assert story.pick("ex-1", 3, tracker(tmp_path)).scene.chapter == 1
+    assert story.pick("ex-1", BIG, p).scene.chapter == 1
+    assert story.pick("ex-2", BIG, p).scene.chapter == 2
+    assert story.pick("ex-1", POOR, tracker(tmp_path)).scene.chapter == 1

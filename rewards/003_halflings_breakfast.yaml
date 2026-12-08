@@ -59,7 +59,7 @@ opening:
   - halfling.arms_up@14,7 apple@13,9 apple@24,9 apple@19,2
   - apple@18,16 apple@27,4 apple@9,4 halfling.juggle_a@14,7
 endings:
-  0:
+  big:
     - apple@24,14 apple@21,0 apple@8,9 halfling.juggle_b@14,7
     - apple@28,9 apple@15,0 apple@12,14 halfling.juggle_a@14,7
     - apple@27,4 apple@9,4 apple@18,16 halfling.juggle_b@14,7
@@ -87,23 +87,7 @@ endings:
     - halfling.standing@14,7 core@10,21 core@7,21 core@4,21 twinkle@26,3
     - halfling.standing@14,7 halfling.blink@18,12 core@10,21 core@7,21 core@4,21
     - halfling.standing@14,7 core@10,21 core@7,21 core@4,21
-  1:
-    - apple@24,14 apple@21,0 apple@8,9 halfling.juggle_b@14,7
-    - apple@28,9 apple@15,0 apple@12,14 halfling.juggle_a@14,7
-    - apple@27,4 apple@9,4 apple@18,16 halfling.juggle_b@14,7
-    - apple@21,0 apple@8,9 apple@24,14 halfling.juggle_a@14,7
-    - apple@15,0 apple@12,14 apple@28,9 halfling.juggle_b@14,7
-    - apple@9,4 apple@18,16 apple@27,4 halfling.juggle_a@14,7
-    - apple@8,9 apple@24,14 apple@21,0 halfling.juggle_b@14,7
-    - apple@12,14 apple@28,9 apple@15,0 halfling.juggle_a@14,7
-    - halfling.arms_up@14,7 apple@27,21 apple@30,21 apple@28,18
-    - halfling.eat@14,7 apple@18,13 apple@27,21 apple@30,21
-    - halfling.standing@14,7 halfling.chew@18,14 apple@27,21 apple@30,21
-    - halfling.standing@14,7 halfling.mouth_open@19,14 apple@27,21 apple@30,21 core@10,21
-    - halfling.arms_up@14,7 apple@27,21 apple@30,21 core@10,21
-    - halfling.standing@14,7 apple@27,21 apple@30,21 core@10,21 halfling.blink@18,12
-    - halfling.standing@14,7 apple@27,21 apple@30,21 core@10,21
-  2:
+  moderate:
     - apple@24,14 apple@21,0 apple@8,9 halfling.juggle_b@14,7
     - apple@28,9 apple@15,0 apple@12,14 halfling.juggle_a@14,7
     - apple@27,4 apple@9,4 apple@18,16 halfling.juggle_b@14,7
@@ -116,18 +100,7 @@ endings:
     - halfling.standing@14,7 halfling.chew@18,14 apple@37,21
     - halfling.standing@14,7 core@10,21 apple@37,21
     - halfling.standing@14,7 core@10,21 apple@37,21 halfling.blink@18,12
-  3:
-    - apple@24,14 apple@21,0 apple@8,9 halfling.juggle_b@14,7
-    - apple@28,9 apple@15,0 apple@12,14 halfling.juggle_a@14,7
-    - halfling.arms_up@14,7 apple@6,2 apple@31,1 apple@19,0 halfling.mouth_open@19,14
-    - halfling.arms_up@14,7 apple@4,8 apple@34,7 apple@21,3 halfling.mouth_open@19,14
-    - halfling.juggle_a@14,7 apple@3,15 apple@36,14 apple@25,9 halfling.mouth_open@19,14
-    - halfling.juggle_b@14,7 apple@2,21 apple@37,21 apple@28,16
-    - halfling.standing@14,7 apple@2,18 apple@37,19 apple@29,21
-    - halfling.standing@14,7 apple@2,21 apple@37,21 apple@29,21 halfling.mouth_open@19,14
-    - halfling.standing@14,7 apple@2,21 apple@37,21 apple@29,21 halfling.blink@18,12
-    - halfling.standing@14,7 apple@2,21 apple@37,21 apple@29,21
-  4:
+  poor:
     - halfling.juggle_a@14,7 apple@13,5
     - halfling.standing@14,7 apple@17,3
     - halfling.standing@14,7 apple@19,0 halfling.mouth_open@19,14

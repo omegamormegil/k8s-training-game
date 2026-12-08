@@ -145,7 +145,7 @@ opening:
   - pad_lit@0,21 pad_lit@13,21 pad_lit@27,21 ghost_b@0,3 ghost_b@13,3 ghost_b@27,3 beam_b@0,3 beam_b@13,3 beam_b@27,3
   - pad_lit@0,21 pad_lit@13,21 pad_lit@27,21 ghost_a@0,3 ghost_a@13,3 ghost_a@27,3 beam_a@0,3 beam_a@13,3 beam_a@27,3
 endings:
-  0:
+  big:
     - beam_thin@0,3 beam_thin@13,3 beam_thin@27,3
     - beam_a@0,3 beam_a@13,3 beam_a@27,3
     - ghost_b@0,3 ghost_b@13,3 ghost_b@27,3 beam_b@0,3 beam_b@13,3 beam_b@27,3
@@ -162,20 +162,7 @@ endings:
     - science_officer.wave@0,3 captain.point@13,3 red_shirt.arms_up@27,3 twinkle@12,0 twinkle@37,2
     - science_officer.wave@0,3 captain.point@13,3 red_shirt.arms_up@27,3 captain.blink@17,7 red_shirt.blink@31,7 twinkle@25,1
     - science_officer.wave@0,3 captain.point@13,3 red_shirt.arms_up@27,3
-  1:
-    - beam_thin@0,3 beam_thin@13,3 beam_thin@27,3
-    - beam_a@0,3 beam_a@13,3 beam_a@27,3
-    - ghost_b@0,3 ghost_b@13,3 ghost_b@27,3 beam_b@0,3 beam_b@13,3 beam_b@27,3
-    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.standing@27,3 beam_thin@0,3 beam_thin@13,3 beam_thin@27,3
-    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.standing@27,3
-    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.standing@27,3 science_officer.blink@4,7 captain.blink@17,7 red_shirt.blink@31,7
-    - science_officer.wave@0,3 captain.wave@13,3 red_shirt.wave@27,3
-    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.standing@27,3
-    - science_officer.wave@0,3 captain.wave@13,3 red_shirt.wave@27,3
-    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.standing@27,3
-    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.standing@27,3 science_officer.blink@4,7
-    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.standing@27,3
-  2:
+  moderate:
     - beam_thin@0,3 beam_thin@13,3 beam_thin@27,3
     - ghost_a@13,3 beam_a@13,3 beam_thin@0,3 beam_thin@27,3
     - captain.standing@13,3 ghost_b@0,3 beam_b@0,3 beam_thin@27,3
@@ -187,19 +174,7 @@ endings:
     - science_officer.standing@0,3 captain.standing@13,3 red_shirt.standing@27,3 red_shirt.blink@31,7
     - science_officer.standing@0,3 captain.standing@13,3 red_shirt.standing@27,3 captain.mouth_open@18,9
     - science_officer.standing@0,3 captain.standing@13,3 red_shirt.standing@27,3
-  3:
-    - beam_thin@0,3 beam_thin@13,3
-    - ghost_b@0,3 ghost_b@13,3 beam_b@0,3 beam_b@13,3
-    - science_officer.standing@0,3 captain.standing@13,3 beam_thin@27,0
-    - science_officer.standing@0,3 captain.standing@13,3 ghost_a@27,0 beam_a@27,0
-    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.standing@27,0 red_shirt.mouth_open@32,6
-    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.arms_up@27,2 red_shirt.mouth_open@32,8
-    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.standing@27,4 dust@26,21 dust@34,21
-    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.standing@27,3 dust@26,20 dust@34,20
-    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.scratch_head@27,3
-    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.scratch_head@27,3 red_shirt.blink@31,7
-    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.standing@27,3
-  4:
+  poor:
     - pad_lit@0,21 pad_lit@13,21 pad_lit@27,21 ghost_b@0,3 ghost_b@13,3 beam_b@0,3 beam_b@13,3 beam_b@27,3 red_shirt.standing@27,3
     - pad_lit@0,21 pad_lit@13,21 pad_lit@27,21 beam_a@0,3 beam_a@13,3 red_shirt.standing@27,3 beam_thin@27,3
     - pad_lit@0,21 pad_lit@13,21 pad_lit@27,21 beam_thin@0,3 beam_thin@13,3 red_shirt.standing@27,3

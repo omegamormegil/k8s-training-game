@@ -22,9 +22,11 @@ actual live cluster state through `kubectl`.
 - Each pass plays a Reward: a short pixel-art Scene in a fantasy-quest or
   starship vein. Together the Scenes tell one Story, a Chapter at a time:
   your first completion of any Exercise plays the next Chapter, and that
-  Exercise keeps its Chapter, so a Reattempt replays it. The fewer hints you
-  revealed, the better its Ending: a triumphant one if you used none, a
-  small comic one after the Full answer. Any key skips it.
+  Exercise keeps its Chapter, so a Reattempt replays it. Every Scene has
+  three Endings, and the fewer hints you revealed, the better the one you
+  get: the Big success if you used none, the Moderate success after one or
+  two, the Poor outcome (small and comic) after three or four. Any key
+  skips it.
 
 Content is organized the same way the real exams are:
 
@@ -161,7 +163,7 @@ content/
   ckad/*.yaml                # one file per CKAD domain
 rewards/
   README.md                  # the pixel-art guideline and Scene file format
-  NNN_<scene>.yaml           # one pixel-art Scene per file, numbered by Chapter, with an Ending per Reward level
+  NNN_<scene>.yaml           # one pixel-art Scene per file, numbered by Chapter, with its three Endings
 scripts/
   install_k0s.sh             # single-node k0s installer
   reset_environment.sh        # wipes the game-lab namespace
@@ -277,8 +279,8 @@ doesn't).
 Rewards are pixel-art Scenes, one YAML file each under `rewards/`; no Python
 changes are needed. Each file name starts with its Chapter number
 (`001_wizard_spell.yaml` is Chapter 1), which sets its place in the Story;
-the Story needs one Chapter per Exercise. Draw a new Scene with all five
-Endings, following the pixel-art guideline, copyright rule and file format in
+the Story needs one Chapter per Exercise. Draw a new Scene with all three
+Endings (`big`, `moderate`, `poor`), following the pixel-art guideline, copyright rule and file format in
 [`rewards/README.md`](rewards/README.md), and watch it with
 `python scripts/preview_rewards.py --name <scene>`;
 `python scripts/preview_rewards.py --status` lists the Chapters and how many

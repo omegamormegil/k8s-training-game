@@ -7,7 +7,7 @@ Usage:
     python scripts/preview_rewards.py --review     # review each pending Scene, then keep or toss it
     python scripts/preview_rewards.py --review --all   # review every Scene, even ones already decided
     python scripts/preview_rewards.py --status     # list the Chapters in Story order, and how many more are needed
-    python scripts/preview_rewards.py --name wizard_spell --ending 3   # narrow any of the above
+    python scripts/preview_rewards.py --name wizard_spell --ending moderate   # narrow any of the above
     python scripts/preview_rewards.py --cast wizard   # print every pose of a Cast member (rewards/cast/wizard.yaml)
 
 A Scene's name is its file name without the Chapter number: 001_wizard_spell.yaml
@@ -27,8 +27,9 @@ from game.content_loader import load_all_tracks  # noqa: E402
 from game.rewards import (  # noqa: E402
     APPROVED,
     CAST_DIR,
+    ENDING_NAMES,
+    ENDINGS,
     PENDING,
-    REWARD_LEVELS,
     REWARDS_DIR,
     TOSSED,
     Reward,
@@ -39,7 +40,8 @@ from game.rewards import (  # noqa: E402
 )
 
 CONTENT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "content")
-LEVEL_NAMES = {0: "Mastered", 1: "Concept", 2: "Discovery nudge", 3: "Partial answer", 4: "Full answer"}
+HINTS_FOR = dict(zip(ENDINGS, ("no hints", "1-2 hints", "3-4 hints")))  # what earns each Ending
+REPLAY_KEYS = {ending[0]: ending for ending in ENDINGS}  # b, m, p: replay that Ending during a review
 STATUS_STYLE = {APPROVED: "green", PENDING: "yellow", TOSSED: "red"}
 
 
@@ -48,19 +50,23 @@ def selected(scenes, args):
 
 
 def endings(args):
-    return REWARD_LEVELS if args.ending is None else (args.ending,)
+    return ENDINGS if args.ending is None else (args.ending,)
 
 
-def ending_title(scene, level):
+def ending_label(ending):
+    return f"{ENDING_NAMES[ending]} ({HINTS_FOR[ending]})"
+
+
+def ending_title(scene, ending):
     return (
-        f"{scene.name} — Ending {level} ({LEVEL_NAMES[level]}): "
-        f"{scene.duration(level):.1f}s, {len(scene.opening) + len(scene.endings[level])} frames"
+        f"{scene.name} — {ending_label(ending)}: "
+        f"{scene.duration(ending):.1f}s, {len(scene.opening) + len(scene.endings[ending])} frames"
     )
 
 
-def play(scene, level):
-    ui.console.print(Rule(ending_title(scene, level)))
-    ui.play_reward(Reward(scene, level))
+def play(scene, ending):
+    ui.console.print(Rule(ending_title(scene, ending)))
+    ui.play_reward(Reward(scene, ending))
 
 
 def show_status(scenes, args):
@@ -79,7 +85,7 @@ def show_status(scenes, args):
 
 def print_frames(scenes, args):
     for s in selected(scenes, args):
-        parts = [("opening", s.opening)] + [(f"Ending {lv} ({LEVEL_NAMES[lv]})", s.endings[lv]) for lv in endings(args)]
+        parts = [("opening", s.opening)] + [(ending_label(e), s.endings[e]) for e in endings(args)]
         for label, frames in parts:
             ui.console.print(Rule(f"{s.name} — {label}"))
             for i, frame in enumerate(frames, start=1):
@@ -109,10 +115,11 @@ def review(scenes, args):
             ui.console.print(Rule(f"[{n}/{len(todo)}] Chapter {scene.chapter}: {scene.name} ({scene.theme}, {scene.status})"))
             if scene.note:
                 ui.console.print(f"[dim]note: {scene.note}[/dim]")
-            for level in replay:
-                play(scene, level)
+            for ending in replay:
+                play(scene, ending)
             choice = ui.prompt(
-                "\n\\[0-4] replay that Ending  \\[a]ll again  \\[k]eep  \\[t]oss  \\[s]kip  \\[q]uit >"
+                "\n\\[b]ig success  \\[m]oderate success  \\[p]oor outcome  \\[a]ll again  "
+                "\\[k]eep  \\[t]oss  \\[s]kip  \\[q]uit >"
             ).strip().lower()
             if choice in ("k", "t"):
                 status = APPROVED if choice == "k" else TOSSED
@@ -121,7 +128,7 @@ def review(scenes, args):
             elif choice == "q":
                 return
             elif choice != "s":
-                replay = [int(choice)] if choice.isdigit() and int(choice) in REWARD_LEVELS else list(endings(args))
+                replay = [REPLAY_KEYS[choice]] if choice in REPLAY_KEYS else list(endings(args))
                 continue
             break
     ui.info("Review done. Run with --status to see where things stand.")
@@ -134,7 +141,7 @@ def main():
     p.add_argument("--all", action="store_true", help="with --review: include Scenes already kept or tossed")
     p.add_argument("--status", action="store_true", help="list the Chapters in Story order with their review status")
     p.add_argument("--name", help="only the Scene with this name (e.g. wizard_spell)")
-    p.add_argument("--ending", type=int, choices=REWARD_LEVELS, help="only this Ending (Reward level 0-4)")
+    p.add_argument("--ending", choices=ENDINGS, help="only this Ending: big, moderate or poor")
     p.add_argument("--cast", metavar="NAME", help="print every pose of this Cast member (e.g. wizard)")
     args = p.parse_args()
     if args.cast:

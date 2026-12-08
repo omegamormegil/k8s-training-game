@@ -51,7 +51,7 @@ opening:
   - fuzz.standing@13,8 fuzz.look_left@15,9
   - fuzz.standing@13,8
 endings:
-  0:
+  big:
     - fuzz.squash@12,14
     - fuzz.stretch@14,4
     - fuzz.stretch@14,0 heart_small@6,6
@@ -71,20 +71,7 @@ endings:
     - fuzz.standing@13,8 fuzz.blink@15,9 heart@2,0 heart@33,1 twinkle@9,3
     - fuzz.standing@13,8 heart@2,0 heart@33,0 sparkle@9,2
     - fuzz.standing@13,8 heart@2,0 heart@33,0
-  1:
-    - fuzz.squash@12,14
-    - fuzz.stretch@14,7
-    - fuzz.stretch@14,3
-    - fuzz.stretch@14,7
-    - fuzz.squash@12,14 heart_small@30,6
-    - fuzz.stretch@14,7 heart_small@30,5
-    - fuzz.stretch@14,3 heart_small@30,4
-    - fuzz.stretch@14,7 heart_small@30,3
-    - fuzz.squash@12,14 heart_small@30,2
-    - fuzz.standing@13,8 heart_small@30,1
-    - fuzz.standing@13,8 fuzz.blink@15,9 heart_small@30,1
-    - fuzz.standing@13,8 heart_small@30,1
-  2:
+  moderate:
     - fuzz.squash@12,14
     - fuzz.stretch@14,7
     - fuzz.stretch@14,6
@@ -96,18 +83,7 @@ endings:
     - fuzz.standing@13,8 fuzz.look_left@15,9 fuzz.tuft@28,18
     - fuzz.standing@13,8 fuzz.look_left@15,9 fuzz.tuft@29,21
     - fuzz.standing@13,8 fuzz.tuft@29,21
-  3:
-    - fuzz.standing@13,8
-    - fuzz.sneeze_windup@13,8
-    - fuzz.sneeze_windup@13,8
-    - fuzz.sneeze@12,14 achoo@29,15 fuzz.tuft@28,12 fuzz.tuft@9,13
-    - fuzz.squash@12,14 fuzz.tuft@31,13 fuzz.tuft@7,14 fuzz.tuft@19,9
-    - fuzz.standing@13,8 fuzz.tuft@32,16 fuzz.tuft@6,17 fuzz.tuft@20,4
-    - fuzz.standing@13,8 fuzz.look_left@15,9 fuzz.tuft@33,21 fuzz.tuft@5,21 fuzz.tuft@20,2
-    - fuzz.standing@13,8 fuzz.look_left@15,9 fuzz.tuft@33,21 fuzz.tuft@5,21 fuzz.tuft@31,4
-    - fuzz.standing@13,8 fuzz.blink@15,9 fuzz.tuft@33,21 fuzz.tuft@5,21 fuzz.tuft@35,8
-    - fuzz.standing@13,8 fuzz.tuft@33,21 fuzz.tuft@5,21 fuzz.tuft@36,21
-  4:
+  poor:
     - fuzz.sneeze_windup@13,8
     - fuzz.sneeze_windup@14,8
     - fuzz.sneeze@12,14 achoo@29,15 achoo@8,15 fuzz.tuft@9,8 fuzz.tuft@29,8 fuzz.tuft@10,14 fuzz.tuft@30,15 fuzz.tuft@17,3 fuzz.tuft@23,4 fuzz.tuft@8,19 fuzz.tuft@31,19

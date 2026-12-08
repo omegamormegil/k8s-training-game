@@ -76,7 +76,7 @@ opening:
   - *hi2
   - goo.idle@11,11 goo.trail@0,23 goo.trail@6,23 goo.happy_eyes@16,16
 endings:
-  0:
+  big:
     - goo.squash@10,15 goo.trail@0,23 goo.trail@4,23
     - goo.stretch@14,4 goo.trail@0,23 goo.trail@6,23
     - goo.stretch@14,4 goo.trail@0,23 goo.trail@6,23 spark@12,3 spark@28,6
@@ -95,19 +95,7 @@ endings:
     - goo.heart@10,6 goo.trail@0,23 goo.trail@6,23 heart_s@32,1
     - goo.heart@10,6 goo.trail@0,23 goo.trail@6,23 goo.blink@15,11 sparkle@32,2
     - goo.heart@10,6 goo.trail@0,23 goo.trail@6,23 goo.happy_eyes@15,11 heart_s@32,2
-  1:
-    - goo.squash@10,15 goo.trail@0,23 goo.trail@4,23
-    - goo.idle@11,7 goo.trail@0,23 goo.trail@6,23 goo.happy_eyes@16,12
-    - goo.idle@11,4 goo.trail@0,23 goo.trail@6,23 goo.happy_eyes@16,9
-    - goo.idle@11,7 goo.trail@0,23 goo.trail@6,23 goo.happy_eyes@16,12
-    - goo.squash@10,15 goo.trail@0,23 goo.trail@4,23
-    - goo.idle@11,7 goo.trail@0,23 goo.trail@6,23 goo.happy_eyes@16,12
-    - goo.idle@11,4 goo.trail@0,23 goo.trail@6,23 goo.happy_eyes@16,9 heart_s@31,4
-    - goo.idle@11,7 goo.trail@0,23 goo.trail@6,23 goo.happy_eyes@16,12 heart_s@31,2
-    - goo.squash@10,15 goo.trail@0,23 goo.trail@4,23 heart_s@32,1
-    - goo.idle@11,11 goo.trail@0,23 goo.trail@6,23 goo.happy_eyes@16,16 heart_t@32,1
-    - goo.idle@11,11 goo.trail@0,23 goo.trail@6,23 goo.happy_eyes@16,16 heart_s@31,6
-  2:
+  moderate:
     - goo.squash@10,15 goo.trail@0,23 goo.trail@4,23
     - goo.stretch@14,4 goo.trail@0,23 goo.trail@6,23
     - goo.stretch@15,4 goo.trail@0,23 goo.trail@6,23
@@ -118,18 +106,7 @@ endings:
     - goo.idle@11,11 goo.trail@0,23 goo.trail@6,23 sweat@27,12
     - goo.idle@11,11 goo.trail@0,23 goo.trail@6,23 goo.blink@16,16 sweat@27,13
     - goo.idle@11,11 goo.trail@0,23 goo.trail@6,23
-  3:
-    - goo.squash@10,15 goo.trail@0,23 goo.trail@4,23
-    - goo.stretch@14,4 goo.trail@0,23 goo.trail@6,23
-    - goo.stretch@17,4 goo.trail@0,23 goo.trail@6,23
-    - goo.stretch@11,4 goo.trail@0,23 goo.trail@6,23
-    - goo.stretch@18,4 goo.trail@0,23 goo.trail@6,23
-    - goo.squash@14,15 goo.trail@0,23 goo.trail@6,23
-    - goo.squash@14,15 goo.trail@0,23 goo.trail@6,23 goo.blink@20,18 dizzy@19,10
-    - goo.squash@14,15 goo.trail@0,23 goo.trail@6,23 dizzy@20,11
-    - goo.squash@14,15 goo.trail@0,23 goo.trail@6,23 goo.blink@20,18 dizzy@19,10
-    - goo.squash@14,15 goo.trail@0,23 goo.trail@6,23 goo.blink@20,18
-  4:
+  poor:
     - goo.squash@10,15 goo.trail@0,23 goo.trail@4,23
     - goo.idle@11,5 goo.trail@0,23 goo.trail@6,23
     - goo.idle@11,1 goo.trail@0,23 goo.trail@6,23

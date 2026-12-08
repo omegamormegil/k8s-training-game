@@ -76,7 +76,7 @@ opening:
   - bolt.standing@13,2 bolt.boot_2@17,6
   - bolt.standing@13,2 bolt.boot_3@17,6 bolt.antenna_green@19,2
 endings:
-  0:
+  big:
     - bolt.standing@13,2 bolt.face_eyes@17,6 bolt.antenna_green@19,2 ding@9,1
     - bolt.standing@13,2 bolt.face_happy@17,6 ding@9,1 ding@29,3
     - bolt.side@13,2 swish@4,12 swish@25,10
@@ -95,17 +95,7 @@ endings:
     - bolt.salute@13,2 bolt.face_happy@17,6 sparkle@31,4
     - bolt.salute@13,2 bolt.face_happy@17,6 bolt.antenna_green@19,2
     - bolt.salute@13,2 bolt.face_happy@17,6 bolt.antenna_green@19,2 twinkle@31,4
-  1:
-    - bolt.standing@13,2 bolt.face_eyes@17,6 bolt.antenna_green@19,2
-    - bolt.standing@13,2 bolt.face_eyes@17,6
-    - bolt.standing@13,2 bolt.face_happy@17,6 bolt.antenna_green@19,2 ding@29,3
-    - bolt.standing@13,2 bolt.face_happy@17,6
-    - bolt.salute@13,2 bolt.face_happy@17,6 bolt.antenna_green@19,2
-    - bolt.salute@13,2 bolt.face_happy@17,6 sparkle@31,5
-    - bolt.salute@13,2 bolt.face_happy@17,6 bolt.antenna_green@19,2 twinkle@31,5
-    - bolt.salute@13,2 bolt.face_eyes@17,6
-    - bolt.standing@13,2 bolt.face_happy@17,6 bolt.antenna_green@19,2
-  2:
+  moderate:
     - bolt.standing@13,2 bolt.boot_2@17,6
     - bolt.standing@13,2 bolt.face_squint@17,6 bolt.antenna_green@19,2
     - bolt.standing@13,2 bolt.face_eyes@17,6
@@ -116,17 +106,7 @@ endings:
     - bolt.standing@13,2 bolt.face_squint@17,6 sweat@28,3
     - bolt.standing@13,2 bolt.face_squint@17,6 bolt.antenna_green@19,2 sweat@28,4
     - bolt.standing@13,2 bolt.face_eyes@17,6
-  3:
-    - bolt.standing@13,2 bolt.face_static@17,6
-    - bolt.standing@13,2 bolt.face_static@17,6 bolt.antenna_off@19,2
-    - bolt.standing@13,2 bolt.face_eyes@17,6 puff@17,0
-    - bolt.standing@13,2 bolt.face_static@17,6 bolt.antenna_off@19,2 puff@16,0
-    - bolt.standing@13,2 bolt.face_sleepy@17,6 bolt.antenna_off@19,2 puff_small@18,0
-    - bolt.standing@13,2 bolt.face_sleepy@17,6 bolt.antenna_off@19,2 smoke@19,0
-    - bolt.standing@13,2 bolt.face_sleepy@17,6 bolt.antenna_off@19,2
-    - bolt.standing@13,2 bolt.face_sleepy@17,6 bolt.antenna_off@19,2 zz@28,2
-    - bolt.standing@13,2 bolt.face_sleepy@17,6 bolt.antenna_off@19,2 zz@29,0
-  4:
+  poor:
     - bolt.standing@13,2 bolt.boot_1@17,6 bolt.antenna_green@19,2
     - bolt.standing@13,2 bolt.antenna_off@19,2
     - bolt.standing@13,2 bolt.boot_2@17,6

@@ -1,17 +1,23 @@
 """Rewards: the Story's Chapter and the Ending played for a pass, and the Scene
 files they're drawn from."""
 import random
+import shutil
 from pathlib import Path
 
 import pytest
+import yaml
 
 from game.rewards import (
+    BIG,
     CANVAS_HEIGHT,
     CANVAS_WIDTH,
     CAST_DIR,
     DEFAULT_DELAY,
+    ENDINGS,
     MAX_REWARD_SECONDS,
     MAX_SCENE_COLOURS,
+    MODERATE,
+    POOR,
     REWARDS_DIR,
     Placement,
     Reward,
@@ -26,16 +32,13 @@ from game.rewards import (
     reward_level,
 )
 
-ENDINGS = (0, 1, 2, 3, 4)
-
-
 def scene(name, status="pending"):
     return Scene(
         name=name,
         theme="quest",
         sprites={"dot": [["#ffd43b"]]},
         opening=[(Placement("dot", 0, 0),)],
-        endings={level: [(Placement("dot", level, 0),)] for level in ENDINGS},
+        endings={ending: [(Placement("dot", x, 0),)] for x, ending in enumerate(ENDINGS)},
         delay=0.2,
         status=status,
     )
@@ -73,23 +76,30 @@ def story(*chapters, seed=0):
     return Story(list(chapters), rng=random.Random(seed))
 
 
-@pytest.mark.parametrize("hints, level", [(0, 0), (1, 1), (2, 2), (3, 3), (4, 4), (7, 4)])
-def test_hints_revealed_set_the_reward_level(hints, level):
-    assert reward_level(hints) == level
+def test_there_are_three_endings_from_best_to_worst():
+    assert ENDINGS == (BIG, MODERATE, POOR) == ("big", "moderate", "poor")
 
 
-@pytest.mark.parametrize("level", ENDINGS)
-def test_the_reward_level_picks_the_ending(level):
-    reward = story(chapter(1, "wizard")).pick("ex-1", level, StoryRecord())
+@pytest.mark.parametrize(
+    "hints, ending",
+    [(0, BIG), (1, MODERATE), (2, MODERATE), (3, POOR), (4, POOR), (7, POOR)],
+)
+def test_hints_revealed_set_the_reward_level(hints, ending):
+    assert reward_level(hints) == ending
+
+
+@pytest.mark.parametrize("ending", ENDINGS)
+def test_the_reward_level_picks_the_ending(ending):
+    reward = story(chapter(1, "wizard")).pick("ex-1", ending, StoryRecord())
     assert reward.scene.name == "wizard"
-    assert reward.ending == level
-    assert reward.frames == [reward.scene.render(f) for f in reward.scene.opening + reward.scene.endings[level]]
+    assert reward.ending == ending
+    assert reward.frames == [reward.scene.render(f) for f in reward.scene.opening + reward.scene.endings[ending]]
 
 
 def test_first_completions_play_the_chapters_in_order_whichever_exercises_they_are():
     record = StoryRecord()
     s = story(chapter(1), chapter(2), chapter(3))
-    assert [s.pick(ex, 0, record).scene.chapter for ex in ("cka-9", "ckad-1", "cka-2")] == [1, 2, 3]
+    assert [s.pick(ex, BIG, record).scene.chapter for ex in ("cka-9", "ckad-1", "cka-2")] == [1, 2, 3]
     assert record.chapters == {"cka-9": 1, "ckad-1": 2, "cka-2": 3}
     assert record.reached == 3
 
@@ -97,32 +107,32 @@ def test_first_completions_play_the_chapters_in_order_whichever_exercises_they_a
 def test_chapters_play_in_number_order_whatever_order_they_were_given_in():
     record = StoryRecord()
     s = story(chapter(3), chapter(1), chapter(2))
-    assert [s.pick(ex, 0, record).scene.chapter for ex in ("a", "b", "c")] == [1, 2, 3]
+    assert [s.pick(ex, BIG, record).scene.chapter for ex in ("a", "b", "c")] == [1, 2, 3]
 
 
 def test_tossed_chapters_are_skipped():
     record = StoryRecord()
     s = story(chapter(1), chapter(2, status="tossed"), chapter(3, status="approved"))
-    assert [s.pick(ex, 0, record).scene.chapter for ex in ("a", "b")] == [1, 3]
+    assert [s.pick(ex, BIG, record).scene.chapter for ex in ("a", "b")] == [1, 3]
 
 
 def test_an_exercise_asking_again_gets_its_own_chapter_and_the_story_stays_put():
     record = StoryRecord()
     s = story(chapter(1), chapter(2), chapter(3))
-    s.pick("a", 0, record)
-    s.pick("b", 0, record)
+    s.pick("a", BIG, record)
+    s.pick("b", BIG, record)
     # A Reattempt of "a" replays Chapter 1, with the Ending the new Attempt earned.
-    replay = s.pick("a", 4, record)
-    assert (replay.scene.chapter, replay.ending) == (1, 4)
+    replay = s.pick("a", POOR, record)
+    assert (replay.scene.chapter, replay.ending) == (1, POOR)
     assert record.reached == 2
     # ...and the next first completion carries on where the Story was.
-    assert s.pick("c", 0, record).scene.chapter == 3
+    assert s.pick("c", BIG, record).scene.chapter == 3
 
 
 def test_a_recorded_chapter_that_has_since_been_tossed_falls_back_to_one_that_plays():
     record = StoryRecord({"a": 1, "b": 2}, reached=2)
     s = story(chapter(1, status="tossed"), chapter(2), chapter(3))
-    replay = s.pick("a", 0, record)
+    replay = s.pick("a", BIG, record)
     assert replay.scene.chapter == 2  # the only non-tossed Chapter the Story has reached
     assert record.chapters["a"] == 2  # recorded, so the next Reattempt replays it too
     assert record.reached == 2  # a Reattempt doesn't move the Story forward
@@ -130,7 +140,7 @@ def test_a_recorded_chapter_that_has_since_been_tossed_falls_back_to_one_that_pl
 
 def test_a_recorded_chapter_whose_file_is_gone_falls_back_too():
     record = StoryRecord({"a": 7}, reached=7)
-    assert story(chapter(1), chapter(2)).pick("a", 0, record).scene.chapter in {1, 2}
+    assert story(chapter(1), chapter(2)).pick("a", BIG, record).scene.chapter in {1, 2}
 
 
 def test_past_the_last_chapter_a_random_earlier_one_plays_and_is_recorded():
@@ -138,25 +148,25 @@ def test_past_the_last_chapter_a_random_earlier_one_plays_and_is_recorded():
     for seed in range(10):
         record = StoryRecord({"a": 1, "b": 3}, reached=3)
         s = story(*chapters, seed=seed)
-        extra = s.pick("c", 0, record).scene.chapter
+        extra = s.pick("c", BIG, record).scene.chapter
         assert extra in {1, 3}
         assert record.chapters["c"] == extra
         assert record.reached == 3
-        assert s.pick("c", 2, record).scene.chapter == extra  # a Reattempt replays it
-    picked = {story(*chapters, seed=seed).pick("c", 0, StoryRecord(reached=3)).scene.chapter for seed in range(20)}
+        assert s.pick("c", MODERATE, record).scene.chapter == extra  # a Reattempt replays it
+    picked = {story(*chapters, seed=seed).pick("c", BIG, StoryRecord(reached=3)).scene.chapter for seed in range(20)}
     assert picked == {1, 3}
 
 
 def test_a_new_chapter_drawn_after_the_story_ran_out_plays_next():
     record = StoryRecord({"a": 1, "b": 1}, reached=1)
-    assert story(chapter(1), chapter(2)).pick("c", 0, record).scene.chapter == 2
+    assert story(chapter(1), chapter(2)).pick("c", BIG, record).scene.chapter == 2
     assert record.reached == 2
 
 
 def test_no_reward_when_every_chapter_is_tossed_or_there_are_none():
     record = StoryRecord()
-    assert story(chapter(1, status="tossed")).pick("a", 0, record) is None
-    assert story().pick("a", 0, record) is None
+    assert story(chapter(1, status="tossed")).pick("a", BIG, record) is None
+    assert story().pick("a", BIG, record) is None
     assert record.chapters == {} and record.reached == 0
 
 
@@ -184,15 +194,12 @@ opening:
   - red@0,0
   - red@1,0
 endings:
-  0:
+  big:
     - red@0,0 blue@0,1
-  1:
+  moderate:
     - blue@0,1 red@0,0
-  2:
     - red@2,2
-  3:
-    - blue@3,3
-  4:
+  poor:
     - ""
     - blue@0,0
 """
@@ -211,9 +218,9 @@ def test_parses_a_scene_file():
     assert s.sprites == {"red": [[R, R], [R, O]], "blue": [[B, B]]}  # resolved to colours
     assert s.colours == {R, B}
     assert s.opening == [(Placement("red", 0, 0),), (Placement("red", 1, 0),)]
-    assert sorted(s.endings) == list(ENDINGS)
-    assert s.endings[2] == [(Placement("red", 2, 2),)]
-    assert s.endings[4] == [(), (Placement("blue", 0, 0),)]
+    assert list(s.endings) == list(ENDINGS)
+    assert s.endings[MODERATE] == [(Placement("blue", 0, 1), Placement("red", 0, 0)), (Placement("red", 2, 2),)]
+    assert s.endings[POOR] == [(), (Placement("blue", 0, 0),)]
 
 
 def test_a_frame_draws_its_sprites_at_their_coordinates():
@@ -221,24 +228,25 @@ def test_a_frame_draws_its_sprites_at_their_coordinates():
     expected = blank()
     expected[2][2:4] = [R, R]
     expected[3][2] = R
-    assert s.render(s.endings[2][0]) == expected
+    assert s.render(s.endings[MODERATE][1]) == expected
     assert s.render(()) == blank()
 
 
 def test_later_placements_draw_over_earlier_ones_and_transparent_pixels_dont():
     s = parse_scene(TINY, name="dots")
     # blue over red: blue covers red's second row, including its transparent pixel
-    over = s.render(s.endings[0][0])
+    over = s.render(s.endings[BIG][0])
     assert over[0][:3] == [R, R, O] and over[1][:3] == [B, B, O]
     # red over blue: red's transparent pixel leaves blue showing through
-    under = s.render(s.endings[1][0])
+    under = s.render(s.endings[MODERATE][0])
     assert under[0][:3] == [R, R, O] and under[1][:3] == [R, B, O]
 
 
 def test_duration_is_the_opening_plus_the_ending():
     s = parse_scene(TINY, name="dots")
-    assert s.duration(0) == pytest.approx(0.25 * 3)
-    assert s.ending_duration(4) == pytest.approx(0.25 * 2)
+    assert s.duration(BIG) == pytest.approx(0.25 * 3)
+    assert s.duration(MODERATE) == pytest.approx(0.25 * 4)
+    assert s.ending_duration(POOR) == pytest.approx(0.25 * 2)
 
 
 def test_delay_and_status_have_defaults_and_a_note_is_read():
@@ -262,15 +270,39 @@ def test_delay_and_status_have_defaults_and_a_note_is_read():
         ("    - red@2,2", "    - red@39,2"),  # off the right edge
         ("    - red@2,2", "    - red@2,23"),  # off the bottom edge
         ("    - red@2,2", "    - red@-1,2"),  # off the left edge
-        ("  3:\n    - blue@3,3\n", ""),  # an Ending missing
-        ("  3:\n    - blue@3,3", "  3: []"),  # an Ending with no frames
-        ("  3:\n", "  5:\n"),  # an Ending that isn't a Reward level
+        ("  big:\n    - red@0,0 blue@0,1\n", ""),  # an Ending missing
+        ("  big:\n    - red@0,0 blue@0,1", "  big: []"),  # an Ending with no frames
+        ("  poor:\n", "  awful:\n"),  # an Ending with an unknown name
+        ("  poor:\n", "  Poor:\n"),  # names are lower case
+        ("  moderate:\n", "  2:\n"),  # an old Reward-level key
+        ("  big:\n", "  big:\n    - red@0,0\n  tiny:\n"),  # a fourth Ending
     ],
 )
 def test_rejects_malformed_scene_files(old, new):
     assert old in TINY
     with pytest.raises(ValueError):
         parse_scene(TINY.replace(old, new), name="bad")
+
+
+OLD_FIVE_ENDINGS = TINY.split("endings:")[0] + """endings:
+  0:
+    - red@0,0
+  1:
+    - red@0,0
+  2:
+    - red@0,0
+  3:
+    - red@0,0
+  4:
+    - red@0,0
+"""
+
+
+def test_rejects_the_old_five_endings_naming_its_file_and_the_three(tmp_path):
+    (tmp_path / "001_old.yaml").write_text(OLD_FIVE_ENDINGS)
+    with pytest.raises(ValueError, match="001_old.yaml") as e:
+        load_scenes(str(tmp_path))
+    assert "big, moderate and poor" in str(e.value)
 
 
 def test_rejects_a_scene_file_that_isnt_a_mapping():
@@ -326,15 +358,11 @@ sprites:
 opening:
   - robot.standing@0,0 blue@0,2
 endings:
-  0:
+  big:
     - robot.standing@0,0 robot.wave@1,1
-  1:
+  moderate:
     - robot.standing@1,1
-  2:
-    - blue@0,0
-  3:
-    - blue@0,0
-  4:
+  poor:
     - blue@0,0
 """
 
@@ -367,7 +395,7 @@ def test_a_scene_draws_cast_poses_with_the_cast_files_own_colours(tmp_path):
     opening = s.render(s.opening[0])
     assert opening[0][:3] == [G, G, O] and opening[1][:3] == [G, K, O]  # the robot's B is green
     assert opening[2][:3] == [B, B, O]  # the Scene's B is blue
-    waving = s.render(s.endings[0][0])
+    waving = s.render(s.endings[BIG][0])
     assert waving[1][:3] == [G, K, O]
     assert s.colours == {G, K, B}
 
@@ -445,7 +473,7 @@ def test_colours_count_the_cast_poses_a_scene_uses_not_the_whole_cast(tmp_path):
 
 # --- The bundled Scenes ----------------------------------------------------
 
-MAX_FULL_ANSWER_ENDING_SECONDS = 2.0
+MAX_POOR_OUTCOME_SECONDS = 2.0
 BUNDLED = load_scenes(REWARDS_DIR)  # parses every bundled Scene, or fails naming the file
 
 
@@ -459,16 +487,16 @@ def test_the_wizard_scene_is_chapter_one():
 
 @pytest.mark.parametrize("s", BUNDLED, ids=lambda s: s.name)
 def test_bundled_scene_fits_the_art_guideline(s):
-    assert sorted(s.endings) == list(ENDINGS)
+    assert list(s.endings) == list(ENDINGS)
     assert len(s.colours) <= MAX_SCENE_COLOURS
-    for frame in s.opening + [f for level in ENDINGS for f in s.endings[level]]:
+    for frame in s.opening + [f for ending in ENDINGS for f in s.endings[ending]]:
         for p in frame:
             rows = s.sprites[p.sprite]
             assert 0 <= p.x and p.x + max(map(len, rows)) <= CANVAS_WIDTH, f"{p.sprite} at {p.x},{p.y}"
             assert 0 <= p.y and p.y + len(rows) <= CANVAS_HEIGHT, f"{p.sprite} at {p.x},{p.y}"
-    for level in ENDINGS:
-        assert s.duration(level) <= MAX_REWARD_SECONDS, f"opening + Ending {level} runs {s.duration(level):.1f}s"
-    assert s.ending_duration(4) <= MAX_FULL_ANSWER_ENDING_SECONDS, "the Full answer Ending is short"
+    for ending in ENDINGS:
+        assert s.duration(ending) <= MAX_REWARD_SECONDS, f"opening + the {ending} Ending runs {s.duration(ending):.1f}s"
+    assert s.ending_duration(POOR) <= MAX_POOR_OUTCOME_SECONDS, "the Poor outcome is short"
 
 
 BUNDLED_CAST = load_cast(CAST_DIR)  # parses every Cast file, or fails naming the file
@@ -488,16 +516,27 @@ def test_bundled_cast_poses_fit_the_canvas(member):
         assert any(colour for row in rows for colour in row), f"{member.name}.{pose} is blank"
 
 
+# Chapter 1 as it was before the Wizard joined the Cast library, in the old
+# format: five Endings, one per hint count 0-4.
 BEFORE_CAST = Path(__file__).parent / "fixtures" / "001_wizard_spell_before_cast.yaml"
+CONVERTED_FROM = {BIG: 0, MODERATE: 2, POOR: 4}  # the old Ending each of the three was converted from
 
 
-@pytest.mark.parametrize("level", ENDINGS)
-def test_chapter_one_renders_exactly_as_before_the_wizard_joined_the_cast(level):
-    before = parse_scene(BEFORE_CAST.read_text(encoding="utf-8"), name="wizard_spell")
+def three_endings_from_five(text):
+    """An old five-Ending Scene file's YAML, keeping its Endings 0, 2 and 4
+    as the three Endings and dropping Endings 1 and 3."""
+    data = yaml.safe_load(text)
+    data["endings"] = {ending: data["endings"][old] for ending, old in CONVERTED_FROM.items()}
+    return yaml.safe_dump(data)
+
+
+@pytest.mark.parametrize("ending", ENDINGS)
+def test_chapter_one_renders_exactly_as_before_the_wizard_joined_the_cast(ending):
+    before = parse_scene(three_endings_from_five(BEFORE_CAST.read_text(encoding="utf-8")), name="wizard_spell")
     after = next(s for s in BUNDLED if s.chapter == 1)
     assert any("." in name for name in after.sprites), "Chapter 1 places the wizard from the Cast library"
     assert after.delay == before.delay
-    assert Reward(after, level).frames == Reward(before, level).frames  # the opening, then this Ending
+    assert Reward(after, ending).frames == Reward(before, ending).frames  # the opening, then this Ending
 
 
 # --- Half-block rendering --------------------------------------------------
@@ -552,6 +591,19 @@ def test_recording_a_review_replaces_the_status_where_it_is(tmp_path):
     record_review(str(path), "approved", note="lovely")
     lines = path.read_text().splitlines()
     assert lines[2:6] == ["delay: 0.25", "status: approved", 'note: "lovely"', "palette: { R: \"#ff0000\", B: \"#0000ff\" }"]
+
+
+def test_recording_a_review_of_a_bundled_chapter_changes_only_the_status_and_note(tmp_path):
+    original = BUNDLED[0]
+    path = tmp_path / "001_wizard_spell.yaml"
+    shutil.copy(original.path, path)
+    record_review(str(path), "tossed", note="needs a bigger finish")
+    reviewed = parse_scene(path.read_text(encoding="utf-8"), name="wizard_spell", cast=BUNDLED_CAST)
+    assert (reviewed.status, reviewed.note) == ("tossed", "needs a bigger finish")
+    assert (reviewed.opening, reviewed.endings, reviewed.sprites) == (original.opening, original.endings, original.sprites)
+    unchanged = [line for line in path.read_text(encoding="utf-8").splitlines() if not line.startswith(("status:", "note:"))]
+    before = Path(original.path).read_text(encoding="utf-8").splitlines()
+    assert unchanged == [line for line in before if not line.startswith(("status:", "note:"))]
 
 
 def test_rejects_an_unknown_review_decision(tmp_path):

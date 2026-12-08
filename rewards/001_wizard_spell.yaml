@@ -154,7 +154,7 @@ opening:
   - wizard.standing@1,2 wizard.staff_high@16,2 glow_c@17,0 spark_y@23,0 spark_c@13,4
   - wizard.standing@1,2 wizard.staff_high@16,2 glow_m@17,0 spark_m@15,0 spark_y@25,3
 endings:
-  0:
+  big:
     - wizard.standing@1,2 wizard.staff_high@16,2 glow_y@18,1 bolt@22,2
     - wizard.standing@1,2 wizard.staff_high@16,2 bolt@27,2
     - wizard.standing@1,2 wizard.staff_high@16,2 bolt@32,2
@@ -173,20 +173,7 @@ endings:
     - wizard.standing@1,2 wizard.staff_high@16,2 glow_y@18,1 sparkle@23,9 spark_c@36,15
     - wizard.standing@1,2 wizard.staff_high@16,2 glow_y@18,1 wizard.blink@8,10 spark_y@24,12
     - wizard.standing@1,2 wizard.staff_high@16,2 glow_y@18,1
-  1:
-    - wizard.standing@1,2 wizard.staff_high@16,2 glow_y@18,1 bolt@22,2
-    - wizard.standing@1,2 wizard.staff_high@16,2 bolt@27,2
-    - wizard.standing@1,2 wizard.staff_high@16,2 bolt@32,2
-    - wizard.standing@1,2 wizard.staff_high@16,2 pop@35,2
-    - wizard.standing@1,2 wizard.staff_high@16,2 burst_small@34,1
-    - wizard.standing@1,2 wizard.staff_high@16,2 fw_c@33,0
-    - wizard.standing@1,2 wizard.staff_high@16,2 embers_c@31,0
-    - wizard.standing@1,2 wizard.staff_high@16,2 spark_c@32,3 spark_m@38,5 spark_w@35,7
-    - wizard.standing@1,2 wizard.staff_low@18,5 spark_c@32,5 spark_m@38,7
-    - *stand
-    - wizard.standing@1,2 wizard.staff_low@18,5 wizard.blink@8,10
-    - *stand
-  2:
+  moderate:
     - wizard.standing@1,2 wizard.staff_high@16,2 glow_y@18,1
     - *raised
     - wizard.standing@1,2 wizard.staff_high@16,2 bolt_weak@22,2
@@ -197,16 +184,7 @@ endings:
     - wizard.standing@1,2 wizard.staff_low@18,5 spark_y@25,12
     - wizard.standing@1,2 wizard.staff_low@18,5 wizard.blink@8,10
     - *stand
-  3:
-    - wizard.standing@1,2 wizard.staff_high@16,2 puff_small@19,1
-    - wizard.standing@1,2 wizard.staff_high@16,2 soot_orb@19,2 puff_big@16,0
-    - wizard.standing@0,2 wizard.staff_high@15,2 soot_orb@18,2 wizard.cough@6,10 puff_big@13,0
-    - wizard.standing@1,2 wizard.staff_high@16,2 soot_orb@19,2 puff_big@10,0
-    - wizard.standing@0,2 wizard.staff_high@15,2 soot_orb@18,2 wizard.cough@6,10 puff_big@6,0
-    - wizard.standing@1,2 wizard.staff_low@18,5 soot_orb@19,5 wizard.cough@7,10 wizard.soot_face@6,10 puff_small@4,0
-    - wizard.standing@1,2 wizard.staff_low@18,5 soot_orb@19,5 wizard.soot_face@6,10 wizard.blink@8,10 puff_thin@2,0
-    - wizard.standing@1,2 wizard.staff_low@18,5 soot_orb@19,5 wizard.soot_face@6,10
-  4:
+  poor:
     - *raised
     - *stand
     - wizard.standing@1,2 wizard.staff_low@18,5 wizard.eyes_down@8,10 wizard.scroll@7,14

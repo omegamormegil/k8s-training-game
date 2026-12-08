@@ -2,10 +2,12 @@
 
 The Rewards tell one Story, a Chapter at a time. The learner's nth first-time
 completion of any Exercise plays Chapter n (see `GLOSSARY.md`: Story,
-Chapter, Cast). Each Chapter is a Scene with five Endings, from Ending 0
-(Mastered: things go gloriously right) down to Ending 4 (Full answer: a small,
-comic mishap). Each line below gives the best Ending, then the worst. Endings
-1–3 fall in between.
+Chapter, Cast). Each Chapter is a Scene with three Endings: the Big success
+(Mastered, no hints: things go gloriously right), the Moderate success (one or
+two hints: it works, but only just) and the Poor outcome (three or four hints,
+up to the Full answer: a small, comic mishap). Each line below gives the best
+Ending, the Big success, then the worst, the Poor outcome; the Moderate
+success falls clearly in between.
 
 Scene files are named after their Chapter: `rewards/001_wizard_spell.yaml`,
 `rewards/002_...`. Everything follows the copyright rule in
@@ -37,7 +39,7 @@ franchise, no recognisable designs, no quotes.
 
 Introductions that alternate between the quest world and the starship world.
 
-| # | Chapter | World | Best Ending (0) | Worst Ending (4) |
+| # | Chapter | World | Big success | Poor outcome |
 |---|---|---|---|---|
 | 1 | The Wizard's Spell | quest | The bolt bursts into fireworks; the Wizard hops for joy | He reads the answer from a scroll and shrugs |
 | 2 | Beam Down | starship | The Crew materialise and strike a pose | Only two arrive; the Red Shirt is left on the pad, confused |
@@ -57,7 +59,7 @@ Introductions that alternate between the quest world and the starship world.
 Characters within each world meet, team up and get into scrapes. The Glitch
 appears at the end.
 
-| # | Chapter | World | Best Ending (0) | Worst Ending (4) |
+| # | Chapter | World | Big success | Poor outcome |
 |---|---|---|---|---|
 | 13 | Wizard's Apprentice | quest | The Wizard teaches the Halfling a sparkle spell, and it works | The Halfling's spell turns its hat into a frog |
 | 14 | Away Team | starship | The Crew and Bolt explore a planet, and Bolt scans a flower | Bolt scans the Red Shirt, who sneezes |
@@ -81,7 +83,7 @@ appears at the end.
 The Glitch tears a glowing portal between the worlds, and characters tumble
 through.
 
-| # | Chapter | World | Best Ending (0) | Worst Ending (4) |
+| # | Chapter | World | Big success | Poor outcome |
 |---|---|---|---|---|
 | 29 | The Portal Opens | crossover | A swirling portal; the Wizard and the Captain peer through and wave | The Red Shirt falls in, head first |
 | 30 | Wizard Aboard | crossover | The Wizard is beamed aboard and powers up the ship with a spell | His spell turns the Captain's chair into a pumpkin |
@@ -105,7 +107,7 @@ through.
 Everyone works together to calm the Glitch and close the portal, ending in a
 party.
 
-| # | Chapter | World | Best Ending (0) | Worst Ending (4) |
+| # | Chapter | World | Big success | Poor outcome |
 |---|---|---|---|---|
 | 45 | Council of Heroes | both | Both worlds gather around a glowing map and nod | Everyone talks at once and the map catches fire (a small puff) |
 | 46 | The Wizard's Plan | crossover | The Wizard draws a spell circle and it glows | He draws it upside down and it sneezes |

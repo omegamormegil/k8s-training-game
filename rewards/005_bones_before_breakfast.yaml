@@ -43,7 +43,7 @@ opening:
   - skeleton.standing@1,4 skeleton.eyes_wide@4,7
   - skeleton.standing@1,4
 endings:
-  0:
+  big:
     - skeleton.skitter_a@3,4 dust@1,22
     - skeleton.skitter_b@5,3
     - skeleton.skitter_a@7,4
@@ -65,27 +65,7 @@ endings:
     - skeleton.cheer@27,4 skeleton.grin@30,10 twinkle@37,2
     - skeleton.cheer@27,4 skeleton.grin@30,10
     - skeleton.cheer@27,4 skeleton.grin@30,10
-  1:
-    - skeleton.skitter_a@3,4
-    - skeleton.skitter_b@5,3
-    - skeleton.skitter_a@7,4
-    - skeleton.skitter_b@9,3
-    - skeleton.skitter_a@11,4
-    - skeleton.skitter_b@13,3
-    - skeleton.skitter_a@15,4
-    - skeleton.skitter_b@17,3
-    - skeleton.skitter_a@19,4
-    - skeleton.skitter_b@21,3
-    - skeleton.skitter_a@23,4
-    - skeleton.skitter_b@25,3
-    - skeleton.skitter_a@27,4
-    - skeleton.standing@28,4
-    - skeleton.standing@26,4 rattle@30,1
-    - skeleton.standing@27,4
-    - skeleton.cheer@27,4
-    - skeleton.cheer@27,4 skeleton.grin@30,10
-    - skeleton.standing@27,4 skeleton.grin@30,10
-  2:
+  moderate:
     - skeleton.skitter_a@3,4
     - skeleton.skitter_b@5,3
     - skeleton.skitter_a@7,4
@@ -101,24 +81,7 @@ endings:
     - skeleton.standing@26,4 click@26,11
     - skeleton.standing@26,4 skeleton.grin@29,10
     - skeleton.standing@26,4
-  3:
-    - skeleton.skitter_a@3,4
-    - skeleton.skitter_b@5,3
-    - skeleton.skitter_a@7,4
-    - skeleton.skitter_b@9,3
-    - skeleton.no_arm_skitter@11,4 skeleton.loose_arm@11,13
-    - skeleton.no_arm@13,3 skeleton.loose_arm@9,21
-    - skeleton.no_arm_skitter@15,4 skeleton.loose_arm@9,21
-    - skeleton.no_arm@17,3 skeleton.loose_arm@9,21
-    - skeleton.no_arm_skitter@19,4 skeleton.loose_arm@9,21
-    - skeleton.no_arm@21,3 skeleton.loose_arm@9,21
-    - skeleton.no_arm_skitter@23,4 skeleton.loose_arm@9,21
-    - skeleton.no_arm@25,3 skeleton.loose_arm@9,21
-    - skeleton.no_arm_skitter@27,4 skeleton.loose_arm@9,21
-    - skeleton.no_arm@27,4 skeleton.loose_arm@9,21 skeleton.eyes_wide@30,7
-    - skeleton.no_arm@27,4 skeleton.loose_arm@9,21 skeleton.eyes_wide@30,7
-    - skeleton.no_arm@27,4 skeleton.loose_arm@9,21
-  4:
+  poor:
     - skeleton.skitter_a@3,4
     - skeleton.no_arm_skitter@5,3 skeleton.loose_arm@4,12
     - skeleton.no_arm@7,4 skeleton.loose_arm@4,21 skeleton.eyes_wide@10,7

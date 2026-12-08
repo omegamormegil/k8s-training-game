@@ -2,9 +2,9 @@
 
 Each Scene is a YAML file under rewards/ (see rewards/README.md for the
 format and the art guideline): a palette, sprites drawn as letter grids, an
-opening, and one Ending per Reward level, each frame placing sprites on a
-40 x 24 pixel canvas. The number its file name starts with is its Chapter:
-its place in the Story. The Cast, the Story's recurring characters, are
+opening, and three Endings (a Big success, a Moderate success and a Poor
+outcome), each frame placing sprites on a 40 x 24 pixel canvas. The number
+its file name starts with is its Chapter: its place in the Story. The Cast, the Story's recurring characters, are
 defined once each in rewards/cast/<name>.yaml (a palette and poses), and a
 frame places one of their poses as `<name>.<pose>@x,y`. Palette letters are
 local to each file: every sprite is resolved to real colours as it loads.
@@ -23,8 +23,10 @@ REWARDS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__fil
 CAST_FOLDER = "cast"  # the Cast library: rewards/cast/<name>.yaml
 CAST_DIR = os.path.join(REWARDS_DIR, CAST_FOLDER)
 SCENE_SUFFIX = ".yaml"
-FULL_ANSWER_LEVEL = 4  # Reward level for a pass after the Full answer was revealed
-REWARD_LEVELS = tuple(range(FULL_ANSWER_LEVEL + 1))
+# The three Endings, best first, by the names a Scene file's `endings:` uses.
+BIG, MODERATE, POOR = "big", "moderate", "poor"
+ENDINGS = (BIG, MODERATE, POOR)
+ENDING_NAMES = {BIG: "Big success", MODERATE: "Moderate success", POOR: "Poor outcome"}
 CANVAS_WIDTH, CANVAS_HEIGHT = 40, 24  # pixels; two pixels per terminal line
 MAX_REWARD_SECONDS = 6.0  # opening + Ending; a Reward is cut off after this, whatever its Scene says
 MAX_SCENE_COLOURS = 24  # distinct colours a Scene may show, its Cast's included
@@ -45,10 +47,13 @@ _PLACEMENT = re.compile(r"(\w+(?:\.\w+)?)@(-?\d+),(-?\d+)")  # sprite@x,y, or me
 _CHAPTER_FILE = re.compile(r"(\d+)_(\w+)")  # 001_wizard_spell: Chapter 1, the Scene wizard_spell
 
 
-def reward_level(hints_revealed: int) -> int:
-    """The Reward level a pass earns: 0 (Mastered, no hints) to 4 (Full
-    answer revealed)."""
-    return max(0, min(hints_revealed, FULL_ANSWER_LEVEL))
+def reward_level(hints_revealed: int) -> str:
+    """The Ending a pass earns: the Big success for no hints (Mastered), the
+    Moderate success for one or two, and the Poor outcome for three or more
+    (up to the Full answer)."""
+    if hints_revealed <= 0:
+        return BIG
+    return MODERATE if hints_revealed <= 2 else POOR
 
 
 @dataclass(frozen=True)
@@ -81,7 +86,7 @@ class Scene:
     # Cast poses its frames place, named `<member>.<pose>`
     sprites: Dict[str, Pixels]
     opening: List[Frame]  # shared by every Ending
-    endings: Dict[int, List[Frame]]  # Reward level -> frames
+    endings: Dict[str, List[Frame]]  # big, moderate and poor -> frames
     delay: float = DEFAULT_DELAY  # seconds each frame stays on screen
     path: str = field(default="", compare=False)
     status: str = PENDING  # review status, one of REVIEW_STATUSES
@@ -102,12 +107,12 @@ class Scene:
                         pixels[p.y + dy][p.x + dx] = colour
         return pixels
 
-    def ending_duration(self, level: int) -> float:
-        return self.delay * len(self.endings[level])
+    def ending_duration(self, ending: str) -> float:
+        return self.delay * len(self.endings[ending])
 
-    def duration(self, level: int) -> float:
+    def duration(self, ending: str) -> float:
         """How long the opening plus this Ending plays."""
-        return self.delay * len(self.opening) + self.ending_duration(level)
+        return self.delay * len(self.opening) + self.ending_duration(ending)
 
 
 @dataclass
@@ -115,7 +120,7 @@ class Reward:
     """A Scene shown with the Ending a Reward level earned."""
 
     scene: Scene
-    ending: int
+    ending: str  # big, moderate or poor
 
     @property
     def frames(self) -> List[Pixels]:
@@ -166,11 +171,14 @@ class Story:
             record.record_chapter(exercise_id, scene.chapter)
         return scene
 
-    def pick(self, exercise_id: str, level: int, record) -> Optional[Reward]:
-        """The Reward for a pass of this Exercise at this Reward level, or
-        None if no Chapter can play (none drawn, or all tossed)."""
+    def pick(self, exercise_id: str, ending: str, record) -> Optional[Reward]:
+        """The Reward for a pass of this Exercise with the Ending its Reward
+        level earned (see reward_level), or None if no Chapter can play (none
+        drawn, or all tossed)."""
+        if ending not in ENDINGS:
+            raise ValueError(f"an Ending is one of {', '.join(ENDINGS)}, got {ending!r}")
         scene = self.chapter_for(exercise_id, record)
-        return Reward(scene, reward_level(level)) if scene is not None else None
+        return Reward(scene, ending) if scene is not None else None
 
 
 def chapters_needed(chapters: List[Scene], exercises: int) -> Tuple[int, int]:
@@ -327,17 +335,18 @@ def parse_scene(text: str, name: str, path: str = "", cast: Optional[Dict[str, C
 
     opening = _parse_frames(data.get("opening", []), sprites, cast, "opening")
     raw_endings = data.get("endings")
-    if not isinstance(raw_endings, dict) or set(raw_endings) != set(REWARD_LEVELS):
-        got = sorted(raw_endings) if isinstance(raw_endings, dict) else raw_endings
-        raise ValueError(f"endings must have exactly one Ending per Reward level 0-4, got {got!r}")
+    if not isinstance(raw_endings, dict) or set(raw_endings) != set(ENDINGS):
+        got = ", ".join(map(str, raw_endings)) if isinstance(raw_endings, dict) else repr(raw_endings)
+        raise ValueError(f"endings must be exactly three, named big, moderate and poor; got {got}")
     endings = {}
-    for level in REWARD_LEVELS:
-        endings[level] = _parse_frames(raw_endings[level], sprites, cast, f"Ending {level}")
-        if not endings[level]:
-            raise ValueError(f"Ending {level} has no frames")
+    for ending in ENDINGS:
+        where = f"the {ending} Ending"
+        endings[ending] = _parse_frames(raw_endings[ending], sprites, cast, where)
+        if not endings[ending]:
+            raise ValueError(f"{where} has no frames")
 
     # Add the Cast poses the frames place, already checked, to the Scene's sprites.
-    placed = {p.sprite for frame in opening + [f for lv in REWARD_LEVELS for f in endings[lv]] for p in frame}
+    placed = {p.sprite for frame in opening + [f for e in ENDINGS for f in endings[e]] for p in frame}
     for pose in sorted(placed - set(sprites)):
         sprites[pose] = _resolve(pose, sprites, cast, "frames")
 

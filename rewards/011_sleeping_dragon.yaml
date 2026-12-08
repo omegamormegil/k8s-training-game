@@ -124,7 +124,7 @@ opening:
   - dragon.head_up@1,4
   - dragon.head_up@1,4 wisp@35,2
 endings:
-  0:
+  big:
     - dragon.head_up@1,4 ring_s@33,2
     - dragon.head_up@1,4 ring_m@31,0
     - dragon.head_up@1,4 ring_l@27,0
@@ -141,17 +141,7 @@ endings:
     - dragon.head_up@1,4 dragon.up_eye_happy@27,11 dragon.blush@27,13 ring_l@9,0 twinkle@19,3
     - dragon.head_up@1,4 dragon.up_eye_happy@27,11 dragon.blush@27,13 ring_l@9,0 heart@31,1
     - dragon.head_up@1,4 dragon.up_eye_happy@27,11 dragon.blush@27,13 ring_l@9,0
-  1:
-    - dragon.head_up@1,4 ring_s@33,2
-    - dragon.head_up@1,4 ring_m@31,0
-    - dragon.head_up@1,4 ring_m@27,0
-    - dragon.head_up@1,4 ring_m@23,0
-    - dragon.head_up@1,4 dragon.up_eye_happy@27,11 ring_m@19,0
-    - dragon.head_up@1,4 dragon.up_eye_happy@27,11 ring_m@16,0
-    - dragon.head_up@1,4 dragon.up_eye_happy@27,11 ring_fade@14,0
-    - dragon.head_up@1,4 dragon.up_eye_happy@27,11 sparkle@30,1
-    - dragon.head_up@1,4 dragon.up_eye_happy@27,11
-  2:
+  moderate:
     - dragon.head_up@1,4 ring_s@33,2
     - dragon.head_up@1,4 wobble@30,0
     - dragon.head_up@1,4 wobble@26,0
@@ -160,17 +150,7 @@ endings:
     - dragon.head_up@1,4 wisp@19,2 wisp@29,0
     - dragon.head_up@1,4 dragon.up_eye_shut@27,11
     - dragon.head_up@1,4
-  3:
-    - dragon.head_up@1,4 puff@33,2
-    - dragon.head_up@1,4 dragon.up_eye_squint@27,11 cloud@27,2
-    - dragon.head_up@1,4 dragon.up_eye_squint@27,11 cloud@26,3
-    - dragon.head_up@1,4 dragon.up_eye_shut@27,11 cloud@25,4 cough@20,8
-    - dragon.awake@1,4 cloud@26,6 cough@21,12
-    - dragon.awake@1,4 dragon.eye_half@26,15 puff@27,7
-    - dragon.sleeping@1,4 wisp@27,7
-    - dragon.sleeping@1,4 z_s@30,9
-    - dragon.sleeping@1,4 z_s@29,6
-  4:
+  poor:
     - dragon.head_up@1,4 dragon.up_eye_squint@27,11
     - dragon.head_up@1,4 dragon.up_eye_shut@27,11 wisp@35,2
     - dragon.head_up@1,4 dragon.up_eye_squint@27,11

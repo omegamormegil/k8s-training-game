@@ -55,7 +55,7 @@ opening:
   - orc_trio.big_step_b@22,5 orc_trio.mid_step_b@10,8
   - orc_trio.big_step_a@24,5 orc_trio.mid_step_a@11,8 orc_trio.small_step_a@0,12
 endings:
-  0:
+  big:
     - orc_trio.small_step_a@0,12 orc_trio.mid_step_a@11,8 orc_trio.big_step_a@24,5
     - orc_trio.small_step_b@0,12 orc_trio.mid_step_b@11,8 orc_trio.big_step_b@24,5
     - orc_trio.small_step_a@0,12 orc_trio.mid_step_a@11,8 orc_trio.big_step_a@24,5
@@ -70,18 +70,7 @@ endings:
     - orc_trio.small_fist@0,12 orc_trio.mid_fist@11,8 orc_trio.big_fist@24,5 sparkle@36,1
     - orc_trio.small_fist@0,12 orc_trio.mid_fist@11,8 orc_trio.big_fist@24,5 orc_trio.blink@28,10
     - orc_trio.small_fist@0,12 orc_trio.mid_fist@11,8 orc_trio.big_fist@24,5
-  1:
-    - orc_trio.small_step_a@0,12 orc_trio.mid_step_a@11,8 orc_trio.big_step_a@24,5
-    - orc_trio.small_step_b@0,12 orc_trio.mid_step_b@11,8 orc_trio.big_step_b@24,5
-    - orc_trio.small_step_a@0,12 orc_trio.mid_step_a@11,8 orc_trio.big_step_a@24,5
-    - orc_trio.small_step_b@0,12 orc_trio.mid_standing@11,8 orc_trio.big_standing@24,5 stomp@13,22 stomp@27,22
-    - orc_trio.small_step_a@0,12 orc_trio.mid_standing@11,8 orc_trio.big_standing@24,5
-    - orc_trio.small_standing@0,12 orc_trio.mid_standing@11,8 orc_trio.big_standing@24,5 stomp@1,22
-    - orc_trio.small_fist@0,12 orc_trio.mid_fist@11,8 orc_trio.big_fist@24,5
-    - orc_trio.small_fist@0,11 orc_trio.mid_fist@11,7 orc_trio.big_fist@24,4
-    - orc_trio.small_fist@0,12 orc_trio.mid_fist@11,8 orc_trio.big_fist@24,5
-    - orc_trio.small_fist@0,12 orc_trio.mid_fist@11,8 orc_trio.big_fist@24,5 orc_trio.blink@2,15
-  2:
+  moderate:
     - orc_trio.small_step_b@0,12 orc_trio.mid_step_a@11,8 orc_trio.big_step_a@24,5
     - orc_trio.small_step_a@0,12 orc_trio.mid_step_b@11,8 orc_trio.big_step_b@24,5
     - orc_trio.small_step_b@0,12 orc_trio.mid_step_a@11,8 orc_trio.big_step_a@24,5
@@ -92,17 +81,7 @@ endings:
     - orc_trio.small_fist@1,12 orc_trio.mid_fist@11,8 orc_trio.big_standing@24,5 grr@14,2
     - orc_trio.small_fist@1,12 orc_trio.mid_fist@11,8 orc_trio.big_standing@24,5 orc_trio.blink@28,10
     - orc_trio.small_fist@1,12 orc_trio.mid_fist@11,8 orc_trio.big_standing@24,5
-  3:
-    - orc_trio.small_step_b@0,12 orc_trio.mid_step_b@11,8 orc_trio.big_step_b@24,5
-    - orc_trio.small_step_a@0,12 orc_trio.mid_step_a@11,8 orc_trio.big_step_a@24,5
-    - orc_trio.small_fallen@0,14 orc_trio.mid_step_a@11,8 orc_trio.big_step_a@24,5 dust_big@1,21
-    - orc_trio.small_fallen@0,14 orc_trio.mid_standing@12,8 orc_trio.big_standing@24,5 stars_a@1,11
-    - orc_trio.small_fallen@0,14 orc_trio.mid_standing@11,8 orc_trio.big_standing@24,5 stars_b@1,11
-    - orc_trio.small_fallen@0,14 orc_trio.mid_standing@11,8 orc_trio.big_standing@24,5 orc_trio.blink@28,10 stars_a@1,11
-    - orc_trio.small_standing@0,12 orc_trio.mid_standing@11,8 orc_trio.big_standing@24,5
-    - orc_trio.small_standing@0,12 orc_trio.mid_standing@11,8 orc_trio.big_standing@24,5 orc_trio.blink@2,15
-    - orc_trio.small_standing@0,12 orc_trio.mid_standing@11,8 orc_trio.big_standing@24,5
-  4:
+  poor:
     - orc_trio.small_step_b@0,12 orc_trio.mid_step_b@11,8 orc_trio.big_step_b@24,5
     - orc_trio.small_step_a@2,12 orc_trio.mid_step_a@14,8 orc_trio.big_standing@24,5
     - orc_trio.small_step_b@4,12 orc_trio.big_fallen@16,10 orc_trio.mid_fallen@17,3

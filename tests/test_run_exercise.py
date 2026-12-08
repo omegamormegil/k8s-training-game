@@ -110,13 +110,13 @@ class PassingValidator:
 
 
 def test_a_reattempts_pass_replays_the_exercises_chapter_with_its_new_ending(tmp_path, monkeypatch):
-    from game.rewards import Placement, Scene, Story
+    from game.rewards import BIG, ENDINGS, MODERATE, Placement, Scene, Story
 
     def chapter(n):
         dot = (Placement("dot", 0, 0),)
         return Scene(
             name=f"ch{n}", theme="quest", sprites={"dot": [["#ffd43b"]]},
-            opening=[dot], endings={lv: [dot] for lv in range(5)}, chapter=n,
+            opening=[dot], endings={ending: [dot] for ending in ENDINGS}, chapter=n,
         )
 
     played = []
@@ -138,10 +138,10 @@ def test_a_reattempts_pass_replays_the_exercises_chapter_with_its_new_ending(tmp
         monkeypatch.setattr(ui, "clear", lambda: None)
         main.run_exercise(exercise, cluster, validator=PassingValidator(), progress=progress)
 
-    play(first, "c", "b")  # first completion: Chapter 1, Mastered
+    play(first, "c", "b")  # first completion: Chapter 1, Mastered: the Big success
     play(second, "c", "b")  # Chapter 2
     play(first, "c", "b")  # re-checking a finished Attempt plays nothing
-    play(first, "a", "", "h", "", "h", "", "c", "b")  # Reattempt with hint 2: Chapter 1 again
+    play(first, "a", "", "h", "", "h", "", "c", "b")  # Reattempt with 2 hints: Chapter 1 again, the Moderate success
     play(Exercise(id="ex-3", prompt="And this."), "c", "b")  # the Story carries on
 
-    assert played == [(1, 0), (2, 0), (1, 2), (3, 0)]
+    assert played == [(1, BIG), (2, BIG), (1, MODERATE), (3, BIG)]

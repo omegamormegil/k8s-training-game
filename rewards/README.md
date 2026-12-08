@@ -37,19 +37,18 @@ below), so it looks the same in every Chapter.
 ## How a Reward plays
 
 When an Exercise passes, the game plays its Chapter's **opening**, then the
-**Ending** for the learner's Reward level:
+**Ending** the learner's Reward level earned. Every Scene has three:
 
-| Reward level | Hints revealed | Ending |
-|--------------|----------------|--------|
-| 0 | none (Mastered) | triumphant: the big finish |
-| 1 | Concept | a good result, smaller |
-| 2 | Discovery nudge | it half works |
-| 3 | Partial answer | it fizzles, gently funny |
-| 4 | Full answer | small and comic: a shrug, a puff of smoke, a stranded red shirt |
+| Hints revealed | Ending | Key in the file | What it looks like |
+|----------------|--------|-----------------|--------------------|
+| none (Mastered) | **Big success** | `big` | triumphant: the big finish |
+| 1–2 | **Moderate success** | `moderate` | it works, but only just: smaller, a wobble on the way |
+| 3–4 (up to the Full answer) | **Poor outcome** | `poor` | small and comic: a shrug, a puff of smoke, a stranded red shirt |
 
-The Endings must be **clearly ordered** from triumphant (0) to comic (4): a
+The three Endings must be **clearly different**, from triumphant to comic: a
 learner should be able to tell at a glance which one they earned. Gentle
-humour is welcome at the lower levels; never mock the learner.
+humour is welcome in the Moderate success and the Poor outcome; never mock
+the learner.
 
 Any key skips to the last frame, which stays on screen, so make it a pleasant
 resting pose. Players can turn Rewards off with `--no-animations`.
@@ -67,8 +66,8 @@ resting pose. Players can turn Rewards off with `--no-animations`.
   light or dark. Leave everything that isn't a character or effect as `.`.
 - **Movement, not poses.** Characters should enter, walk, jump, chase, wave.
   A sprite moves by changing its coordinates from frame to frame.
-- **Length:** the opening plus the Mastered Ending runs at most 6 seconds;
-  the Full answer Ending alone at most about 2 seconds. Duration is frames ×
+- **Length:** the opening plus the Big success runs at most 6 seconds;
+  the Poor outcome alone at most about 2 seconds. Duration is frames ×
   `delay`.
 - **Themes:** `quest` (wizards, knights, orcs, dragons, halflings, hills),
   `starship` (crews in coloured uniform shirts, shuttles, consoles,
@@ -111,15 +110,13 @@ sprites:                                  # this Scene's own props and effects, 
 opening:                                  # frames shared by every Ending
   - &stand wizard.standing@0,2            # a frame: sprite@x,y placements; wizard.standing is a Cast pose
   - wizard.standing@2,2
-endings:                                  # one list of frames per Reward level, 0 to 4
-  0:
+endings:                                  # exactly three, each a list of frames
+  big:                                    # the Big success (no hints)
     - wizard.standing@4,2 orb@24,4
     - wizard.standing@4,0 orb@28,2
-  1:
+  moderate:                               # the Moderate success (1-2 hints)
     - *stand                              # YAML anchors repeat a frame
-  2: [...]
-  3: [...]
-  4: [...]
+  poor: [...]                             # the Poor outcome (3-4 hints)
 ```
 
 - A **frame** is one line of space-separated `sprite@x,y` placements; `x,y`
@@ -188,14 +185,14 @@ names the Scene file.
 
 ## Adding a Scene
 
-1. Draw it in a new `.yaml` file here, with all five Endings, named for the
+1. Draw it in a new `.yaml` file here, with all three Endings, named for the
    next Chapter (e.g. `002_away_team.yaml`). Place Cast members from the
    Cast library; if a character appears for the first time, add it to the
    library first (see above).
 2. Run `python scripts/preview_rewards.py --name <scene>` (the name without
    the Chapter number) to watch it, and `--frames` to print every frame.
 3. Run `python -m pytest`. `tests/test_rewards.py` checks every bundled
-   Scene and Cast file parses, every Scene has all five Endings, fits the
+   Scene and Cast file parses, every Scene has all three Endings, fits the
    canvas, stays within the colour limit, and keeps to the length limits,
    and every Cast pose fits the canvas.
 4. Check it against the copyright rule above.
@@ -210,12 +207,12 @@ expensive to look at, and the maintainer's review is the final judge.
 - **One Chapter at a time.** Draw and check one Chapter per session, so old
   images don't pile up.
 - **Key frames only.** Render one small contact sheet of the opening's first
-  and last frames plus the last frame of each Ending (about 7 frames), not
-  every frame.
+  and last frames plus the last frame of each of the three Endings (5
+  frames), not every frame.
 - **One round of fixes.** Look for the obvious problems: a character that
   doesn't read as itself, an overlay (eyes, blink, held item) out of place,
-  something clipped at the edge, or Endings that aren't clearly ordered from
-  best to worst. Fix what you find, re-render once to confirm, and stop.
+  something clipped at the edge, or Endings that aren't clearly different
+  from one another. Fix what you find, re-render once to confirm, and stop.
   Smaller polish is left to the maintainer's review.
 
 ## Reviewing
@@ -235,6 +232,8 @@ python scripts/preview_rewards.py --review --all  # revisit Scenes that already 
 python scripts/preview_rewards.py --status        # the Chapters in Story order, their review status, and how many more are needed
 ```
 
-During a review, press `0`–`4` to replay one Ending or `a` to replay them
-all. The decision is written into the file's `status:` and `note:` lines,
+During a review, press `b`, `m` or `p` to replay the Big success, the
+Moderate success or the Poor outcome, or `a` to replay all three. Outside a
+review, `--ending big` (or `moderate`, `poor`) narrows playing or `--frames`
+to one Ending. The decision is written into the file's `status:` and `note:` lines,
 leaving everything else as it was; commit those changes like any other.
