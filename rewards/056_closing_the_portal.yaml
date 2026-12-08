@@ -1,0 +1,160 @@
+# Chapter 56, Closing the Portal: crossover. The Wizard (quest) stands at the
+# left, the Captain (starship) at the right, and the swirling Portal (Cast
+# library: rewards/cast/portal.yaml) fills the gap between them. They close it
+# together.
+# Opening: the portal swirls big; the Wizard raises his staff and the Captain
+#      lifts his ray gun, arm out, aimed forward at the portal.
+# big: both fire at once (the Wizard's sparkle beam and the Captain's ray beam
+#      meet in a flash at the portal); it shrinks smoothly to a dot and pops;
+#      they lower their arms, the Wizard plants his staff, the Captain walks
+#      up and they shake hands where the portal was, with a few sparkles.
+# moderate: the first try only shrinks it halfway and it bounces back, swirling
+#      big again (the Wizard's brows go up, the Captain nods); the second try,
+#      together, closes it with a pop, and they wipe their brows.
+# poor: as it shrinks, the Red Shirt runs through from the other world (legs
+#      first, his top half still on the far side); the portal closes on his
+#      shirt tail and he is stuck dangling from a tiny glowing dot, legs
+#      kicking, while the Wizard and the Captain wince.
+# The Captain gains one pose, aim (point flipped), and the Red Shirt two,
+# legs_dangle_a/b (legs_kick flipped). The gun, beams, flashes and the
+# handshake arms are this Scene's own props.
+theme: crossover
+status: pending
+delay: 0.15
+palette:
+  B: "#3b5bdb"   # the Wizard's sleeve
+  S: "#f1c27d"   # the Wizard's hand
+  Z: "#f2c12e"   # the Captain's sleeve
+  T: "#e8ad84"   # the Captain's hand
+  Y: "#ffd43b"   # sparkle beam, flash
+  W: "#f8f9fa"   # white
+  C: "#22d3ee"   # cyan
+  M: "#f06595"   # ray beam
+  G: "#b8b8b8"   # gun
+  P: "#4a4f5c"   # gun, dark metal
+  R: "#e03131"   # the Red Shirt's shirt
+  E: "#a51d1d"   # shirt shadow
+sprites:
+  gun: |
+    PGGG.
+    CGGGG
+    ..PP.
+  sbeam_a: |
+    .Y.
+    YWY
+    .Y.
+    .Y.
+    YWY
+    .Y.
+    .Y.
+    YWY
+    .Y.
+  sbeam_b: |
+    .Y.
+    .Y.
+    YWY
+    .Y.
+    .Y.
+    YWY
+    .Y.
+    .Y.
+    YWY
+  rbeam_a: |
+    ..R.R.
+    RWRWRW
+  rbeam_b: |
+    .R.R.R
+    WRWRWR
+  flash_a: |
+    ..W..
+    .WYW.
+    WYCYW
+    .WYW.
+    ..W..
+  flash_b: |
+    W...W
+    .WYW.
+    ..W..
+    .WYW.
+    W...W
+  twinkle: |
+    W...C...W
+    ...Y.Y...
+    .C.....C.
+    ....W....
+    .Y.....Y.
+    ...C.W...
+    W...Y...C
+  twinkle2: |
+    ..Y...W..
+    C...C...Y
+    ...W.W...
+    .Y.....C.
+    ...C.Y...
+    W.......W
+    ..C...W..
+  arm_w: |
+    .....SS
+    BBBBBSS
+    BBBBBS.
+  arm_c: |
+    TT.....
+    TTZZZZZ
+    .TZZZZZ
+  shirt_tail: |
+    ...EE...
+    ..ERRE..
+opening:
+    - portal.swirl_a@17,4 wizard.standing@0,2 wizard.staff_low@17,5 captain.standing@28,6
+    - portal.swirl_b@17,4 wizard.standing@0,2 wizard.staff_low@17,5 wizard.brows@7,9 captain.standing@28,6
+    - portal.swirl_c@17,4 wizard.standing@0,2 wizard.staff_high@15,2 wizard.brows@7,9 captain.standing@28,6
+    - portal.swirl_a@17,4 wizard.standing@0,2 wizard.staff_high@15,2 wizard.brows@7,9 captain.aim@26,6
+    - portal.swirl_b@17,4 wizard.standing@0,2 wizard.staff_high@15,2 wizard.brows@7,9 captain.aim@26,6 gun@21,14
+    - portal.swirl_c@17,4 wizard.standing@0,2 wizard.staff_high@15,2 wizard.brows@7,9 captain.aim@26,6 gun@21,14
+endings:
+  big:
+    - portal.swirl_a@17,4 wizard.standing@0,2 wizard.staff_high@15,2 captain.aim@26,6 gun@21,14 sbeam_a@20,5 rbeam_a@16,14 flash_a@19,12
+    - portal.swirl_b@17,4 wizard.standing@0,2 wizard.staff_high@15,2 captain.aim@26,6 gun@21,14 sbeam_b@20,5 rbeam_b@16,14 flash_b@19,12
+    - portal.swirl_c@17,4 wizard.standing@0,2 wizard.staff_high@15,2 captain.aim@26,6 gun@21,14 sbeam_a@20,5 rbeam_a@16,14 flash_a@19,12
+    - portal.shrink_a@19,7 wizard.standing@0,2 wizard.staff_high@15,2 captain.aim@26,6 gun@21,14 sbeam_b@20,5 rbeam_b@16,14 flash_b@19,12
+    - portal.shrink_b@20,10 wizard.standing@0,2 wizard.staff_high@15,2 captain.aim@26,6 gun@21,14 sbeam_a@20,5 rbeam_a@16,14 flash_a@19,12
+    - portal.shrink_c@22,13 wizard.standing@0,2 wizard.staff_high@15,2 captain.aim@26,6 gun@21,14 sbeam_b@20,5 rbeam_b@16,14 flash_b@19,12
+    - portal.pop@19,11 wizard.standing@0,2 wizard.staff_high@15,2 captain.aim@26,6 gun@21,14 twinkle@16,9
+    - wizard.standing@0,2 wizard.staff_low@17,5 captain.aim@26,6 gun@21,14 twinkle2@16,9
+    - wizard.standing@0,2 wizard.staff_free@17,5 captain.step_a@27,6 arm_w@16,17
+    - wizard.standing@0,2 wizard.staff_free@17,5 captain.step_b@25,6 arm_w@16,17
+    - wizard.standing@0,2 wizard.staff_free@17,5 captain.standing@24,6 arm_w@16,16 arm_c@22,16
+    - wizard.standing@0,2 wizard.staff_free@17,5 captain.standing@24,6 arm_w@16,17 arm_c@22,17
+    - wizard.standing@0,2 wizard.staff_free@17,5 captain.standing@24,6 arm_w@16,16 arm_c@22,16 twinkle@19,10
+    - wizard.standing@0,2 wizard.staff_free@17,5 captain.standing@24,6 arm_w@16,17 arm_c@22,17 twinkle2@19,10
+    - wizard.standing@0,2 wizard.staff_free@17,5 captain.standing@24,6 arm_w@16,16 arm_c@22,16 twinkle@19,10
+  moderate:
+    - portal.swirl_a@17,4 wizard.standing@0,2 wizard.staff_high@15,2 captain.aim@26,6 gun@21,14 sbeam_a@20,5 rbeam_a@16,14 flash_a@19,12
+    - portal.swirl_b@17,4 wizard.standing@0,2 wizard.staff_high@15,2 captain.aim@26,6 gun@21,14 sbeam_b@20,5 rbeam_b@16,14 flash_b@19,12
+    - portal.shrink_a@19,7 wizard.standing@0,2 wizard.staff_high@15,2 captain.aim@26,6 gun@21,14 sbeam_a@20,5 rbeam_a@16,14 flash_a@19,12
+    - portal.shrink_a@19,7 wizard.standing@0,2 wizard.staff_high@15,2 captain.aim@26,6 gun@21,14 sbeam_b@20,5 rbeam_b@16,14 flash_b@19,12
+    - portal.open_c@19,7 wizard.standing@0,2 wizard.staff_high@15,2 wizard.brows@7,9 captain.aim@26,6 gun@21,14
+    - portal.swirl_a@17,4 wizard.standing@0,2 wizard.staff_high@15,2 wizard.brows@7,9 captain.aim@26,6 gun@21,14
+    - portal.swirl_b@17,4 wizard.standing@0,2 wizard.staff_high@15,2 wizard.brows@7,9 captain.aim@26,6 gun@21,14
+    - portal.swirl_c@17,4 wizard.standing@0,2 wizard.staff_high@15,2 wizard.brows@7,9 captain.nod@28,6
+    - portal.swirl_a@17,4 wizard.standing@0,2 wizard.staff_high@15,2 captain.aim@26,6 gun@21,14 sbeam_a@20,5 rbeam_a@16,14 flash_a@19,12
+    - portal.swirl_b@17,4 wizard.standing@0,2 wizard.staff_high@15,2 captain.aim@26,6 gun@21,14 sbeam_b@20,5 rbeam_b@16,14 flash_b@19,12
+    - portal.shrink_a@19,7 wizard.standing@0,2 wizard.staff_high@15,2 captain.aim@26,6 gun@21,14 sbeam_a@20,5 rbeam_a@16,14 flash_a@19,12
+    - portal.shrink_b@20,10 wizard.standing@0,2 wizard.staff_high@15,2 captain.aim@26,6 gun@21,14 sbeam_b@20,5 rbeam_b@16,14 flash_b@19,12
+    - portal.shrink_c@22,13 wizard.standing@0,2 wizard.staff_high@15,2 captain.aim@26,6 gun@21,14 sbeam_a@20,5 rbeam_a@16,14 flash_a@19,12
+    - portal.pop@19,11 wizard.standing@0,2 wizard.staff_high@15,2 captain.aim@26,6 gun@21,14
+    - wizard.standing@0,2 wizard.staff_low@17,5 captain.aim@26,6 gun@21,14
+    - wizard.standing@0,2 wizard.staff_low@17,5 wizard.hand_to_hat_thin@13,8 captain.facepalm@28,6
+    - wizard.standing@0,2 wizard.staff_low@17,5 wizard.hand_to_hat_thin@13,8 wizard.blink@7,9 captain.facepalm@28,6
+    - wizard.standing@0,2 wizard.staff_low@17,5 wizard.hand_to_hat_thin@13,8 captain.facepalm@28,6
+  poor:
+    - portal.swirl_a@17,4 wizard.standing@0,2 wizard.staff_high@15,2 captain.aim@26,6 gun@21,14 sbeam_a@20,5 rbeam_a@16,14 flash_a@19,12
+    - wizard.standing@0,2 wizard.staff_high@15,2 captain.aim@26,6 gun@21,14 portal.shrink_a@19,7 red_shirt.legs_dangle_a@19,8 sbeam_b@20,5 rbeam_b@16,14 flash_b@19,12
+    - wizard.standing@0,2 wizard.staff_high@15,2 captain.aim@26,6 gun@21,14 portal.shrink_b@20,10 red_shirt.legs_dangle_b@19,12
+    - wizard.standing@0,2 wizard.staff_low@17,5 captain.standing@28,6 portal.shrink_c@22,11 shirt_tail@19,14 red_shirt.legs_dangle_a@19,16
+    - wizard.standing@0,2 wizard.staff_low@17,5 captain.standing@28,6 portal.open_a@22,11 shirt_tail@19,14 red_shirt.legs_dangle_b@19,16
+    - wizard.standing@0,2 wizard.staff_low@17,5 captain.standing@28,6 portal.shrink_c@22,11 shirt_tail@19,14 red_shirt.legs_dangle_a@19,17
+    - wizard.standing@0,2 wizard.staff_low@17,5 wizard.brows@7,9 captain.standing@28,6 portal.open_a@22,11 shirt_tail@19,14 red_shirt.legs_dangle_b@19,16
+    - wizard.standing@0,2 wizard.staff_low@17,5 wizard.blink@7,9 captain.facepalm@28,6 portal.shrink_c@22,11 shirt_tail@19,14 red_shirt.legs_dangle_a@19,17
+    - wizard.standing@0,2 wizard.staff_low@17,5 wizard.blink@7,9 captain.facepalm@28,6 portal.open_a@22,11 shirt_tail@19,14 red_shirt.legs_dangle_b@19,16
+    - wizard.standing@0,2 wizard.staff_low@17,5 wizard.blink@7,9 captain.facepalm@28,6 portal.shrink_c@22,11 shirt_tail@19,14 red_shirt.legs_dangle_a@19,17

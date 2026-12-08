@@ -8,6 +8,8 @@
 # kicking, as the rest dives head first into something).
 # Added in Chapter 42: crouch (12x12, ducking low, place at y=12) and shrug
 # (12x18, hands out at the shoulders).
+# kicking, as the rest dives head first into something). Chapter 56 adds
+# legs_dangle_a / legs_dangle_b, the same flipped (hem on top, legs below).
 palette:
   H: "#d9692b"   # hair
   S: "#f6cfae"   # skin
@@ -221,3 +223,19 @@ poses:
     ...PP..PP...
     ...PP..PP...
     ..KKK..KKK..
+  # Chapter 56: legs_dangle_a / legs_dangle_b, legs_kick flipped top to bottom (10x6:
+  # the shirt hem on top and the legs kicking below it), for hanging from a dot.
+  legs_dangle_a: |
+    ..DYYYYD..
+    ...PPPP...
+    ...PPPP...
+    ..PP..PP..
+    .PP....PP.
+    KK......KK
+  legs_dangle_b: |
+    ..DYYYYD..
+    ...PPPP...
+    ...PPPP...
+    ...PP.PP..
+    ...PP.PP..
+    ...KK.KK..
