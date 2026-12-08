@@ -6,9 +6,11 @@
 # big: a confident flourish with the staff held high, a sparkle arc flies
 #      across into the engine, which blazes to life (bright core, lit lamps,
 #      rays), and the Captain gives a thumbs up.
-# moderate: one plain wave, a small sparkle drifts in; the engine coughs,
-#      then glows dimly (amber core, one lamp), and the Captain nods, then
-#      shrugs, unsure.
+# moderate: one plain wave, a small sparkle drifts in; the spell only half
+#      starts: the engine coughs out a puff of black smoke, the Captain waves
+#      it away, the Wizard whacks the panel with his staff, and the engine
+#      sputters to a dim, flickering glow (amber core, one lamp) as the
+#      Captain gives a tired nod.
 # poor: the spell misfires, the sparkle flies at the Captain's chair as he
 #      steps over to sit, and the chair is a big orange pumpkin (ribbed, green
 #      stem); the Captain scratches his head, staring at it, and the Wizard
@@ -16,8 +18,7 @@
 #      simply arrives by beam.)
 # The Captain gains one pose, thumbs_up.
 theme: crossover
-status: approved
-note: "the moderate success animation needs to be more distinct from the big success"
+status: pending
 delay: 0.18
 palette:
   L: "#868e96"   # panel frame, chair frame
@@ -30,6 +31,8 @@ palette:
   o: "#d9480f"   # pumpkin ribs
   T: "#2f9e44"   # pumpkin stem
   R: "#e03131"   # chair cushion
+  K: "#6c757d"   # smoke
+  k: "#ced4da"   # smoke wisps
 sprites:
   beam_a: |
     .CW.WC.CW.WC..
@@ -163,6 +166,22 @@ sprites:
     .....gg.....
     .....gg.....
     ..LLLLLLLLLL
+  smoke_a: |
+    ..KK..
+    .KKKK.
+    KKKKKK
+    .KKKK.
+  smoke_b: |
+    ...KKK..K...
+    ..KKKKKKKK..
+    .KKKKkKKKKK.
+    KKKKKKKKKKKK
+    .KKkKKKKKKK.
+    ..KKKK.KKk..
+  smoke_c: |
+    k...K...k..K
+    .K..KK.K...
+    ...K...K.k.
   pumpkin: |
     .....TT......
     ....TTT......
@@ -193,11 +212,15 @@ endings:
     - engine@21,0 core_on@28,1 lamps_on@23,3 chair@28,9 wizard.standing@0,1 wizard.shrug_right@16,12 wizard.staff_free@17,0 captain.thumbs_up@19,6 rays_a@30,7
   moderate:
     - engine@21,0 core_sputter@28,1 lamps_off@23,3 chair@28,9 wizard.standing@0,1 wizard.staff_high@15,6 captain.standing@19,6 dot@20,5
-    - engine@21,0 core_off@28,1 lamps_off@23,3 chair@28,9 wizard.standing@0,1 wizard.staff_high@15,6 captain.standing@19,6 dot@23,4
-    - engine@21,0 core_sputter@28,1 lamps_off@23,3 chair@28,9 wizard.standing@0,1 wizard.staff_high@15,6 captain.standing@19,6 dot@27,3
-    - engine@21,0 core_sputter@28,1 lamps_off@23,3 chair@28,9 wizard.standing@0,1 wizard.staff_high@13,6 captain.standing@19,6
-    - engine@21,0 core_dim@28,1 lamps_dim@23,3 chair@28,9 wizard.standing@0,1 wizard.staff_high@13,6 captain.nod@19,6
-    - engine@21,0 core_dim@28,1 lamps_dim@23,3 chair@28,9 wizard.standing@0,1 wizard.staff_high@13,6 wizard.blink@7,9 captain.shrug@19,6
+    - engine@21,0 core_off@28,1 lamps_off@23,3 chair@28,9 wizard.standing@0,1 wizard.staff_high@15,6 captain.standing@19,6 dot@25,4
+    - engine@21,0 core_sputter@28,1 lamps_off@23,3 chair@28,9 wizard.standing@0,1 wizard.staff_high@15,6 captain.standing@19,6 smoke_a@30,6
+    - engine@21,0 core_off@28,1 lamps_off@23,3 chair@28,9 wizard.standing@0,1 wizard.staff_high@13,6 captain.wave@19,6 smoke_b@27,6
+    - engine@21,0 core_sputter@28,1 lamps_off@23,3 chair@28,9 wizard.standing@0,1 wizard.brows@7,8 wizard.shrug_right@16,12 wizard.staff_free@16,2 captain.wave@19,6 smoke_b@28,6
+    - engine@21,0 core_off@28,1 lamps_off@23,3 chair@28,9 wizard.standing@0,1 wizard.brows@7,8 wizard.shrug_right@16,12 wizard.staff_free@18,1 captain.wave@19,6 burst@19,4 smoke_c@28,6
+    - engine@21,0 core_sputter@28,1 lamps_dim@23,3 chair@28,9 wizard.standing@0,1 wizard.shrug_right@16,12 wizard.staff_free@18,1 captain.wave@19,6 smoke_c@28,5
+    - engine@21,0 core_dim@28,1 lamps_dim@23,3 chair@28,9 wizard.standing@0,1 wizard.shrug_right@16,12 wizard.staff_free@18,1 captain.nod@19,6
+    - engine@21,0 core_sputter@28,1 lamps_dim@23,3 chair@28,9 wizard.standing@0,1 wizard.blink@7,9 wizard.shrug_right@16,12 wizard.staff_free@18,1 captain.nod@19,6
+    - engine@21,0 core_dim@28,1 lamps_dim@23,3 chair@28,9 wizard.standing@0,1 wizard.shrug_right@16,12 wizard.staff_free@18,1 captain.nod@19,6
   poor:
     - engine@21,0 core_off@28,1 lamps_off@23,3 chair@28,9 wizard.standing@0,1 wizard.brows@7,8 wizard.staff_high@15,6 captain.step_a@20,6
     - engine@21,0 core_off@28,1 lamps_off@23,3 chair@28,9 wizard.standing@0,1 wizard.brows@7,8 wizard.staff_high@15,6 captain.step_b@21,6 spark@21,3
