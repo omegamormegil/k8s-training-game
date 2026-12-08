@@ -1,0 +1,112 @@
+# Chapter 40, Chasing the Glitch: the Captain and the Wizard run after the Glitch.
+# A big grey boulder sits right of centre. The Glitch pops in at the left, giggling and
+# crackling, and zips across in front of the heroes; the Wizard and the Captain run
+# after it (the Wizard bobs along, the Captain strides).
+# big: a quick chase. The two split up: the Captain takes the long way round,
+#      behind the Glitch, while the Wizard closes in from the left, and the Glitch
+#      is cornered against the boulder, sweating and worried. The heroes high-five
+#      over its head (a spark of success).
+# moderate: a long chase: the Glitch loops all the way round the screen twice
+#      (down the right edge, across the top, down the left, along the bottom) while
+#      the heroes jog after it, panting. They finally corner it at the boulder, then
+#      bend over, catching their breath (the Wizard hands on knees, the Captain head
+#      down, sweat flying).
+# poor: just before they catch it, the portal tears open at the right edge and the
+#      Glitch hops in, turns and blows a raspberry (tongue out), then is gone as the
+#      portal shrinks and pops shut. The Wizard runs into the Captain's back: bonk;
+#      the Captain scratches his head, then facepalms and the Wizard shrugs.
+# Adds Cast poses: wizard.bent, wizard.high_five, captain.wave_left,
+# glitch.worried, glitch.sweat, glitch.raspberry and glitch.spit.
+theme: crossover
+status: pending
+delay: 0.15
+palette:
+  L: "#ced4da"   # boulder light
+  g: "#8e96a3"   # boulder mid
+  d: "#555d69"   # boulder dark
+  Y: "#ffd43b"   # spark
+  w: "#ffffff"   # spark core
+sprites:
+  rock: |
+    ....LLLLLL....
+    ..LLLLLLLLLg..
+    .LLLLLLLLLggg.
+    .LLLLLLLLgggg.
+    LLLLgLLLLdggdd
+    LLLLLgLLLgdgdd
+    LLLLLgLLgggddd
+    LLLLLLggggdddd
+    LLLggLLgggdddd
+    LLLLLLgggddddd
+    LLLLLLgggddddd
+    LLLLLgggdddddd
+    LLLLgggddddddd
+    LLLLgggddddddd
+    gggddddddddddd
+    dddddddddddddd
+  star: |
+    .Y.
+    YwY
+    .Y.
+  star_b: |
+    Y.Y.Y
+    .YwY.
+    YwwwY
+    .YwY.
+    Y.Y.Y
+opening:
+    - rock@17,8 wizard.standing@0,2 captain.standing@13,6 glitch.crackle_a@2,15
+    - rock@17,8 wizard.standing@0,2 wizard.brows@7,9 captain.standing@13,6 captain.mouth_open@18,12 glitch.crackle_b@9,15
+    - rock@17,8 wizard.standing@1,1 captain.step_a@13,6 glitch.grin@16,15
+    - rock@17,8 wizard.standing@1,2 captain.step_b@14,6 glitch.run_a@23,15
+    - rock@17,8 wizard.standing@1,1 captain.step_a@15,6 glitch.run_b@30,15
+    - rock@17,8 wizard.standing@2,2 captain.step_b@16,6 glitch.hop@31,12
+    - rock@17,8 wizard.standing@2,1 captain.step_a@17,6 glitch.grin@31,15
+    - rock@17,8 wizard.standing@2,2 captain.step_b@17,6 glitch.run_b@31,15
+endings:
+  big:
+    - rock@17,8 wizard.standing@2,2 captain.step_a@20,4 glitch.hop@31,12
+    - rock@17,8 wizard.standing@3,1 captain.step_b@23,3 glitch.run_a@27,15
+    - rock@17,8 wizard.standing@3,2 captain.step_a@25,3 glitch.run_b@23,15
+    - rock@17,8 wizard.standing@3,1 captain.step_b@25,4 glitch.worried@21,15 glitch.sweat@27,16
+    - rock@17,8 wizard.standing@3,2 captain.standing@25,6 glitch.worried@21,15 glitch.sweat@27,16
+    - rock@17,8 wizard.standing@3,2 wizard.high_five@19,8 captain.wave_left@25,6 glitch.worried@21,15 glitch.sweat@27,16
+    - rock@17,8 wizard.standing@3,2 wizard.high_five@19,8 captain.wave_left@25,6 glitch.worried@21,15 glitch.sweat@27,16 star@23,6
+    - rock@17,8 wizard.standing@3,1 wizard.high_five@19,7 captain.wave_left@25,5 glitch.worried@21,15 glitch.sweat@27,16 star_b@22,5
+  moderate:
+    - rock@17,8 wizard.standing@4,2 captain.step_b@17,6 glitch.hop@33,8
+    - rock@17,8 wizard.standing@6,1 captain.step_a@15,6 glitch.run_a@30,0
+    - rock@17,8 wizard.standing@8,2 captain.step_b@13,6 glitch.run_b@21,0
+    - rock@17,8 wizard.standing@10,1 captain.step_a@11,6 glitch.run_a@11,0
+    - rock@17,8 wizard.standing@9,2 captain.step_b@10,6 glitch.run_b@2,2
+    - rock@17,8 wizard.standing@7,1 captain.step_a@12,6 glitch.hop@0,10
+    - rock@17,8 wizard.standing@5,2 captain.step_b@14,6 glitch.run_a@4,15
+    - rock@17,8 wizard.standing@4,1 captain.step_a@16,6 glitch.run_b@14,15
+    - rock@17,8 wizard.standing@5,2 captain.step_b@18,6 glitch.run_a@24,15
+    - rock@17,8 wizard.standing@4,1 captain.step_a@18,6 glitch.hop@33,8
+    - rock@17,8 wizard.standing@6,2 captain.step_b@16,6 glitch.run_a@30,0
+    - rock@17,8 wizard.standing@7,1 captain.step_a@15,6 glitch.run_b@21,0
+    - rock@17,8 wizard.standing@8,2 captain.step_b@14,6 glitch.run_a@11,0
+    - rock@17,8 wizard.standing@7,1 captain.step_a@13,6 glitch.run_b@2,2
+    - rock@17,8 wizard.standing@6,2 captain.step_b@14,6 glitch.hop@0,10
+    - rock@17,8 wizard.standing@5,1 captain.step_a@16,6 glitch.run_a@4,15
+    - rock@17,8 wizard.standing@4,2 captain.step_b@18,6 glitch.run_b@14,15
+    - rock@17,8 wizard.standing@3,1 captain.step_a@20,6 glitch.run_a@24,15
+    - rock@17,8 wizard.standing@3,1 captain.step_a@23,6 glitch.run_b@18,15
+    - rock@17,8 wizard.standing@3,2 captain.step_b@25,6 glitch.worried@21,15 glitch.sweat@27,16
+    - rock@17,8 wizard.standing@3,2 captain.standing@25,6 glitch.worried@21,15 glitch.sweat@27,16
+    - rock@17,8 wizard.bent@3,2 glitch.sweat@17,5 captain.bow@25,6 glitch.sweat@20,9 glitch.worried@21,15 glitch.sweat@27,16
+    - rock@17,8 wizard.bent@3,2 glitch.sweat@17,6 captain.bow@25,6 glitch.sweat@20,10 glitch.worried@21,15 glitch.sweat@27,16
+    - rock@17,8 wizard.bent@3,2 glitch.sweat@17,5 captain.bow@25,6 glitch.sweat@20,9 glitch.worried@21,15 glitch.sweat@27,16
+    - rock@17,8 wizard.bent@3,2 glitch.sweat@17,6 captain.bow@25,6 glitch.sweat@20,10 glitch.worried@21,15 glitch.sweat@27,16
+  poor:
+    - rock@17,8 wizard.standing@3,1 captain.step_a@18,6 glitch.run_a@30,15 portal.spark@32,10
+    - rock@17,8 wizard.standing@4,2 captain.step_b@19,6 glitch.hop@30,11 portal.open_b@31,8
+    - rock@17,8 wizard.standing@5,1 captain.step_a@19,6 glitch.hop@30,8 portal.open_c@29,5
+    - rock@17,8 wizard.standing@6,2 captain.standing@19,6 glitch.hop@31,8 portal.swirl_a@28,2
+    - rock@17,8 wizard.standing@7,1 captain.standing@19,6 portal.swirl_b@28,2 glitch.raspberry@31,8 captain.mouth_open@24,12
+    - rock@17,8 wizard.standing@8,2 captain.standing@19,6 portal.swirl_c@28,2 glitch.raspberry@31,8 glitch.spit@28,12 captain.mouth_open@24,12
+    - rock@17,8 wizard.standing@8,2 wizard.brows@15,9 captain.arms_up@21,5 portal.shrink_a@30,5 star@24,10
+    - rock@17,8 wizard.standing@7,1 wizard.eyes_down@14,9 captain.scratch_head@21,6 portal.shrink_b@31,8 star_b@23,9
+    - rock@17,8 wizard.standing@7,2 wizard.shrug_left@8,13 captain.facepalm@21,6 portal.shrink_c@33,11 portal.pop@30,8
+    - rock@17,8 wizard.standing@7,2 wizard.shrug_left@8,13 captain.facepalm@21,6

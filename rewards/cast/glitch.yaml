@@ -7,6 +7,7 @@
 # grin (a bigger grin), hop (feet tucked, mid-jump), run_a / run_b (running),
 # fallen (flat on its back, face up, feet in the air, 12 wide, 5 tall) and hands_up
 # (both arms up, to hold something above its head).
+# Chapter 40 adds worried, sweat (a drop beside it), raspberry (tongue out) and spit.
 palette:
   G: "#6741d9"   # body
   W: "#f8f9fa"   # eyes, teeth
@@ -100,3 +101,31 @@ poses:
     GKWWWKG
     .GGGGG.
     CC...CC
+  # Chapter 40: worried (eyes wide, a frown) and sweat (a drop, placed at x+6,y+1),
+  # raspberry (tongue out), spit (specks, placed at x+7,y+5).
+  worried: |
+    .M.C.M.
+    .G.G.G.
+    GGGGGGG
+    GWWGWWG
+    GKWGWKG
+    GGKKKGG
+    GKGGGKG
+    .GGGGG.
+    CC...CC
+  sweat: |
+    .C
+    CC
+  raspberry: |
+    .M.C.M.
+    .G.G.G.
+    GGGGGGG
+    GWWGWWG
+    GWKGWKG
+    GKKKKKG
+    GGMMMGG
+    .GGMGG.
+    CC...CC
+  spit: |
+    M.M
+    .M.
