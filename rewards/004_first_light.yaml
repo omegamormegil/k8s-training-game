@@ -8,7 +8,7 @@
 # The Starship is from the Cast library: rewards/cast/starship.yaml.
 theme: starship
 status: approved
-note: "The mastered isn't much different from Ending 1."
+note: ""
 delay: 0.15
 palette:
   Y: "#ffe066"   # streak, spark
