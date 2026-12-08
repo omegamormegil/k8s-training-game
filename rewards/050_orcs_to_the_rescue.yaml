@@ -1,0 +1,155 @@
+# Chapter 50, Orcs to the Rescue: a chasm between two cliffs. The Halfling
+# comes to the near edge and stops; the Orc Trio arrive from the far side and
+# link arms, then lie down hand to foot as three links of a bridge.
+# big: a sturdy, level bridge; the Halfling trots across, the Orcs spring up
+#   and hop over after, and all four cheer on the far side (the Orcs' fists
+#   up and mouths wide, the Halfling with arms up).
+# moderate: the bridge sags in the middle and wobbles; the Halfling scampers
+#   over, then the Orcs scramble across in lurches and stand panting on the
+#   far side.
+# poor: the bridge holds while the Halfling crosses, until the last Orc
+#   sneezes (a big white "achoo" puff) and the bridge drops. Close-up of the
+#   far ledge: the Orcs dangle from it in a chain, the smallest on top, and the
+#   Halfling, lying on the ledge, pulls the top Orc's arm.
+# The view pans along (the opening is on the near land, the Endings open at the
+# bridge, and a cheer or a rest is on the far plateau) so every group fits.
+# The Orc Trio and the Halfling are from the Cast library
+# (rewards/cast/orc_trio.yaml, rewards/cast/halfling.yaml). The cliffs, the
+# chasm, the pebble and the sneeze are this Scene's own props.
+theme: crossover
+status: pending
+delay: 0.16
+palette:
+  G: "#2f9e44"   # grass on the cliff top
+  T: "#8b5a2b"   # rock
+  t: "#5c3d1e"   # dark rock
+  D: "#2b2f3a"   # the chasm
+  d: "#6b7480"   # the chasm's misty floor
+  W: "#f4f1de"   # the sneeze, the pebble
+sprites:
+  land_a: |
+    GGGGGGGGGGGGGGGGGGGGGGGGGGGGGG
+    TTTTTTTTTTTTTTTTTTTTTTTTTTTTTt
+    TTTTTTTTTTTTTTTTTTTTTTTTTTTTt.
+    TTTTTTTTTTTTTTTTTTTTTTTTTTTt..
+  chasm_a: |
+    DDDDDDDDDD
+    DDDDDDDDDD
+    DdDdDdDdDd
+    dddddddddd
+  cliff_l: |
+    GGGGGGGGGGGGGG
+    TTTTTTTTTTTTTt
+    TTTTTTTTTTTTt.
+    TTTTTTTTTTTt..
+  chasm: |
+    DDDDDDDDDDDDDDDD
+    DDDDDDDDDDDDDDDD
+    DdDdDdDdDdDdDdDd
+    dddddddddddddddd
+  cliff_r: |
+    GGGGGGGGGGGGGG
+    tTTTTTTTTTTTTT
+    .tTTTTTTTTTTTT
+    ..tTTTTTTTTTTT
+  plateau: |
+    GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG
+    TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+    TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+    TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+  pebble: |
+    W
+  sweat: |
+    W
+    W
+  ledge: |
+    .GGGGGGGGGGGGGGGGGGGGGGG
+    tTTTTTTTTTTTTTTTTTTTTTTT
+    tTTTTTtTTTTTTTTTTTTTTTTT
+    tTTTTTTTTTTTTTTTTTTTTTTT
+    tTTTTTTTTTTTTTTtTTTTTTTT
+    tTTTTTTTTTTTTTTTTTTTTTTT
+    tTTtTTTTTTTTTTTTTTTTTTTT
+    tTTTTTTTTTTTTTTTTTTTTTTT
+    tTTTTTTTTTTtTTTTTTTTTTTT
+    tTTTTTTTTTTTTTTTTTTTTTTT
+    tTTTTTTTTTTTTTTTTTTtTTTT
+    tTTTTTTTTTTTTTTTTTTTTTTT
+    tTTTTTTtTTTTTTTTTTTTTTTT
+    tTTTTTTTTTTTTTTTTTTTTTTT
+    tTTTTTTTTTTTTTTTtTTTTTTT
+    tTTTTTTTTTTTTTTTTTTTTTTT
+    tTTTTTTTTTTTTTTTTTTTTTTT
+    tTTTTTTTTTTTTTTTTTTTTTTT
+  achoo: |
+    ..W.W..
+    .WWWWW.
+    WWWWWWW
+    .WWWWW.
+    ..W.W..
+  achoo_big: |
+    ...W...W...
+    .W.WWWWW.W.
+    ..WWWWWWW..
+    WWWWWWWWWWW
+    ..WWWWWWW..
+    .W.WWWWW.W.
+    ...W...W...
+  puff_s: |
+    W.W
+    .W.
+opening:
+    - land_a@0,20 chasm_a@30,20 halfling.step_a@0,3
+    - land_a@0,20 chasm_a@30,20 halfling.step_b@4,3
+    - land_a@0,20 chasm_a@30,20 halfling.step_a@9,3
+    - land_a@0,20 chasm_a@30,20 halfling.step_b@14,3
+    - land_a@0,20 chasm_a@30,20 halfling.step_a@18,3
+    - land_a@0,20 chasm_a@30,20 halfling.tiptoe_a@18,3 pebble@29,19
+    - land_a@0,20 chasm_a@30,20 halfling.tiptoe_b@18,3 halfling.mouth_open@23,10 pebble@31,21
+    - land_a@0,20 chasm_a@30,20 orc_trio.big_step_a@0,1 orc_trio.mid_step_a@2,4 orc_trio.small_step_a@4,8 halfling.standing@18,3 halfling.blink@22,8
+    - land_a@0,20 chasm_a@30,20 orc_trio.big_step_b@0,1 orc_trio.mid_step_b@3,4 orc_trio.small_step_b@8,8 halfling.standing@18,3
+    - land_a@0,20 chasm_a@30,20 orc_trio.big_step_a@0,1 orc_trio.mid_step_a@5,4 orc_trio.small_step_a@11,8 halfling.standing@18,3
+    - land_a@0,20 chasm_a@30,20 orc_trio.big_standing@0,1 orc_trio.mid_standing@6,4 orc_trio.small_standing@12,8 halfling.standing@18,3
+    - land_a@0,20 chasm_a@30,20 orc_trio.big_standing@0,1 orc_trio.mid_standing@6,4 orc_trio.small_standing@12,8 halfling.standing@18,3 halfling.blink@22,8
+endings:
+  big:
+    - cliff_l@0,20 chasm@10,20 cliff_r@26,20 halfling.standing@2,3 orc_trio.big_plank@12,12 orc_trio.mid_plank@17,12 orc_trio.small_plank@22,12
+    - cliff_l@0,20 chasm@10,20 cliff_r@26,20 halfling.standing@2,3 orc_trio.big_plank@12,18 orc_trio.mid_plank@17,18 orc_trio.small_plank@22,18
+    - cliff_l@0,20 chasm@10,20 cliff_r@26,20 halfling.step_a@4,3 orc_trio.big_plank@12,18 orc_trio.mid_plank@17,18 orc_trio.small_plank@22,18
+    - cliff_l@0,20 chasm@10,20 cliff_r@26,20 halfling.step_b@8,1 orc_trio.big_plank@12,18 orc_trio.mid_plank@17,18 orc_trio.small_plank@22,18
+    - cliff_l@0,20 chasm@10,20 cliff_r@26,20 halfling.step_a@12,1 orc_trio.big_plank@12,18 orc_trio.mid_plank@17,18 orc_trio.small_plank@22,18
+    - cliff_l@0,20 chasm@10,20 cliff_r@26,20 halfling.step_b@16,1 orc_trio.big_plank@12,18 orc_trio.mid_plank@17,18 orc_trio.small_plank@22,18
+    - cliff_l@0,20 chasm@10,20 cliff_r@26,20 halfling.step_a@20,1 orc_trio.big_plank@12,18 orc_trio.mid_plank@17,18 orc_trio.small_plank@22,18
+    - cliff_l@0,20 chasm@10,20 cliff_r@26,20 halfling.step_b@24,1 orc_trio.big_plank@12,18 orc_trio.mid_plank@17,18 orc_trio.small_plank@22,18
+    - cliff_l@0,20 chasm@10,20 cliff_r@26,20 halfling.standing@27,3
+    - cliff_l@0,20 chasm@10,20 cliff_r@26,20 halfling.standing@27,3 orc_trio.big_step_a@12,0 orc_trio.mid_step_a@16,3 orc_trio.small_step_a@20,7
+    - cliff_l@0,20 chasm@10,20 cliff_r@26,20 halfling.arms_up@27,3 orc_trio.big_step_b@17,0 orc_trio.mid_step_b@19,3 orc_trio.small_step_b@23,7
+    - plateau@0,20 orc_trio.big_fist@0,0 orc_trio.mid_fist@9,3 orc_trio.small_fist@17,7 halfling.hop@27,2
+    - plateau@0,20 orc_trio.big_fist@0,1 orc_trio.mid_fist@9,4 orc_trio.small_fist@17,8 orc_trio.big_jaw_drop@4,9 orc_trio.mid_jaw_drop@13,11 orc_trio.small_jaw_drop@20,13 halfling.hop@27,3
+    - plateau@0,20 orc_trio.big_fist@0,0 orc_trio.mid_fist@9,3 orc_trio.small_fist@17,7 orc_trio.big_jaw_drop@4,8 orc_trio.mid_jaw_drop@13,10 orc_trio.small_jaw_drop@20,12 halfling.arms_up@27,3
+  moderate:
+    - cliff_l@0,20 chasm@10,20 cliff_r@26,20 halfling.standing@2,3 orc_trio.big_plank@12,14 orc_trio.mid_plank@17,16 orc_trio.small_plank@22,15
+    - cliff_l@0,20 chasm@10,20 cliff_r@26,20 halfling.standing@2,3 orc_trio.big_plank@12,19 orc_trio.mid_plank@17,20 orc_trio.small_plank@22,18
+    - cliff_l@0,20 chasm@10,20 cliff_r@26,20 halfling.step_a@6,3 orc_trio.big_plank@12,19 orc_trio.mid_plank@17,20 orc_trio.small_plank@22,19
+    - cliff_l@0,20 chasm@10,20 cliff_r@26,20 halfling.step_b@11,2 orc_trio.big_plank@12,18 orc_trio.mid_plank@17,20 orc_trio.small_plank@22,19
+    - cliff_l@0,20 chasm@10,20 cliff_r@26,20 halfling.step_a@17,3 orc_trio.big_plank@12,19 orc_trio.mid_plank@17,20 orc_trio.small_plank@22,18
+    - cliff_l@0,20 chasm@10,20 cliff_r@26,20 halfling.step_b@22,2 orc_trio.big_plank@12,19 orc_trio.mid_plank@17,19 orc_trio.small_plank@22,18
+    - cliff_l@0,20 chasm@10,20 cliff_r@26,20 halfling.standing@27,3 orc_trio.big_plank@12,18 orc_trio.mid_plank@17,19 orc_trio.small_plank@22,18
+    - cliff_l@0,20 chasm@10,20 cliff_r@26,20 halfling.standing@27,3 orc_trio.big_step_a@12,3 orc_trio.mid_step_a@16,6 orc_trio.small_step_a@20,10
+    - cliff_l@0,20 chasm@10,20 cliff_r@26,20 halfling.standing@27,3 orc_trio.big_step_b@16,2 orc_trio.mid_step_b@19,5 orc_trio.small_step_b@23,9
+    - plateau@0,20 orc_trio.big_step_a@2,2 orc_trio.mid_step_a@11,5 orc_trio.small_step_a@19,9 halfling.standing@27,3
+    - plateau@0,20 orc_trio.big_standing@2,2 orc_trio.mid_standing@11,5 orc_trio.small_standing@19,9 halfling.sit@27,6 sweat@1,4 sweat@10,7 sweat@18,11
+    - plateau@0,20 orc_trio.big_standing@2,2 orc_trio.mid_standing@11,5 orc_trio.small_standing@19,9 orc_trio.big_jaw_drop@6,10 orc_trio.mid_jaw_drop@15,12 orc_trio.small_jaw_drop@22,14 halfling.sit_eat@27,6 sweat@1,6 sweat@10,9 sweat@18,13
+  poor:
+    - cliff_l@0,20 chasm@10,20 cliff_r@26,20 halfling.standing@2,3 orc_trio.big_plank@12,14 orc_trio.mid_plank@17,14 orc_trio.small_plank@22,14
+    - cliff_l@0,20 chasm@10,20 cliff_r@26,20 halfling.step_a@6,3 orc_trio.big_plank@12,18 orc_trio.mid_plank@17,18 orc_trio.small_plank@22,18
+    - cliff_l@0,20 chasm@10,20 cliff_r@26,20 halfling.step_b@11,1 orc_trio.big_plank@12,18 orc_trio.mid_plank@17,18 orc_trio.small_plank@22,18
+    - cliff_l@0,20 chasm@10,20 cliff_r@26,20 halfling.step_a@17,1 orc_trio.big_plank@12,18 orc_trio.mid_plank@17,18 orc_trio.small_plank@22,18
+    - cliff_l@0,20 chasm@10,20 cliff_r@26,20 halfling.step_b@22,1 orc_trio.big_plank@12,18 orc_trio.mid_plank@17,18 orc_trio.small_plank@22,18
+    - cliff_l@0,20 chasm@10,20 cliff_r@26,20 halfling.standing@27,3 orc_trio.big_plank@12,18 orc_trio.mid_plank@17,18 orc_trio.small_plank@22,18 achoo@27,14
+    - cliff_l@0,20 chasm@10,20 cliff_r@26,20 halfling.standing@27,3 orc_trio.big_plank@12,18 orc_trio.mid_plank@17,18 orc_trio.small_plank@22,17 achoo_big@24,10
+    - cliff_l@0,20 chasm@10,20 cliff_r@26,20 halfling.standing@27,3 halfling.mouth_open@32,10 orc_trio.big_plank@12,20 orc_trio.mid_plank@17,20 orc_trio.small_plank@22,20 puff_s@23,13
+    - ledge@16,6 halfling.prone@13,0 orc_trio.small_hang@12,7
+    - ledge@16,6 halfling.prone@13,0 orc_trio.small_hang@12,7 orc_trio.mid_hang@11,13 orc_trio.big_hang@10,18
+    - ledge@16,6 halfling.prone@14,0 orc_trio.small_hang@12,6 orc_trio.mid_hang@11,12 orc_trio.big_hang@10,17
+    - ledge@16,6 halfling.prone@13,0 orc_trio.small_hang@12,7 orc_trio.mid_hang@11,13 orc_trio.big_hang@10,18

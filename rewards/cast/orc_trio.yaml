@@ -11,6 +11,9 @@
 # Added in Chapter 27: big_jaw_drop (6x3, over the mouth at +4,+8) and
 # small_jaw_drop (3x3, at +3,+5): a wide-open mouth, for gasps and laughs.
 # Added in Chapter 32: mid_jaw_drop (4x2, over the mouth at +4,+7), to match.
+# Added in Chapter 50: big_plank, mid_plank and small_plank (8x4, 7x4 and 6x4:
+# lying flat as a bridge link, feet left, hands right) and big_hang, mid_hang
+# and small_hang (14x6, 12x5 and 10x6: head and shoulders, arms up, hanging).
 palette:
   O: "#74b816"   # skin
   o: "#4c7a0e"   # skin shadow, brows
@@ -290,3 +293,40 @@ poses:
   mid_jaw_drop: |
     KRRK
     .KK.
+  # Chapter 50 (Orcs to the Rescue): bridge links, side-on and facing right, feet
+  # at the left and hands at the right; and hang poses (arms up) for a chain.
+  big_plank: |
+    ttTTTTkk
+    KtTTTOOO
+    KKtTTOYO
+    .KtTTOOW
+  mid_plank: |
+    ttRRRMM
+    KtRRROO
+    KKtRROY
+    .KtRROW
+  small_plank: |
+    ttbbnn
+    KtbbOO
+    KKtbOY
+    .KtbOW
+  big_hang: |
+    O...kkkk...O
+    O..OOOOOO..O
+    OOOOYKOYKOOO
+    .OOOWOOWOOO.
+    ..TTTTTTTT..
+    ..TTTTTTTT..
+  mid_hang: |
+    O.M......M.O
+    O.MMMMMMMM.O
+    OOOYKOOYKOOO
+    ..OOWKKWOO..
+    ..RRRRRRRR..
+  small_hang: |
+    O..nnnn..O
+    O.nnnnnn.O
+    OOYKOOYKOO
+    .OOOooOOO.
+    ..OKKKWO..
+    ..bbbbbb..
