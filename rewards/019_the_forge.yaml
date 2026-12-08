@@ -2,13 +2,13 @@
 # Big success: four expert hammer blows ring out, sparks flying and the blade
 #   straightening, and the Knight raises a gleaming sword.
 # Moderate success: one plain blow, then the Knight holds up one plain sword.
-# Poor outcome: one swing, one feeble spark, and a bent blade.
+# Poor outcome: one swing, a feeble spark, and the blade snaps in two: the tip
+#   flies off and clatters to the floor while the Knight stares, dismayed.
 # The Knight is from the Cast library: rewards/cast/knight.yaml. The smith is
 # the Knight forging their own sword; the anvil, forge, blades and sparks
 # are this Scene's own sprites.
 theme: quest
-status: approved
-note: "for poor outcome, make the sword break in half."
+status: pending
 delay: 0.15
 palette:
   O: "#ff922b"   # hot orange
@@ -55,11 +55,17 @@ sprites:
   blade_hot: |
     OOOOOOOOOOOOYY
     FFFFFFFFFFFFFF
-  blade_bent: |
-    .............A
-    ..........AAS.
-    YYAAAAAAAAS...
-    YSSSSSSSS.....
+  blade_stub: |
+    YYAAAAAAO.
+    YSSSSSSO.O
+  tip_fall: |
+    ...A
+    .AAS
+    OAS.
+    O...
+  tip_flat: |
+    OAAAA.
+    OSSSSA
   sword_flat: |
     ..Y.AAAAAAAA..
     YYYYwwwwwwwwAA
@@ -120,6 +126,12 @@ sprites:
     w.w
     .Y.
     w.w
+  bang: |
+    C
+    C
+    C
+    .
+    C
   sweat: |
     .C
     CC
@@ -168,9 +180,9 @@ endings:
     - anvil@15,18 forge_b@31,14 sword_up_dull@13,1 knight.arm_up@2,5
   poor:
     - anvil@15,18 forge_a@31,14 blade_hot@16,16 knight.hammer_down@2,5 spark_tiny@19,14
-    - anvil@15,18 forge_b@31,14 blade_bent@16,14 knight.hammer_down@2,5
-    - anvil@15,18 forge_a@31,14 blade_bent@16,14 knight.standing@2,5
-    - anvil@15,18 forge_b@31,14 blade_bent@16,14 knight.standing@2,5 sweat@10,4
-    - anvil@15,18 forge_a@31,14 blade_bent@16,14 knight.standing@2,5 sweat@10,5
-    - anvil@15,18 forge_b@31,14 blade_bent@16,14 knight.standing@2,5
-    - anvil@15,18 forge_a@31,14 blade_bent@16,14 knight.standing@2,5
+    - anvil@15,18 forge_b@31,14 blade_stub@16,16 knight.hammer_down@2,5 tip_fall@27,11 spark_a@24,13
+    - anvil@15,18 forge_a@31,14 blade_stub@16,16 knight.hammer_up@2,5 tip_fall@27,7 bang@10,2
+    - anvil@15,18 forge_b@31,14 blade_stub@16,16 knight.standing@2,5 tip_fall@27,14 bang@10,2
+    - anvil@15,18 forge_a@31,14 blade_stub@16,16 knight.standing@2,5 tip_flat@25,22 bang@10,2 sweat@10,5
+    - anvil@15,18 forge_b@31,14 blade_stub@16,16 knight.standing@2,5 tip_flat@25,22 sweat@10,4
+    - anvil@15,18 forge_a@31,14 blade_stub@16,16 knight.standing@2,5 tip_flat@25,22 sweat@10,5
