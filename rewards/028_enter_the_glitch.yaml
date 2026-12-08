@@ -1,0 +1,114 @@
+# Chapter 28, Enter the Glitch: both worlds, side by side. The Wizard (quest)
+# stands at the left and the Captain (starship) at the right, in front of his
+# tall command chair; a crackle of static, and the Glitch pops into being
+# between them. They turn to look: brows up, mouth open, leaning in.
+# big: the Wizard and the Captain step in together and shoo it with both
+#      hands, and the Glitch skitters off, trips over its own feet (a dizzy
+#      moment), gets up and runs off, leaving a crackle; the heroes stand
+#      tall (an improvement on STORY.md's "notice and frown", which isn't an
+#      action).
+# moderate: the Wizard waves it off once; the Glitch hops away, grinning.
+# poor: the Glitch leaps up, snatches the Wizard's hat, then grabs the
+#      Captain's chair and runs off with both (a walking chair, hat on top,
+#      little feet underneath) until it crackles out; the hatless Wizard and
+#      the chairless Captain just stare.
+# The Glitch joins the Cast library here (rewards/cast/glitch.yaml), and the
+# Wizard gains one pose, standing_hatless.
+theme: crossover
+status: pending
+delay: 0.15
+palette:
+  B: "#3b5bdb"   # hat (the Wizard's blue)
+  D: "#24389c"   # hat brim
+  Y: "#ffd43b"   # hat star, dizzy stars
+  M: "#f06595"   # static
+  C: "#22d3ee"   # static
+  W: "#f8f9fa"   # static
+  L: "#868e96"   # chair frame
+  R: "#e03131"   # chair cushion
+  d: "#4a4f5c"   # chair seat
+sprites:
+  zap_a: |
+    C...M
+    .W.W.
+    ..M..
+    .W.C.
+    M...C
+  zap_b: |
+    M..C...M
+    .W..W.C.
+    ..M..W..
+    C..W..M.
+    .W..C..W
+    ..M...C.
+  dizzy: |
+    Y.Y
+    .Y.
+  hat: |
+    .......B.....
+    ......BB.....
+    .....BBB.....
+    ....BBYBB....
+    ...BBBBBBB...
+    ..BBBBBBBBB..
+    DDDDDDDDDDDDD
+  chair: |
+    LLLLLLLLLLLLL
+    LRRRRRRRRRRRL
+    LRRRRRRRRRRRL
+    LRRRRRRRRRRRL
+    LRRRRRRRRRRRL
+    LRRRRRRRRRRRL
+    LRRRRRRRRRRRL
+    LRRRRRRRRRRRL
+    LRRRRRRRRRRRL
+    LRRRRRRRRRRRL
+    LRRRRRRRRRRRL
+    LLLLLLLLLLLLL
+    LdddddddddddL
+    LdddddddddddL
+    LdddddddddddL
+    LdddddddddddL
+    LdddddddddddL
+    LdddddddddddL
+    LLLLLLLLLLLLL
+    LL.........LL
+opening:
+  - wizard.standing@0,2 chair@27,3 captain.standing@28,6
+  - wizard.standing@0,2 chair@27,3 captain.standing@28,6 wizard.blink@7,10 zap_a@21,17
+  - wizard.standing@0,2 chair@27,3 captain.standing@28,6 zap_b@20,14
+  - wizard.standing@1,2 chair@27,3 captain.standing@27,6 glitch.crackle_a@19,15 zap_a@25,14
+  - wizard.standing@1,2 wizard.brows@8,9 chair@27,3 captain.standing@27,6 captain.mouth_open@32,12 glitch.crackle_b@19,15
+  - wizard.standing@1,2 wizard.brows@8,9 chair@27,3 captain.standing@27,6 captain.mouth_open@32,12 glitch.standing@20,15
+endings:
+  big:
+    - wizard.standing@1,2 wizard.shrug_right@16,13 chair@27,3 captain.wave@27,6 glitch.grin@20,15
+    - wizard.standing@2,2 wizard.shrug_left@3,13 chair@27,3 captain.step_a@26,6 glitch.hop@21,12
+    - wizard.standing@2,2 wizard.shrug_right@17,13 chair@27,3 captain.wave@26,6 glitch.run_a@22,15
+    - wizard.standing@3,2 wizard.shrug_left@4,13 chair@27,3 captain.step_b@26,6 glitch.run_b@25,15
+    - wizard.standing@3,2 wizard.shrug_right@18,13 chair@27,3 captain.wave@26,6 glitch.run_a@28,15
+    - wizard.standing@3,2 chair@27,3 captain.standing@26,6 glitch.fallen@28,19
+    - wizard.standing@3,2 chair@27,3 captain.standing@26,6 glitch.fallen@28,19 dizzy@30,16
+    - wizard.standing@3,2 chair@27,3 captain.standing@26,6 glitch.grin@30,15
+    - wizard.standing@3,2 chair@27,3 captain.standing@26,6 glitch.run_a@32,15
+    - wizard.standing@3,2 chair@27,3 captain.standing@26,6 zap_a@34,17
+    - wizard.standing@3,2 wizard.shrug_left@4,13 wizard.shrug_right@18,13 chair@27,3 captain.arms_up@26,6
+  moderate:
+    - wizard.standing@1,2 wizard.shrug_right@16,13 chair@27,3 captain.standing@27,6 glitch.grin@20,15
+    - wizard.standing@1,2 chair@27,3 captain.standing@27,6 glitch.hop@22,11
+    - wizard.standing@1,2 chair@27,3 captain.standing@27,6 glitch.grin@24,15
+    - wizard.standing@1,2 chair@27,3 captain.standing@27,6 glitch.hop@27,11
+    - wizard.standing@1,2 chair@27,3 captain.standing@27,6 glitch.grin@30,15
+    - wizard.standing@1,2 wizard.blink@8,10 chair@27,3 captain.standing@27,6 glitch.hop@32,12
+    - wizard.standing@1,2 chair@27,3 captain.standing@27,6 zap_a@34,17
+    - wizard.standing@1,2 wizard.blink@8,10 chair@27,3 captain.standing@27,6
+  poor:
+    - wizard.standing@1,2 chair@27,3 captain.standing@27,6 glitch.grin@20,15
+    - wizard.standing@1,2 chair@27,3 captain.standing@27,6 glitch.hands_up@20,9
+    - wizard.standing_hatless@1,2 wizard.brows@8,9 chair@27,3 captain.standing@27,6 captain.mouth_open@32,12 glitch.hands_up@20,6 hat@17,0
+    - wizard.standing_hatless@1,2 chair@27,3 captain.standing@27,6 glitch.standing@21,15 hat@18,9
+    - wizard.standing_hatless@1,2 chair@27,3 captain.standing@27,6 glitch.run_a@23,15 hat@20,9
+    - wizard.standing_hatless@1,2 captain.standing@27,6 glitch.run_b@25,15 chair@22,3 hat@22,1
+    - wizard.standing_hatless@1,2 captain.standing@27,6 glitch.run_a@26,15 chair@23,3 hat@23,1
+    - wizard.standing_hatless@1,2 captain.standing@27,6 zap_b@28,14
+    - wizard.standing_hatless@1,2 captain.standing@27,6

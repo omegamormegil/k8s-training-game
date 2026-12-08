@@ -1,0 +1,102 @@
+# The Glitch (see rewards/STORY.md): a tiny static-crackling gremlin, 7 wide.
+# A purple blob with jagged magenta and cyan static spikes on top, big white
+# eyes, a toothy grin and little cyan feet. It breaks things, falls over, gets
+# up and does it again, so it has a strong simple silhouette (spiky top, wide
+# eyes) and poses for the usual trouble: standing, crackle_a / crackle_b (the
+# static flicker as it pops in or out: rows shifted and sparkling, 9 wide),
+# grin (a bigger grin), hop (feet tucked, mid-jump), run_a / run_b (running),
+# fallen (flat on its back, face up, feet in the air, 12 wide, 5 tall) and hands_up
+# (both arms up, to hold something above its head).
+palette:
+  G: "#6741d9"   # body
+  W: "#f8f9fa"   # eyes, teeth
+  K: "#1a1a1a"   # pupils, mouth
+  M: "#f06595"   # static
+  C: "#22d3ee"   # static, feet
+poses:
+  standing: |
+    .M.C.M.
+    .G.G.G.
+    GGGGGGG
+    GWWGWWG
+    GWKGWKG
+    GGGGGGG
+    GKWWWKG
+    .GGGGG.
+    CC...CC
+  crackle_a: |
+    .M.C.M...
+    .G.G.G...
+    ..GGMGGGG
+    ..GWWGWWG
+    GWKGWKG..
+    GGGGGGG..
+    .GKWWWKG.
+    ..GGGGG..
+    CC...CC..
+  crackle_b: |
+    ..M.C.M..
+    ..G.G.G..
+    GGGGGGG..
+    GWWGCWWG.
+    ..GWKGWKG
+    ..GGGGGGG
+    GKWWWKG..
+    .GGGGGG..
+    ..CC...CC
+  grin: |
+    .M.C.M.
+    .G.G.G.
+    GGGGGGG
+    GWWGWWG
+    GKWGKWG
+    GKWWWKG
+    GGKKKGG
+    .GGGGG.
+    CC...CC
+  hop: |
+    .M.C.M.
+    .G.G.G.
+    GGGGGGG
+    GWWGWWG
+    GKWGKWG
+    GKWWWKG
+    GGKKKGG
+    .GGGGG.
+    ..C.C..
+  run_a: |
+    .M.C.M.
+    .G.G.G.
+    GGGGGGG
+    GWWGWWG
+    GWKGWKG
+    GGGGGGG
+    GKWWWKG
+    .GGGGGG
+    CC...C.
+  run_b: |
+    .M.C.M.
+    .G.G.G.
+    GGGGGGG
+    GWWGWWG
+    GWKGWKG
+    GGGGGGG
+    GKWWWKG
+    GGGGGG.
+    .C..CC.
+  fallen: |
+    .M.C.M...C.C
+    GGGGGGG..G.G
+    GWKGWKGGGGGG
+    GKWWWKGGGGG.
+    .GGGGGGGGGG.
+  hands_up: |
+    G.M.C.G
+    G.G.G.G
+    GGGGGGG
+    GWWGWWG
+    GWKGWKG
+    GGGGGGG
+    GKWWWKG
+    .GGGGG.
+    CC...CC
