@@ -108,28 +108,25 @@ competencies:
     exercises:
       - id: cka-01-node-t1
         prompt: |
-          List your cluster's nodes, find the name of a node, and cordon it
-          so it is marked unschedulable for maintenance.
-
-          Your lab has only one node, so while it stays cordoned no new Pods
-          can be scheduled anywhere. Uncordon it when you're done (that's the
-          next Exercise), or press `r` to reset this one.
+          Before maintenance, mark the node it's planned for. List your
+          cluster's nodes, find a node's name, and label that node
+          `k8s-quest/maintenance=planned`.
         setup:
-          # start with every node schedulable, so the cordon is the learner's
-          - "for n in $(kubectl get nodes -o jsonpath='{.items[*].metadata.name}'); do kubectl uncordon \"$n\"; done"
+          # start with no node carrying the label, so the learner's label is the one checked
+          - "kubectl label nodes --all k8s-quest/maintenance- 2>/dev/null; true"
         hints:
-          - "Cordoning marks a node unschedulable for NEW pods without touching pods already running there. First find a node name, then cordon it."
-          - "Run `kubectl get nodes` to find a name, then `kubectl cordon --help` for the cordon syntax."
-          - "kubectl cordon <node-name>"
-          - "kubectl cordon lima-k0s   # substitute the actual node name from 'kubectl get nodes'"
+          - "Labels are key=value tags on any object, nodes included. Tooling and people select nodes by them (e.g. to find the ones due for maintenance), and they don't affect what runs there. First find the node's name, then tag it."
+          - "Run `kubectl get nodes` to find a name, then `kubectl label --help` for the syntax."
+          - "kubectl label nodes <node-name> <key>=<value>"
+          - "kubectl label nodes lima-k0s k8s-quest/maintenance=planned   # substitute the actual node name from 'kubectl get nodes'"
         cleanup:
-          - "for n in $(kubectl get nodes -o jsonpath='{.items[*].metadata.name}'); do kubectl uncordon \"$n\"; done"
+          - "kubectl label nodes --all k8s-quest/maintenance- 2>/dev/null; true"
         checks:
-          # a cordoned node has spec.unschedulable: true (any node name will do)
+          # selecting by the label finds the node whatever it is called
           - type: command_output_contains
-            command: "kubectl get nodes -o jsonpath='{.items[*].spec.unschedulable}'"
-            expected: "true"
-        exam_tip: "cordon only stops new Pods scheduling — it does not evict existing ones. drain does both."
+            command: "kubectl get nodes -l k8s-quest/maintenance=planned -o name"
+            expected: "node/"
+        exam_tip: "Remove a label with a trailing '-' (kubectl label nodes <node> key-), and change an existing one with --overwrite. 'kubectl get nodes -l key=value' and '--show-labels' find labelled nodes fast."
 
       - id: cka-01-node-t2
         prompt: |
