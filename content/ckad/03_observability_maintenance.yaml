@@ -204,7 +204,8 @@ competencies:
             near_zero_mib=8     # an idle busybox Pod shows about 0Mi
             wait_seconds=120    # each 'kubectl top' is capped at 5 s, so this stays under the 180 s setup timeout
             n=$(awk 'BEGIN { srand(); print int(rand() * 3) + 1 }')
-            kubectl exec -n game-lab top-lab-$n -- dd if=/dev/zero of=/dev/shm/ballast bs=1M count=$ballast_mib
+            # dd reports what it copied on stderr, which the game would show as a setup warning
+            kubectl exec -n game-lab top-lab-$n -- dd if=/dev/zero of=/dev/shm/ballast bs=1M count=$ballast_mib 2>/dev/null
             deadline=$(( $(date +%s) + wait_seconds ))
             until kubectl top pods -n game-lab -l app=top-lab --sort-by=memory --no-headers --request-timeout=5s 2>/dev/null |
                 awk -v want=top-lab-$n -v low=$near_zero_mib 'NR == 1 { ok = ($1 == want) } NR == 2 { ok = ok && ($3 + 0 < low) } END { exit !(ok && NR == 3) }'; do

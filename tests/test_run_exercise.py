@@ -1,19 +1,26 @@
 """The Exercise loop: setup runs only when an Exercise starts from its starting
 state."""
+import os
+
 import main
 from game import ui
+from game.cluster import ClusterClient
+from game.content_loader import load_all_tracks
 from game.models import Exercise
 from game.progress import ProgressTracker
 
 
 class FakeCluster:
-    """Records the commands run against it instead of touching a cluster."""
+    """Records the commands run against it instead of touching a cluster, and
+    reports the given setup problems."""
 
-    def __init__(self):
+    def __init__(self, problems=()):
         self.ran = []
+        self.problems = list(problems)
 
     def run_commands(self, commands):
         self.ran.extend(commands)
+        return self.problems
 
 
 def open_exercise(monkeypatch, exercise, cluster, progress, *keys):
@@ -150,10 +157,55 @@ def test_a_reattempts_pass_replays_the_exercises_chapter_with_its_new_ending(tmp
 def test_the_learner_is_told_while_setup_runs(tmp_path, monkeypatch):
     # Setup may wait minutes for an image to pull, so it shouldn't look frozen.
     exercise = Exercise(id="ex-1", prompt="Fix it.", setup=["apply broken"], cleanup=["delete broken"])
-    shown = []
-    monkeypatch.setattr(ui, "info", shown.append)
-    open_exercise(monkeypatch, exercise, FakeCluster(), ProgressTracker(str(tmp_path / "progress.json")), "b")
-    assert shown == ["Setting up the lab…"]
+    monkeypatch.setattr(ui, "exercise_screen", lambda *_args, **_kwargs: None)
+    # Setup that succeeds quietly shows nothing more, and doesn't wait for a key.
+    with ui.console.capture() as captured:
+        open_exercise(monkeypatch, exercise, FakeCluster(), ProgressTracker(str(tmp_path / "progress.json")), "b")
+    assert captured.get().strip() == "Setting up the lab…"
+
+
+def test_setup_problems_are_shown_and_the_exercise_still_opens(tmp_path, monkeypatch):
+    exercise = Exercise(id="ex-1", prompt="Fix it.", setup=["apply broken", "wait"], cleanup=["delete broken"])
+    cluster = FakeCluster(problems=["metrics-server may not be reporting yet", "'wait' exited with status 1"])
+    with ui.console.capture() as captured:
+        # The warning waits for a key, so the exercise screen doesn't clear it away.
+        open_exercise(monkeypatch, exercise, cluster, ProgressTracker(str(tmp_path / "progress.json")), "", "b")
+    out = captured.get()
+    assert out.index("Setting up the lab…") < out.index("metrics-server may not be reporting yet")
+    assert "'wait' exited with status 1" in out
+    assert cluster.ran == ["apply broken", "wait"]
+    assert "Exercise ex-1" in out
+
+
+def test_setup_problems_are_shown_as_written(tmp_path, monkeypatch):
+    # stderr is shown verbatim, not read as rich markup.
+    cluster = FakeCluster(problems=["Warning: [bold]deprecated[/bold] flag"])
+    with ui.console.capture() as captured:
+        main.set_up(Exercise(id="ex-1", prompt="Fix it.", setup=["apply"]), cluster)
+    assert "Warning: [bold]deprecated[/bold] flag" in captured.get()
+
+
+def test_top_setup_warns_in_game_when_metrics_server_never_reports(tmp_path, monkeypatch):
+    # ckad-03-top-t1's real setup, run against a stand-in cluster: kubectl
+    # succeeds but 'kubectl top' lists nothing, and the clock jumps ahead each
+    # time it's read, so the wait for metrics-server times out at once.
+    shims = tmp_path / "bin"
+    shims.mkdir()
+    (shims / "kubectl").write_text("#!/bin/sh\nexit 0\n")
+    (shims / "sleep").write_text("#!/bin/sh\nexit 0\n")
+    (shims / "date").write_text(
+        '#!/bin/sh\nclock="$(dirname "$0")/clock"\n'
+        'now=$(( $(cat "$clock" 2>/dev/null || echo 0) + 3600 ))\necho "$now" > "$clock"\necho "$now"\n'
+    )
+    for shim in shims.iterdir():
+        shim.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{shims}:{os.environ['PATH']}")
+    exercise = next(e for t in load_all_tracks(main.CONTENT_DIR) for e in t.all_exercises() if e.id == "ckad-03-top-t1")
+
+    with ui.console.capture() as captured:
+        main.set_up(exercise, ClusterClient())
+
+    assert "is metrics-server running?" in captured.get()
 
 
 def test_nothing_is_shown_for_an_exercise_without_setup(tmp_path, monkeypatch):
