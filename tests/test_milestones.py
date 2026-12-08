@@ -25,6 +25,7 @@ from game.rewards import (
     TEASERS,
     TEASERS_DIR,
     Pool,
+    PoolKind,
     load_pool,
 )
 from tests.test_teasers import WAVE, Keys, pool_scene
@@ -110,9 +111,9 @@ def test_the_celebrations_are_pools_with_longer_time_limits_than_a_teaser():
     assert POOLS[TEASERS].max_seconds == MAX_TEASER_SECONDS
     assert POOLS[CELEBRATIONS].max_seconds == MAX_CELEBRATION_SECONDS
     assert POOLS[FINALES].max_seconds == MAX_FINALE_SECONDS
-    # "Bigger" is a few more frames: a teaser < a Reward < a celebration < the finale.
-    assert MAX_TEASER_SECONDS < MAX_REWARD_SECONDS < MAX_CELEBRATION_SECONDS < MAX_FINALE_SECONDS
-    assert MAX_FINALE_SECONDS <= 10
+    # "Bigger" is a few more frames, not cinematic: a teaser < a celebration < the finale.
+    assert (MAX_TEASER_SECONDS, MAX_CELEBRATION_SECONDS, MAX_FINALE_SECONDS) == (2.5, 5.0, 8.0)
+    assert (POOLS[CELEBRATIONS].min_seconds, POOLS[FINALES].min_seconds) == (3.0, 5.0)
 
 
 CELEBRATION_SCENES = load_pool(POOLS[CELEBRATIONS].folder)
@@ -165,7 +166,7 @@ def played(monkeypatch):
     monkeypatch.setattr(main, "all_tracks", curriculum())
     monkeypatch.setattr(main, "rewards", None)
     monkeypatch.setattr(
-        main, "celebrations", {CELEBRATIONS: Pool([pool_scene("hooray")]), FINALES: Pool([pool_scene("finale")])}
+        main, "milestone_pools", {CELEBRATIONS: Pool([pool_scene("hooray")]), FINALES: Pool([pool_scene("finale")])}
     )
     monkeypatch.setattr(ui, "show_check_results", lambda results: True)
     monkeypatch.setattr(ui, "clear", lambda: None)
@@ -231,31 +232,56 @@ def test_a_reattempt_that_masters_the_last_exercise_celebrates(monkeypatch, prog
 
 
 def test_no_animations_plays_no_celebration_but_still_says_so(monkeypatch, progress, played):
-    monkeypatch.setattr(main, "celebrations", None)
+    monkeypatch.setattr(main, "milestone_pools", None)
     master(progress, "e1", "e2", "e3")
     pass_exercise(monkeypatch, "e4", progress)
     assert played == ["Competency mastered: Volumes", "Domain mastered: Storage", "Track mastered: CKA"]
 
 
 def test_tossed_celebrations_never_play(monkeypatch, progress, played):
-    monkeypatch.setattr(main, "celebrations", {CELEBRATIONS: Pool([pool_scene("meh", "tossed")]), FINALES: Pool([])})
+    monkeypatch.setattr(main, "milestone_pools", {CELEBRATIONS: Pool([pool_scene("meh", "tossed")]), FINALES: Pool([])})
     master(progress, "e1")
     pass_exercise(monkeypatch, "e2", progress)
     assert played == ["Competency mastered: Pods"]
+
+
+def test_with_every_finale_tossed_a_track_still_gets_a_competency_celebration(monkeypatch, progress, played):
+    monkeypatch.setattr(
+        main, "milestone_pools", {CELEBRATIONS: Pool([pool_scene("hooray")]), FINALES: Pool([pool_scene("x", "tossed")])}
+    )
+    master(progress, "e1", "e2", "e3")
+    pass_exercise(monkeypatch, "e4", progress)
+    assert played[0] == ("hooray", MAX_CELEBRATION_SECONDS)
+    assert played[-1] == "Track mastered: CKA"
+
+
+def test_milestones_name_what_was_mastered_biggest_last(progress):
+    master(progress, "e1", "e2", "e3", "e4")
+    reached = milestones_reached("e4", curriculum(), progress)
+    assert reached.mastered() == [("Competency", "Volumes"), ("Domain", "Storage"), ("Track", "CKA")]
+    assert Milestones().mastered() == []
+
+
+def test_an_empty_competency_is_never_mastered(progress):
+    tracks = curriculum()
+    tracks[0].domains[1].competencies.append(Competency(id="c4", title="Empty"))
+    master(progress, "e1", "e2", "e3", "e4")
+    reached = milestones_reached("e4", tracks, progress)
+    assert reached.competency.id == "c3" and reached.domain.id == "d2" and reached.track.id == "cka"
 
 
 # --- Setting up and playing ------------------------------------------------
 
 
 def test_start_animations_loads_the_celebrations_unless_animations_are_off(monkeypatch):
-    monkeypatch.setattr(main, "play_launch_teaser", lambda **_k: None)
-    monkeypatch.setattr(main, "celebrations", None)
+    monkeypatch.setattr(main, "play_launch_teaser", lambda: None)
+    monkeypatch.setattr(main, "milestone_pools", None)
     main.start_animations(no_animations=True)
-    assert main.celebrations is None
+    assert main.milestone_pools is None
     main.start_animations(no_animations=False)
-    assert set(main.celebrations) == {CELEBRATIONS, FINALES}
-    assert main.celebrations[FINALES].pick() is not None
-    main.rewards = main.celebrations = None
+    assert set(main.milestone_pools) == {CELEBRATIONS, FINALES}
+    assert main.milestone_pools[FINALES].pick() is not None
+    main.rewards = main.milestone_pools = None
 
 
 def test_a_bad_celebration_file_turns_celebrations_off_and_the_game_goes_on(tmp_path, monkeypatch):
@@ -263,8 +289,12 @@ def test_a_bad_celebration_file_turns_celebrations_off_and_the_game_goes_on(tmp_
     warned = []
     monkeypatch.setattr(ui, "warn", warned.append)
     monkeypatch.setattr(ui, "prompt", lambda *_a, **_k: "")
-    assert main.load_celebrations({CELEBRATIONS: str(tmp_path), FINALES: str(tmp_path)}) is None
-    assert "wave.yaml" in warned[0]
+    monkeypatch.setattr(main, "play_launch_teaser", lambda: None)
+    monkeypatch.setitem(POOLS, FINALES, PoolKind(str(tmp_path), 5.0, 8.0))
+    main.start_animations(no_animations=False)
+    assert main.milestone_pools is None and main.rewards is not None
+    assert [w for w in warned if "Milestone celebrations are off" in w and "wave.yaml" in w]
+    main.rewards = None
 
 
 def test_any_key_skips_a_celebration(monkeypatch):

@@ -41,8 +41,8 @@ CANVAS_WIDTH, CANVAS_HEIGHT = 40, 24  # pixels; two pixels per terminal line
 MAX_REWARD_SECONDS = 6.0  # opening + Ending; a Reward is cut off after this, whatever its Scene says
 MAX_TEASER_SECONDS = 2.5  # a Launch teaser runs about 2 seconds, and is cut off after this
 # Milestone celebrations are "bigger" by a few more frames, not cinematic:
-MAX_CELEBRATION_SECONDS = 7.0  # a Competency celebration runs 3.5 to 7 seconds
-MAX_FINALE_SECONDS = 10.0  # the Track finale, the biggest piece in the game, runs 6 to 10 seconds
+MAX_CELEBRATION_SECONDS = 5.0  # a Competency celebration runs 3 to 5 seconds
+MAX_FINALE_SECONDS = 8.0  # the Track finale, the biggest piece in the game, runs 5 to 8 seconds
 MAX_SCENE_COLOURS = 24  # distinct colours a Scene may show, its Cast's included
 THEMES = ("quest", "starship", "crossover")
 DEFAULT_DELAY = 0.18  # seconds per frame when a Scene doesn't say
@@ -81,8 +81,8 @@ class PoolKind:
 TEASERS, CELEBRATIONS, FINALES = "teasers", "celebrations", "finales"
 POOLS = {
     TEASERS: PoolKind(TEASERS_DIR, 1.5, MAX_TEASER_SECONDS),  # one plays at launch
-    CELEBRATIONS: PoolKind(CELEBRATIONS_DIR, 3.5, MAX_CELEBRATION_SECONDS),  # a Competency is mastered
-    FINALES: PoolKind(FINALES_DIR, 6.0, MAX_FINALE_SECONDS),  # a Track is mastered
+    CELEBRATIONS: PoolKind(CELEBRATIONS_DIR, 3.0, MAX_CELEBRATION_SECONDS),  # a Competency is mastered
+    FINALES: PoolKind(FINALES_DIR, 5.0, MAX_FINALE_SECONDS),  # a Track is mastered
 }
 
 

@@ -21,7 +21,7 @@ from .feedback import Feedback
 from .models import Competency, Domain, Exercise, Track
 from .progress import ASSISTED, LEVEL_NAMES, MASTERED, NOT_COMPLETED, LevelCounts, ProgressTracker, hint_level_name
 from .review import ReviewEntry
-from .rewards import MAX_REWARD_SECONDS, MAX_TEASER_SECONDS, Pixels, PoolScene, Reward
+from .rewards import MAX_REWARD_SECONDS, Pixels, PoolScene, Reward
 from .validator import CheckResult
 
 try:
@@ -432,17 +432,10 @@ def play_reward(reward: Optional[Reward]) -> None:
         play_frames(reward.frames, reward.delay, MAX_REWARD_SECONDS)
 
 
-def play_teaser(scene: Optional[PoolScene]) -> None:
-    """Plays a Launch teaser (a Pool Scene: just its frames) in place. Any
-    key skips to its last frame; it never runs longer than
-    MAX_TEASER_SECONDS."""
-    play_pool_scene(scene, MAX_TEASER_SECONDS)
-
-
 def play_pool_scene(scene: Optional[PoolScene], max_seconds: float) -> None:
-    """Plays a Pool Scene, such as a Launch teaser or a Milestone celebration,
-    in place. Any key skips to its last frame; it never runs longer than
-    max_seconds, its Pool's limit."""
+    """Plays a Pool Scene, such as a Launch teaser or a Milestone celebration
+    (just its frames), in place. Any key skips to its last frame; it never
+    runs longer than max_seconds, its Pool's limit (game.rewards.POOLS)."""
     if scene is not None:
         play_frames(scene.rendered(), scene.delay, max_seconds)
 

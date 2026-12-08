@@ -13,20 +13,19 @@ Usage:
 import argparse
 import os
 import sys
-from typing import List, Optional
+from typing import Callable, List, Optional, TypeVar
 
 from game import ui, __version__
 from game.cluster import ClusterClient
 from game.content_loader import load_all_tracks
 from game.diagnostics import is_connected, run_diagnostics
 from game.feedback import FeedbackLog
-from game.models import Competency, Domain, Exercise, Track
-from game.progress import ProgressTracker
-from game.review import review_entries
 from game.milestones import Milestones, milestones_reached
-from game.progress import MASTERED
+from game.models import Competency, Domain, Exercise, Track
+from game.progress import MASTERED, ProgressTracker
+from game.review import review_entries
 from game.rewards import (
-    CELEBRATIONS, FINALES, POOLS, REWARDS_DIR, TEASERS_DIR, Pool, Story, load_pool, load_scenes, reward_level,
+    CELEBRATIONS, FINALES, POOLS, REWARDS_DIR, TEASERS, Pool, Story, load_pool, load_scenes, reward_level,
 )
 from game.validator import Validator
 
@@ -38,7 +37,7 @@ GAME_NAMESPACE = "game-lab"
 rewards = None
 # The Milestone celebrations' Pools, by Pool name (CELEBRATIONS, FINALES);
 # set up by start_animations(), and left None when --no-animations is given.
-celebrations = None
+milestone_pools = None
 # Every Track, so a pass can tell which Competency, Domain and Track it
 # masters; set by main().
 all_tracks: List[Track] = []
@@ -244,15 +243,17 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
 def celebrate(reached: Milestones) -> None:
     """Celebrates what a pass mastered, after the Exercise's Reward: the Track
     finale for a Track (and then no Competency celebration), or else a
-    Competency celebration for a Competency, unless --no-animations; then
-    one line for each Competency, Domain and Track mastered."""
-    pool = FINALES if reached.track else CELEBRATIONS if reached.competency else None
-    scene = celebrations[pool].pick() if pool is not None and celebrations is not None else None
-    if scene is not None:  # none if every one is tossed
-        ui.play_pool_scene(scene, POOLS[pool].max_seconds)
-    for kind, unit in (("Competency", reached.competency), ("Domain", reached.domain), ("Track", reached.track)):
-        if unit is not None:
-            ui.show_mastered(kind, unit.name if isinstance(unit, Track) else unit.title)
+    Competency celebration for a Competency, unless --no-animations. If
+    every Track finale is tossed, a Competency celebration plays instead.
+    Then one line for each Competency, Domain and Track mastered."""
+    pools = ([FINALES] if reached.track else []) + ([CELEBRATIONS] if reached.competency else [])
+    for pool in pools if milestone_pools is not None else []:
+        scene = milestone_pools[pool].pick()  # None if every one is tossed
+        if scene is not None:
+            ui.play_pool_scene(scene, POOLS[pool].max_seconds)
+            break
+    for kind, title in reached.mastered():
+        ui.show_mastered(kind, title)
 
 
 def run_competency(competency: Competency, cluster: ClusterClient, validator: Validator, progress: ProgressTracker):
@@ -365,42 +366,43 @@ def start_animations(no_animations: bool) -> None:
     """Sets up the Story whose Chapters play as Rewards and the Milestone
     celebrations, and plays a Launch teaser; with --no-animations, none of
     them."""
-    global rewards, celebrations
+    global rewards, milestone_pools
     if no_animations:
         return
-    try:
-        rewards = Story(load_scenes(REWARDS_DIR))
-    except (ValueError, OSError) as e:
-        ui.warn(f"Rewards are off: {e}")
-        ui.prompt("(press enter to continue)")
-    celebrations = load_celebrations()
+    rewards = load_or_warn("Rewards", lambda: Story(load_scenes(REWARDS_DIR)))
+    milestone_pools = load_or_warn(
+        "Milestone celebrations", lambda: {name: load_pool_named(name) for name in (CELEBRATIONS, FINALES)}
+    )
     play_launch_teaser()
 
 
-def load_celebrations(folders: Optional[dict] = None) -> Optional[dict]:
-    """The Milestone celebrations' Pools by name (CELEBRATIONS, FINALES),
-    loaded from their folders (by default, each Pool's own). A bad file is
-    reported and turns them off (None); the game carries on."""
-    folders = folders or {name: POOLS[name].folder for name in (CELEBRATIONS, FINALES)}
+T = TypeVar("T")
+
+
+def load_or_warn(what: str, load: Callable[[], T]) -> Optional[T]:
+    """What load() loads, or None if a file is bad: that's reported, saying
+    `what` is off, and the game carries on without it."""
     try:
-        return {name: Pool(load_pool(folder)) for name, folder in folders.items()}
+        return load()
     except (ValueError, OSError) as e:
-        ui.warn(f"Milestone celebrations are off: {e}")
+        ui.warn(f"{what} are off: {e}")
         ui.prompt("(press enter to continue)")
         return None
 
 
-def play_launch_teaser(teasers_dir: str = TEASERS_DIR) -> None:
+def load_pool_named(name: str) -> Pool:
+    """The Pool of this name in game.rewards.POOLS, loaded from its folder."""
+    return Pool(load_pool(POOLS[name].folder))
+
+
+def play_launch_teaser() -> None:
     """Plays a Launch teaser picked at random from its Pool (tossed ones never
-    play). A bad teaser file is reported, and the game carries on."""
-    try:
-        teaser = Pool(load_pool(teasers_dir)).pick()
-    except (ValueError, OSError) as e:
-        ui.warn(f"Launch teasers are off: {e}")
-        ui.prompt("(press enter to continue)")
-        return
-    ui.clear()
-    ui.play_teaser(teaser)
+    play), cut off at its Pool's limit."""
+    teasers = load_or_warn("Launch teasers", lambda: load_pool_named(TEASERS))
+    teaser = teasers.pick() if teasers is not None else None
+    if teaser is not None:
+        ui.clear()
+        ui.play_pool_scene(teaser, POOLS[TEASERS].max_seconds)
 
 
 def main():

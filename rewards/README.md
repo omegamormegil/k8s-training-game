@@ -259,19 +259,20 @@ Any key skips one, and `--no-animations` turns them all off.
 | Pool | Folder | Plays when | Length |
 |------|--------|------------|--------|
 | `teasers` | `rewards/teasers/` | the game starts (a **Launch teaser**) | about 2 seconds: 1.5 to 2.5, cut off after 2.5 |
-| `celebrations` | `rewards/celebrations/` | a pass masters the last Exercise of a Competency (a **Competency celebration**) | 3.5 to 7 seconds, cut off after 7 |
-| `finales` | `rewards/finales/` | a pass masters the last Exercise of a Track (the **Track finale**) | 6 to 10 seconds, cut off after 10 |
+| `celebrations` | `rewards/celebrations/` | a pass masters the last Exercise of a Competency (a **Competency celebration**) | 3 to 5 seconds, cut off after 5 |
+| `finales` | `rewards/finales/` | a pass masters the last Exercise of a Track (the **Track finale**) | 5 to 8 seconds, cut off after 8 |
 
 The Milestone celebrations play after the Exercise's own Reward, so the
 Reward still answers "how did I do on this one?" and the celebration comes
 last, as the bigger moment. When one pass masters both a Competency and its
-Track, only the Track finale plays. Mastering a Domain gets a one-line
+Track, only the Track finale plays (or, if every finale is tossed, a
+Competency celebration). Mastering a Domain gets a one-line
 message, not a Scene, and each Competency, Domain and Track mastered gets a
 line too, even with `--no-animations`.
 
 A Milestone celebration is "bigger" only in having more frames: a
-Competency celebration is a little longer than a Reward, and the Track
-finale, the biggest piece in the game, longer again, with a few beats. It's
+Competency celebration is about as long as a Reward, and the Track finale,
+the biggest piece in the game, a little longer, with a few beats. It's
 still small, cute and story first: characters *do* something (plant a flag,
 high-five, hand over a trophy), with effects only as accents, and never a
 cinematic scene or a background.
