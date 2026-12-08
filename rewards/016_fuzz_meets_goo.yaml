@@ -1,0 +1,99 @@
+# Chapter 16, Fuzz Meets Goo: Goo hops in from the left, Fuzz rolls in from the
+# right, and they meet in the middle of the deck.
+# big: they bounce together in a flowing, in-sync routine: a launch, a mid-air
+#   bump (accent sparkle), a landing, a higher second bounce, and they end
+#   side by side, Goo's arm out to Fuzz, Fuzz standing proud. Friends.
+# moderate: one shared bounce, done plainly, then they stand there.
+# poor: Fuzz bounces onto Goo and sinks in, gets pulled out with strands of
+#   goo and is left speckled with green goo blobs, while Goo is left with
+#   clumps of fur floating in it. (Deviation: the outline says Fuzz is
+#   "covered in fur blobs"; fur on a furry character doesn't read, so the
+#   blobs are goo on Fuzz plus fur clumps in Goo.)
+# Fuzz and Goo are from the Cast library: rewards/cast/fuzz.yaml, goo.yaml.
+theme: starship
+status: pending
+delay: 0.15
+palette:
+  Y: "#ffd43b"   # sparkle
+  w: "#ffffff"   # sparkle core
+  B: "#e9ecef"   # landing dust
+  G: "#51cf66"   # goo blobs
+  D: "#2b8a3e"   # goo blob shadow
+  F: "#c264d6"   # fur clumps
+  f: "#8e3fa3"   # fur clump shadow
+sprites:
+  sparkle: |
+    .Y.
+    YwY
+    .Y.
+  dust: |
+    .B..
+    B.B.
+    ...B
+  # goo blobs over Fuzz's standing pose, placed at its x,y+5
+  goop: |
+    .G..........G.
+    ...GG.....G...
+    G.....GD......
+    ..G.G.......G.
+    ......G..GG...
+    .GG....D......
+    ...G.....G..G.
+  # strands of goo stretching from Fuzz down to Goo
+  strands: |
+    G...G.G
+    D...G.D
+    G...D.G
+  furclump: |
+    .Ff.
+    FFFf
+    .FF.
+  furbit: |
+    Ff
+opening:
+  - goo.idle@0,11 fuzz.roll_a@26,10
+  - goo.squash@1,15 fuzz.roll_b@25,10
+  - goo.idle@2,11 fuzz.roll_c@24,10
+  - goo.squash@2,15 fuzz.roll_d@23,10
+  - goo.idle@3,11 fuzz.squash@22,14
+  - goo.idle@3,11 fuzz.standing@23,8
+  - goo.idle@3,11 goo.blink@8,16 fuzz.standing@23,8 fuzz.look_left@25,9
+  - goo.idle@3,11 goo.wave_up@18,12 fuzz.standing@23,8 fuzz.look_left@25,9
+  - goo.idle@3,11 goo.wave_out@18,12 fuzz.standing@23,8 fuzz.look_left@25,9
+  - &met goo.idle@3,11 goo.happy_eyes@8,16 goo.wave_up@18,12 fuzz.standing@23,8 fuzz.blink@25,9
+endings:
+  big:
+    - goo.squash@2,15 fuzz.squash@22,14
+    - goo.stretch@6,4 fuzz.stretch@24,7
+    - goo.ball@8,2 fuzz.roll_b@22,2 sparkle@19,4
+    - goo.ball@9,1 fuzz.roll_c@21,1 sparkle@19,0
+    - goo.ball@6,8 fuzz.roll_d@24,7
+    - goo.squash@2,15 fuzz.squash@22,14 dust@19,21
+    - goo.stretch@6,3 fuzz.stretch@24,6
+    - goo.ball@5,0 fuzz.roll_a@22,0
+    - goo.ball@9,0 fuzz.roll_b@20,0 sparkle@18,6
+    - goo.ball@6,6 fuzz.roll_c@24,6
+    - goo.squash@2,15 fuzz.squash@22,14 dust@19,21
+    - goo.idle@4,11 goo.happy_eyes@9,16 fuzz.proud@22,5 goo.wave_up@19,12 sparkle@27,1
+    - goo.idle@4,11 goo.happy_eyes@9,16 fuzz.proud@22,5 goo.wave_out@19,12
+    - goo.idle@4,11 goo.happy_eyes@9,16 fuzz.proud@22,5 goo.wave_up@19,12 sparkle@16,5
+    - goo.idle@4,11 goo.happy_eyes@9,16 fuzz.proud@22,5 goo.wave_out@19,12
+  moderate:
+    - goo.squash@2,15 fuzz.squash@22,14
+    - goo.idle@3,8 fuzz.standing@23,5
+    - goo.idle@3,6 fuzz.standing@23,3
+    - goo.idle@3,8 fuzz.standing@23,5
+    - goo.squash@2,15 fuzz.squash@22,14
+    - goo.idle@3,11 fuzz.standing@23,8
+    - goo.idle@3,11 goo.blink@8,16 fuzz.standing@23,8 fuzz.blink@25,9
+    - goo.idle@3,11 fuzz.standing@23,8
+  poor:
+    - goo.idle@4,11 fuzz.squash@24,14
+    - goo.idle@4,11 fuzz.stretch@22,4
+    - goo.idle@4,11 fuzz.roll_a@14,1
+    - fuzz.squash@8,2 goo.idle@4,11
+    - fuzz.squash@6,5 goo.idle@4,11
+    - fuzz.squash@6,7 goo.idle@4,11 furbit@9,10 furbit@14,10
+    - fuzz.stretch@8,0 strands@8,16 goo.squash@3,15
+    - goo.idle@2,11 furclump@5,13 furclump@16,17 furbit@9,12 fuzz.standing@22,8 goop@22,13
+    - goo.idle@2,11 goo.blink@7,16 furclump@5,13 furclump@16,17 furbit@9,12 fuzz.standing@22,8 goop@22,13
