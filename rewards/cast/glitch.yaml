@@ -7,6 +7,7 @@
 # grin (a bigger grin), hop (feet tucked, mid-jump), run_a / run_b (running),
 # fallen (flat on its back, face up, feet in the air, 12 wide, 5 tall) and hands_up
 # (both arms up, to hold something above its head).
+# Chapter 54: `worried` (7x9) is `standing` looking up, pupils high, a wobbly mouth.
 palette:
   G: "#6741d9"   # body
   W: "#f8f9fa"   # eyes, teeth
@@ -98,5 +99,16 @@ poses:
     GWKGWKG
     GGGGGGG
     GKWWWKG
+    .GGGGG.
+    CC...CC
+  # Chapter 54, Cornering the Glitch
+  worried: |
+    .M.C.M.
+    .G.G.G.
+    GGGGGGG
+    GWKGWKG
+    GWWGWWG
+    GGGGGGG
+    GKGKGKG
     .GGGGG.
     CC...CC
