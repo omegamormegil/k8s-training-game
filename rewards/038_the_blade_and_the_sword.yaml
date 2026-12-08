@@ -1,0 +1,143 @@
+# Chapter 38, The Blade and the Sword: the Blade Warrior walks in from the
+# right and the Knight, on foot, from the left; they size each other up and
+# raise their weapons.
+# Big success: three clean clashes with sparks, then they cross sword and
+#   crescent blade in an X held high, lower them, plant them in the ground and
+#   shake hands.
+# Moderate success: one clumsy clash; both stagger back a step, then nod at
+#   each other, a bit stiffly (no handshake).
+# Poor outcome: the crescent hooks the sword, they tug, the weapons tangle and
+#   both topple onto their backs, the weapons in a heap between them.
+# The Warrior (facing left) and the Knight are from the Cast library; the
+# sword, the sparks and the tangled weapons are this Scene's own.
+theme: crossover
+status: pending
+delay: 0.16
+palette:
+  A: "#ced4da"   # sword blade
+  S: "#e9ecef"   # crescent blade
+  C: "#99e9f2"   # crescent edge
+  Y: "#fcc419"   # guard, sparks, stars
+  N: "#8b5a2b"   # grip
+  w: "#ffffff"   # tip shine, sparks
+  G: "#b8b8b8"   # dust
+sprites:
+  sword_up: |
+    .w.
+    .A.
+    .A.
+    .A.
+    .A.
+    .A.
+    .A.
+    .A.
+    YYY
+    .N.
+    .N.
+  sword_planted: |
+    .N.
+    .N.
+    YYY
+    .A.
+    .A.
+    .A.
+    .A.
+    .A.
+    .A.
+    .A.
+    .w.
+  sword_diag: |
+    .....Aw
+    ....AA.
+    ...AA..
+    ..AA...
+    .AA....
+    YYY....
+    .N.....
+    N......
+  tangle: |
+    .SC.....w
+    .S.C...A.
+    .SC.C.AA.
+    ..SSCAA..
+    ...NAN...
+    ..YA.N...
+    .Y..AN.N.
+    ......NN.
+  heap: |
+    ..SC..NN.w
+    .SSNNAAA..
+    YYAAN.SC..
+    ..N..NSS..
+  spark: |
+    ..w..
+    w.Y.w
+    ..w..
+  spark_small: |
+    w.w
+    .Y.
+    w.w
+  spark_big: |
+    ...w...
+    .w.Y.w.
+    wYYwYYw
+    .w.Y.w.
+    ...w...
+  stars: |
+    Y.Y.Y
+    .Y.Y.
+  stars_b: |
+    .Y.Y.
+    Y.Y.Y
+  dust: |
+    .G.
+    GGG
+opening:
+  - blade_warrior.left_standing@26,3 blade_warrior.blade_up@23,2 sword_up@9,6 knight.standing@0,5
+  - blade_warrior.left_walk@25,3 blade_warrior.blade_up@22,2 sword_up@11,5 knight.standing@2,4
+  - blade_warrior.left_standing@24,3 blade_warrior.blade_up@21,2 sword_up@12,6 knight.standing@3,5
+  - blade_warrior.left_walk@23,3 blade_warrior.blade_up@20,2 sword_up@14,5 knight.standing@5,4
+  - &stand blade_warrior.left_standing@22,3 blade_warrior.blade_up@19,2 sword_up@15,6 knight.standing@6,5
+  - blade_warrior.left_nod@22,3 blade_warrior.blade_up@19,2 sword_up@15,6 knight.nod@6,5
+  - *stand
+  - *stand
+endings:
+  big:
+    - blade_warrior.left_standing@22,3 blade_warrior.left_blade_tilt@15,8 sword_diag@16,7 knight.standing@6,5 spark@16,7
+    - blade_warrior.left_standing@23,3 blade_warrior.blade_up@20,2 sword_up@14,6 knight.standing@5,5
+    - blade_warrior.left_standing@22,3 blade_warrior.left_blade_tilt@15,8 sword_diag@16,7 knight.standing@6,5 spark_small@17,8
+    - blade_warrior.left_walk@23,3 blade_warrior.blade_up@20,2 sword_up@14,5 knight.standing@5,4
+    - blade_warrior.left_standing@22,3 blade_warrior.left_blade_tilt@15,8 sword_diag@16,7 knight.standing@6,5 spark_big@14,5
+    - *stand
+    - sword_diag@18,3 knight.arm_up@6,5 blade_warrior.left_victory@22,3 blade_warrior.blade_cross_l@16,0
+    - sword_diag@18,3 knight.arm_up@6,5 blade_warrior.left_victory@22,3 blade_warrior.blade_cross_l@16,0 spark_big@19,3
+    - sword_diag@18,3 knight.arm_up@6,5 blade_warrior.left_victory@22,3 blade_warrior.blade_cross_l@16,0 spark_small@21,4
+    - sword_diag@18,3 knight.arm_up@6,5 blade_warrior.left_victory@22,3 blade_warrior.blade_cross_l@16,0 spark_big@19,3
+    - *stand
+    - blade_warrior.left_standing@22,3 blade_warrior.blade_up@31,2 sword_planted@2,13 knight.standing@6,5
+    - blade_warrior.left_walk@21,3 blade_warrior.blade_up@31,2 sword_planted@2,13 knight.standing@8,4
+    - blade_warrior.left_standing@20,3 blade_warrior.blade_up@31,2 sword_planted@2,13 knight.standing@10,5
+    - blade_warrior.left_standing@20,2 blade_warrior.blade_up@31,2 sword_planted@2,13 knight.standing@10,4
+    - blade_warrior.left_standing@20,3 blade_warrior.blade_up@31,2 sword_planted@2,13 knight.standing@10,5
+    - blade_warrior.left_standing@20,2 blade_warrior.blade_up@31,2 sword_planted@2,13 knight.standing@10,4
+    - blade_warrior.left_nod@20,3 blade_warrior.blade_up@31,2 sword_planted@2,13 knight.nod@10,5
+    - blade_warrior.left_nod@20,3 blade_warrior.blade_up@31,2 sword_planted@2,13 knight.nod@10,5
+  moderate:
+    - blade_warrior.left_standing@22,3 blade_warrior.left_blade_tilt@15,8 sword_diag@16,7 knight.standing@6,5 spark_small@16,7
+    - blade_warrior.left_standing@22,3 blade_warrior.left_blade_tilt@15,8 sword_diag@16,7 knight.standing@6,5
+    - blade_warrior.left_walk@23,3 blade_warrior.blade_up@20,2 sword_up@13,5 knight.standing@4,4
+    - blade_warrior.left_walk@25,3 blade_warrior.blade_up@22,2 sword_up@12,6 knight.standing@3,5
+    - blade_warrior.left_standing@25,3 blade_warrior.blade_up@22,2 sword_up@12,6 knight.standing@3,5
+    - blade_warrior.left_nod@25,3 blade_warrior.blade_up@22,2 sword_up@12,6 knight.nod@3,5
+    - blade_warrior.left_nod@25,3 blade_warrior.blade_up@22,2 sword_up@12,6 knight.nod@3,5
+    - blade_warrior.left_nod@25,3 blade_warrior.blade_up@22,2 sword_up@12,6 knight.nod@3,5
+  poor:
+    - blade_warrior.left_standing@22,3 blade_warrior.left_blade_tilt@15,8 sword_diag@16,7 knight.standing@6,5
+    - blade_warrior.left_tug@23,3 blade_warrior.left_blade_tilt@16,8 sword_diag@15,7 knight.standing@5,5
+    - blade_warrior.left_tug@24,3 blade_warrior.left_blade_tilt@17,8 sword_diag@14,7 knight.standing@4,5
+    - tangle@13,4 knight.sitting@1,12 blade_warrior.left_sat@23,8
+    - tangle@16,16 knight.lying@0,12 blade_warrior.left_fallen@21,10 dust@14,22 dust@20,22
+    - heap@15,19 knight.lying@0,12 blade_warrior.left_fallen@21,10 stars@4,8 stars@28,6
+    - heap@15,19 knight.lying@0,12 blade_warrior.left_fallen@21,10 stars_b@4,8 stars_b@28,6
+    - heap@15,19 knight.lying@0,12 blade_warrior.left_fallen@21,10 stars@4,8 stars@28,6
+    - heap@15,19 knight.lying@0,12 blade_warrior.left_fallen@21,10 stars_b@4,8 stars_b@28,6
