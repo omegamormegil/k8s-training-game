@@ -1,0 +1,254 @@
+# Chapter 41, Orc Engineers: the Orc Trio march in with planks, a wheel and a big spoon; Bolt rolls in
+# with a wrench and they build a wooden catapult, sparks flying as they hammer.
+# Big success: Bolt pulls the lever; the apple flies in a high arc and knocks the can off the far
+#   post. The Orcs cheer, Bolt rolls over, and they lift him up.
+# Moderate success: the catapult works, but a wheel pops off; the apple flops just short of the can,
+#   wobbles, and tips the can over anyway; the Orcs shrug-cheer.
+# Poor outcome: Bolt pulls the lever and the whole contraption collapses into a pile of planks,
+#   the Orcs' heads poking out of it and a plank landed on Bolt's head.
+# The Orc Trio and Bolt are from the Cast library (Bolt's arm out to a lever, profile_reach and
+# profile_pull, is new in this Chapter). The planks, wheel, spoon, catapult and post are this Scene's own.
+theme: crossover
+status: pending
+delay: 0.14
+palette:
+  T: "#8b5a2b"   # wood
+  t: "#5c3d1e"   # dark wood
+  b: "#c49a5a"   # plank
+  L: "#f0d08a"   # light wood: the catapult
+  D: "#2b1d0e"   # pivot
+  M: "#98a2ad"   # wrench, can
+  w: "#ffffff"   # shine, sparks
+  Y: "#ffd43b"   # sparks
+  R: "#fa5252"   # apple, lever knob
+  G: "#69db7c"   # apple leaf
+  O: "#74b816"   # the Orcs' hands
+sprites:
+  planks: |
+    bbbbbbbbbbbbbb
+    TTTTTTTTTTTTTT
+    tttttttttttttt
+  wheel: |
+    .bbbbb.
+    btbbbtb
+    bbtLtbb
+    bbLLLbb
+    bbtLtbb
+    btbbbtb
+    .bbbbb.
+  spoon: |
+    .bbb.
+    bTTTb
+    bTTTb
+    .bbb.
+    ..t..
+    ..t..
+    ..t..
+    ..t..
+    ..t..
+    ..t..
+    ..t..
+    ..t..
+    ..t..
+  wrench_up: |
+    M.M
+    MMM
+    .M.
+    .M.
+    .M.
+    .M.
+    .M.
+  wrench_fwd: |
+    .....MM
+    MMMMMM.
+    .....MM
+  spark_a: |
+    .Y.
+    YwY
+    .Y.
+  spark_b: |
+    Y.Y
+    .w.
+    Y.Y
+  apple: |
+    .G.
+    RRR
+    RRR
+  can: |
+    MMM
+    MwM
+    MMM
+    MMM
+  can_tilt: |
+    ..MM
+    .MwM
+    MMM.
+    MM..
+  can_flat: |
+    MMMM
+    MwwM
+    MMMM
+  post: |
+    bb
+    Tt
+    Tt
+    Tt
+    Tt
+  lever_up: |
+    RRR
+    RRR
+    .t.
+    .t.
+    .t.
+    .t.
+    .t.
+    .t.
+    .t.
+  lever_down: |
+    RRR
+    RRR
+    .t.
+    .t.
+    .t.
+    .t.
+    .t.
+  cat_bed: |
+    LLLLLLLLLLLLL
+    bbbbbbbbbbbbb
+    TTTTTTTTTTTTT
+    ..........bbb
+  cat_stump: |
+    bbb
+  cat_frame: |
+    ......LLLLL..
+    ......b...b..
+    ......b...b..
+    .....Lb...bL.
+  arm_cocked: |
+    .LL..........
+    .LLLLL.......
+    ...LLLLDD....
+    ......LDDLL..
+    ........LLLLL
+    ...........LL
+  arm_mid: |
+    .............
+    .............
+    .LLLLLLDDLLLL
+    .LLLLLLDDLLLL
+    .............
+    .............
+  arm_fired: |
+    ...........LL
+    ........LLLLL
+    ......LDDLL..
+    ...LLLLDD....
+    .LLLLL.......
+    .LL..........
+  plank_h: |
+    bbbbbbb
+    TTTTTTT
+  plank_s: |
+    bbbbb
+    TTTTT
+  plank_d: |
+    bb...
+    .bb..
+    ..bb.
+    ...bb
+  hands: |
+    OOOOOOOO
+    OOOOOOOO
+  hat_plank: |
+    bbbbbb
+    TTTTTT
+  dust: |
+    .w.w.
+    w...w
+    .w.w.
+  star: |
+    ..w..
+    .wYw.
+    wYYYw
+    .wYw.
+    ..w..
+  pile: |
+    ......b........................
+    .....bT.....b.bbb.b..b.b.......
+    ....bT...bb.TbTbTbbbbbbTb......
+    ...bT...tTTbbTTTTTTTTTbbTb.....
+    ...T.t.bbtbbTbbbbbbbbTTTtTtt...
+    .bbbbbbbbbTTbbbbbbbbbbbbbbbbbbb
+    tTTTTTTTTTTTTTbTTTTTTTTTTTTTTTT
+    tttttttttttTTTTTbTTTTTTTTTTtttt
+    ttttttttttttttttTtttttttttttttt
+opening:
+  - orc_trio.big_step_a@0,5 orc_trio.mid_step_a@8,8 orc_trio.small_step_a@15,12 planks@0,17 wheel@10,17 spoon@22,8 post@38,19 can@37,15
+  - orc_trio.big_step_b@3,5 orc_trio.mid_step_b@11,8 orc_trio.small_step_b@18,12 planks@3,17 wheel@13,17 spoon@25,8 post@38,19 can@37,15
+  - orc_trio.big_step_a@6,5 orc_trio.mid_step_a@14,8 orc_trio.small_step_a@21,12 planks@6,17 wheel@16,17 spoon@28,8 post@38,19 can@37,15
+  - orc_trio.big_step_b@9,5 orc_trio.mid_step_b@17,8 orc_trio.small_step_b@24,12 planks@9,17 wheel@19,17 spoon@31,8 post@38,19 can@37,15
+  - orc_trio.big_step_a@12,5 orc_trio.mid_step_a@20,8 orc_trio.small_step_a@27,12 planks@12,17 wheel@22,17 spoon@34,8 post@38,19 can@37,15
+  - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 planks@12,17 wheel@22,17 spoon@34,8 orc_trio.blink@23,13 post@38,19 can@37,15
+  - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 planks@12,17 wheel@22,17 spoon@34,8 bolt.standing@24,2 bolt.face_eyes@28,6 bolt.antenna_green@30,2 bolt.wheel_turn@29,21 wrench_up@36,11 post@38,19 can@37,15
+  - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 planks@12,17 wheel@22,17 spoon@34,8 bolt.standing@18,2 bolt.face_eyes@22,6 bolt.antenna_green@24,2 wrench_up@30,11 post@38,19 can@37,15
+  - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 planks@12,17 wheel@22,17 spoon@34,8 bolt.standing@12,2 bolt.face_eyes@16,6 bolt.antenna_green@18,2 bolt.wheel_turn@17,21 wrench_up@24,11 post@38,19 can@37,15
+  - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 planks@12,17 wheel@22,17 spoon@34,8 orc_trio.blink@16,10 bolt.standing@6,2 bolt.face_eyes@10,6 bolt.antenna_green@12,2 wrench_up@18,11 post@38,19 can@37,15
+  - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 planks@12,17 wheel@22,17 spoon@34,8 bolt.standing@0,2 bolt.face_eyes@4,6 bolt.antenna_green@6,2 bolt.wheel_turn@5,21 wrench_up@12,11 post@38,19 can@37,15
+  - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 planks@12,17 wheel@22,17 spoon@34,8 bolt.side@0,2 bolt.antenna_green@6,2 post@38,19 can@37,15
+  - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 planks@12,17 wheel@22,17 spoon@34,8 bolt.profile_reach@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 wrench_up@7,12 post@38,19 can@37,15
+  - orc_trio.big_fist@12,4 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 wheel@22,17 spoon@34,8 cat_bed@10,20 bolt.profile_reach@0,2 bolt.profile_face_squint@3,6 bolt.antenna_green@2,2 wrench_fwd@8,15 spark_a@13,18 spark_b@19,17 post@38,19 can@37,15
+  - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 spoon@34,8 cat_bed@10,20 wheel@15,17 bolt.profile_reach@0,2 bolt.profile_face_eyes@3,6 bolt.antenna_green@2,2 wrench_up@7,12 post@38,19 can@37,15
+  - orc_trio.big_standing@12,5 orc_trio.mid_fist@20,7 orc_trio.small_standing@27,12 spoon@34,8 cat_bed@10,20 wheel@10,17 bolt.profile_reach@0,2 bolt.profile_face_squint@3,6 bolt.antenna_green@2,2 wrench_fwd@8,15 spark_a@15,16 spark_b@17,20 post@38,19 can@37,15
+  - orc_trio.big_fist@12,4 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 spoon@34,8 cat_bed@10,20 wheel@10,17 cat_frame@10,16 bolt.profile_reach@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 wrench_up@7,12 spark_b@15,13 spark_a@19,14 post@38,19 can@37,15
+  - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_fist@27,11 cat_bed@10,20 wheel@10,17 cat_frame@10,16 arm_cocked@10,14 bolt.profile_reach@0,2 bolt.profile_face_squint@3,6 bolt.antenna_green@2,2 wrench_fwd@8,15 spark_a@21,17 spark_b@17,12 post@38,19 can@37,15
+  - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 orc_trio.blink@16,10 cat_bed@10,20 wheel@10,17 cat_frame@10,16 arm_cocked@10,14 apple@20,16 lever_up@8,15 bolt.profile_reach@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 post@38,19 can@37,15
+  - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 cat_bed@10,20 wheel@10,17 cat_frame@10,16 arm_cocked@10,14 apple@20,16 lever_up@8,15 bolt.profile_reach@0,2 bolt.profile_face_eyes@3,6 bolt.antenna_green@2,2 post@38,19 can@37,15
+endings:
+  big:
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 cat_bed@10,20 wheel@10,17 cat_frame@10,16 arm_cocked@10,14 apple@20,16 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_squint@3,6 bolt.antenna_green@2,2 post@38,19 can@37,15
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 cat_bed@10,20 wheel@10,17 cat_frame@10,16 arm_mid@10,14 apple@20,13 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_squint@3,6 bolt.antenna_green@2,2 post@38,19 can@37,15
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_fist@27,12 cat_bed@10,20 wheel@10,17 cat_frame@10,16 arm_fired@10,14 apple@22,10 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 post@38,19 can@37,15
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 cat_bed@10,20 wheel@10,17 cat_frame@10,16 arm_fired@10,14 apple@24,5 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 post@38,19 can@37,15
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 orc_trio.blink@29,15 cat_bed@10,20 wheel@10,17 cat_frame@10,16 arm_fired@10,14 apple@27,2 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 post@38,19 can@37,15
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 cat_bed@10,20 wheel@10,17 cat_frame@10,16 arm_fired@10,14 apple@30,0 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 post@38,19 can@37,15
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 orc_trio.blink@29,15 cat_bed@10,20 wheel@10,17 cat_frame@10,16 arm_fired@10,14 apple@33,1 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 post@38,19 can@37,15
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 cat_bed@10,20 wheel@10,17 cat_frame@10,16 arm_fired@10,14 apple@35,5 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 post@38,19 can@37,15
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 orc_trio.blink@29,15 cat_bed@10,20 wheel@10,17 cat_frame@10,16 arm_fired@10,14 apple@35,9 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 post@38,19 can@37,15
+    - orc_trio.big_standing@12,5 orc_trio.mid_fist@20,8 orc_trio.small_fist@27,12 cat_bed@10,20 wheel@10,17 cat_frame@10,16 arm_fired@10,14 apple@35,12 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 post@38,19 can_tilt@36,11 star@34,9
+    - orc_trio.big_fist@12,3 orc_trio.mid_fist@20,6 orc_trio.small_fist@27,10 cat_bed@10,20 wheel@10,17 cat_frame@10,16 arm_fired@10,14 apple@34,15 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 post@38,19 can_tilt@36,4
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 cat_bed@10,20 wheel@10,17 cat_frame@10,16 arm_fired@10,14 apple@33,19 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 post@38,19 can_tilt@36,9
+    - orc_trio.big_fist@12,3 orc_trio.mid_fist@20,6 orc_trio.small_fist@27,10 cat_bed@10,20 wheel@10,17 cat_frame@10,16 arm_fired@10,14 apple@32,21 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 post@38,19 can_flat@34,20
+    - orc_trio.big_standing@11,5 orc_trio.mid_fist@20,8 orc_trio.small_fist@27,11 cat_bed@10,20 wheel@10,17 cat_frame@10,16 arm_fired@10,14 apple@32,21 can_flat@34,20 lever_down@8,17 bolt.profile_cheer@3,2 bolt.profile_face_happy@6,6 bolt.antenna_green@5,2 post@38,19
+    - orc_trio.big_standing@9,5 orc_trio.mid_fist@20,7 orc_trio.small_fist@27,12 cat_bed@10,20 wheel@10,17 cat_frame@10,16 arm_fired@10,14 apple@32,21 can_flat@34,20 lever_down@8,17 bolt.profile_cheer@7,2 bolt.profile_face_happy@10,6 bolt.antenna_green@9,2 post@38,19
+    - orc_trio.big_standing@7,5 orc_trio.mid_fist@20,8 orc_trio.small_fist@27,11 cat_bed@10,20 wheel@10,17 cat_frame@10,16 arm_fired@10,14 apple@32,21 can_flat@34,20 lever_down@8,17 bolt.profile_cheer@11,2 bolt.profile_face_happy@14,6 bolt.antenna_green@13,2 post@38,19
+    - orc_trio.big_standing@5,5 orc_trio.mid_fist@20,7 orc_trio.small_fist@27,12 cat_bed@10,20 wheel@10,17 cat_frame@10,16 arm_fired@10,14 apple@32,21 can_flat@34,20 lever_down@8,17 bolt.profile_cheer@14,2 bolt.profile_face_happy@17,6 bolt.antenna_green@16,2 post@38,19
+    - cat_bed@10,20 wheel@10,17 cat_frame@10,16 arm_fired@10,14 apple@32,21 can_flat@34,20 orc_trio.big_fist@3,3 orc_trio.mid_fist@22,6 orc_trio.small_fist@27,10 hands@14,22 bolt.profile_cheer@14,0 bolt.profile_face_happy@17,4 bolt.antenna_green@16,0 post@38,19
+    - cat_bed@10,20 wheel@10,17 cat_frame@10,16 arm_fired@10,14 apple@32,21 can_flat@34,20 orc_trio.big_fist@3,4 orc_trio.mid_fist@22,7 orc_trio.small_fist@27,11 hands@14,22 bolt.profile_cheer@14,0 bolt.profile_face_happy@17,4 bolt.antenna_green@16,0 post@38,19
+    - cat_bed@10,20 wheel@10,17 cat_frame@10,16 arm_fired@10,14 apple@32,21 can_flat@34,20 orc_trio.big_fist@3,3 orc_trio.mid_fist@22,6 orc_trio.small_fist@27,10 hands@14,22 bolt.profile_cheer@14,0 bolt.profile_face_happy@17,4 bolt.antenna_green@16,0 post@38,19
+  moderate:
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 cat_bed@10,20 wheel@10,17 cat_frame@10,16 arm_cocked@10,14 apple@20,16 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_squint@3,6 bolt.antenna_green@2,2 post@38,19 can@37,15
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 cat_bed@10,20 cat_frame@10,16 arm_mid@10,14 wheel@9,15 apple@20,13 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_squint@3,6 bolt.antenna_green@2,2 post@38,19 can@37,15
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 orc_trio.blink@23,13 cat_bed@10,20 cat_stump@10,23 cat_frame@10,16 arm_fired@10,14 apple@22,11 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_squint@3,6 bolt.antenna_green@2,2 post@38,19 can@37,15 wheel@8,9
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 cat_bed@10,20 cat_stump@10,23 cat_frame@10,16 arm_fired@10,14 apple@25,9 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_squint@3,6 bolt.antenna_green@2,2 post@38,19 can@37,15 wheel@6,6
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 orc_trio.blink@23,13 cat_bed@10,20 cat_stump@10,23 cat_frame@10,16 arm_fired@10,14 apple@28,8 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_error@3,6 bolt.antenna_green@2,2 post@38,19 can@37,15 wheel@5,9
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 cat_bed@10,20 cat_stump@10,23 cat_frame@10,16 arm_fired@10,14 apple@31,9 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_error@3,6 bolt.antenna_green@2,2 post@38,19 can@37,15 wheel@5,14
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 orc_trio.blink@23,13 cat_bed@10,20 cat_stump@10,23 cat_frame@10,16 arm_fired@10,14 apple@33,13 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_error@3,6 bolt.antenna_green@2,2 post@38,19 can@37,15 wheel@4,17
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 cat_bed@10,20 cat_stump@10,23 cat_frame@10,16 arm_fired@10,14 apple@34,18 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_error@3,6 bolt.antenna_green@2,2 post@38,19 can@37,15 wheel@4,17
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 cat_bed@10,20 cat_stump@10,23 cat_frame@10,16 arm_fired@10,14 apple@34,21 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_error@3,6 bolt.antenna_green@2,2 post@38,19 can@37,15 wheel@4,17
+    - orc_trio.big_standing@12,5 orc_trio.mid_fist@20,8 orc_trio.small_standing@27,12 cat_bed@10,20 cat_stump@10,23 cat_frame@10,16 arm_fired@10,14 apple@35,21 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_error@3,6 bolt.antenna_green@2,2 post@38,19 can@37,15 wheel@4,17
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 cat_bed@10,20 cat_stump@10,23 cat_frame@10,16 arm_fired@10,14 apple@34,21 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_squint@3,6 bolt.antenna_green@2,2 post@38,19 can@37,15 wheel@4,17
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 cat_bed@10,20 cat_stump@10,23 cat_frame@10,16 arm_fired@10,14 apple@35,21 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_squint@3,6 bolt.antenna_green@2,2 post@38,19 can_tilt@36,14 wheel@4,17
+    - orc_trio.big_fist@12,4 orc_trio.mid_fist@20,7 orc_trio.small_fist@27,11 cat_bed@10,20 cat_stump@10,23 cat_frame@10,16 arm_fired@10,14 apple@35,21 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_squint@3,6 bolt.antenna_green@2,2 post@38,19 can_flat@34,20 wheel@4,17
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 orc_trio.blink@29,15 cat_bed@10,20 cat_stump@10,23 cat_frame@10,16 arm_fired@10,14 apple@35,21 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_squint@3,6 bolt.antenna_green@2,2 post@38,19 can_flat@34,20 wheel@4,17
+    - orc_trio.big_fist@12,4 orc_trio.mid_fist@20,7 orc_trio.small_fist@27,11 cat_bed@10,20 cat_stump@10,23 cat_frame@10,16 arm_fired@10,14 apple@35,21 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 post@38,19 can_flat@34,20 wheel@4,17
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 orc_trio.blink@16,10 cat_bed@10,20 cat_stump@10,23 cat_frame@10,16 arm_fired@10,14 apple@35,21 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 post@38,19 can_flat@34,20 wheel@4,17
+  poor:
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 cat_bed@10,20 wheel@10,17 cat_frame@10,16 arm_cocked@10,14 apple@20,16 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_squint@3,6 bolt.antenna_green@2,2 post@38,19 can@37,15
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 cat_bed@11,20 wheel@11,17 cat_frame@11,16 arm_mid@11,14 apple@21,13 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_squint@3,6 bolt.antenna_green@2,2 post@38,19 can@37,15
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 cat_bed@9,20 wheel@9,17 cat_frame@9,16 arm_fired@9,14 apple@20,6 dust@12,21 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_error@3,6 bolt.antenna_green@2,2 post@38,19 can@37,15
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 orc_trio.big_jaw_drop@16,13 orc_trio.mid_jaw_drop@24,15 orc_trio.small_jaw_drop@30,17 cat_bed@10,20 wheel@9,15 plank_h@14,12 plank_s@19,15 plank_d@22,13 apple@18,0 lever_down@8,17 bolt.profile_pull@0,2 bolt.profile_face_error@3,6 bolt.antenna_green@2,2 post@38,19 can@37,15
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 orc_trio.big_jaw_drop@16,13 orc_trio.mid_jaw_drop@24,15 orc_trio.small_jaw_drop@30,17 plank_h@11,17 plank_s@20,17 plank_d@22,19 wheel@9,16 apple@18,2 bolt.profile_pull@0,2 bolt.profile_face_error@3,6 bolt.antenna_green@2,2 hat_plank@0,0 post@38,19 can@37,15
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 orc_trio.big_jaw_drop@16,13 orc_trio.mid_jaw_drop@24,15 orc_trio.small_jaw_drop@30,17 pile@8,15 dust@5,18 dust@33,17 apple@18,2 bolt.profile_pull@0,2 bolt.profile_face_error@3,6 bolt.antenna_green@2,2 hat_plank@0,0 post@38,19 can@37,15
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 orc_trio.big_jaw_drop@16,13 orc_trio.mid_jaw_drop@24,15 orc_trio.small_jaw_drop@30,17 pile@8,15 apple@18,2 bolt.profile_pull@0,2 bolt.profile_face_error@3,6 bolt.antenna_green@2,2 hat_plank@0,0 post@38,19 can@37,15
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 orc_trio.blink@16,10 orc_trio.blink@23,13 orc_trio.blink@29,15 pile@8,15 apple@18,2 bolt.profile_pull@0,2 bolt.profile_face_error@3,6 bolt.antenna_off@2,2 hat_plank@0,0 post@38,19 can@37,15
+    - orc_trio.big_standing@12,5 orc_trio.mid_standing@20,8 orc_trio.small_standing@27,12 pile@8,15 apple@18,2 bolt.profile_pull@0,2 bolt.profile_face_error@3,6 bolt.antenna_off@2,2 hat_plank@0,0 post@38,19 can@37,15

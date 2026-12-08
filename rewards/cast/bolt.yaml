@@ -25,6 +25,9 @@
 # sniffing Bolt at bx,by: `sniff_tip_green` at bx+15, by+20 (`sniff_l_tip_green`
 # at bx+0, by+20 for `sniff_l`) blinks the bulb; faces at bx+4, by+4 (`sniff_l`:
 # bx+7, by+4).
+# Added in Chapter 41: `profile_reach` and `profile_pull` (8 wide, same
+# body): the right arm held out to a lever, and the same arm lowered two rows
+# as the lever is pulled. The hand is the dark pixel pair at the arm's tip.
 palette:
   A: "#adb5bd"   # body
   S: "#6c757d"   # body shadow, arms
@@ -420,3 +423,50 @@ poses:
   sniff_l_tip_green: |
     GG
     GG
+  # Chapter 41
+  profile_reach: |
+    ..RR....
+    ..SS....
+    AAAAAA..
+    AAADDD..
+    AAAKKD..
+    AAAKKD..
+    AAAKKD..
+    AAAKKD..
+    AAADDD..
+    SAAAAS..
+    ..SS....
+    AAAAAA..
+    AAAAAA..
+    ASSSAASD
+    ASSSAASD
+    ASSSAA..
+    SSDSSS..
+    ..SS....
+    ..DD....
+    ..KK....
+    ..KK....
+    ..DD....
+  profile_pull: |
+    ..RR....
+    ..SS....
+    AAAAAA..
+    AAADDD..
+    AAAKKD..
+    AAAKKD..
+    AAAKKD..
+    AAAKKD..
+    AAADDD..
+    SAAAAS..
+    ..SS....
+    AAAAAA..
+    AAAAAA..
+    ASSSAA..
+    ASSSAA..
+    ASSSAASD
+    SSDSSSSD
+    ..SS....
+    ..DD....
+    ..KK....
+    ..KK....
+    ..DD....
