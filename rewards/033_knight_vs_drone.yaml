@@ -185,8 +185,6 @@ endings:
     - horse.stand@5,6 knight.lance_b@18,0 knight.riding@14,2 drone_crooked@35,20
   poor:
     - horse.gallop_a@1,6 knight.lance_level_a@18,10 knight.riding@10,2 drone_a@35,11
-    - horse.gallop_b@2,5 knight.lance_level_b@19,9 knight.riding@11,1 drone_b@34,12
-    - horse.gallop_a@3,6 knight.lance_level_a@20,10 knight.riding@12,2 speed@0,12 drone_a@35,11
     - horse.gallop_b@5,5 knight.lance_level_b@22,9 knight.riding@14,1 speed@2,12 drone_b@35,7
     - horse.gallop_a@6,6 knight.lance_level_a@23,10 knight.riding@15,2 speed@3,12 drone_a@34,1
     - horse.stand@6,6 knight.lance_a@19,0 knight.riding@15,2 dust@1,21 drone_b@34,0
@@ -195,9 +193,7 @@ endings:
     - horse.stand@6,6 lance_fwd@23,3 knight.riding@16,2 drone_tilt@35,0
     - horse.stand@6,6 lance_down@24,11 knight.riding@15,2 drone_a@35,0
     - horse.stand@6,6 lance_fall1@30,11 knight.riding@15,2 drone_b@35,1
-    - horse.stand@6,6 lance_down@28,14 knight.riding@15,2 drone_a@35,0
     - horse.stand@6,6 lance_flat@28,21 dust@33,19 knight.riding@15,2 drone_b@35,1
     - horse.stand@6,6 lance_flat@28,22 knight.riding@15,2 query@12,1 drone_a@35,0
     - horse.stand@6,6 lance_flat@28,22 knight.riding@15,2 query@12,1 drone_tilt@35,1
     - horse.stand@6,6 lance_flat@28,22 knight.riding@15,2 query@12,1 drone_b@35,0
-    - horse.stand@6,6 lance_flat@28,22 knight.riding@15,2 query@12,1 drone_tilt@35,1
