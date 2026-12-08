@@ -28,6 +28,8 @@
 # (17x12, short-legged) lies on its back, head to the left, feet to the right.
 # Chapter 48: `scratch` (12x19) is `standing` with the right hand up scratching
 # the helmet.
+# Chapter 52: `riding_open` is `riding` with the visor pushed up (a dark
+# face opening); the same size and place.
 palette:
   A: "#ced4da"   # steel
   S: "#868e96"   # steel shadow
@@ -318,3 +320,21 @@ poses:
     ...AA.AA....
     ...SA.SA....
     ..DDD.DDD...
+  # Chapter 52
+  riding_open: |
+    ..RR......
+    .RRrR.....
+    RR.RAA....
+    R.AAAAA...
+    .AwAKKKA..
+    .AAAKKKK..
+    .AAAAAAA..
+    ..SSSSS...
+    .AAAAAAAA.
+    AAAAAAAAAD
+    SAAAAAAS..
+    .DDDDAAAA.
+    .....SAAA.
+    .......AA.
+    .......SA.
+    ......DDD.
