@@ -71,7 +71,7 @@ appears at the end.
 | 19 | The Forge | quest | Sparks fly and a gleaming sword is raised | One feeble spark and a bent blade |
 | 20 | Shuttle Docking | starship | The shuttle docks perfectly with blinking lights | It bumps, bounces and tries again |
 | 21 | Sneaking Past the Dragon | quest | The Halfling tiptoes past and grabs the treasure | The Dragon opens one eye; the Halfling backs away empty-handed |
-| 22 | The Bridge | starship | Consoles light up in a cascade and the Captain points forward | One console sparks; the Science Officer pats it sheepishly |
+| 22 | The Bridge | starship | The ship lurches and the Captain's coffee mug flies up; the Science Officer dives, catches it without a drop (the Moderate success: she catches it but a splash sloshes onto the floor) and hands it back, and the Captain raises it in thanks | The mug lands upside down on the Captain's head, coffee dripping; the Science Officer winces |
 | 23 | Skeleton Dance | quest | The Skeleton does a perfect jig | Its skull rolls away mid-dance |
 | 24 | The Blade Duel | starship | The Warrior and the Captain spar, then bow | Both slip and land on their bottoms |
 | 25 | Wizard Duel | quest | The Wizard out-sparkles a rival's spell | Both spells fizzle and the two wizards shrug |
