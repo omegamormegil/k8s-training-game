@@ -6,7 +6,8 @@ import os
 import select
 import sys
 import time
-from typing import List, Optional, Tuple
+from contextlib import contextmanager
+from typing import Iterator, List, Optional, Tuple
 
 from rich.console import Console
 from rich.live import Live
@@ -16,8 +17,9 @@ from rich.progress import BarColumn, Progress, TextColumn
 from rich.table import Table
 from rich.text import Text
 
-from .models import HINT_LADDER, Competency, Domain, Exercise, Track
-from .progress import ASSISTED, MASTERED, NOT_COMPLETED, LevelCounts, ProgressTracker
+from .feedback import Feedback
+from .models import Competency, Domain, Exercise, Track
+from .progress import ASSISTED, LEVEL_NAMES, MASTERED, NOT_COMPLETED, LevelCounts, ProgressTracker, hint_level_name
 from .review import ReviewEntry
 from .rewards import MAX_REWARD_SECONDS, MAX_TEASER_SECONDS, Pixels, PoolScene, Reward
 from .validator import CheckResult
@@ -179,9 +181,9 @@ def exercise_menu(competency: Competency, progress: ProgressTracker) -> None:
 
 # Each Completion level's (mark, label).
 _LEVEL_MARKS = {
-    MASTERED: ("[bold green]★[/bold green]", "[bold green]Mastered[/bold green]"),
-    ASSISTED: ("[yellow]✔[/yellow]", "[yellow]Assisted[/yellow]"),
-    NOT_COMPLETED: ("[dim]○[/dim]", "[dim]Not completed[/dim]"),
+    MASTERED: ("[bold green]★[/bold green]", f"[bold green]{LEVEL_NAMES[MASTERED]}[/bold green]"),
+    ASSISTED: ("[yellow]✔[/yellow]", f"[yellow]{LEVEL_NAMES[ASSISTED]}[/yellow]"),
+    NOT_COMPLETED: ("[dim]○[/dim]", f"[dim]{LEVEL_NAMES[NOT_COMPLETED]}[/dim]"),
 }
 
 
@@ -195,7 +197,7 @@ def _hint_level(level: str, hint_level: Optional[int]) -> str:
         return ""
     if hint_level is None:
         return "unknown"  # progress saved before hints were tracked
-    return f"{hint_level} ({HINT_LADDER[hint_level - 1]})"
+    return hint_level_name(hint_level)
 
 
 def _level_label(level: str, hint_level: Optional[int]) -> str:
@@ -257,7 +259,7 @@ def exercise_screen(exercise: Exercise, namespace_hint: Optional[str] = None, pa
     console.print(
         "[dim]Work in your own terminal against the cluster, then come back here.[/dim]\n"
         "[bold]c[/bold]heck   [bold]h[/bold]int   [bold]r[/bold]eset exercise   "
-        f"{reattempt}[bold]b[/bold]ack   [bold]q[/bold]uit"
+        f"{reattempt}[bold]f[/bold]eedback   [bold]b[/bold]ack   [bold]q[/bold]uit"
     )
 
 
@@ -338,22 +340,36 @@ def show_check_results(results: List[CheckResult]) -> bool:
     return passed
 
 
+@contextmanager
+def _cbreak() -> Iterator[Optional[int]]:
+    """Puts the terminal in cbreak mode (keys arrive one at a time, unechoed;
+    Ctrl-C still works) while in its `with` block, and yields stdin's file
+    descriptor. Only on a POSIX terminal; elsewhere (stdin piped, Windows)
+    it yields None and keys can't be read one at a time."""
+    fd, saved = None, None
+    if termios is not None:
+        try:
+            if sys.stdin.isatty():
+                saved = termios.tcgetattr(sys.stdin.fileno())
+                tty.setcbreak(sys.stdin.fileno())
+                fd = sys.stdin.fileno()
+        except (OSError, ValueError, termios.error):
+            pass
+    try:
+        yield fd
+    finally:
+        if saved is not None:
+            termios.tcsetattr(sys.stdin.fileno(), termios.TCSADRAIN, saved)
+
+
 class _KeyWatcher:
     """Notices a keypress without waiting for Enter, while in its `with`
-    block. Only on a POSIX terminal; elsewhere (stdin piped, Windows)
-    pressed() just waits out its timeout."""
+    block. Where keys can't be read one at a time (see _cbreak), pressed()
+    just waits out its timeout."""
 
     def __enter__(self):
-        self._fd, self._saved = None, None
-        if termios is not None:
-            try:
-                if sys.stdin.isatty():
-                    fd = sys.stdin.fileno()
-                    self._saved = termios.tcgetattr(fd)
-                    tty.setcbreak(fd)  # keys arrive one at a time, unechoed; Ctrl-C still works
-                    self._fd = fd
-            except (OSError, ValueError, termios.error):
-                pass
+        self._cbreak = _cbreak()
+        self._fd = self._cbreak.__enter__()
         return self
 
     def pressed(self, timeout: float) -> bool:
@@ -369,9 +385,7 @@ class _KeyWatcher:
         return False
 
     def __exit__(self, *exc):
-        if self._fd is not None:
-            termios.tcsetattr(self._fd, termios.TCSADRAIN, self._saved)
-        return False
+        return self._cbreak.__exit__(*exc)
 
 
 def half_block_cells(pixels: Pixels) -> List[List[Tuple[str, str]]]:
@@ -469,20 +483,55 @@ def prompt(text: str) -> str:
 def prompt_next_exercise(has_next: Optional[bool]) -> str:
     """Asked after a pass. has_next says whether another Exercise follows in
     the Competency being worked through; None means the Exercise wasn't
-    opened from its Competency (e.g. from Review), so neither is mentioned."""
+    opened from its Competency (e.g. from Review), so neither is mentioned.
+    Every variant also offers f to leave Feedback."""
+    feedback = " ([bold]f[/bold] to leave feedback on this exercise)"
     if has_next is None:
         return console.input(
-            "\n[bold green]Exercise complete![/bold green] Press [bold]Enter[/bold] to go back: "
+            f"\n[bold green]Exercise complete![/bold green] Press [bold]Enter[/bold] to go back{feedback}: "
         )
     if has_next:
         return console.input(
             "\n[bold green]Exercise complete![/bold green] "
-            "Press [bold]n[/bold] for the next exercise, or [bold]Enter[/bold]/[bold]b[/bold] to return to the list: "
+            "Press [bold]n[/bold] for the next exercise, or [bold]Enter[/bold]/[bold]b[/bold] to return to the list"
+            f"{feedback}: "
         )
     return console.input(
         "\n[bold green]Exercise complete![/bold green] "
-        "That's the last exercise in this competency — press [bold]Enter[/bold] to return to the list: "
+        f"That's the last exercise in this competency — press [bold]Enter[/bold] to return to the list{feedback}: "
     )
+
+
+def read_key(text: str) -> str:
+    """Shows text and returns the next key pressed (with the rest of its
+    escape sequence, e.g. an arrow key), unechoed and without waiting for
+    Enter. Where keys can't be read one at a time (stdin piped, Windows), a
+    line is read instead and its first character returned ("\n" if empty)."""
+    console.print(text, end="")
+    with _cbreak() as fd:
+        if fd is not None:
+            return os.read(fd, 1024).decode(errors="ignore") or "\n"
+    return (console.input("") or "\n")[0]
+
+
+_RATING_KEYS = ("1", "2", "3", "4", "5")
+_SKIP_KEYS = ("\n", "\r", "\x1b")  # Enter or Esc
+
+
+def ask_feedback() -> Optional[Feedback]:
+    """Asks for Feedback on the Exercise: a single-key rating from 1 to 5
+    (Enter or Esc skips it; other keys are ignored, so typing the comment
+    early doesn't lose its first letter), then a one-line comment. Returns
+    None when the comment is left empty, which cancels."""
+    key = read_key("[bold]Rate this exercise 1–5[/bold] [dim](Enter to skip)[/dim]: ")
+    while key not in _RATING_KEYS + _SKIP_KEYS:
+        key = read_key("")
+    rating = int(key) if key in _RATING_KEYS else None
+    console.print(key if rating else "")
+    comment = console.input(
+        "[bold]What was wrong or could be better?[/bold] [dim](one line; Enter on its own cancels)[/dim] "
+    ).strip()
+    return Feedback(rating, comment) if comment else None
 
 
 def info(text: str) -> None:

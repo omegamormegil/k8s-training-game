@@ -19,6 +19,7 @@ from game import ui, __version__
 from game.cluster import ClusterClient
 from game.content_loader import load_all_tracks
 from game.diagnostics import is_connected, run_diagnostics
+from game.feedback import FeedbackLog
 from game.models import Competency, Domain, Exercise, Track
 from game.progress import ProgressTracker
 from game.review import review_entries
@@ -41,6 +42,10 @@ celebrations = None
 # Every Track, so a pass can tell which Competency, Domain and Track it
 # masters; set by main().
 all_tracks: List[Track] = []
+
+# Where Feedback is appended, knowing the Tracks so each entry names its
+# Exercise's Track and Competency; set up by main().
+feedback = None
 
 
 def parse_args():
@@ -125,6 +130,25 @@ def confirm_and_reattempt(exercise: Exercise, cluster: ClusterClient, progress: 
     return True
 
 
+def leave_feedback(exercise: Exercise, progress: ProgressTracker) -> None:
+    """Asks for Feedback on the Exercise and appends it to the feedback
+    file. An empty comment cancels, writing nothing. Feedback never stops
+    play: if the file can't be written, the learner is told and carries on."""
+    if feedback is None:
+        ui.warn("Feedback is off.")
+        return
+    answer = ui.ask_feedback()
+    if answer is None:
+        ui.warn("No comment, so nothing was saved.")
+        return
+    try:
+        path = feedback.record(exercise, progress, answer)
+    except OSError as e:
+        ui.warn(f"Couldn't save feedback: {e}")
+        return
+    ui.info(f"Thanks — saved to {path}")
+
+
 def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validator, progress: ProgressTracker, has_next: Optional[bool] = None):
     """Runs the interactive loop for a single exercise. has_next says whether
     another exercise follows in the competency being worked through (None
@@ -163,6 +187,10 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
             ui.show_hint(exercise, hint_index)
             ui.prompt("\n(press enter to continue)")
             continue
+        if choice in ("f", "feedback"):
+            leave_feedback(exercise, progress)
+            ui.prompt("\n(press enter to continue)")
+            continue
         if choice in ("r", "reset"):
             start_reattempt(exercise, cluster, progress)
             ui.prompt("\n(press enter to continue)")
@@ -197,6 +225,10 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
                     celebrate(milestones_reached(exercise.id, all_tracks, progress))
                 ui.show_exam_tip(exercise.exam_tip)
                 nxt = ui.prompt_next_exercise(has_next).strip().lower()
+                while nxt in ("f", "feedback"):
+                    # Feedback never takes the place of the choice: the same prompt comes back.
+                    leave_feedback(exercise, progress)
+                    nxt = ui.prompt_next_exercise(has_next).strip().lower()
                 if nxt in ("q", "quit"):
                     sys.exit(0)
                 if nxt == "n" and has_next:
@@ -390,6 +422,9 @@ def main():
     if args.command == "status":
         sys.exit(show_status(tracks, progress, args.track, args.not_mastered))
     all_tracks = tracks
+
+    global feedback
+    feedback = FeedbackLog(tracks=tracks)
 
     cluster = ClusterClient(kubeconfig=args.kubeconfig)
     validator = Validator(cluster)

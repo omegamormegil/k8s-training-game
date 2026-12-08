@@ -27,6 +27,7 @@ franchise, no recognisable designs, no quotes.
 **Starship world**
 - **The Crew:** three crew members in plain coloured shirts. The Captain wears gold, the Science Officer blue, and **the Red Shirt** red. The Red Shirt is unlucky, but always comes back.
 - **The Starship:** small and rounded, with one glowing engine (no saucer-and-nacelles shape).
+- **The Shuttle:** the Starship's little runabout, in matching hull colours, with the pilot's face in its window.
 - **Fuzz:** a hairy alien, a round ball of fur with eyes on stalks. Sheds when nervous.
 - **Goo:** a gooey alien, a wobbly green blob that leaves a trail and can stretch.
 - **Bolt:** a boxy helper robot on one wheel, with a blinking antenna.
@@ -62,7 +63,7 @@ appears at the end.
 | # | Chapter | World | Big success | Poor outcome |
 |---|---|---|---|---|
 | 13 | Wizard's Apprentice | quest | The Wizard teaches the Halfling a sparkle spell, and it works | The Halfling's spell turns its hat into a frog |
-| 14 | Away Team | starship | The Crew and Bolt explore a planet, and Bolt scans a flower | Bolt scans the Red Shirt, who sneezes |
+| 14 | Away Team | starship | The Crew and Bolt land on a planet; Bolt drills a glowing crystal cleanly out of a rock and the Captain holds it up (the Moderate success: one plain drill, a small chip comes loose) | The crystal shatters and the Red Shirt is covered in glitter |
 | 15 | The Skeleton's Lesson | quest | The Knight teaches the Skeleton to sword-fight; a perfect parry | The Skeleton's arm flies off with the sword |
 | 16 | Fuzz Meets Goo | starship | They bounce together and make a fuzzy-goo friendship | Fuzz gets stuck in Goo, covered in fur blobs |
 | 17 | Orc Ambush | quest | The Orcs charge; the Knight's shield bounces them away | The Knight hides behind the shield and peeks out |

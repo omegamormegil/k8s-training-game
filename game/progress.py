@@ -6,6 +6,8 @@ import os
 from datetime import datetime, timezone
 from typing import Iterable, NamedTuple, Optional, Tuple
 
+from .models import HINT_LADDER
+
 DEFAULT_PATH = os.path.expanduser("~/.k8s_learning_game/progress.json")
 
 # Completion levels, worst to best.
@@ -13,6 +15,17 @@ NOT_COMPLETED = "not_completed"
 ASSISTED = "assisted"
 MASTERED = "mastered"
 _RANK = {NOT_COMPLETED: 0, ASSISTED: 1, MASTERED: 2}
+LEVEL_NAMES = {NOT_COMPLETED: "Not completed", ASSISTED: "Assisted", MASTERED: "Mastered"}
+
+
+def hint_level_name(hint_level: int) -> str:
+    """A Hint level with its rung of the Hint ladder, e.g. `2 (Discovery nudge)`."""
+    return f"{hint_level} ({HINT_LADDER[min(hint_level, len(HINT_LADDER)) - 1]})"
+
+
+def _level_for(hints: int) -> str:
+    """The Completion level a pass earns after revealing this many hints."""
+    return MASTERED if hints == 0 else ASSISTED
 
 
 class LevelCounts(NamedTuple):
@@ -137,13 +150,22 @@ class ProgressTracker:
         finished: only an Exercise reset starts a new one."""
         return self.data.get(exercise_id, {}).get("attempt", {}).get("passed", False)
 
+    def attempt_level(self, exercise_id: str) -> str:
+        """The current Attempt's own Completion level: what its pass earned,
+        or Not completed until it passes. Not the best level so far."""
+        if not self.attempt_passed(exercise_id):
+            return NOT_COMPLETED
+        # Never above the best level: a migrated Attempt counts as passed
+        # with no hints, though its level is Assisted.
+        return min(_level_for(self.attempt_hints(exercise_id)), self.completion_level(exercise_id), key=_RANK.get)
+
     def record_pass(self, exercise_id: str) -> str:
         """Records that the current Attempt passed and returns the Completion
         level it earned. The best level ever reached is kept, and re-checking
         a finished Attempt changes nothing."""
         attempt = self._attempt(exercise_id)
         hints = attempt["hints_revealed"]
-        level = MASTERED if hints == 0 else ASSISTED
+        level = _level_for(hints)
         if attempt["passed"]:
             return level
         attempt["passed"] = True

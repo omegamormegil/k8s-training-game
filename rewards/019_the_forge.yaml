@@ -1,0 +1,175 @@
+# Chapter 19, The Forge: the Knight forges a sword.
+# Big success: four expert hammer blows ring out, sparks flying and the blade
+#   straightening, and the Knight raises a gleaming sword.
+# Moderate success: one plain blow, then the Knight holds up one plain sword.
+# Poor outcome: one swing, one feeble spark, and a bent blade.
+# The Knight is from the Cast library: rewards/cast/knight.yaml. The smith is
+# the Knight forging their own sword; the anvil, forge, blades and sparks
+# are this Scene's own sprites.
+theme: quest
+status: pending
+delay: 0.15
+palette:
+  O: "#ff922b"   # hot orange
+  F: "#f76707"   # ember red-orange
+  Y: "#ffd43b"   # white-hot, gold
+  w: "#ffffff"   # shine
+  A: "#ced4da"   # steel
+  S: "#868e96"   # steel shadow
+  G: "#495057"   # anvil, forge stone
+  g: "#868e96"   # anvil face
+  K: "#1a1a1a"   # forge mouth
+  N: "#8b5a2b"   # grip
+  C: "#74c0fc"   # sweat drop
+sprites:
+  anvil: |
+    gggggggggggggg
+    GGGGGGGGGGGG..
+    ..GGGGGGGG....
+    ....GGGG......
+    ...GGGGGG.....
+    ..GGGGGGGG....
+  forge_a: |
+    ...F.F...
+    ..FOYOF..
+    .FOYYYOF.
+    GGGGGGGGG
+    GKOOYOOKG
+    GKOYYYOKG
+    GGGGGGGGG
+    GgGgGgGgG
+    GGGGGGGGG
+    GgGgGgGgG
+  forge_b: |
+    ..F...F..
+    ..FOYOF..
+    .FOYYYOF.
+    GGGGGGGGG
+    GKOYOOOKG
+    GKOOYYOKG
+    GGGGGGGGG
+    GgGgGgGgG
+    GGGGGGGGG
+    GgGgGgGgG
+  blade_hot: |
+    OOOOOOOOOOOOYY
+    FFFFFFFFFFFFFF
+  blade_bent: |
+    .............A
+    ..........AAS.
+    YYAAAAAAAAS...
+    YSSSSSSSS.....
+  sword_flat: |
+    ..Y.AAAAAAAA..
+    YYYYwwwwwwwwAA
+    ..Y.SSSSSSSS..
+  sword_flat_dull: |
+    ..Y.AAAAAAAA..
+    YYYYAAAAAAAAAA
+    ..Y.SSSSSSSS..
+  sword_up: |
+    ..A..
+    .AwA.
+    .AwS.
+    .AwS.
+    .AwS.
+    .AwS.
+    .AwS.
+    .AwS.
+    .ASS.
+    YYYYY
+    ..N..
+    ..N..
+    ..Y..
+  sword_up_dull: |
+    ..A..
+    .AAA.
+    .AAS.
+    .AAS.
+    .AAS.
+    .AAS.
+    .AAS.
+    .AAS.
+    .ASS.
+    YYYYY
+    ..N..
+    ..N..
+    ..Y..
+  spark_big: |
+    Y.w.Y
+    .YwY.
+    wwwww
+    .YwY.
+    Y.w.Y
+  spark_a: |
+    Y..Y
+    ..Y.
+    .Y..
+  spark_b: |
+    .Y.Y
+    Y...
+    ..Y.
+  spark_tiny: |
+    Y
+  glint: |
+    .w.
+    wYw
+    .w.
+  glint_b: |
+    w.w
+    .Y.
+    w.w
+  sweat: |
+    .C
+    CC
+    CC
+opening:
+  - anvil@15,18 forge_a@31,14 knight.standing@0,5
+  - anvil@15,18 forge_b@31,14 knight.standing@1,4
+  - anvil@15,18 forge_a@31,14 knight.standing@1,5 blade_hot@16,16
+  - anvil@15,18 forge_b@31,14 knight.standing@2,4 blade_hot@16,16
+  - anvil@15,18 forge_a@31,14 knight.standing@2,5 blade_hot@16,16
+  - anvil@15,18 forge_b@31,14 knight.hammer_up@2,5 blade_hot@16,16
+endings:
+  big:
+    # blow 1
+    - anvil@15,18 forge_a@31,14 blade_hot@16,16 knight.hammer_down@2,5 spark_big@17,13
+    - anvil@15,18 forge_b@31,14 blade_hot@16,16 knight.hammer_down@2,5 spark_a@21,10 spark_b@16,11
+    - anvil@15,18 forge_a@31,14 blade_hot@16,16 knight.hammer_up@2,5 spark_a@23,8
+    # blow 2
+    - anvil@15,18 forge_b@31,14 blade_hot@16,16 knight.hammer_down@2,5 spark_big@17,13
+    - anvil@15,18 forge_a@31,14 blade_hot@16,16 knight.hammer_down@2,5 spark_b@22,9 spark_a@15,10
+    - anvil@15,18 forge_b@31,14 blade_hot@16,16 knight.hammer_up@2,5 spark_b@24,7
+    # blow 3
+    - anvil@15,18 forge_a@31,14 blade_hot@16,16 knight.hammer_down@2,5 spark_big@17,13
+    - anvil@15,18 forge_b@31,14 blade_hot@16,16 knight.hammer_down@2,5 spark_a@21,10 spark_b@16,11
+    - anvil@15,18 forge_a@31,14 blade_hot@16,16 knight.hammer_up@2,5 spark_a@23,8
+    # blow 4: the sword is done
+    - anvil@15,18 forge_b@31,14 sword_flat@16,15 knight.hammer_down@2,5 spark_big@17,13
+    - anvil@15,18 forge_a@31,14 sword_flat@16,15 knight.hammer_down@2,5 glint@26,14
+    - anvil@15,18 forge_b@31,14 sword_flat@16,15 knight.standing@2,5 glint_b@20,13 glint@26,14
+    # lift it high
+    - anvil@15,18 forge_a@31,14 sword_flat@16,15 knight.arm_up@2,5
+    - anvil@15,18 forge_b@31,14 sword_up@13,2 knight.arm_up@2,5
+    - anvil@15,18 forge_a@31,14 sword_up@13,0 knight.arm_up@2,5 glint@11,0
+    - anvil@15,18 forge_b@31,14 sword_up@13,0 knight.arm_up@2,5 glint_b@17,1 glint@11,5
+    - anvil@15,18 forge_a@31,14 sword_up@13,0 knight.arm_up@2,5 glint@18,3 glint_b@10,1
+    - anvil@15,18 forge_b@31,14 sword_up@13,0 knight.arm_up@2,5 glint_b@12,5 glint@19,0
+    - anvil@15,18 forge_a@31,14 sword_up@13,0 knight.arm_up@2,5 glint@11,0
+  moderate:
+    - anvil@15,18 forge_a@31,14 blade_hot@16,16 knight.hammer_down@2,5 spark_a@21,11
+    - anvil@15,18 forge_b@31,14 sword_flat_dull@16,15 knight.hammer_up@2,5
+    - anvil@15,18 forge_a@31,14 sword_flat_dull@16,15 knight.standing@2,5
+    - anvil@15,18 forge_b@31,14 sword_flat_dull@16,15 knight.arm_up@2,5
+    - anvil@15,18 forge_a@31,14 sword_up_dull@13,2 knight.arm_up@2,5
+    - anvil@15,18 forge_b@31,14 sword_up_dull@13,1 knight.arm_up@2,5
+    - anvil@15,18 forge_a@31,14 sword_up_dull@13,1 knight.arm_up@2,5
+    - anvil@15,18 forge_b@31,14 sword_up_dull@13,1 knight.arm_up@2,5
+  poor:
+    - anvil@15,18 forge_a@31,14 blade_hot@16,16 knight.hammer_down@2,5 spark_tiny@19,14
+    - anvil@15,18 forge_b@31,14 blade_bent@16,14 knight.hammer_down@2,5
+    - anvil@15,18 forge_a@31,14 blade_bent@16,14 knight.standing@2,5
+    - anvil@15,18 forge_b@31,14 blade_bent@16,14 knight.standing@2,5 sweat@10,4
+    - anvil@15,18 forge_a@31,14 blade_bent@16,14 knight.standing@2,5 sweat@10,5
+    - anvil@15,18 forge_b@31,14 blade_bent@16,14 knight.standing@2,5
+    - anvil@15,18 forge_a@31,14 blade_bent@16,14 knight.standing@2,5

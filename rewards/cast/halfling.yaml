@@ -7,6 +7,9 @@
 # Overlays, at the figure's x,y plus: blink (+4,+5) closes the eyes,
 # dizzy_eyes (+4,+5) after a bonk; chew (+4,+7) and mouth_open (+5,+7) over
 # the mouth.
+# Added in Chapter 21: tiptoe_a and tiptoe_b (sneaking on the toes, one foot
+# raised) and hop (arms up, feet tucked; the bottom row is empty, so place it
+# higher than a standing figure).
 palette:
   G: "#2f9e44"   # cloak
   g: "#1e6b2f"   # cloak shadow
@@ -153,3 +156,57 @@ poses:
     KK
   dizzy_eyes: |
     m..m
+  tiptoe_a: |
+    ............
+    .....GG.....
+    ...GGGGGG...
+    ..GGGGGGGG..
+    ..GgSSSSgG..
+    .GGSKSSKSGG.
+    .GGSSSSSSGG.
+    .GGGSmmSGGG.
+    .GGGGGGGGGG.
+    GGGbNbbbbGGG
+    GgGbbNbbbGgG
+    GgSbbbNbbSgG
+    .g.bbbbNNNN.
+    ...bbbbNnnN.
+    ...TT..NNNN.
+    ...TT..TTFF.
+    ..FFF.......
+  tiptoe_b: |
+    ............
+    .....GG.....
+    ...GGGGGG...
+    ..GGGGGGGG..
+    ..GgSSSSgG..
+    .GGSKSSKSGG.
+    .GGSSSSSSGG.
+    .GGGSmmSGGG.
+    .GGGGGGGGGG.
+    GGGbNbbbbGGG
+    GgGbbNbbbGgG
+    GgSbbbNbbSgG
+    .g.bbbbNNNN.
+    ...bbbbNnnN.
+    ...TT..NNNN.
+    .FFTT..TT...
+    .......FFF..
+  hop: |
+    ............
+    .....GG.....
+    ...GGGGGG...
+    ..GGGGGGGG..
+    ..GgSSSSgG..
+    SGGSKSSKSGGS
+    GGGSSSSSSGGG
+    GGGGSmmSGGGG
+    .GGGGGGGGGG.
+    GGGbNbbbbGGG
+    GgGbbNbbbGgG
+    GgGbbbNbbGgG
+    .g.bbbbNNNN.
+    ...bbbbNnnN.
+    ...TT..NNNN.
+    ..FFF..FFF..
+    ............
