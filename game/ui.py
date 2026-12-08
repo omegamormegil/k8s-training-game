@@ -277,7 +277,7 @@ def show_passed_attempt(best_level: str, best_hint_level: Optional[int]) -> None
 def show_setup_problems(problems: List[str]) -> None:
     """What went wrong while setting the Exercise up, e.g. a warning a setup
     step wrote to stderr, shown as written (not read as markup)."""
-    console.print("[yellow]Setup reported a problem; the exercise may not start as described:[/yellow]")
+    warn("Setup reported a problem; the exercise may not start as described:")
     for line in problems:
         console.print(Text(f"  {line}", style="yellow"), soft_wrap=True)
 

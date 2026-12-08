@@ -86,3 +86,7 @@ def test_a_failing_command_is_reported_and_the_rest_still_run(tmp_path):
 def test_a_command_that_times_out_is_reported():
     problems = ClusterClient(setup_timeout=1).run_commands(["sleep 2"])
     assert problems == ["'sleep 2' timed out after 1s"]
+
+
+def test_a_blank_command_reports_nothing():
+    assert ClusterClient().run_commands(["", "   \n  "]) == []

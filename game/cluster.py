@@ -189,7 +189,10 @@ class ClusterClient:
         """
         problems = []
         for cmd in commands or []:
-            label = cmd.strip().splitlines()[0] + (" …" if "\n" in cmd.strip() else "")
+            lines = cmd.strip().splitlines()
+            if not lines:
+                continue  # a blank command has nothing to run
+            label = lines[0] + (" …" if len(lines) > 1 else "")
             try:
                 result = self._shell(cmd, self.setup_timeout)
             except subprocess.TimeoutExpired:

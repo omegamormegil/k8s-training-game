@@ -157,12 +157,11 @@ def test_a_reattempts_pass_replays_the_exercises_chapter_with_its_new_ending(tmp
 def test_the_learner_is_told_while_setup_runs(tmp_path, monkeypatch):
     # Setup may wait minutes for an image to pull, so it shouldn't look frozen.
     exercise = Exercise(id="ex-1", prompt="Fix it.", setup=["apply broken"], cleanup=["delete broken"])
-    shown = []
-    monkeypatch.setattr(ui, "info", shown.append)
-    monkeypatch.setattr(ui, "warn", shown.append)
+    monkeypatch.setattr(ui, "exercise_screen", lambda *_args, **_kwargs: None)
     # Setup that succeeds quietly shows nothing more, and doesn't wait for a key.
-    open_exercise(monkeypatch, exercise, FakeCluster(), ProgressTracker(str(tmp_path / "progress.json")), "b")
-    assert shown == ["Setting up the lab…"]
+    with ui.console.capture() as captured:
+        open_exercise(monkeypatch, exercise, FakeCluster(), ProgressTracker(str(tmp_path / "progress.json")), "b")
+    assert captured.get().strip() == "Setting up the lab…"
 
 
 def test_setup_problems_are_shown_and_the_exercise_still_opens(tmp_path, monkeypatch):
