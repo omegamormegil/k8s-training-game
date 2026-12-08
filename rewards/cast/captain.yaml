@@ -7,7 +7,8 @@
 # same eyes, feet and hands. Full figures: standing, step_a and step_b
 # (walking: one foot lifted), arms_up (a cheer), wave (right hand up),
 # point (right arm out, 14 wide), scratch_head (puzzled), shrug (both
-# hands up: "oh well"), facepalm (right hand over the eyes), hold (right hand bent up to chest
+# hands up: "oh well"), bow (head dipped low), nod (a small dip), sat (on its
+# bottom, legs splayed, 14 tall), facepalm (right hand over the eyes), hold (right hand bent up to chest
 # height, at x+11, y+9..10, to show something small). Overlays,
 # placed at the figure's x,y plus: blink (+4,+4) closes the eyes,
 # mouth_open (+5,+6).
@@ -214,3 +215,56 @@ poses:
     S..S
   mouth_open: |
     KK
+  bow: |
+    ............
+    ............
+    ....HHHHHH..
+    ..HHHHHHHHH.
+    ..HHHHHHHHH.
+    ..HSSSSSSH..
+    ...SSSSSS...
+    ..YYYYYYYY..
+    ..YYYYYYYY..
+    .YYYYYYYYYY.
+    .YDYYYYYYDY.
+    .YDYYYYYYDY.
+    .SDYYYYYYDS.
+    ...PPPPPP...
+    ...PPPPPP...
+    ...PP..PP...
+    ...PP..PP...
+    ..KKK..KKK..
+  nod: |
+    ............
+    ............
+    ....HHHHHH..
+    ..HHHHHHHHH.
+    ..HSSSSSSH..
+    ..SSSSSSSS..
+    ...SmmmmS...
+    ....YSSY....
+    ..YYYYYYYY..
+    .YYYYYYYYYY.
+    .YDYYYYYYDY.
+    .YDYYYYYYDY.
+    .SDYYYYYYDS.
+    ...PPPPPP...
+    ...PPPPPP...
+    ...PP..PP...
+    ...PP..PP...
+    ..KKK..KKK..
+  sat: |
+    ....HHHHHH..
+    ..HHHHHHHHH.
+    ..HSSSSSSH..
+    ..SSKSSKSS..
+    ..SSSSSSSS..
+    ...SmmmmS...
+    ....YSSY....
+    ..YYYYYYYY..
+    .YYYYYYYYYY.
+    .YDYYYYYYDY.
+    .SDYYYYYYDS.
+    ..PPPPPPPP..
+    .PPPP..PPPP.
+    KKK......KKK
