@@ -41,7 +41,7 @@ below), so it looks the same in every Chapter.
 ## How a Reward plays
 
 When an Exercise passes, the game plays its Chapter's **opening**, then the
-**Ending** the learner's Reward level earned. Every Scene has three:
+**Ending** the learner's Reward level earned. Every Scene in the Story has three:
 
 | Hints revealed | Ending | Key in the file | What it looks like |
 |----------------|--------|-----------------|--------------------|
@@ -204,7 +204,7 @@ names the Scene file.
 2. Run `python scripts/preview_rewards.py --name <scene>` (the name without
    the Chapter number) to watch it, and `--frames` to print every frame.
 3. Run `python -m pytest`. `tests/test_rewards.py` checks every bundled
-   Scene and Cast file parses, every Scene has all three Endings, fits the
+   Scene and Cast file parses, every Scene in the Story has all three Endings, fits the
    canvas, stays within the colour limit, and keeps to the length limits,
    and every Cast pose fits the canvas.
 4. Check it against the copyright rule above.
@@ -257,7 +257,7 @@ one at random each time (see `docs/adr/0002-scenes-outside-the-story-come-in-poo
 The Launch teasers are the Pool in `rewards/teasers/`: one plays when the
 game starts. Any key skips it, and `--no-animations` turns it off.
 
-A Pool's Scene follows everything above (canvas, colours, transparent
+A Pool Scene follows everything above (canvas, colours, transparent
 background, movement, story first, themes, the copyright rule and the Cast
 library) with two differences:
 
@@ -278,7 +278,7 @@ frames:
 ```
 
 A new one starts `pending` and plays; tossed ones never play. Check it with
-one contact sheet as in "Checking the art": a Pool's Scene has no Endings, so
+one contact sheet as in "Checking the art": a Pool Scene has no Endings, so
 use its first and last frames and two from the action in between. Review
 and preview it with the same tool, adding `--pool`:
 

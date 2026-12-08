@@ -156,7 +156,7 @@ game/
   cluster.py               # thin kubectl wrapper (get/list/jsonpath/run)
   validator.py              # dispatches declarative checks -> pass/fail
   progress.py                # JSON-backed Completion levels and attempts
-  rewards.py                 # loads Scenes; picks the Story's Chapter for a pass, or a Pool's Scene (Launch teasers)
+  rewards.py                 # loads Scenes; picks the Story's Chapter for a pass, or a Pool Scene (Launch teasers)
   ui.py                        # all rich-based terminal rendering
 content/
   cka/track.yaml            # the CKA Track's metadata

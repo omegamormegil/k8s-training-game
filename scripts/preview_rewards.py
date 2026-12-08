@@ -12,12 +12,13 @@ Usage:
     python scripts/preview_rewards.py --pool teasers --review   # the same for a Pool's Scenes (the Launch teasers)
 
 A Scene's name is its file name without the Chapter number: 001_wizard_spell.yaml
-is Chapter 1, wizard_spell. A Pool's Scene has no Chapter or Endings, just its
+is Chapter 1, wizard_spell. A Pool Scene has no Chapter or Endings, just its
 frames: rewards/teasers/wizard_welcome.yaml is the teaser wizard_welcome.
 """
 import argparse
 import os
 import sys
+from dataclasses import dataclass
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -31,11 +32,13 @@ from game.rewards import (  # noqa: E402
     CAST_DIR,
     ENDING_NAMES,
     ENDINGS,
+    MAX_REWARD_SECONDS,
+    MAX_TEASER_SECONDS,
     PENDING,
     POOLS,
     REWARDS_DIR,
     TOSSED,
-    Reward,
+    PoolScene,
     chapters_needed,
     load_cast,
     load_pool,
@@ -45,39 +48,48 @@ from game.rewards import (  # noqa: E402
 
 CONTENT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "content")
 HINTS_FOR = dict(zip(ENDINGS, ("no hints", "1-2 hints", "3-4 hints")))  # what earns each Ending
-REPLAY_KEYS = {ending[0]: ending for ending in ENDINGS}  # b, m, p: replay that Ending during a review
 STATUS_STYLE = {APPROVED: "green", PENDING: "yellow", TOSSED: "red"}
+
+
+@dataclass
+class Take:
+    """One way of playing a Scene: a Story Scene's opening with one of its
+    Endings, or a Pool Scene's frames."""
+
+    name: str  # e.g. "big success", or "frames"
+    label: str  # how a heading describes it
+    frames: list
+    max_seconds: float  # the game cuts it off after this
+
+
+def takes(scene, ending=None):
+    """Every Take of a Scene, or only the one with this Ending."""
+    if isinstance(scene, PoolScene):
+        return [Take("frames", "frames", scene.frames, MAX_TEASER_SECONDS)]
+    return [
+        Take(ENDING_NAMES[e].lower(), f"{ENDING_NAMES[e]} ({HINTS_FOR[e]})", scene.opening + scene.endings[e], MAX_REWARD_SECONDS)
+        for e in ENDINGS
+        if ending in (None, e)
+    ]
+
+
+def sections(scene, ending=None):
+    """What --frames prints: a Story Scene's opening, then its Endings; or a
+    Pool Scene's frames."""
+    if isinstance(scene, PoolScene):
+        return [("frames", scene.frames)]
+    return [("opening", scene.opening)] + [
+        (f"{ENDING_NAMES[e]} ({HINTS_FOR[e]})", scene.endings[e]) for e in ENDINGS if ending in (None, e)
+    ]
 
 
 def selected(scenes, args):
     return [s for s in scenes if not args.name or s.name == args.name]
 
 
-def endings(scene, args):
-    """The Endings to play or print: None alone for a Pool's Scene, which has
-    none, just its frames."""
-    if not scene.endings:
-        return (None,)
-    return ENDINGS if args.ending is None else (args.ending,)
-
-
-def ending_label(ending):
-    return f"{ENDING_NAMES[ending]} ({HINTS_FOR[ending]})" if ending else "frames"
-
-
-def ending_title(scene, ending):
-    return (
-        f"{scene.name} — {ending_label(ending)}: "
-        f"{scene.duration(ending):.1f}s, {len(scene.opening) + len(scene.endings.get(ending, []))} frames"
-    )
-
-
-def play(scene, ending):
-    ui.console.print(Rule(ending_title(scene, ending)))
-    if ending is None:
-        ui.play_teaser(scene)
-    else:
-        ui.play_reward(Reward(scene, ending))
+def play(scene, take):
+    ui.console.print(Rule(f"{scene.name} — {take.label}: {scene.delay * len(take.frames):.1f}s, {len(take.frames)} frames"))
+    ui.play_frames([scene.render(f) for f in take.frames], scene.delay, take.max_seconds)
 
 
 def show_status(scenes, args):
@@ -101,11 +113,7 @@ def show_status(scenes, args):
 
 def print_frames(scenes, args):
     for s in selected(scenes, args):
-        if not s.endings:
-            parts = [("frames", s.opening)]
-        else:
-            parts = [("opening", s.opening)] + [(ending_label(e), s.endings[e]) for e in endings(s, args)]
-        for label, frames in parts:
+        for label, frames in sections(s, args.ending):
             ui.console.print(Rule(f"{s.name} — {label}"))
             for i, frame in enumerate(frames, start=1):
                 ui.console.print(f"[dim]frame {i}/{len(frames)}[/dim]")
@@ -128,19 +136,20 @@ def review(scenes, args):
         ui.info("Nothing to review. Use --all to review Scenes that already have a decision.")
         return
     for n, scene in enumerate(todo, start=1):
-        replay = list(endings(scene, args))
+        replay = takes(scene, args.ending)
+        # With several Takes (a Story Scene's Endings), each one's first letter replays it: b, m, p.
+        every = takes(scene)
+        by_key = {t.name[0]: t for t in every} if len(every) > 1 else {}
+        keys = [f"\\[{k}]{t.name[1:]}" for k, t in by_key.items()] + ["\\[a]ll again" if by_key else "\\[a]gain"]
         where = f"the {args.pool} Pool" if args.pool else f"Chapter {scene.chapter}"
         while True:
             ui.clear()
             ui.console.print(Rule(f"[{n}/{len(todo)}] {where}: {scene.name} ({scene.theme}, {scene.status})"))
             if scene.note:
                 ui.console.print(f"[dim]note: {scene.note}[/dim]")
-            for ending in replay:
-                play(scene, ending)
-            replay_keys = "\\[a]gain" if args.pool else (
-                "\\[b]ig success  \\[m]oderate success  \\[p]oor outcome  \\[a]ll again"
-            )
-            choice = ui.prompt(f"\n{replay_keys}  \\[k]eep  \\[t]oss  \\[s]kip  \\[q]uit >").strip().lower()
+            for take in replay:
+                play(scene, take)
+            choice = ui.prompt(f"\n{'  '.join(keys)}  \\[k]eep  \\[t]oss  \\[s]kip  \\[q]uit >").strip().lower()
             if choice in ("k", "t"):
                 status = APPROVED if choice == "k" else TOSSED
                 question = "Any note? (optional) >" if choice == "k" else "Why toss it? (optional) >"
@@ -148,7 +157,7 @@ def review(scenes, args):
             elif choice == "q":
                 return
             elif choice != "s":
-                replay = [REPLAY_KEYS[choice]] if choice in REPLAY_KEYS and not args.pool else list(endings(scene, args))
+                replay = [by_key[choice]] if choice in by_key else takes(scene, args.ending)
                 continue
             break
     ui.info("Review done. Run with --status to see where things stand.")
@@ -180,8 +189,8 @@ def main():
         review(scenes, args)
     else:
         for s in selected(scenes, args):
-            for level in endings(s, args):
-                play(s, level)
+            for take in takes(s, args.ending):
+                play(s, take)
                 ui.prompt("\n(press enter for the next one)")
 
 

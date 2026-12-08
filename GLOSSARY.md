@@ -99,7 +99,7 @@ One drawing of a Cast member, such as standing, blinking or coughing, that a Sce
 _Avoid_: frame (a frame is a whole picture of the Scene), sprite
 
 **Ending**:
-How a Chapter's Scene turns out. Every Chapter has three: a **Big success**, a **Moderate success** and a **Poor outcome**, each clearly different from the others.
+How a Scene in the Story turns out. Every Scene in the Story has three: a **Big success**, a **Moderate success** and a **Poor outcome**, each clearly different from the others.
 
 **Reward level**:
 Which Ending the learner's pass earns, set by how many hints they revealed: none (Mastered) earns the Big success, one or two earn the Moderate success, and three or four (up to the Full answer) earn the Poor outcome.
@@ -111,5 +111,5 @@ A longer animation shown when the learner masters a Competency or a whole Track.
 A brief Scene, about 2 seconds, shown when the game starts, picked at random from the Launch teasers' Pool.
 
 **Pool**:
-A set of Scenes outside the Story, such as the Launch teasers, that plays one of them at random each time. Its Scenes have no Endings and no Chapter, and are reviewed like the Story's: tossed ones never play.
+A folder of Scenes outside the Story, such as the Launch teasers, that plays one of them at random each time. Its Scenes have no Endings and no Chapter, and are reviewed like the Story's: tossed ones never play.
 _Avoid_: playlist, set

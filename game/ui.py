@@ -18,7 +18,7 @@ from rich.text import Text
 
 from .models import Competency, Domain, Exercise, Track
 from .progress import ASSISTED, MASTERED, LevelCounts, ProgressTracker
-from .rewards import MAX_REWARD_SECONDS, MAX_TEASER_SECONDS, Pixels, Reward, Scene
+from .rewards import MAX_REWARD_SECONDS, MAX_TEASER_SECONDS, Pixels, PoolScene, Reward
 from .validator import CheckResult
 
 try:
@@ -353,18 +353,18 @@ def play_reward(reward: Optional[Reward]) -> None:
     earned) in place. Any key skips to its last frame, which stays on
     screen; it never runs longer than MAX_REWARD_SECONDS."""
     if reward is not None:
-        _play(reward.frames, reward.delay, MAX_REWARD_SECONDS)
+        play_frames(reward.frames, reward.delay, MAX_REWARD_SECONDS)
 
 
-def play_teaser(scene: Optional[Scene]) -> None:
-    """Plays a Launch teaser (a Pool's Scene: just its frames) in place. Any
+def play_teaser(scene: Optional[PoolScene]) -> None:
+    """Plays a Launch teaser (a Pool Scene: just its frames) in place. Any
     key skips to its last frame; it never runs longer than
     MAX_TEASER_SECONDS."""
     if scene is not None:
-        _play(scene.frames(), scene.delay, MAX_TEASER_SECONDS)
+        play_frames(scene.rendered(), scene.delay, MAX_TEASER_SECONDS)
 
 
-def _play(pixel_frames: List[Pixels], delay: float, max_seconds: float) -> None:
+def play_frames(pixel_frames: List[Pixels], delay: float, max_seconds: float) -> None:
     """Plays frames in place, `delay` seconds each. Any key skips to the last
     frame, which stays on screen; it stops after max_seconds whatever."""
     frames = [pixel_art(f) for f in pixel_frames]

@@ -16,12 +16,13 @@ from game.rewards import (
     POOLS,
     TEASERS_DIR,
     Pool,
+    PoolScene,
     load_pool,
-    parse_cast,
+    parse_pool_scene,
     parse_scene,
     record_review,
 )
-from tests.test_rewards import MEETS_ROBOT, ROBOT, R, B, blank, write_cast
+from tests.test_rewards import ROBOT, R, B, blank, write_cast
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -43,36 +44,32 @@ frames:
 
 
 def pool_scene(name, status="pending"):
-    return parse_scene(WAVE.replace("theme: quest", f"theme: quest\nstatus: {status}"), name=name, endings=False)
+    return parse_pool_scene(WAVE.replace("theme: quest", f"theme: quest\nstatus: {status}"), name=name)
 
 
 # --- Pool Scene files ------------------------------------------------------
 
 
-def test_a_pool_scene_has_frames_and_no_endings():
-    s = parse_scene(WAVE, name="wave", path="wave.yaml", endings=False)
-    assert (s.name, s.theme, s.delay, s.path, s.status, s.chapter) == ("wave", "quest", 0.5, "wave.yaml", "pending", None)
-    assert s.endings == {}
-    assert len(s.opening) == 3  # all a pool Scene has: it plays them in order
-    assert s.duration() == pytest.approx(1.5)
+def test_a_pool_scene_has_just_frames():
+    s = parse_pool_scene(WAVE, name="wave", path="wave.yaml")
+    assert isinstance(s, PoolScene)
+    assert (s.name, s.theme, s.delay, s.path, s.status, s.note) == ("wave", "quest", 0.5, "wave.yaml", "pending", "")
+    assert not hasattr(s, "endings") and not hasattr(s, "chapter")
+    assert len(s.frames) == 3  # all a Pool Scene has: it plays them in order
+    assert s.duration == pytest.approx(1.5)
+    assert s.colours == {R, B}
     expected = blank()
     expected[0][1:3] = [R, R]
     expected[1][0] = B
-    assert s.frames()[1] == expected
-    assert s.frames() == [s.render(f) for f in s.opening]
-
-
-def test_a_story_scenes_frames_are_its_opening_then_an_ending():
-    s = parse_scene(MEETS_ROBOT, name="meets_robot", cast={"robot": parse_cast(ROBOT, "robot")})
-    assert s.frames("big") == [s.render(f) for f in s.opening + s.endings["big"]]
+    assert s.rendered()[1] == expected
+    assert s.rendered() == [s.render(f) for f in s.frames]
 
 
 @pytest.mark.parametrize(
     "old, new",
     [
-        ("frames:", "opening:"),  # a pool Scene's frames are `frames`
+        ("frames:", "opening:"),  # a Pool Scene's frames are `frames`
         ("frames:\n", "endings: {}\nframes:\n"),  # and it has no Endings
-        ('  - red@0,0\n  - red@1,0 blue@0,1\n  - ""\n', " []\n"),  # no frames
         ("  - red@0,0", "  - red@39,0"),  # off the canvas
         ("theme: quest", "theme: western"),  # the Story's rules still hold
     ],
@@ -80,7 +77,12 @@ def test_a_story_scenes_frames_are_its_opening_then_an_ending():
 def test_rejects_malformed_pool_scenes(old, new):
     assert old in WAVE
     with pytest.raises(ValueError):
-        parse_scene(WAVE.replace(old, new), name="bad", endings=False)
+        parse_pool_scene(WAVE.replace(old, new), name="bad")
+
+
+def test_a_pool_scene_needs_a_frame():
+    with pytest.raises(ValueError, match="A Pool Scene needs at least one frame"):
+        parse_pool_scene(WAVE.replace('  - red@0,0\n  - red@1,0 blue@0,1\n  - ""\n', " []\n"), name="bad")
 
 
 def test_a_story_scene_still_needs_its_three_endings_not_frames():
@@ -97,7 +99,7 @@ def test_loads_every_scene_in_a_pool_folder_by_name_with_the_cast(tmp_path):
     (pool_dir / "README.md").write_text("not a Scene")
     scenes = load_pool(str(pool_dir), cast_dir=str(tmp_path / "cast"))
     assert [s.name for s in scenes] == ["robot_waves", "wave"]
-    assert scenes[0].render(scenes[0].opening[0])[1][:2] == ["#00ff00", "#111111"]  # the robot's own colours
+    assert scenes[0].render(scenes[0].frames[0])[1][:2] == ["#00ff00", "#111111"]  # the robot's own colours
     assert load_pool(str(tmp_path / "nowhere")) == []
 
 
@@ -145,10 +147,10 @@ def test_at_least_two_teasers_can_play():
 
 @pytest.mark.parametrize("s", TEASERS, ids=lambda s: s.name)
 def test_bundled_teaser_runs_about_two_seconds_within_the_guideline(s):
-    assert 1.5 <= s.duration() <= MAX_TEASER_SECONDS, f"runs {s.duration():.2f}s"
+    assert 1.5 <= s.duration <= MAX_TEASER_SECONDS, f"runs {s.duration:.2f}s"
     assert len(s.colours) <= MAX_SCENE_COLOURS
     assert any("." in name for name in s.sprites), "a teaser places the Cast"
-    assert len(set(map(tuple, s.opening))) > 3, "characters move"
+    assert len(set(s.frames)) > 3, "characters move"
 
 
 # --- At startup ------------------------------------------------------------
@@ -223,7 +225,7 @@ def test_a_teaser_plays_every_frame_but_never_overruns(monkeypatch):
     monkeypatch.setattr(ui, "_KeyWatcher", lambda: keys)
     ui.play_teaser(pool_scene("wave"))
     assert keys.waits == [0.5, 0.5, 0.5]
-    long = parse_scene(WAVE.replace("delay: 0.5", "delay: 2"), name="long", endings=False)
+    long = parse_pool_scene(WAVE.replace("delay: 0.5", "delay: 2"), name="long")
     keys.waits = []
     clock = iter(range(0, 100, 2))  # each frame takes its 2 seconds
     monkeypatch.setattr(ui, "time", type("Clock", (), {"monotonic": staticmethod(lambda: next(clock))}))
