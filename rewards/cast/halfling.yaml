@@ -12,6 +12,8 @@
 # higher than a standing figure).
 # Added in Chapter 27: aim (15 wide: the right arm held out sideways, row 10,
 # hand at column 14, to hold a bow).
+# Added in Chapter 31: sit and sit_eat (12x14, sitting with feet out front; the
+# second with both hands at the mouth).
 palette:
   G: "#2f9e44"   # cloak
   g: "#1e6b2f"   # cloak shadow
@@ -230,3 +232,33 @@ poses:
     ...TT..NNNN....
     .FFTT..TTFF....
     FFFFF..FFFFF...
+  sit: |
+    ............
+    .....GG.....
+    ...GGGGGG...
+    ..GGGGGGGG..
+    ..GgSSSSgG..
+    .GGSKSSKSGG.
+    .GGSSSSSSGG.
+    .GGGSmmSGGG.
+    .GGGGGGGGGG.
+    GGGbNbbbbGGG
+    GgGbbNbbbGgG
+    GgSbbbNbbSgG
+    .GGGGGGGGGG.
+    FFFFTTTTFFFF
+  sit_eat: |
+    ............
+    .....GG.....
+    ...GGGGGG...
+    ..GGGGGGGG..
+    ..GgSSSSgG..
+    .GGSKSSKSGG.
+    .GGSSSSSSGG.
+    .GGGSmmSGGG.
+    .GGSSGGSSGG.
+    GGGGGbbGGGGG
+    GgGbbNbbbGgG
+    GgGbbbNbbGgG
+    .GGGGGGGGGG.
+    FFFFTTTTFFFF

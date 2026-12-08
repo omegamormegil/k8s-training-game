@@ -9,6 +9,7 @@
 # proud (14x19): standing with its eyes popped up high on its stalks; the
 # overlays fit it at the same offsets. The roll poses double as a somersault
 # in the air.
+# Added in Chapter 31: look_right (overlay, place at its x+10,y+1) turns the right eye.
 # Overlays on standing, at its x,y plus: blink (+2,+1) shuts the eyes,
 # look_left (+2,+1) turns them.
 palette:
@@ -200,3 +201,5 @@ poses:
     F.
     FF
     .f
+  look_right: |
+    WK
