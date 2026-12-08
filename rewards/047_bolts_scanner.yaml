@@ -1,0 +1,113 @@
+# Chapter 47, Bolt's Scanner: Bolt tracks the Glitch's trail like a bloodhound.
+# A big bush stands on the right with the Glitch hidden behind it. Bolt rolls
+# in, spots a glowing static footprint, and its antenna bends down to the
+# ground and blinks (the `sniff` pose).
+# 0: Bolt zooms along the footprint trail, hop by hop, pokes its antenna into
+#    the bush; the Glitch pops up startled, and Bolt spins and salutes.
+# 1: Bolt follows two prints, loses the trail, spins searching with a question
+#    mark, finds the next print, creeps slowly to the bush and points; the
+#    Glitch only peeks, and Bolt is relieved.
+# 2: Bolt follows the prints round in a circle and ends up following its own
+#    wheel marks back to where it started, puzzled, while the Glitch tiptoes
+#    away in the background.
+# Bolt and the Glitch are from the Cast library; the bush, footprints, wheel
+# marks and the ! and ? marks are this Scene's own.
+theme: crossover
+status: pending
+delay: 0.16
+palette:
+  g: "#2f9e44"   # bush
+  l: "#51cf66"   # bush highlight
+  d: "#2b8a3e"   # bush shadow
+  C: "#22d3ee"   # footprint
+  M: "#f06595"   # footprint
+  w: "#ffffff"   # footprint glow
+  T: "#868e96"   # wheel marks
+  Y: "#fcc419"   # ! and ?
+sprites:
+  bush: |
+    ..ggggg..
+    .gllggggg
+    glggggldg
+    gggldgggg
+    ggggggggg
+    glgggldgg
+    ggdgggggg
+    gggggldgg
+    glggggggg
+    ggggdgggg
+    gggggggdg
+    .ggggggg.
+  print_a: |
+    CwC
+    .M.
+  print_b: |
+    C.C
+    .M.
+  bang: |
+    YY
+    YY
+    YY
+    ..
+    YY
+  qmark: |
+    .YY.
+    Y..Y
+    ..Y.
+    ....
+    ..Y.
+  tr2: |
+    T.
+  tr4: |
+    T.T.
+  tr6: |
+    T.T.T.
+  tr13: |
+    T.T.T.T.T.T.T
+opening:
+  - print_b@15,22 print_b@19,22 print_b@23,22 glitch.standing@27,15 bush@26,12 bolt.standing@0,2
+  - print_b@15,22 print_b@19,22 print_b@23,22 glitch.standing@27,15 bush@26,12 bolt.standing@1,2 bolt.wheel_turn@6,21
+  - print_a@15,22 print_b@19,22 print_b@23,22 glitch.standing@27,15 bush@26,12 bolt.standing@1,2 bolt.face_eyes@5,6 bang@17,9
+  - print_a@15,22 print_b@19,22 print_b@23,22 glitch.standing@27,15 bush@26,12 bolt.sniff@1,2 bolt.face_eyes@5,6
+  - print_a@15,22 print_b@19,22 print_b@23,22 glitch.standing@27,15 bush@26,12 bolt.sniff@1,2 bolt.face_eyes@5,6 bolt.sniff_tip_green@16,22
+endings:
+  big:
+    - print_a@15,22 print_b@19,22 print_b@23,22 glitch.standing@27,15 bush@26,12 bolt.sniff@3,1 bolt.face_eyes@7,5
+    - print_a@15,22 print_a@19,22 print_b@23,22 glitch.standing@27,15 bush@26,12 bolt.sniff@5,2 bolt.face_eyes@9,6 bolt.sniff_tip_green@20,22
+    - print_a@15,22 print_a@19,22 print_b@23,22 glitch.standing@27,15 bush@26,12 bolt.sniff@7,1 bolt.face_eyes@11,5
+    - print_a@15,22 print_a@19,22 print_a@23,22 glitch.standing@27,15 bush@26,12 bolt.sniff@9,2 bolt.face_eyes@13,6 bolt.sniff_tip_green@24,22
+    - print_a@15,22 print_a@19,22 print_a@23,22 glitch.standing@27,15 bush@27,12 bolt.sniff@10,2 bolt.face_eyes@14,6
+    - print_a@15,22 print_a@19,22 print_a@23,22 glitch.hop@27,9 bush@26,12 bolt.sniff@10,2 bolt.face_eyes@14,6 bolt.sniff_tip_green@25,22
+    - print_a@15,22 print_a@19,22 print_a@23,22 glitch.hands_up@27,4 bush@26,12 bolt.standing@10,2 bolt.face_eyes@14,6 bang@37,2
+    - print_a@15,22 print_a@19,22 print_a@23,22 glitch.hands_up@27,4 bush@26,12 bolt.salute@10,2 bolt.face_happy@14,6 bolt.antenna_green@16,2 bang@37,2
+    - print_a@15,22 print_a@19,22 print_a@23,22 glitch.hands_up@27,5 bush@26,12 bolt.side@10,2
+    - print_a@15,22 print_a@19,22 print_a@23,22 glitch.hands_up@27,4 bush@26,12 bolt.back@10,2
+    - print_a@15,22 print_a@19,22 print_a@23,22 glitch.hands_up@27,5 bush@26,12 bolt.side@10,2
+    - print_a@15,22 print_a@19,22 print_a@23,22 glitch.hands_up@27,4 bush@26,12 bolt.salute@10,2 bolt.face_happy@14,6 bolt.antenna_green@16,2 bang@37,2
+  moderate:
+    - print_a@15,22 print_b@19,22 print_b@23,22 glitch.standing@27,15 bush@26,12 bolt.sniff@3,2 bolt.face_eyes@7,6
+    - print_a@15,22 print_a@19,22 print_b@23,22 glitch.standing@27,15 bush@26,12 bolt.sniff@5,2 bolt.face_eyes@9,6 bolt.sniff_tip_green@20,22
+    - print_b@15,22 print_b@19,22 print_b@23,22 glitch.standing@27,15 bush@26,12 bolt.sniff@5,2 bolt.face_squint@9,6 qmark@22,5
+    - print_b@15,22 print_b@19,22 print_b@23,22 glitch.standing@27,15 bush@26,12 bolt.standing@5,2 bolt.face_squint@9,6 qmark@19,3
+    - print_b@15,22 print_b@19,22 print_b@23,22 glitch.standing@27,15 bush@26,12 bolt.side@5,2
+    - print_b@15,22 print_b@19,22 print_b@23,22 glitch.standing@27,15 bush@26,12 bolt.back@5,2
+    - print_b@15,22 print_b@19,22 print_b@23,22 glitch.standing@27,15 bush@26,12 bolt.side@5,2
+    - print_b@15,22 print_b@19,22 print_b@23,22 glitch.standing@27,15 bush@26,12 bolt.standing@5,2 bolt.face_eyes@9,6
+    - print_b@15,22 print_b@19,22 print_a@23,22 glitch.standing@27,15 bush@26,12 bolt.sniff@5,2 bolt.face_eyes@9,6 bang@24,8
+    - print_b@15,22 print_b@19,22 print_a@23,22 glitch.standing@27,15 bush@26,12 bolt.sniff@6,2 bolt.face_eyes@10,6 bolt.sniff_tip_green@21,22
+    - print_b@15,22 print_b@19,22 print_a@23,22 glitch.standing@27,15 bush@26,12 bolt.sniff@7,2 bolt.face_eyes@11,6
+    - print_b@15,22 print_b@19,22 print_a@23,22 glitch.standing@27,15 bush@26,12 bolt.sniff@8,2 bolt.face_eyes@12,6 bolt.sniff_tip_green@23,22
+    - print_b@15,22 print_b@19,22 print_a@23,22 glitch.standing@27,15 bush@26,12 bolt.sniff@9,2 bolt.face_eyes@13,6
+    - print_b@15,22 print_b@19,22 print_a@23,22 glitch.standing@27,8 bush@26,12 bolt.sniff@9,2 bolt.face_eyes@13,6 bolt.sniff_tip_green@24,22
+    - print_b@15,22 print_b@19,22 print_a@23,22 glitch.standing@27,8 bush@26,12 bolt.scan@9,2 bolt.face_sleepy@13,6 bolt.antenna_green@15,2
+  poor:
+    - tr2@1,23 print_a@15,22 print_b@19,22 print_b@23,22 glitch.standing@27,15 bush@26,12 bolt.sniff@3,2 bolt.face_eyes@7,6
+    - tr4@1,23 print_a@15,22 print_a@19,22 print_b@23,22 glitch.standing@27,15 bush@26,12 bolt.sniff@5,2 bolt.face_eyes@9,6 bolt.sniff_tip_green@20,22
+    - tr6@1,23 print_a@15,22 print_a@19,22 print_b@23,22 glitch.standing@27,15 bush@26,12 bolt.sniff@7,2 bolt.face_eyes@11,6
+    - tr6@1,23 print_a@15,22 print_a@19,22 print_b@23,22 glitch.standing@29,14 bush@26,12 bolt.side@7,2
+    - tr6@1,23 print_a@15,22 print_a@19,22 print_b@23,22 glitch.hop@31,14 bush@26,12 bolt.back@7,2
+    - tr6@1,23 print_a@15,22 print_a@19,22 print_b@23,22 bush@26,12 glitch.standing@33,14 bolt.side@7,2
+    - tr13@1,23 print_a@15,22 print_a@19,22 print_b@23,22 bush@26,12 glitch.hop@33,14 bolt.sniff_l@4,2 bolt.face_eyes@11,6
+    - tr13@1,23 print_a@15,22 print_a@19,22 print_b@23,22 bush@26,12 glitch.standing@33,14 bolt.sniff_l@2,2 bolt.face_eyes@9,6 bolt.sniff_l_tip_green@2,22
+    - tr13@1,23 print_a@15,22 print_a@19,22 print_b@23,22 bush@26,12 glitch.hop@33,14 bolt.sniff_l@0,2 bolt.face_error@7,6 qmark@18,5
+    - tr13@1,23 print_a@15,22 print_a@19,22 print_b@23,22 bush@26,12 glitch.grin@33,14 bolt.sniff_l@0,2 bolt.face_squint@7,6 qmark@18,5
