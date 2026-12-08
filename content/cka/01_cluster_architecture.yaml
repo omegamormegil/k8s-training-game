@@ -147,10 +147,11 @@ competencies:
           - type: command_output_not_contains
             command: "kubectl get nodes --no-headers"
             expected: "SchedulingDisabled"
-          # guards the check above against passing on an error with no node list
+          # guards the check above against passing on an error with no node list:
+          # the node must really be listed with its Ready condition True
           - type: command_output_contains
-            command: "kubectl get nodes --no-headers"
-            expected: "Ready"
+            command: "kubectl get nodes -o jsonpath='{.items[*].status.conditions[?(@.type==\"Ready\")].status}'"
+            expected: "True"
         exam_tip: "Always uncordon after maintenance — a forgotten cordon quietly shrinks your capacity."
 
       - id: cka-01-node-t3
