@@ -1,0 +1,105 @@
+# Chapter 48, The Skeleton's Courage: the Knight hesitates, so the Skeleton
+# (and the sword it learned to use in Chapter 15) leads the charge.
+# 0: it charges across with every bone in place, the Knight following, and
+#    leaps onto a rock with its sword raised; the Knight punches the air.
+# 1: it charges, an arm wobbles loose mid-run; it catches the arm, snaps it
+#    back on, and reaches the rock out of breath, leaning on its sword.
+# 2: it charges and falls apart in three pieces (skull, ribcage with arms,
+#    legs), each running its own way; the Knight scratches his helmet.
+# The Skeleton and the Knight are from the Cast library; the sword, the rock,
+# sparkles and sweat are props.
+theme: crossover
+status: pending
+delay: 0.15
+palette:
+  A: "#ced4da"   # blade
+  w: "#ffffff"   # tip shine
+  Y: "#ffd43b"   # guard, sparkles
+  N: "#8b5a2b"   # grip
+  M: "#7d7466"   # rock
+  m: "#5a5448"   # rock shadow
+  b: "#74c0fc"   # sweat
+sprites:
+  sword_r: |
+    NYAAAAAw
+  sword_up: |
+    .w.
+    .A.
+    .A.
+    .A.
+    .A.
+    .A.
+    YYY
+    .N.
+  sword_dn: |
+    .N.
+    YYY
+    .A.
+    .A.
+    .A.
+    .A.
+    .A.
+    .w.
+  rock: |
+    ..MMMMMMMM..
+    .MMMMMMMMMMm
+    MMMMMMMMMmmm
+  burst: |
+    Y.w.Y
+    .YwY.
+    wwYww
+    .YwY.
+    Y.w.Y
+  twinkle: |
+    Y
+  sweat: |
+    b..b
+    b..b
+opening:
+    - knight.standing@0,5 skeleton.standing@11,4 sword_r@21,17
+    - knight.nod@0,5 skeleton.standing@11,4 sword_r@21,17
+    - knight.standing@0,5 skeleton.skitter_a@12,4 sword_r@22,17
+    - knight.nod@0,5 skeleton.skitter_b@14,4 sword_r@25,17
+    - knight.nod@0,5 skeleton.standing@15,4 sword_r@25,17
+    - knight.standing@0,5 skeleton.standing@15,4 sword_up@24,10 twinkle@25,4
+    - knight.nod@0,5 skeleton.standing@15,4 sword_r@25,15
+    - knight.nod@0,5 skeleton.standing@15,4 sword_r@25,15 skeleton.grin@18,10
+endings:
+  big:
+    - knight.standing@1,5 skeleton.skitter_a@17,4 sword_r@27,15
+    - knight.standing@3,5 skeleton.skitter_b@20,4 sword_r@31,15
+    - knight.standing@5,5 skeleton.skitter_a@22,1 sword_up@31,7
+    - knight.standing@7,5 skeleton.skitter_b@25,0 sword_up@34,6 rock@27,21
+    - knight.standing@9,5 skeleton.standing@27,1 sword_up@36,7 rock@27,21
+    - knight.standing@11,5 skeleton.standing@27,1 sword_up@36,7 rock@27,21 burst@35,1
+    - knight.standing@12,5 skeleton.standing@27,0 sword_up@36,6 rock@27,21 twinkle@38,4 twinkle@34,2
+    - knight.arm_up@12,5 skeleton.standing@27,1 sword_up@36,7 rock@27,21 burst@32,0 skeleton.grin@30,7
+    - knight.standing@12,5 skeleton.standing@27,0 sword_up@36,6 rock@27,21 twinkle@35,3 skeleton.grin@30,6
+    - knight.arm_up@12,5 skeleton.standing@27,1 sword_up@36,7 rock@27,21 burst@23,3 skeleton.grin@30,7
+    - knight.arm_up@12,5 skeleton.standing@27,1 sword_up@36,7 rock@27,21 twinkle@24,5 skeleton.grin@30,7
+    - knight.arm_up@12,5 skeleton.standing@27,1 sword_up@36,7 rock@27,21 skeleton.grin@30,7
+  moderate:
+    - knight.standing@1,5 skeleton.skitter_a@17,4 sword_r@27,15
+    - knight.standing@3,5 skeleton.no_arm_skitter@19,4 sword_r@29,15 skeleton.loose_arm@17,9 skeleton.eyes_wide@22,7
+    - knight.standing@4,5 skeleton.no_arm@20,4 sword_r@30,15 skeleton.loose_arm@13,3 skeleton.eyes_wide@23,7
+    - knight.standing@5,5 skeleton.no_arm@20,4 sword_r@30,15 skeleton.loose_arm@15,8 skeleton.eyes_wide@23,7
+    - knight.standing@5,5 skeleton.no_arm@20,4 sword_r@30,15 skeleton.loose_arm@17,11 skeleton.eyes_wide@23,7
+    - knight.standing@5,5 skeleton.standing@20,4 sword_r@30,15 twinkle@21,12 twinkle@19,10
+    - knight.standing@6,5 skeleton.skitter_a@20,4 sword_r@30,15
+    - knight.standing@7,5 skeleton.skitter_b@21,4 sword_r@32,15
+    - knight.standing@9,5 skeleton.skitter_a@23,2 sword_up@32,8 rock@27,21
+    - knight.standing@11,5 sword_dn@36,15 skeleton.bow@25,1 rock@27,21
+    - knight.standing@12,5 sword_dn@36,15 skeleton.bow@25,1 rock@27,21 sweat@29,6
+    - knight.nod@12,5 sword_dn@36,15 skeleton.bow@25,2 rock@27,21 sweat@29,8
+    - knight.nod@12,5 sword_dn@36,15 skeleton.bow@25,1 rock@27,21 sweat@29,6
+    - knight.nod@12,5 sword_dn@36,15 skeleton.bow@25,2 rock@27,21 sweat@29,8
+  poor:
+    - knight.standing@1,5 skeleton.skitter_a@16,4 sword_r@26,15
+    - knight.standing@2,5 skeleton.skitter_b@17,4 sword_r@28,15 skeleton.eyes_wide@20,7
+    - knight.standing@3,5 skeleton.skull@18,0 skeleton.torso_b@17,11 sword_up@26,10 skeleton.legs_b@17,19 burst@19,6
+    - knight.scratch@3,5 skeleton.skull@12,8 skeleton.torso_a@18,15 sword_up@27,14 skeleton.legs_a@21,19
+    - knight.standing@3,5 skeleton.skull@12,15 skeleton.torso_b@19,14 sword_up@28,13 skeleton.legs_b@25,19
+    - knight.scratch@3,5 skeleton.skull@13,17 skeleton.torso_a@20,15 sword_up@29,14 skeleton.legs_a@28,19
+    - knight.standing@3,5 skeleton.skull@13,17 skeleton.torso_b@20,14 sword_up@29,13 skeleton.legs_b@28,19
+    - knight.scratch@3,5 skeleton.skull@13,17 skeleton.torso_a@20,15 sword_up@29,14 skeleton.legs_a@28,19
+    - knight.scratch@3,5 skeleton.skull@13,17 skeleton.torso_b@20,15 sword_up@29,14 skeleton.legs_b@28,19
