@@ -24,8 +24,8 @@ class FakeCluster(ClusterClient):
         return self.command_output.get(command, "")
 
 
-def grade(check, resources=None, command_output=None, answer=""):
-    validator = Validator(FakeCluster(resources, command_output), input_func=lambda _prompt: answer)
+def grade(check, resources=None, command_output=None):
+    validator = Validator(FakeCluster(resources, command_output))
     [result] = validator.run_checks([check])
     return result
 
@@ -167,10 +167,12 @@ def test_command_output_not_contains():
     assert not grade(check, command_output={"kubectl get pods": "web   0/1   CrashLoopBackOff"}).passed
 
 
-def test_manual():
-    check = {"type": "manual", "prompt": "Did you take the snapshot?"}
-    assert grade(check, answer="y").passed
-    assert not grade(check, answer="n").passed
+def test_there_is_no_self_attested_manual_check():
+    # every check inspects the cluster; none asks the learner whether they did the work
+    assert "manual" not in known_check_types()
+    result = grade({"type": "manual", "prompt": "Did you take the snapshot?"})
+    assert not result.passed
+    assert "Unknown check type" in result.message
 
 
 def test_unknown_check_type_fails_instead_of_crashing():
@@ -199,7 +201,7 @@ def only_required(check_type):
 
 
 def grade_anywhere(check):
-    [result] = Validator(AnythingCluster(), input_func=lambda _prompt: "y").run_checks([check])
+    [result] = Validator(AnythingCluster()).run_checks([check])
     return result
 
 

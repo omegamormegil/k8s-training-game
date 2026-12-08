@@ -8,6 +8,9 @@ Each check is a small dict, e.g.:
       name: nginx
       namespace: game-lab
 
+Every check grades real cluster state; none asks the learner whether they
+did the work.
+
 Add a new check type by adding a `_check_<type>` method below, declaring the
 fields it reads with `@declares_fields(...)`, and using it in content YAML —
 no other code changes needed.
@@ -54,11 +57,8 @@ def check_fields(check_type: str) -> Tuple[Tuple[str, ...], Tuple[str, ...]]:
 
 
 class Validator:
-    def __init__(self, cluster: ClusterClient, input_func=input):
+    def __init__(self, cluster: ClusterClient):
         self.cluster = cluster
-        # injected so tests / non-interactive contexts can override how
-        # 'manual' checks prompt the learner
-        self._input = input_func
 
     def run_checks(self, checks: List[Dict[str, Any]]) -> List[CheckResult]:
         return [self._run_check(c) for c in checks]
@@ -262,14 +262,3 @@ class Validator:
         if value is None:
             return CheckResult(True, f"{check['jsonpath']} is absent as expected.", "field_absent")
         return CheckResult(False, f"{check['jsonpath']} unexpectedly set to {value!r}.", "field_absent")
-
-    @declares_fields(optional=("prompt",))
-    def _check_manual(self, check) -> CheckResult:
-        """For exercises a single-node k0s lab can't grade: `kubectl top`.
-        Learner self-attests.
-        """
-        prompt = check.get("prompt", "Have you completed this exercise?")
-        answer = self._input(f"    [manual check] {prompt} (y/n): ").strip().lower()
-        if answer in ("y", "yes"):
-            return CheckResult(True, "Marked complete by learner.", "manual")
-        return CheckResult(False, "Not yet confirmed complete.", "manual")
