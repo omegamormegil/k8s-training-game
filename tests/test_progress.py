@@ -243,3 +243,25 @@ def test_progress_keeps_the_storys_record(tmp_path):
     assert story.pick("ex-1", BIG, p).scene.chapter == 1
     assert story.pick("ex-2", BIG, p).scene.chapter == 2
     assert story.pick("ex-1", POOR, tracker(tmp_path)).scene.chapter == 1
+
+
+def test_the_current_attempts_completion_level(tmp_path):
+    p = tracker(tmp_path)
+    p.start_attempt("ex-1")
+    assert p.attempt_level("ex-1") == NOT_COMPLETED
+    p.record_hint("ex-1", 1)
+    p.record_pass("ex-1")
+    assert p.attempt_level("ex-1") == ASSISTED
+    p.reset_exercise("ex-1")
+    p.record_pass("ex-1")
+    assert p.attempt_level("ex-1") == MASTERED
+    # The Attempt's own level, not the best so far.
+    p.reset_exercise("ex-1")
+    assert p.attempt_level("ex-1") == NOT_COMPLETED
+    assert p.completion_level("ex-1") == MASTERED
+
+
+def test_a_migrated_attempt_keeps_its_assisted_level(tmp_path):
+    path = tmp_path / "progress.json"
+    path.write_text(json.dumps({"ex-1": {"complete": True}}))
+    assert ProgressTracker(str(path)).attempt_level("ex-1") == ASSISTED
