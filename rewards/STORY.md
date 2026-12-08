@@ -70,7 +70,7 @@ appears at the end.
 | 18 | Target Practice | starship | The Captain's ray gun pops every target drone | Every shot misses and a drone wobbles off cheekily |
 | 19 | The Forge | quest | Sparks fly and a gleaming sword is raised | One feeble spark and the blade snaps in half; the tip falls away and the Knight stares, dismayed |
 | 20 | Shuttle Docking | starship | The shuttle docks perfectly with blinking lights | It bumps, bounces and tries again |
-| 21 | Sneaking Past the Dragon | quest | The Halfling tiptoes past and grabs the treasure | The Dragon opens one eye; the Halfling backs away empty-handed |
+| 21 | Sneaking Past the Dragon | quest | The Halfling tiptoes past and grabs the treasure (the Moderate success: the Dragon wakes and looks at the Halfling, who runs off with a bag of coins) | The Dragon wakes and breathes a short burst of fire; the Halfling flees empty-handed |
 | 22 | The Bridge | starship | Consoles light up in a cascade and the Captain points forward | One console sparks; the Science Officer pats it sheepishly |
 | 23 | Skeleton Dance | quest | The Skeleton does a perfect jig | Its skull rolls away mid-dance |
 | 24 | The Blade Duel | starship | The Warrior and the Captain spar, then bow | Both slip and land on their bottoms |
