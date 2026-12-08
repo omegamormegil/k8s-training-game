@@ -7,7 +7,10 @@
 # (full burn), sputter (engine choking), nose_up (climbing at full burn),
 # nose_down (lurching, engine choked). Flying away into the distance:
 # far (13x5), farther (6x3), speck (2x1). Overlay: window_blink (+15,+2)
-# blanks the cockpit glint.
+# blanks the cockpit glint. wide (36x9, columns 0-3 kept free for the engine
+# as above) is a roomier hull with a flat landing bay, 18 pixels across and
+# open above, for a Shuttle to set down in: place it at x,15 and the
+# Shuttle's feet rest at y=15, on the bay floor's top edge.
 palette:
   W: "#dfe5ec"   # hull
   g: "#93a0b1"   # hull shadow
@@ -98,3 +101,13 @@ poses:
     YW
   window_blink: |
     CCCC
+  wide: |
+    ......WW..................WW..WWWW..
+    ......WWggggggggggggggggggWWWWCCCCW.
+    .....ffWWWWWWWWWWWWWWWWWWWWWWCCwwCCW
+    .....fffWWWWWWWWWWWWWWWWWWWWWCCCCCCW
+    ....NNWWWWWWWWWWWWWWWWWWWWWWWWWWWWWW
+    ....NEWWAAAAAAAAAAAAAAAAAAAAAAAAWWWW
+    ....NNggWWWWWWWWWWWWWWWWWWWWWWWWWWW.
+    .....fffgWWWWWWWWWWWWWWWWWWWWWWWWg..
+    .....ff..gggggggggggggggggggggg.....
