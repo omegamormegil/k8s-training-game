@@ -11,10 +11,14 @@ from typing import Any, Optional
 
 
 class ClusterClient:
-    def __init__(self, kubeconfig: Optional[str] = None, kubectl_bin: str = "kubectl", timeout: int = 20):
+    def __init__(self, kubeconfig: Optional[str] = None, kubectl_bin: str = "kubectl", timeout: int = 20,
+                 command_timeout: int = 180):
         self.kubeconfig = kubeconfig
         self.kubectl_bin = kubectl_bin
         self.timeout = timeout
+        # setup/cleanup commands may wait for a Pod to pull its image and
+        # become Ready, so each gets far longer than a check's kubectl call
+        self.command_timeout = command_timeout
 
     def _base_cmd(self):
         cmd = [self.kubectl_bin]
@@ -182,6 +186,7 @@ class ClusterClient:
     def run_commands(self, commands, timeout: Optional[int] = None) -> None:
         """Run a list of setup/cleanup shell commands, ignoring individual failures
         (e.g. 'delete if exists' patterns) so partial state never blocks the learner.
+        Each command may run for up to command_timeout seconds unless told otherwise.
         """
         for cmd in commands or []:
-            self.run_raw(cmd, timeout=timeout)
+            self.run_raw(cmd, timeout=timeout or self.command_timeout)

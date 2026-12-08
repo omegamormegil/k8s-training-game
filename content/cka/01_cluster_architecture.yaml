@@ -178,20 +178,61 @@ competencies:
     exercises:
       - id: cka-01-etcd-t1
         prompt: |
-          Take an etcd snapshot using `etcdctl snapshot save`, pointing at
-          your cluster's etcd endpoint and certificates (paths vary by
-          install — check /var/lib/k0s/pki/etcd/ on a k0s controller node).
-          Save the snapshot to /tmp/etcd-snapshot.db.
+          Your k0s lab keeps cluster state in kine (SQLite), not etcd: on the
+          node, `sudo k0s etcd member-list` answers `wrong storage type:
+          kine`. So a practice etcd member has been started for you in the
+          Pod `etcd-lab` in `game-lab`, serving clients on
+          `http://127.0.0.1:2379` inside the Pod. Its image ships `etcdctl`
+          and `etcdutl` but no shell, so run each with `kubectl exec`.
+
+          Back it up: take a snapshot with `etcdctl snapshot save`, writing it
+          to `/backup/etcd-snapshot.db` in the Pod, then confirm it is a valid
+          snapshot with `etcdutl snapshot status`.
+        setup:
+          # start from a fresh member, with no snapshot left by an earlier Attempt
+          - "kubectl delete pod etcd-lab -n game-lab --ignore-not-found"
+          - |
+            kubectl apply -n game-lab -f - <<'EOF'
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              name: etcd-lab
+            spec:
+              containers:
+                - name: etcd
+                  image: registry.k8s.io/etcd:3.6.5-0
+                  command:
+                    - etcd
+                    - --name=etcd-lab
+                    - --data-dir=/var/lib/etcd
+                    - --listen-client-urls=http://127.0.0.1:2379
+                    - --advertise-client-urls=http://127.0.0.1:2379
+                  volumeMounts:
+                    - name: data
+                      mountPath: /var/lib/etcd
+                    - name: backup
+                      mountPath: /backup
+              volumes:
+                - name: data
+                  emptyDir: {}
+                - name: backup
+                  emptyDir: {}
+            EOF
+          - "kubectl wait --for=condition=Ready pod/etcd-lab -n game-lab --timeout=150s"
+          - "kubectl exec -n game-lab etcd-lab -- etcdctl put k8s-quest/greeting hello"
         hints:
-          - "etcdctl talks directly to etcd over gRPC using TLS certs. Confirm etcd is reachable at all first (e.g. `sudo k0s etcd member-list`), then think about what a snapshot save needs: an endpoint URL, three cert/key files, and an output path."
-          - "Run `ETCDCTL_API=3 etcdctl snapshot save --help` to see the required flags."
-          - "ETCDCTL_API=3 etcdctl snapshot save <path> --endpoints=<url> --cacert=<ca-file> --cert=<cert-file> --key=<key-file>"
-          - "ETCDCTL_API=3 etcdctl snapshot save /tmp/etcd-snapshot.db --endpoints=https://127.0.0.1:2379 --cacert=/var/lib/k0s/pki/etcd/ca.crt --cert=/var/lib/k0s/pki/etcd/server.crt --key=/var/lib/k0s/pki/etcd/server.key"
-        cleanup: none   # writes a snapshot file on the node; no cluster resources change
+          - "A snapshot is a point-in-time copy of etcd's whole keyspace, streamed from a running member through its client endpoint. All it needs is which member to ask and where to write the file; checking the file afterwards proves the copy is readable before you ever need it."
+          - "Run `kubectl exec -n game-lab etcd-lab -- etcdctl snapshot save --help` and `kubectl exec -n game-lab etcd-lab -- etcdutl snapshot status --help` (global flags such as `--endpoints` are listed at the bottom)."
+          - "kubectl exec -n game-lab etcd-lab -- etcdctl --endpoints=___ snapshot save ___\nkubectl exec -n game-lab etcd-lab -- etcdutl snapshot status ___ -w table"
+          - "kubectl exec -n game-lab etcd-lab -- etcdctl --endpoints=http://127.0.0.1:2379 snapshot save /backup/etcd-snapshot.db\nkubectl exec -n game-lab etcd-lab -- etcdutl snapshot status /backup/etcd-snapshot.db -w table"
+        cleanup:
+          - "kubectl delete pod etcd-lab -n game-lab --ignore-not-found"
         checks:
-          - type: manual
-            prompt: "Did you successfully create an etcd snapshot file?"
-        exam_tip: "On the real exam, etcdctl flags for certs/endpoints are usually pre-exported as env vars — check before typing them manually."
+          # etcdutl reads the file in the Pod; a missing or corrupt snapshot gives an error instead
+          - type: command_output_contains
+            command: "kubectl exec -n game-lab etcd-lab -- etcdutl snapshot status /backup/etcd-snapshot.db -w json"
+            expected: "totalKey"
+        exam_tip: "On the exam etcd serves TLS, so etcdctl also needs --cacert, --cert and --key: read the paths from the etcd static Pod manifest in /etc/kubernetes/manifests/etcd.yaml (or they may be pre-exported as ETCDCTL_* env vars)."
 
       - id: cka-01-etcd-t2
         prompt: |
