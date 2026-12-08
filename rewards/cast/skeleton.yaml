@@ -14,6 +14,10 @@
 # Chapter 34 adds the zero-g views: upside_down (12x20, head down),
 # float_head_left and float_head_right (20x12, lying across the cabin,
 # head at that end; arms and legs trail).
+# Chapter 48 adds the pieces of a skeleton that falls apart while running:
+# torso_a and torso_b (12x9, skull and legs gone, arms flailing; from the
+# standing figure's row 7 down) and legs_a and legs_b (12x5, the stride and
+# the legs together; from its row 15 down).
 # Overlays, at the figure's x,y plus: eyes_wide (+3,+3) for an `oops`,
 # grin (+3,+6) closes the teeth into a grin.
 palette:
@@ -423,3 +427,36 @@ poses:
     KW..WK
   grin: |
     WWWWWW
+  # Chapter 48 (The Skeleton's Courage): the pieces it falls apart into
+  torso_a: |
+    ....WWWW....
+    .....GG.....
+    ..WWWWWWWW..
+    .W.WWGGWW.W.
+    .W..WGGW..W.
+    .W.WWGGWW.W.
+    .W...GG...W.
+    .W.WWWWWW.W.
+    .WWW.GG.WWW.
+  torso_b: |
+    ....WWWW....
+    .....GG.....
+    ..WWWWWWWW..
+    .W.WWGGWW.W.
+    W...WGGW...W
+    W..WWGGWW..W
+    WW...GG...WW
+    ...WWWWWW...
+    ...W.GG.W...
+  legs_a: |
+    ...W.GG.W...
+    ...W....W...
+    ..W......W..
+    .W........W.
+    .WW.......WW
+  legs_b: |
+    ...W.GG.W...
+    ....W..W....
+    ....W..W....
+    ...W....W...
+    ...WW..WW...

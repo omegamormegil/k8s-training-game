@@ -26,6 +26,8 @@
 # the grip); the tip is at hx+31, hy+7.
 # Chapter 38: `nod` (12x19) is `standing` with the head dipped; `lying`
 # (17x12, short-legged) lies on its back, head to the left, feet to the right.
+# Chapter 48: `scratch` (12x19) is `standing` with the right hand up scratching
+# the helmet.
 palette:
   A: "#ced4da"   # steel
   S: "#868e96"   # steel shadow
@@ -295,3 +297,24 @@ poses:
     .RR.AAAS.AAA....D
     ..RR.....AAAAD...
     ..........AASD...
+  # Chapter 48 (The Skeleton's Courage): scratching his helmet
+  scratch: |
+    ...RRR......
+    ..RRrRRDD...
+    .RR.RAADD...
+    .R.AAAAA.A..
+    ..AwAAAAAAS.
+    ..AAAKKKK.A.
+    ..AAAAAAA.A.
+    ..SAAAAAS.A.
+    ...SSSSS..A.
+    .AAAAAAAAAA.
+    AAAAAAAAAAA.
+    AAAAAAAAAAA.
+    SA.AAAAA..S.
+    DD.AAAAA..D.
+    ...DDDDD....
+    ...AA.AA....
+    ...AA.AA....
+    ...SA.SA....
+    ..DDD.DDD...
