@@ -27,6 +27,7 @@ franchise, no recognisable designs, no quotes.
 **Starship world**
 - **The Crew:** three crew members in plain coloured shirts. The Captain wears gold, the Science Officer blue, and **the Red Shirt** red. The Red Shirt is unlucky, but always comes back.
 - **The Starship:** small and rounded, with one glowing engine (no saucer-and-nacelles shape).
+- **The Shuttle:** the Starship's little runabout, in matching hull colours, with the pilot's face in its window.
 - **Fuzz:** a hairy alien, a round ball of fur with eyes on stalks. Sheds when nervous.
 - **Goo:** a gooey alien, a wobbly green blob that leaves a trail and can stretch.
 - **Bolt:** a boxy helper robot on one wheel, with a blinking antenna.
