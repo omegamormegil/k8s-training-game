@@ -7,7 +7,8 @@
 # the Knight forging their own sword; the anvil, forge, blades and sparks
 # are this Scene's own sprites.
 theme: quest
-status: pending
+status: approved
+note: "for poor outcome, make the sword break in half."
 delay: 0.15
 palette:
   O: "#ff922b"   # hot orange

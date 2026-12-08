@@ -14,8 +14,8 @@
 # the Science Officer is left out to stay within the 24-colour limit). The
 # rock and crystal reuse Bolt's greys and cyan so they cost no new colours.
 theme: starship
-status: pending
-note: ""
+status: approved
+note: "Lets make the crystal bigger, with more space between the characters and the crystal. It's hard to tell what it is."
 delay: 0.15
 palette:
   A: "#adb5bd"   # rock, dust

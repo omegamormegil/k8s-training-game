@@ -10,8 +10,8 @@
 # The Crew are from the Cast library; the Science Officer gains three
 # console-working poses (switch_up, switch_down, pat_low).
 theme: starship
-status: pending
-note: ""
+status: tossed
+note: "no idea what they are doing here"
 delay: 0.15
 palette:
   L: "#868e96"   # console top edge

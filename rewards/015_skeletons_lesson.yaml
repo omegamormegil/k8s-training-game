@@ -7,8 +7,7 @@
 # 2: the Skeleton swings, and its arm flies off along with the sword.
 # The Knight and Skeleton are from the Cast library; the swords are props.
 theme: quest
-status: pending
-note: ""
+status: approved
 delay: 0.15
 palette:
   A: "#ced4da"   # blade

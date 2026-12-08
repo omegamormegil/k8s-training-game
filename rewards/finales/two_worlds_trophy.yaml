@@ -4,7 +4,7 @@
 # single firework pops overhead.
 # The Wizard and the Captain are from the Cast library: rewards/cast/.
 theme: crossover
-status: pending
+status: approved
 delay: 0.2
 palette:
   Y: "#ffd43b"   # trophy, flare, sparks (the Wizard's gold)

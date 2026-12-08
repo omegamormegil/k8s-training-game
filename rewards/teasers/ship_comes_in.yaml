@@ -3,7 +3,7 @@
 # alongside, and the Captain waves and cheers.
 # The Captain and the Starship are from the Cast library: rewards/cast/.
 theme: starship
-status: pending
+status: approved
 delay: 0.15
 palette:
   G: "#b8b8b8"   # landing dust

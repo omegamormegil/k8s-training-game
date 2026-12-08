@@ -3,7 +3,7 @@
 # thunk; the flag unfurls and flutters, and the Halfling hops and cheers.
 # The Halfling is from the Cast library: rewards/cast/halfling.yaml.
 theme: quest
-status: pending
+status: approved
 delay: 0.18
 palette:
   N: "#8b5a2b"   # pole

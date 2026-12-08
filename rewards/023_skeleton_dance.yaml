@@ -8,7 +8,7 @@
 # The Skeleton and Halfling are from the Cast library; the rolling skull is
 # this Scene's own prop (the skull *rolls*, unlike Chapter 15's duel).
 theme: quest
-status: pending
+status: approved
 delay: 0.15
 palette:
   W: "#ece6d3"   # bone (same as the Skeleton's)

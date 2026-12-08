@@ -6,7 +6,8 @@
 # Poor outcome: the Dragon opens one eye; the Halfling backs away empty-handed.
 # The Halfling and the Dragon are from the Cast library.
 theme: quest
-status: pending
+status: approved
+note: "for moderate make the dragon look at the hobbit and the hobbit runs with some treasure. For poor outcome, hobbit runs away after dragon breathes fire."
 delay: 0.15
 palette:
   P: "#845ef7"   # Dragon tail (same as the Dragon's scales)

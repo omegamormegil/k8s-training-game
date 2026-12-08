@@ -3,7 +3,7 @@
 # then do it again and hop for joy in turn.
 # The Captain and the Science Officer are from the Cast library: rewards/cast/.
 theme: starship
-status: pending
+status: approved
 delay: 0.18
 palette:
   Y: "#ffd43b"   # clap sparks
