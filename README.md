@@ -160,7 +160,7 @@ progress" on the main menu (or `--reset-progress`).
 
 If an exercise wasn't very good (an unclear prompt, a wrong hint, a flaky
 check, too easy or too hard), press `f` on its screen or at the prompt after
-it passes. Rate it with a single key from 1 to 5 (or Enter to skip the rating),
+it passes. Rate it with a single key from 1 to 5 (or Enter or Esc to skip the rating),
 then type a one-line comment; an empty comment cancels and saves nothing.
 Feedback never interrupts play: ignore `f` and nothing changes.
 
@@ -183,7 +183,8 @@ to `progress.json`, as a Markdown entry like this:
 ```
 
 Nothing is sent anywhere. To share it, paste the entries into a new issue at
-the project's GitHub Issues (or send the file to the maintainer). The game
+<https://github.com/omegamormegil/k8s-training-game/issues> (or send the file
+to the maintainer). The game
 never reads the file back, and neither Track reset nor "Reset all progress" /
 `--reset-progress` touches it; delete it yourself once it's shared.
 

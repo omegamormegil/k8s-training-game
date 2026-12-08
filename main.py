@@ -33,9 +33,9 @@ GAME_NAMESPACE = "game-lab"
 # start_animations(), and left None when --no-animations is given.
 rewards = None
 
-# Where Feedback is appended; main() swaps in one that knows the Tracks, so
-# each entry names its Exercise's Track and Competency.
-feedback = FeedbackLog()
+# Where Feedback is appended, knowing the Tracks so each entry names its
+# Exercise's Track and Competency; set up by main().
+feedback = None
 
 
 def parse_args():
@@ -122,13 +122,21 @@ def confirm_and_reattempt(exercise: Exercise, cluster: ClusterClient, progress: 
 
 def leave_feedback(exercise: Exercise, progress: ProgressTracker) -> None:
     """Asks for Feedback on the Exercise and appends it to the feedback
-    file. An empty comment cancels, writing nothing."""
+    file. An empty comment cancels, writing nothing. Feedback never stops
+    play: if the file can't be written, the learner is told and carries on."""
+    if feedback is None:
+        ui.warn("Feedback is off.")
+        return
     answer = ui.ask_feedback()
     if answer is None:
         ui.warn("No comment, so nothing was saved.")
         return
-    rating, comment = answer
-    ui.info(f"Thanks — saved to {feedback.record(exercise, progress, rating, comment)}")
+    try:
+        path = feedback.record(exercise, progress, answer)
+    except OSError as e:
+        ui.warn(f"Couldn't save feedback: {e}")
+        return
+    ui.info(f"Thanks — saved to {path}")
 
 
 def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validator, progress: ProgressTracker, has_next: Optional[bool] = None):
