@@ -2,12 +2,13 @@
 # sleeping Dragon, to the treasure heaped by its nose.
 # Big success: an expert tiptoe, a hop over the Dragon's tail, a step back
 #   to dodge a snore puff, a grab of the gem, then a clean getaway.
-# Moderate success: a plain tiptoe, over the tail on foot, the gem grabbed once.
-# Poor outcome: the Dragon opens one eye; the Halfling backs away empty-handed.
+# Moderate success: a plain tiptoe, a coin bag grabbed once; the Dragon wakes
+#   and looks at the Halfling, who runs off with the bag (a coin drops).
+# Poor outcome: the Dragon opens one eye, then breathes a short burst of fire;
+#   the Halfling hops in fright and runs away empty-handed.
 # The Halfling and the Dragon are from the Cast library.
 theme: quest
-status: approved
-note: "for moderate make the dragon look at the hobbit and the hobbit runs with some treasure. For poor outcome, hobbit runs away after dragon breathes fire."
+status: pending
 delay: 0.15
 palette:
   P: "#845ef7"   # Dragon tail (same as the Dragon's scales)
@@ -17,6 +18,7 @@ palette:
   O: "#f08c00"   # gold shadow
   C: "#22b8cf"   # gem
   w: "#ffffff"   # gem shine
+  E: "#f76707"   # flame
 sprites:
   tail: |
     ......ppp.
@@ -54,6 +56,26 @@ sprites:
     Y
   twinkle: |
     w
+  bag: |
+    ..OO..
+    ..OO..
+    .YYYY.
+    YYOYYO
+    YYYYYO
+    .OOOO.
+  coin: |
+    YY
+    YO
+  flame_s: |
+    .EE.
+    EYYE
+    .EE.
+  flame_l: |
+    .....EE.....
+    ..EEEEEEEE..
+    EEYYYYYYYYEE
+    ..EEEEEEEE..
+    .....EE.....
 opening:
     - dragon.sleeping@1,0 tail@4,20 treasure@27,20 halfling.standing@0,7
     - dragon.sleeping@1,0 tail@4,20 treasure@27,20 ring_s@33,9 halfling.tiptoe_a@1,7
@@ -96,21 +118,28 @@ endings:
     - dragon.sleeping@1,0 tail@4,20 treasure@27,20 halfling.tiptoe_b@11,7
     - dragon.sleeping@1,0 tail@4,20 treasure@27,20 halfling.tiptoe_a@13,7
     - dragon.sleeping@1,0 tail@4,20 treasure@27,20 halfling.standing@14,7
-    - dragon.sleeping@1,0 tail@4,20 treasure_less@27,20 halfling.standing@14,7 gem@26,17
-    - dragon.sleeping@1,0 tail@4,20 treasure_less@27,20 halfling.standing@14,7 gem@25,18
-    - dragon.sleeping@1,0 tail@4,20 treasure_less@27,20 halfling.standing@14,7 gem@25,18 halfling.blink@18,12
-    - dragon.sleeping@1,0 tail@4,20 treasure_less@27,20 halfling.standing@14,7 gem@25,18
+    - dragon.sleeping@1,0 tail@4,20 treasure_less@27,20 halfling.standing@14,7 bag@25,17
+    - dragon.sleeping@1,0 tail@4,20 treasure_less@27,20 halfling.standing@14,7 bag@24,17
+    - dragon.sleeping@1,0 tail@4,20 treasure_less@27,20 halfling.standing@14,7 bag@24,17 dragon.eye_half@26,11
+    - dragon.awake@1,0 tail@4,20 treasure_less@27,20 halfling.arms_up@14,7 bag@24,17 bang@17,3
+    - dragon.awake@1,0 tail@4,20 treasure_less@27,20 halfling.arms_up@14,7 bag@24,17 bang@17,3
+    - dragon.awake@1,0 tail@4,20 treasure_less@27,20 halfling.step_a@10,7 bag@20,17
+    - dragon.awake@1,0 tail@4,20 treasure_less@27,20 halfling.step_b@7,7 bag@17,16 coin@15,20
+    - dragon.awake@1,0 tail@4,20 treasure_less@27,20 halfling.step_a@4,7 bag@14,17 coin@15,22
+    - dragon.awake@1,0 tail@4,20 treasure_less@27,20 halfling.step_b@2,7 bag@12,16
+    - dragon.awake@1,0 tail@4,20 treasure_less@27,20 halfling.standing@0,7 bag@10,17
+    - dragon.awake@1,0 tail@4,20 treasure_less@27,20 halfling.standing@0,7 bag@10,17 halfling.blink@4,12
   poor:
-    - dragon.sleeping@1,0 tail@4,20 treasure@27,20 halfling.tiptoe_a@5,7
     - dragon.sleeping@1,0 tail@4,20 treasure@27,20 halfling.tiptoe_a@9,7
     - dragon.sleeping@1,0 tail@4,20 treasure@27,20 halfling.tiptoe_b@11,7
     - dragon.sleeping@1,0 tail@4,20 treasure@27,20 halfling.standing@12,7
     - dragon.sleeping@1,0 tail@4,20 treasure@27,20 halfling.standing@12,7 dragon.eye_half@26,11
     - dragon.awake@1,0 tail@4,20 treasure@27,20 halfling.standing@12,7 bang@17,3
-    - dragon.awake@1,0 tail@4,20 treasure@27,20 halfling.standing@12,7 bang@17,3
-    - dragon.awake@1,0 tail@4,20 treasure@27,20 halfling.tiptoe_a@10,7
-    - dragon.awake@1,0 tail@4,20 treasure@27,20 halfling.tiptoe_b@8,7
-    - dragon.awake@1,0 tail@4,20 treasure@27,20 halfling.tiptoe_a@6,7
-    - dragon.awake@1,0 tail@4,20 treasure@27,20 halfling.tiptoe_b@4,7
-    - dragon.awake@1,0 tail@4,20 treasure@27,20 halfling.standing@0,7
-    - dragon.awake@1,0 tail@4,20 treasure@27,20 halfling.standing@0,7 halfling.blink@4,12 bang@27,2
+    - dragon.awake@1,0 tail@4,20 treasure@27,20 halfling.arms_up@12,7 flame_s@30,15
+    - dragon.awake@1,0 tail@4,20 treasure@27,20 halfling.arms_up@12,7 flame_l@22,14
+    - dragon.awake@1,0 tail@4,20 treasure@27,20 halfling.hop@12,4 flame_l@22,14
+    - dragon.awake@1,0 tail@4,20 treasure@27,20 halfling.hop@10,4 flame_s@30,15
+    - dragon.awake@1,0 tail@4,20 treasure@27,20 halfling.step_a@8,7
+    - dragon.awake@1,0 tail@4,20 treasure@27,20 halfling.step_b@5,7
+    - dragon.awake@1,0 tail@4,20 treasure@27,20 halfling.step_a@2,7
+    - dragon.awake@1,0 tail@4,20 treasure@27,20 halfling.standing@0,7 halfling.blink@4,12 ring_m@33,6
