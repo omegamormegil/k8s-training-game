@@ -1,0 +1,143 @@
+# Target Practice: the Captain takes a ray gun to a squad of target drones.
+# Opening: the Captain walks in, the drones weave down from above, the gun comes up.
+# Big success: the Captain pops all three drones, one clean shot each as they
+#   weave through the line of fire, then cheers with the gun held high.
+# Moderate success: a shaky aim, then one shot pops one drone; the other two
+#   keep bobbing and the Captain lowers the gun, pleased enough.
+# Poor outcome: three shots, each flying past a drone that has bobbed out of
+#   the way; the gun is dropped, the Captain shrugs, and a drone wobbles away
+#   poking its tongue out.
+# The Captain is from the Cast library: rewards/cast/captain.yaml. The gun and
+# the drones are this Scene's own props.
+theme: starship
+status: pending
+delay: 0.15
+palette:
+  g: "#8c96a3"   # drone body, gun barrel
+  d: "#4a5160"   # dark metal
+  L: "#ced4da"   # light metal
+  R: "#e03131"   # drone eye
+  c: "#3bc9db"   # beam, wings, muzzle
+  Y: "#ffd43b"   # pop sparks
+  w: "#ffffff"   # gleams
+  p: "#ff8787"   # cheeky tongue
+  G: "#b8b8b8"   # smoke
+sprites:
+  gun: |
+    .LLLg.
+    ddddgc
+    .d.dd.
+  gun_up: |
+    .c.
+    .g.
+    gLg
+    gLg
+    ddd
+    .d.
+  gun_low: |
+    dd
+    gg
+    gg
+    cc
+  gun_flat: |
+    .LLLgc
+    dddddd
+  drone_a: |
+    ..R....
+    c.ddd.c
+    .dgRgd.
+    dgggggd
+    .d...d.
+  drone_b: |
+    ...R...
+    ..ddd..
+    cdgRgdc
+    dgggggd
+    .d...d.
+  tongue: |
+    p
+    p
+  pop: |
+    Y.w.w.Y
+    .Y.Y.Y.
+    w.YwY.w
+    .Y.Y.Y.
+    Y.w.w.Y
+  pop2: |
+    .g...g.
+    ...Y...
+    g..w..g
+    ...Y...
+    .g...g.
+  beam2: |
+    cw
+  beam7: |
+    cwcwcwc
+  beam11: |
+    cwcwcwcwcwc
+  beamL: |
+    cwcwcwcwcwcwcwcwcw
+  smoke: |
+    .G.
+    G.G
+    .G.
+  sparkle: |
+    .Y.
+    YwY
+    .Y.
+opening:
+    - captain.step_a@0,6 drone_a@23,0 drone_b@32,0 drone_a@28,5
+    - captain.step_b@1,6 drone_b@23,2 drone_a@32,0 drone_b@28,7
+    - captain.step_a@2,6 drone_a@23,4 drone_b@32,1 drone_a@28,9
+    - captain.step_b@3,6 drone_b@23,6 drone_a@32,2 drone_b@28,11
+    - captain.standing@4,6 drone_a@23,8 drone_b@32,3 drone_a@28,14
+    - captain.standing@4,6 drone_b@23,10 drone_a@32,3 drone_b@28,16
+    - captain.point@4,6 gun@15,14 drone_a@23,11 drone_b@32,4 drone_a@28,17
+    - captain.point@4,6 gun@15,14 drone_b@23,12 drone_a@32,3 drone_b@28,18
+    - captain.point@4,6 gun@15,14 drone_a@23,11 drone_b@32,4 drone_a@28,17
+    - captain.point@4,6 gun@15,14 drone_b@23,12 drone_a@32,3 drone_b@28,18
+endings:
+  big:
+    - captain.point@4,6 gun@15,14 beam2@21,15 drone_a@23,12 drone_b@32,3 drone_a@28,18
+    - captain.point@4,6 gun@15,14 pop@23,12 drone_a@32,6 drone_b@28,19
+    - captain.point@4,6 gun@15,14 pop2@23,13 drone_b@32,9 drone_a@28,18
+    - captain.point@4,6 gun@15,14 drone_a@32,12 drone_b@28,19
+    - captain.point@4,6 gun@15,14 beam11@21,15 drone_b@32,12 drone_a@28,18
+    - captain.point@4,6 gun@15,14 pop@32,12 drone_b@28,17
+    - captain.point@4,6 gun@15,14 pop2@32,13 drone_a@28,15
+    - captain.point@4,6 gun@15,14 drone_b@28,13
+    - captain.point@4,6 gun@15,14 beam7@21,15 drone_a@28,13
+    - captain.point@4,6 gun@15,14 pop@28,13
+    - captain.point@4,6 gun@15,14 pop2@28,14
+    - captain.point@4,6 gun@15,14 smoke@21,12
+    - captain.arms_up@4,6 gun_up@13,4
+    - captain.arms_up@4,6 gun_up@13,4 sparkle@12,1 sparkle@22,5
+    - captain.arms_up@4,6 gun_up@13,4 sparkle@15,0
+    - captain.arms_up@4,6 gun_up@13,4 captain.blink@8,10
+    - captain.arms_up@4,6 gun_up@13,4
+  moderate:
+    - captain.point@4,6 gun@15,14 drone_a@23,12 drone_b@32,4 drone_a@28,18
+    - captain.point@4,6 gun@15,15 drone_b@23,13 drone_a@32,5 drone_b@28,19
+    - captain.point@4,6 gun@15,13 drone_a@23,11 drone_b@32,4 drone_a@28,18
+    - captain.point@4,6 gun@15,15 drone_b@23,13 drone_a@32,5 drone_b@28,19
+    - captain.point@4,6 gun@15,14 drone_a@23,12 drone_b@32,4 drone_a@28,18
+    - captain.point@4,6 gun@15,14 beam2@21,15 drone_b@23,12 drone_a@32,5 drone_b@28,19
+    - captain.point@4,6 gun@15,14 pop@23,12 drone_b@32,4 drone_a@28,18
+    - captain.point@4,6 gun@15,14 pop2@23,13 drone_a@32,5 drone_b@28,17
+    - captain.standing@4,6 gun_low@14,18 drone_b@32,4 drone_a@28,18
+    - captain.standing@4,6 gun_low@14,18 captain.mouth_open@9,12 drone_a@32,5 drone_b@28,17
+    - captain.standing@4,6 gun_low@14,18 drone_b@32,4 drone_a@28,18
+    - captain.standing@4,6 gun_low@14,18 captain.blink@8,10 drone_a@32,5 drone_b@28,17
+    - captain.standing@4,6 gun_low@14,18 drone_b@32,4 drone_a@28,18
+  poor:
+    - captain.point@4,6 gun@15,14 beamL@21,15 drone_a@23,5 drone_b@32,3 drone_a@28,18
+    - captain.point@4,6 gun@15,13 drone_b@23,7 drone_a@32,4 drone_b@28,19
+    - captain.point@4,6 gun@15,13 beamL@21,14 drone_a@23,5 drone_b@32,3 drone_a@28,18
+    - captain.point@4,6 gun@15,16 drone_b@23,6 drone_a@32,4 drone_b@28,19
+    - captain.point@4,6 gun@15,16 beamL@21,17 drone_a@23,5 drone_b@32,3 drone_a@28,18
+    - captain.facepalm@4,6 gun_flat@16,22 drone_b@24,5 tongue@27,9 drone_a@32,5 drone_b@28,18
+    - captain.facepalm@4,6 gun_flat@16,22 drone_a@26,3 tongue@29,7 drone_b@31,9 drone_a@28,18
+    - captain.shrug@4,6 gun_flat@16,22 drone_b@28,4 tongue@31,8 drone_a@31,10 drone_b@28,18
+    - captain.shrug@4,6 gun_flat@16,22 drone_a@30,2 tongue@33,6 drone_b@31,9 drone_a@28,17
+    - captain.shrug@4,6 gun_flat@16,22 drone_b@32,3 tongue@35,7 drone_a@31,10 drone_b@28,18
+    - captain.shrug@4,6 gun_flat@16,22 drone_a@33,1 tongue@36,5 drone_b@31,9 drone_a@28,17
