@@ -1,0 +1,169 @@
+# Chapter 37, Bolt Learns Magic: the Wizard teaches Bolt to cast.
+# The Wizard waves his staff and a sparkle pops. Bolt rolls up, copies the
+# motion and points its antenna at a lantern on a stump, antenna blinking as
+# it charges.
+# 0: a perfect sparkle arc flies from the antenna and the lantern blazes;
+#    Bolt spins on its wheel, happy, and the Wizard nods approvingly.
+# 1: a small sputtering sparkle reaches the lantern, which glows dimly; Bolt's
+#    antenna droops and the Wizard nods encouragingly.
+# 2: the antenna overloads and sparks, then spins like a propeller and lifts
+#    Bolt off its wheel; it plops down dizzy, and the lantern stays dark.
+# The Wizard and Bolt are from the Cast library; the lantern, stump and
+# effects are this Scene's own.
+theme: crossover
+status: pending
+delay: 0.15
+palette:
+  Y: "#fcc419"   # sparkle, lit glass
+  w: "#ffffff"   # sparkle core, glow
+  O: "#ffa94d"   # dim glow, spark
+  R: "#fa5252"   # overload spark
+  D: "#343a40"   # lantern frame, bent antenna
+  G: "#868e96"   # dark glass
+  N: "#8b5a2b"   # stump
+  n: "#5c3a1a"   # stump bark
+  S: "#6c757d"   # propeller blade
+  C: "#3bc9db"   # dizzy swirl
+  g: "#b8b8b8"   # dust
+  B: "#ffe066"   # bright glow
+sprites:
+  stump: |
+    .NNNNN
+    NNNNNN
+    nNnNnN
+    nnnnnn
+  lantern_off: |
+    ..D..
+    .DDD.
+    DGGGD
+    DGGGD
+    DGGGD
+    .DDD.
+  lantern_dim: |
+    ..D..
+    .DDD.
+    DOOOD
+    DOYOD
+    DOOOD
+    .DDD.
+  lantern_lit: |
+    ..D..
+    .DDD.
+    DYBYD
+    DBwBD
+    DYBYD
+    .DDD.
+  rays: |
+    .B...B...
+    ...B.....
+    .........
+    B........
+    .........
+    B........
+  p: |
+    Y
+  pw: |
+    w
+  po: |
+    O
+  pr: |
+    R
+  droop: |
+    DDDD
+    ...D
+  spark_s: |
+    .O.
+    OwO
+    .O.
+  spark: |
+    .Y.
+    YwY
+    .Y.
+  zap: |
+    R.Y.R
+    .RYR.
+    YYwYY
+    .RYR.
+    R.Y.R
+  swish: |
+    Y.
+    .Y
+    .Y
+    Y.
+  sweat: |
+    .C
+    CC
+    CC
+  blade_a: |
+    wSSSSSSSSSSw
+  blade_b: |
+    ..SSSSSSSS..
+  stars_a: |
+    Y...Y..Y
+    .Y.Y.Y..
+  stars_b: |
+    ..Y.Y...
+    Y...Y.Y.
+  puff: |
+    .gg.
+    gggg
+  face_swirl: |
+    CCCC.C
+    C..C.C
+    C.CC.C
+    .CCCC.
+opening:
+  - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14
+  - wizard.standing@0,1 wizard.staff_high@15,1 stump@34,20 lantern_off@35,14 spark@18,0
+  - wizard.standing@0,1 wizard.staff_high@15,1 stump@34,20 lantern_off@35,14 spark_s@18,0 pw@16,1 pw@22,1
+  - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14
+  - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14 bolt.standing@26,2
+  - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14 bolt.standing@24,2 bolt.wheel_turn@29,21
+  - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14 bolt.standing@22,2
+  - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14 bolt.standing@21,2 bolt.wheel_turn@26,21
+  - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14 bolt.standing@20,2
+  - wizard.standing@0,1 wizard.staff_high@15,1 stump@34,20 lantern_off@35,14 bolt.salute@20,2 spark_s@18,0
+  - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14 bolt.salute@20,2 bolt.face_eyes@24,6
+  - wizard.standing@0,1 wizard.staff_high@15,1 stump@34,20 lantern_off@35,14 bolt.standing@20,2 bolt.face_eyes@24,6 bolt.antenna_green@26,2
+  - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14 bolt.standing@20,2 bolt.face_squint@24,6 bolt.antenna_off@26,2
+  - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14 bolt.standing@20,2 bolt.face_squint@24,6 bolt.antenna_green@26,2 po@28,0
+  - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14 bolt.standing@20,2 bolt.face_squint@24,6 bolt.antenna_off@26,2
+  - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14 bolt.standing@20,2 bolt.face_squint@24,6 bolt.antenna_green@26,2 pw@28,0 po@29,1
+endings:
+  big:
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14 bolt.standing@20,2 bolt.face_squint@24,6 bolt.antenna_green@26,2 p@28,1 pw@30,0
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14 bolt.standing@20,2 bolt.face_squint@24,6 bolt.antenna_green@26,2 p@28,1 p@30,0 p@32,0 pw@34,2
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14 bolt.standing@20,2 bolt.face_eyes@24,6 bolt.antenna_green@26,2 p@28,1 p@30,0 p@32,0 p@34,2 p@35,5 p@36,8 pw@37,12
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_lit@35,14 rays@30,9 bolt.standing@20,2 bolt.face_happy@24,6 bolt.antenna_green@26,2 p@34,2 p@35,5 p@36,8 pw@37,12
+    - wizard.standing@0,2 wizard.staff_low@15,5 wizard.eyes_down@7,10 stump@34,20 lantern_lit@35,14 rays@30,9 bolt.side@20,2 swish@33,6
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_lit@35,14 bolt.back@20,2 bolt.antenna_green@26,2 swish@33,8 spark@36,9
+    - wizard.standing@0,2 wizard.staff_low@15,5 wizard.eyes_down@7,10 stump@34,20 lantern_lit@35,14 rays@30,9 bolt.side@20,2 bolt.antenna_green@26,2 swish@33,6
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_lit@35,14 bolt.standing@20,2 bolt.face_happy@24,6 bolt.antenna_green@26,2 spark@34,8
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_lit@35,14 rays@30,9 bolt.side@20,2 bolt.antenna_green@26,2 swish@33,6
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_lit@35,14 bolt.back@20,2 bolt.antenna_green@26,2 swish@33,8
+    - wizard.standing@0,2 wizard.staff_low@15,5 wizard.eyes_down@7,10 stump@34,20 lantern_lit@35,14 rays@30,9 bolt.standing@20,2 bolt.face_happy@24,6 bolt.antenna_green@26,2 spark@34,8
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_lit@35,14 rays@30,9 bolt.salute@20,2 bolt.face_happy@24,6 bolt.antenna_green@26,2 wizard.blink@7,9
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_lit@35,14 rays@30,9 bolt.salute@20,2 bolt.face_happy@24,6 bolt.antenna_green@26,2 wizard.blink@7,9 spark@36,9
+  moderate:
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14 bolt.standing@20,2 bolt.face_squint@24,6 bolt.antenna_green@26,2 p@28,1 p@30,0
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14 bolt.standing@20,2 bolt.face_squint@24,6 bolt.antenna_green@26,2 pr@28,1 p@32,0 po@34,2
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14 bolt.standing@20,2 bolt.face_squint@24,6 bolt.antenna_green@26,2 p@35,5 po@36,8
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_dim@35,14 bolt.standing@20,2 bolt.face_squint@24,6 droop@26,2 po@37,12 sweat@31,4
+    - wizard.standing@0,2 wizard.staff_low@15,5 wizard.eyes_down@7,10 stump@34,20 lantern_dim@35,14 bolt.standing@20,2 bolt.face_sleepy@24,6 droop@26,2 sweat@31,5
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_dim@35,14 bolt.standing@20,2 bolt.face_eyes@24,6 droop@26,2
+    - wizard.standing@0,2 wizard.staff_low@15,5 wizard.eyes_down@7,10 stump@34,20 lantern_dim@35,14 bolt.standing@20,2 bolt.face_eyes@24,6 droop@26,2 sweat@31,5
+    - wizard.standing@0,1 wizard.staff_high@15,1 stump@34,20 lantern_dim@35,14 bolt.standing@20,2 bolt.face_eyes@24,6 droop@26,2 spark_s@18,0
+    - wizard.standing@0,1 wizard.staff_high@15,1 stump@34,20 lantern_dim@35,14 bolt.standing@20,2 bolt.face_eyes@24,6 droop@26,2
+  poor:
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14 bolt.standing@20,2 bolt.face_squint@24,6 bolt.antenna_green@26,2 p@28,1
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14 bolt.standing@20,2 bolt.face_static@24,6 zap@25,0
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14 bolt.standing@20,2 bolt.face_static@24,6 blade_a@21,1 wizard.brows@7,8
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14 bolt.side@20,2 blade_b@21,1 wizard.brows@7,8
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14 bolt.back@20,0 blade_a@21,0 wizard.brows@7,8 pr@33,2
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14 bolt.side@20,0 blade_b@21,0 wizard.brows@7,8 po@18,22
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14 bolt.standing@20,0 blade_a@21,0 wizard.brows@7,8 pr@34,4
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14 bolt.side@20,1 blade_b@21,1 wizard.brows@7,8
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14 bolt.standing@20,2 face_swirl@24,6 puff@19,22 puff@32,22 wizard.brows@7,8
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14 bolt.standing@20,2 face_swirl@24,6 stars_a@22,0 puff@19,22 puff@32,22 wizard.brows@7,8
+    - wizard.standing@0,2 wizard.staff_low@15,5 stump@34,20 lantern_off@35,14 bolt.standing@20,2 face_swirl@24,6 stars_b@22,0 wizard.brows@7,9
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@34,20 lantern_off@35,14 bolt.standing@20,2 face_swirl@24,6 stars_a@22,0 wizard.brows@7,8
