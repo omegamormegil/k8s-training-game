@@ -12,6 +12,7 @@
 #   `eye_shut`, `eye_half`;
 # - on `head_up`, the eye, at dx+26, dy+7: `up_eye_shut` (two rows);
 #   `up_yawn`, its jaw dropped open in a yawn, at dx+32, dy+3.
+# Chapter 43 adds `sit` and its overlays (see the comment before `sit`).
 palette:
   P: "#845ef7"   # scales
   p: "#5f3dc4"   # scale shadow, outline
@@ -162,3 +163,61 @@ poses:
   fly_sneeze: |
     KK
     MM
+  # Chapter 43 (Fuzz and the Dragon): the Dragon sits up on its haunches,
+  # sleepy, mouth closed (`sit`, 26 x 24, eye open at dx+17,dy+3). Overlays for
+  # a `sit` Dragon at dx,dy: `sit_eye_shut` (dx+17,dy+3), `sit_mouth_open` for a
+  # big snore (dx+20,dy+5), `arm_out` (16 x 6, an arm held out palm up, dx+19,
+  # dy+14 raised or dy+18 lowered), `claw_front` (dx+30, same dy as the arm, fingers cupped in front of what the claw
+  # holds), `tail_curl` (28 x 7, the tail wrapped round the front, dx+9,dy+17),
+  # `tail_ground` (36 x 3, the tail lying along the ground, dx+4,dy+21).
+  sit: |
+    ..............HH..........
+    ...............HHpppp.....
+    ....p..........pPPPPPpp...
+    ...pWp........pPPwKPPPPRp.
+    ..pWWWp.......pPPPPPPPPPPp
+    ..pWpWWp......pPPPPPPPPPPp.
+    .pWWpWWWp......pPPYYYYYp..
+    .pWpWWpWWp....pPPPYYpp....
+    pWWpWWpWWWp...pPPPYp......
+    pWpWWpWWpWWp.pPPPYYp......
+    pWWWpWWWpWWWpPPPPYYp......
+    .pppppppppppPPPPYYYYp.....
+    ..........pPPPPPYYYYpp....
+    .........pPPPPPPYYYpPPp...
+    .........pPPPPPPYYYYpHp...
+    ........pPPPPPPPYYYYYp....
+    ........pPPPPPPPYYYYYp....
+    .......pPPPppPPPPYYYYp....
+    .......pPPpPPpPPPYYYp.....
+    ..pp...pPPpPPPpPPPPPp.....
+    .pPPp..pPPPpPPPpPPPPPpp...
+    pPpp....pPPPpPPPPPPPPPPp..
+    pPPpppppppPPPPpHpHpHpp....
+    .pPPPPPPPPPPppppppppp.....
+  sit_eye_shut: |
+    KK
+  sit_mouth_open: |
+    MMMMM
+  arm_out: |
+    ...........H.H.H
+    ...........pPpPp
+    pppppppppppPPPPp
+    PPPPPPPPPPPPPPPp
+    PPPPPPPPPPPPPPpp
+    .pppppppppppppp.
+  claw_front: |
+    H.H.H
+    pPpPp
+  tail_curl: |
+    ...........................H
+    ..........................pP
+    ..........................Pp
+    .........................pPp
+    ..pppppppppppppppppppppppPp.
+    PPPPPPPPPPPPPPPPPPPPPPPPPPp.
+    .pppppppppppppppppppppppp...
+  tail_ground: |
+    pppppppppppppppppppppppppppppppppppH
+    PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP
+    .pppppppppppppppppppppppppppppppppp.
