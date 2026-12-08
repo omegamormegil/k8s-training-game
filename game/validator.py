@@ -265,9 +265,9 @@ class Validator:
 
     @declares_fields(optional=("prompt",))
     def _check_manual(self, check) -> CheckResult:
-        """For exercises that can't be cleanly auto-verified on a generic single
-        node k0s cluster (etcd snapshot/restore, kubeadm-style upgrades,
-        node maintenance, log inspection, etc). Learner self-attests.
+        """For exercises a single-node k0s lab can't grade: inspecting how the
+        control plane runs (static Pods vs k0s-managed processes) and
+        `kubectl top`. Learner self-attests.
         """
         prompt = check.get("prompt", "Have you completed this exercise?")
         answer = self._input(f"    [manual check] {prompt} (y/n): ").strip().lower()

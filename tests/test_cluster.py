@@ -44,3 +44,22 @@ def test_the_k0s_config_fallback_reaches_shell_commands(monkeypatch, tmp_path):
     args = main.parse_args()
     out = ClusterClient(kubeconfig=args.kubeconfig).run_raw(ECHO_KUBECONFIG)
     assert out.strip() == str(tmp_path / ".kube" / "k0s.config")
+
+
+def test_setup_and_cleanup_commands_may_outlast_a_check(tmp_path):
+    # Setup may wait for a Pod to pull its image and become Ready, which can
+    # take far longer than a check's kubectl call is allowed.
+    out_file = tmp_path / "done"
+    ClusterClient(timeout=1, setup_timeout=5).run_commands([f'sleep 2 && echo done > "{out_file}"'])
+    assert out_file.read_text().strip() == "done"
+
+
+def test_a_check_command_still_times_out(tmp_path):
+    out = ClusterClient(timeout=1, setup_timeout=5).run_raw("sleep 2")
+    assert out == "ERROR: command timed out"
+
+
+def test_setup_and_cleanup_commands_time_out_after_the_setup_timeout(tmp_path):
+    out_file = tmp_path / "done"
+    ClusterClient(timeout=5, setup_timeout=1).run_commands([f'sleep 2 && echo done > "{out_file}"'])
+    assert not out_file.exists()
