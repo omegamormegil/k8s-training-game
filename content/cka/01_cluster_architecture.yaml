@@ -240,9 +240,8 @@ competencies:
           `etcdctl` and `etcdutl` but no shell, so run each with
           `kubectl exec`.
 
-          Verify the snapshot with `etcdutl snapshot status`, then restore it
-          with `etcdutl snapshot restore` into a new data directory,
-          `/var/lib/etcd-from-backup`, ready for etcd to start from.
+          Restore the snapshot with `etcdutl snapshot restore` into a new data
+          directory, `/var/lib/etcd-from-backup`, ready for etcd to start from.
         setup:
           # start from a fresh member, with no restore left by an earlier Attempt
           - "kubectl delete pod etcd-lab -n game-lab --ignore-not-found"
@@ -277,10 +276,10 @@ competencies:
           - "kubectl exec -n game-lab etcd-lab -- etcdctl put k8s-quest/greeting hello"
           - "kubectl exec -n game-lab etcd-lab -- etcdctl snapshot save /backup/etcd-snapshot.db"
         hints:
-          - "Restoring doesn't touch the running member: it builds a brand-new data directory from the snapshot file, which etcd can then be started from. Verifying the snapshot first tells you it's readable before you rely on it."
-          - "Run `kubectl exec -n game-lab etcd-lab -- etcdutl snapshot restore --help` to find the flag that sets the new data directory, and `etcdutl snapshot status --help` for the output formats."
-          - "kubectl exec -n game-lab etcd-lab -- etcdutl snapshot status ___ -w table\nkubectl exec -n game-lab etcd-lab -- etcdutl snapshot restore ___ --data-dir ___"
-          - "kubectl exec -n game-lab etcd-lab -- etcdutl snapshot status /backup/etcd-snapshot.db -w table\nkubectl exec -n game-lab etcd-lab -- etcdutl snapshot restore /backup/etcd-snapshot.db --data-dir /var/lib/etcd-from-backup"
+          - "Restoring doesn't touch the running member: it builds a brand-new data directory from the snapshot file, which etcd can then be started from. All it needs is the snapshot file and where to put the new directory."
+          - "Run `kubectl exec -n game-lab etcd-lab -- etcdutl snapshot restore --help` to find the flag that sets the new data directory."
+          - "kubectl exec -n game-lab etcd-lab -- etcdutl snapshot restore ___ --data-dir ___"
+          - "kubectl exec -n game-lab etcd-lab -- etcdutl snapshot restore /backup/etcd-snapshot.db --data-dir /var/lib/etcd-from-backup"
         cleanup:
           - "kubectl delete pod etcd-lab -n game-lab --ignore-not-found"
         checks:
