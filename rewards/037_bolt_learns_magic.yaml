@@ -7,12 +7,12 @@
 # 1: a small sputtering sparkle reaches the lantern, which glows a dim orange;
 #    Bolt's antenna droops and it sweats while the Wizard nods.
 # 2: the antenna overloads and sparks, then spins like a propeller and lifts
-#    Bolt off its wheel; it plops down dizzy, and the lantern stays dark.
+#    Bolt off its wheel; it plops down with its screen gone black and grey
+#    smoke puffing from its head, while the Wizard looks worried.
 # The Wizard and Bolt are from the Cast library; the lantern, stump and
 # effects are this Scene's own.
 theme: crossover
-status: approved
-note: "poor outcome should make the robot's screen go black with smoke"
+status: pending
 delay: 0.15
 palette:
   Y: "#fcc419"   # sparkle, lit glass
@@ -126,11 +126,20 @@ sprites:
   puff: |
     .gg.
     gggg
-  face_swirl: |
-    CCCC.C
-    C..C.C
-    C.CC.C
-    .CCCC.
+  smoke_a: |
+    ..gg..
+    .gGgg.
+    ggggGg
+    .gggg.
+  smoke_b: |
+    .gg...
+    gggg.g
+    .gGggg
+    ..gg..
+  smoke_c: |
+    g...
+    .gg.
+    gg..
 opening:
   - wizard.standing@0,1 wizard.staff_low@15,4 stump@32,20 lantern_off@32,10
   - wizard.standing@0,1 wizard.staff_high@15,1 stump@32,20 lantern_off@32,10 spark@18,0
@@ -182,7 +191,8 @@ endings:
     - wizard.standing@0,1 wizard.staff_low@15,4 stump@32,20 lantern_off@32,10 bolt.side@18,1 blade_b@19,1 wizard.brows@7,8 po@17,22
     - wizard.standing@0,1 wizard.staff_low@15,4 stump@32,20 lantern_off@32,10 bolt.standing@18,1 blade_a@19,1 wizard.brows@7,8 pr@30,4
     - wizard.standing@0,1 wizard.staff_low@15,4 stump@32,20 lantern_off@32,10 bolt.side@18,2 blade_b@19,2 wizard.brows@7,8
-    - wizard.standing@0,1 wizard.staff_low@15,4 stump@32,20 lantern_off@32,10 bolt.standing@18,2 face_swirl@22,6 puff@17,22 puff@30,22 wizard.brows@7,8
-    - wizard.standing@0,1 wizard.staff_low@15,4 stump@32,20 lantern_off@32,10 bolt.standing@18,2 face_swirl@22,6 stars_a@19,1 puff@17,22 puff@30,22 wizard.brows@7,8
-    - wizard.standing@0,2 wizard.staff_low@15,5 stump@32,20 lantern_off@32,10 bolt.standing@18,2 face_swirl@22,6 stars_b@19,1 wizard.brows@7,9
-    - wizard.standing@0,1 wizard.staff_low@15,4 stump@32,20 lantern_off@32,10 bolt.standing@18,2 face_swirl@22,6 stars_a@19,1 wizard.brows@7,8
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@32,20 lantern_off@32,10 bolt.standing@18,2 bolt.face_off@22,6 bolt.antenna_off@24,2 puff@17,22 puff@30,22 smoke_c@25,0 wizard.brows@7,8
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@32,20 lantern_off@32,10 bolt.standing@18,2 bolt.face_off@22,6 bolt.antenna_off@24,2 puff@17,22 puff@30,22 smoke_a@24,0 smoke_c@30,0 stars_a@19,1 wizard.brows@7,8
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@32,20 lantern_off@32,10 bolt.standing@18,2 bolt.face_off@22,6 bolt.antenna_off@24,2 smoke_b@25,0 smoke_c@31,0 smoke_c@21,0 stars_b@19,1 wizard.brows@7,8
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@32,20 lantern_off@32,10 bolt.standing@18,2 bolt.face_off@22,6 bolt.antenna_off@24,2 smoke_a@24,0 smoke_b@29,0 smoke_c@34,2 smoke_c@21,0 wizard.brows@7,8
+    - wizard.standing@0,1 wizard.staff_low@15,4 stump@32,20 lantern_off@32,10 bolt.standing@18,2 bolt.face_off@22,6 bolt.antenna_off@24,2 smoke_b@24,0 smoke_a@29,0 smoke_c@35,1 smoke_c@21,1 wizard.brows@7,8
