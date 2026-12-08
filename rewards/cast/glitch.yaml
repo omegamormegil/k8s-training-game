@@ -7,6 +7,7 @@
 # grin (a bigger grin), hop (feet tucked, mid-jump), run_a / run_b (running),
 # fallen (flat on its back, face up, feet in the air, 12 wide, 5 tall) and hands_up
 # (both arms up, to hold something above its head).
+# Added in Chapter 49: sulk (drooping spikes, a frown).
 palette:
   G: "#6741d9"   # body
   W: "#f8f9fa"   # eyes, teeth
@@ -98,5 +99,16 @@ poses:
     GWKGWKG
     GGGGGGG
     GKWWWKG
+    .GGGGG.
+    CC...CC
+  # Chapter 49: sulk (drooping spikes, eyes down, frown).
+  sulk: |
+    .......
+    .M.C.M.
+    GGGGGGG
+    GWWGWWG
+    GKKGKKG
+    GGGGGGG
+    GGKKKGG
     .GGGGG.
     CC...CC
