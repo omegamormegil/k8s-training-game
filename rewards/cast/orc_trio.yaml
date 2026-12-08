@@ -8,6 +8,8 @@
 # (shaking a fist; big_fist is 15 wide) and fallen (lying on its side,
 # for a heap); small_upside_down lands on its head. Overlay: blink
 # closes the eyes, at big +4,+5 / mid +3,+5 / small +2,+3.
+# Added in Chapter 27: big_jaw_drop (6x3, over the mouth at +4,+8) and
+# small_jaw_drop (3x3, at +3,+5): a wide-open mouth, for gasps and laughs.
 palette:
   O: "#74b816"   # skin
   o: "#4c7a0e"   # skin shadow, brows
@@ -276,3 +278,11 @@ poses:
     ...nnnn...
   blink: |
     OO..OO
+  big_jaw_drop: |
+    KKKKKK
+    KRRRRK
+    .KKKK.
+  small_jaw_drop: |
+    KKK
+    KRK
+    .K.
