@@ -1,0 +1,28 @@
+# Launch teaser: the ship comes in. The Captain strides in and points at the
+# sky; a speck grows into the Starship, which swoops down and lands
+# alongside, and the Captain waves and cheers.
+# The Captain and the Starship are from the Cast library: rewards/cast/.
+theme: starship
+status: pending
+delay: 0.15
+palette:
+  G: "#b8b8b8"   # landing dust
+sprites:
+  dust: |
+    .G.
+    GGG
+frames:
+  - captain.step_a@0,6
+  - captain.step_b@1,6 starship.speck@37,1
+  - captain.step_a@2,6 starship.speck@35,2
+  - captain.point@2,6 starship.farther@32,1
+  - captain.point@2,6 starship.farther@30,3
+  - captain.point@2,6 starship.far@25,3
+  - captain.point@2,6 starship.far@24,6
+  - captain.standing@2,6 starship.thrust@15,5
+  - captain.standing@2,6 starship.thrust@15,10
+  - captain.standing@2,6 starship.glow@15,14
+  - captain.standing@2,6 starship.idle@15,15 dust@14,22 dust@36,22
+  - captain.wave@2,6 starship.idle@15,15
+  - captain.wave@2,6 starship.idle@15,15 starship.window_blink@30,17
+  - captain.arms_up@2,6 starship.idle@15,15

@@ -8,8 +8,14 @@ its file name starts with is its Chapter: its place in the Story. The Cast, the 
 defined once each in rewards/cast/<name>.yaml (a palette and poses), and a
 frame places one of their poses as `<name>.<pose>@x,y`. Palette letters are
 local to each file: every sprite is resolved to real colours as it loads.
-This module loads Scenes and the Cast and picks the Chapter for a pass;
-playing it in the terminal is ui.play_reward's job."""
+
+Scenes outside the Story come in Pools: a folder of Scenes with no Endings,
+just `frames`, one picked at random each time it plays, such as the Launch
+teasers in rewards/teasers/. They share the Story's Scene format, Cast
+library and review status (see docs/adr/0002).
+
+This module loads Scenes and the Cast, and picks the Chapter for a pass or
+the Scene a Pool plays; playing them in the terminal is ui's job."""
 import json
 import os
 import random
@@ -22,6 +28,9 @@ import yaml
 REWARDS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rewards")
 CAST_FOLDER = "cast"  # the Cast library: rewards/cast/<name>.yaml
 CAST_DIR = os.path.join(REWARDS_DIR, CAST_FOLDER)
+TEASERS_DIR = os.path.join(REWARDS_DIR, "teasers")  # the Launch teasers' Pool
+# Every Pool of Scenes, by name: what scripts/preview_rewards.py --pool plays and reviews.
+POOLS = {"teasers": TEASERS_DIR}
 SCENE_SUFFIX = ".yaml"
 # The three Endings, best first, by the names a Scene file's `endings:` uses.
 BIG, MODERATE, POOR = "big", "moderate", "poor"
@@ -29,6 +38,7 @@ ENDINGS = (BIG, MODERATE, POOR)
 ENDING_NAMES = {BIG: "Big success", MODERATE: "Moderate success", POOR: "Poor outcome"}
 CANVAS_WIDTH, CANVAS_HEIGHT = 40, 24  # pixels; two pixels per terminal line
 MAX_REWARD_SECONDS = 6.0  # opening + Ending; a Reward is cut off after this, whatever its Scene says
+MAX_TEASER_SECONDS = 2.5  # a Launch teaser runs about 2 seconds, and is cut off after this
 MAX_SCENE_COLOURS = 24  # distinct colours a Scene may show, its Cast's included
 THEMES = ("quest", "starship", "crossover")
 DEFAULT_DELAY = 0.18  # seconds per frame when a Scene doesn't say
@@ -39,7 +49,9 @@ PENDING, APPROVED, TOSSED = "pending", "approved", "tossed"
 REVIEW_STATUSES = (PENDING, APPROVED, TOSSED)
 
 Pixels = List[List[Optional[str]]]  # rows of '#rrggbb' colours, None where transparent
-_SCENE_KEYS = {"theme", "delay", "status", "note", "palette", "sprites", "opening", "endings"}
+_COMMON_KEYS = {"theme", "delay", "status", "note", "palette", "sprites"}
+_SCENE_KEYS = _COMMON_KEYS | {"opening", "endings"}  # a Story Scene: an opening and three Endings
+_POOL_SCENE_KEYS = _COMMON_KEYS | {"frames"}  # a Pool's Scene: just its frames
 _CAST_KEYS = {"palette", "poses"}
 _COLOUR = re.compile(r"#[0-9a-fA-F]{6}")
 _NAME = re.compile(r"\w+")
@@ -85,8 +97,8 @@ class Scene:
     # name -> pixels, resolved to colours: the Scene's own sprites, and the
     # Cast poses its frames place, named `<member>.<pose>`
     sprites: Dict[str, Pixels]
-    opening: List[Frame]  # shared by every Ending
-    endings: Dict[str, List[Frame]]  # big, moderate and poor -> frames
+    opening: List[Frame]  # shared by every Ending; all a Pool's Scene has (its `frames`)
+    endings: Dict[str, List[Frame]]  # big, moderate and poor -> frames; empty for a Pool's Scene
     delay: float = DEFAULT_DELAY  # seconds each frame stays on screen
     path: str = field(default="", compare=False)
     status: str = PENDING  # review status, one of REVIEW_STATUSES
@@ -107,12 +119,17 @@ class Scene:
                         pixels[p.y + dy][p.x + dx] = colour
         return pixels
 
+    def frames(self, ending: Optional[str] = None) -> List[Pixels]:
+        """The pictures it plays: the opening, then this Ending if one is
+        given. A Pool's Scene has no Endings: its frames are all it plays."""
+        return [self.render(f) for f in self.opening + (self.endings[ending] if ending else [])]
+
     def ending_duration(self, ending: str) -> float:
         return self.delay * len(self.endings[ending])
 
-    def duration(self, ending: str) -> float:
-        """How long the opening plus this Ending plays."""
-        return self.delay * len(self.opening) + self.ending_duration(ending)
+    def duration(self, ending: Optional[str] = None) -> float:
+        """How long the opening plus this Ending (if one is given) plays."""
+        return self.delay * len(self.opening) + (self.ending_duration(ending) if ending else 0.0)
 
 
 @dataclass
@@ -124,7 +141,7 @@ class Reward:
 
     @property
     def frames(self) -> List[Pixels]:
-        return [self.scene.render(f) for f in self.scene.opening + self.scene.endings[self.ending]]
+        return self.scene.frames(self.ending)
 
     @property
     def delay(self) -> float:
@@ -179,6 +196,21 @@ class Story:
             raise ValueError(f"an Ending is one of {', '.join(ENDINGS)}, got {ending!r}")
         scene = self.chapter_for(exercise_id, record)
         return Reward(scene, ending) if scene is not None else None
+
+
+class Pool:
+    """A set of Scenes without Endings, such as the Launch teasers: each time
+    it plays, one that isn't tossed is picked at random."""
+
+    def __init__(self, scenes: List[Scene], rng: Optional[random.Random] = None):
+        self.scenes = list(scenes)
+        self.rng = rng or random.Random()
+
+    def pick(self) -> Optional[Scene]:
+        """A random Scene that can play, or None if none can (none drawn, or
+        all tossed)."""
+        playable = [s for s in self.scenes if s.status != TOSSED]
+        return self.rng.choice(playable) if playable else None
 
 
 def chapters_needed(chapters: List[Scene], exercises: int) -> Tuple[int, int]:
@@ -313,11 +345,28 @@ def load_cast(cast_dir: str) -> Dict[str, CastMember]:
     return cast
 
 
-def parse_scene(text: str, name: str, path: str = "", cast: Optional[Dict[str, CastMember]] = None) -> Scene:
+def _parse_endings(raw_endings, sprites: Dict[str, Pixels], cast: Dict[str, CastMember]) -> Dict[str, List[Frame]]:
+    if not isinstance(raw_endings, dict) or set(raw_endings) != set(ENDINGS):
+        got = ", ".join(map(str, raw_endings)) if isinstance(raw_endings, dict) else repr(raw_endings)
+        raise ValueError(f"endings must be exactly three, named big, moderate and poor; got {got}")
+    endings = {}
+    for ending in ENDINGS:
+        where = f"the {ending} Ending"
+        endings[ending] = _parse_frames(raw_endings[ending], sprites, cast, where)
+        if not endings[ending]:
+            raise ValueError(f"{where} has no frames")
+    return endings
+
+
+def parse_scene(
+    text: str, name: str, path: str = "", cast: Optional[Dict[str, CastMember]] = None, endings: bool = True
+) -> Scene:
     """Parses a Scene file's YAML, placing poses from the `cast` library;
-    raises ValueError saying what's wrong."""
+    raises ValueError saying what's wrong. A Story Scene has an opening and
+    three Endings; with endings=False it's a Pool's Scene, which has just
+    `frames`."""
     cast = cast or {}
-    data = _load_yaml(text, "Scene", _SCENE_KEYS)
+    data = _load_yaml(text, "Scene", _SCENE_KEYS if endings else _POOL_SCENE_KEYS)
 
     theme = data.get("theme")
     if theme not in THEMES:
@@ -333,26 +382,23 @@ def parse_scene(text: str, name: str, path: str = "", cast: Optional[Dict[str, C
     has_own = "palette" in data or "sprites" in data
     sprites = _parse_sprites(data.get("sprites"), _parse_palette(data.get("palette")), "sprite") if has_own else {}
 
-    opening = _parse_frames(data.get("opening", []), sprites, cast, "opening")
-    raw_endings = data.get("endings")
-    if not isinstance(raw_endings, dict) or set(raw_endings) != set(ENDINGS):
-        got = ", ".join(map(str, raw_endings)) if isinstance(raw_endings, dict) else repr(raw_endings)
-        raise ValueError(f"endings must be exactly three, named big, moderate and poor; got {got}")
-    endings = {}
-    for ending in ENDINGS:
-        where = f"the {ending} Ending"
-        endings[ending] = _parse_frames(raw_endings[ending], sprites, cast, where)
-        if not endings[ending]:
-            raise ValueError(f"{where} has no frames")
+    if endings:
+        opening = _parse_frames(data.get("opening", []), sprites, cast, "opening")
+        ending_frames = _parse_endings(data.get("endings"), sprites, cast)
+    else:
+        opening = _parse_frames(data.get("frames"), sprites, cast, "frames")
+        if not opening:
+            raise ValueError("frames has no frames")
+        ending_frames = {}
 
     # Add the Cast poses the frames place, already checked, to the Scene's sprites.
-    placed = {p.sprite for frame in opening + [f for e in ENDINGS for f in endings[e]] for p in frame}
+    placed = {p.sprite for frame in opening + [f for e in ending_frames.values() for f in e] for p in frame}
     for pose in sorted(placed - set(sprites)):
         sprites[pose] = _resolve(pose, sprites, cast, "frames")
 
     note = data.get("note") or ""
     scene = Scene(
-        name=name, theme=theme, sprites=sprites, opening=opening, endings=endings,
+        name=name, theme=theme, sprites=sprites, opening=opening, endings=ending_frames,
         delay=float(delay), path=path, status=status, note=str(note),
     )
     if len(scene.colours) > MAX_SCENE_COLOURS:
@@ -390,6 +436,31 @@ def load_scenes(rewards_dir: str) -> List[Scene]:
         scene.chapter = number
         scenes[number] = scene
     return [scenes[n] for n in sorted(scenes)]
+
+
+def load_pool(pool_dir: str, cast_dir: str = CAST_DIR) -> List[Scene]:
+    """Loads a Pool: every Scene file (*.yaml) in pool_dir, by name (the file
+    name without .yaml, e.g. wizard_welcome.yaml), each with `frames` and no
+    Endings. Their frames may place poses from the Cast library in cast_dir.
+    No folder, no Scenes."""
+    if not os.path.isdir(pool_dir):
+        return []
+    cast = load_cast(cast_dir)
+    scenes = []
+    for filename in sorted(os.listdir(pool_dir)):
+        if not filename.endswith(SCENE_SUFFIX):
+            continue
+        path = os.path.join(pool_dir, filename)
+        name = filename[: -len(SCENE_SUFFIX)]
+        if not _NAME.fullmatch(name):
+            raise ValueError(f"Bad Scene file {path}: its name must be letters, digits and _, e.g. wizard_welcome.yaml")
+        with open(path, "r", encoding="utf-8") as f:
+            text = f.read()
+        try:
+            scenes.append(parse_scene(text, name=name, path=path, cast=cast, endings=False))
+        except ValueError as e:
+            raise ValueError(f"Bad Scene file {path}: {e}") from e
+    return scenes
 
 
 def record_review(path: str, status: str, note: str = "") -> None:

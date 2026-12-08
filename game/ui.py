@@ -18,7 +18,7 @@ from rich.text import Text
 
 from .models import Competency, Domain, Exercise, Track
 from .progress import ASSISTED, MASTERED, LevelCounts, ProgressTracker
-from .rewards import MAX_REWARD_SECONDS, Pixels, Reward
+from .rewards import MAX_REWARD_SECONDS, MAX_TEASER_SECONDS, Pixels, Reward, Scene
 from .validator import CheckResult
 
 try:
@@ -352,19 +352,32 @@ def play_reward(reward: Optional[Reward]) -> None:
     """Plays a Reward (a Scene's opening, then the Ending the Reward level
     earned) in place. Any key skips to its last frame, which stays on
     screen; it never runs longer than MAX_REWARD_SECONDS."""
-    if reward is None:
-        return
-    frames = [pixel_art(f) for f in reward.frames]
+    if reward is not None:
+        _play(reward.frames, reward.delay, MAX_REWARD_SECONDS)
+
+
+def play_teaser(scene: Optional[Scene]) -> None:
+    """Plays a Launch teaser (a Pool's Scene: just its frames) in place. Any
+    key skips to its last frame; it never runs longer than
+    MAX_TEASER_SECONDS."""
+    if scene is not None:
+        _play(scene.frames(), scene.delay, MAX_TEASER_SECONDS)
+
+
+def _play(pixel_frames: List[Pixels], delay: float, max_seconds: float) -> None:
+    """Plays frames in place, `delay` seconds each. Any key skips to the last
+    frame, which stays on screen; it stops after max_seconds whatever."""
+    frames = [pixel_art(f) for f in pixel_frames]
 
     def show(frame: Text) -> None:
         live.update(Padding(frame, (0, 0, 0, 2)), refresh=True)
 
-    deadline = time.monotonic() + MAX_REWARD_SECONDS
+    deadline = time.monotonic() + max_seconds
     with _KeyWatcher() as keys, Live(console=console, auto_refresh=False) as live:
         for frame in frames:
             show(frame)
             remaining = deadline - time.monotonic()
-            if remaining <= 0 or keys.pressed(min(reward.delay, remaining)):
+            if remaining <= 0 or keys.pressed(min(delay, remaining)):
                 show(frames[-1])
                 break
 

@@ -27,6 +27,8 @@ actual live cluster state through `kubectl`.
   get: the Big success if you used none, the Moderate success after one or
   two, the Poor outcome (small and comic) after three or four. Any key
   skips it.
+- The game opens with a Launch teaser: a two-second pixel-art Scene picked
+  at random. Any key skips it.
 
 Content is organized the same way the real exams are:
 
@@ -97,7 +99,7 @@ Useful flags:
 ```bash
 python main.py --kubeconfig /path/to/config   # point at a specific cluster
 python main.py --reset-progress               # wipe saved progress (and the Story) and exit
-python main.py --no-animations                # no Reward Scenes after a pass
+python main.py --no-animations                # no Launch teaser, and no Reward Scenes after a pass
 ```
 
 In-game, at an exercise screen:
@@ -154,7 +156,7 @@ game/
   cluster.py               # thin kubectl wrapper (get/list/jsonpath/run)
   validator.py              # dispatches declarative checks -> pass/fail
   progress.py                # JSON-backed Completion levels and attempts
-  rewards.py                 # loads Reward Scenes and picks the Story's Chapter for a pass
+  rewards.py                 # loads Scenes; picks the Story's Chapter for a pass, or a Pool's Scene (Launch teasers)
   ui.py                        # all rich-based terminal rendering
 content/
   cka/track.yaml            # the CKA Track's metadata
@@ -164,6 +166,7 @@ content/
 rewards/
   README.md                  # the pixel-art guideline and Scene file format
   NNN_<scene>.yaml           # one pixel-art Scene per file, numbered by Chapter, with its three Endings
+  teasers/<scene>.yaml       # the Launch teasers' Pool: one plays at random when the game starts
 scripts/
   install_k0s.sh             # single-node k0s installer
   reset_environment.sh        # wipes the game-lab namespace
@@ -287,6 +290,11 @@ Endings (`big`, `moderate`, `poor`), following the pixel-art guideline, copyrigh
 more are needed. The tests check every Scene against the canvas, palette and
 length limits.
 
+Launch teasers work the same way, in `rewards/teasers/`, except that a
+teaser has just `frames:` (no Endings, no Chapter number) and runs about 2
+seconds; preview and review them with `--pool teasers` (see "Pools: Launch
+teasers" in [`rewards/README.md`](rewards/README.md)).
+
 ### Available check types (in `game/validator.py`)
 
 Every check has a `type`; the other fields it takes are listed below. The
@@ -333,8 +341,8 @@ exactly four hints, at least one check, only known check types with their
 required fields and no unknown ones, either
 cleanup commands or `cleanup: none`, and no manifest or command sequence
 folded onto one line), that every check type grades correctly
-against a fake cluster, and that every Reward Scene under `rewards/` follows
-the pixel-art guideline. Run them after editing content or art.
+against a fake cluster, and that every Scene under `rewards/` (Rewards and
+Launch teasers) follows the pixel-art guideline. Run them after editing content or art.
 
 ## What's included vs. what you might add
 
