@@ -99,7 +99,7 @@ through.
 | 36 | Goo and the Wizard | crossover | Goo absorbs a spell and glows rainbow | Goo absorbs the Wizard's beard |
 | 37 | Bolt Learns Magic | crossover | Bolt zaps a perfect sparkle | Bolt's antenna sparks and spins |
 | 38 | The Blade and the Sword | crossover | The Blade Warrior and the Knight cross weapons, then shake hands | Their weapons tangle and both fall over |
-| 39 | Halfling on the Bridge | crossover | The Halfling pilots the ship with the Captain cheering | It presses the wrong button and the lights go disco |
+| 39 | Halfling at the Helm | crossover | The Halfling flies the Shuttle out of the Starship, weaves between big asteroids, loops and docks; the Captain pops up in a window cheering (the Moderate success: it zigzags, bumps one asteroid and docks crooked, wide-eyed) | The Halfling presses the wrong button; the Shuttle's lights flash disco colours as it spins, then drifts off upside down |
 | 40 | Chasing the Glitch | both | Heroes from both worlds chase the Glitch and corner it | The Glitch hops through the portal and blows a raspberry |
 | 41 | Orc Engineers | crossover | The Orcs and Bolt build a contraption that works | It collapses into a pile |
 | 42 | Red Shirt's Luck | crossover | The Red Shirt finally dodges everything, a lucky streak | A falling apple, then an arrow, then a puff of smoke |
