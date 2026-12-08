@@ -1,0 +1,199 @@
+# Chapter 34, Skeleton in Space: the Skeleton steps aboard the Starship and
+# Bolt throws the gravity switch; the Skeleton floats up, surprised.
+# 0: the Skeleton pushes off the wall and does graceful somersaults across
+#    the cabin, landing a pose; Bolt's antenna blinks happily.
+# 1: one wobbly flip, then it drifts slowly upside down and grabs the handrail.
+# 2: its bones drift apart in all directions (skull, ribs, pelvis, arms, legs);
+#    Bolt rolls around catching them and stacks them into a slightly wrong
+#    skeleton (skull upside down, both legs on one side, an arm for a leg).
+# The Skeleton and Bolt are from the Cast library; the cabin window, the
+# gravity lever, the handrail and the loose bones are this Scene's own props.
+theme: crossover
+status: pending
+delay: 0.15
+palette:
+  S: "#6c757d"   # window frame
+  N: "#1b2a4a"   # night glass
+  w: "#ffffff"   # star
+  Y: "#fcc419"   # star, handrail
+  D: "#343a40"   # lever panel
+  K: "#1a1a1a"   # lever slot
+  A: "#adb5bd"   # lever shaft
+  R: "#fa5252"   # lever knob (up), lamp
+  G: "#69db7c"   # lever knob (down), lamp
+  W: "#ece6d3"   # bone (same as the Skeleton's)
+  B: "#a59e88"   # bone shadow
+sprites:
+  window: |
+    SSSSSSSSSSSS
+    SNNNwNNNNNNS
+    SNNNNNNNYNNS
+    SNYNNNNNNNNS
+    SNNNNNwNNNNS
+    SNNNNNNNNwNS
+    SNwNNNNNNNNS
+    SSSSSSSSSSSS
+  lever_up: |
+    DDDDDD
+    DDRRDD
+    DRRRRD
+    DDRRDD
+    DDAADD
+    DDAADD
+    DDAADD
+    DDAADD
+    DDAADD
+    DDAADD
+    DDAADD
+    DDDDDD
+    DDRRDD
+  lever_mid: |
+    DDDDDD
+    DDKKDD
+    DDKKDD
+    DDRRDD
+    DRRRRD
+    DDRRDD
+    DDAADD
+    DDAADD
+    DDAADD
+    DDAADD
+    DDAADD
+    DDDDDD
+    DDRRDD
+  lever_down: |
+    DDDDDD
+    DDKKDD
+    DDKKDD
+    DDKKDD
+    DDKKDD
+    DDKKDD
+    DDGGDD
+    DGGGGD
+    DDGGDD
+    DDAADD
+    DDAADD
+    DDDDDD
+    DDGGDD
+  rail: |
+    YY
+    YY
+    YY
+    YY
+    YY
+    YY
+    YY
+    YY
+    YY
+    YY
+    YY
+    YY
+    YY
+    YY
+    YY
+    YY
+    YY
+    YY
+    YY
+    YY
+    YY
+    YY
+    YY
+    YY
+  rib: |
+    WWWWWWWW
+    .WBBBBW.
+    WWWWWWWW
+    .WBBBBW.
+    WWWWWWWW
+    ..WBBW..
+  pelvis: |
+    .WWWWWW.
+    WWB..BWW
+    WW....WW
+  bone_v: |
+    WW
+    .W
+    .W
+    .W
+    .W
+    .W
+    .W
+    WW
+  bone_h: |
+    WWWWWWWW
+    W......W
+  skull_d: |
+    .WWWWWW.
+    WWWBBWWW
+    WKKWWKKW
+    WKKWWKKW
+    WWWWWWWW
+    .WWWWWW.
+  twinkle: |
+    Y
+  sparkle: |
+    .Y.
+    YwY
+    .Y.
+opening:
+    - window@14,0 lever_up@16,9 rail@38,0 bolt.standing@0,2 bolt.face_eyes@4,6 skeleton.skitter_a@23,4
+    - window@14,0 lever_up@16,9 rail@38,0 bolt.standing@0,2 bolt.face_eyes@4,6 skeleton.skitter_b@24,3
+    - window@14,0 lever_up@16,9 rail@38,0 bolt.standing@0,2 bolt.face_happy@4,6 skeleton.skitter_a@25,4
+    - window@14,0 lever_up@16,9 rail@38,0 bolt.standing@0,2 bolt.face_happy@4,6 skeleton.skitter_b@26,3
+    - window@14,0 lever_up@16,9 rail@38,0 bolt.standing@0,2 bolt.face_happy@4,6 skeleton.standing@27,4
+    - window@14,0 lever_up@16,9 rail@38,0 bolt.scan@0,2 bolt.face_squint@4,6 skeleton.standing@27,4
+    - window@14,0 lever_mid@16,9 rail@38,0 bolt.scan@0,2 bolt.face_squint@4,6 skeleton.standing@27,4
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.scan@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 skeleton.standing@27,4
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.scan@0,2 bolt.face_eyes@4,6 skeleton.standing@27,3 skeleton.eyes_wide@30,6
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_eyes@4,6 skeleton.cheer@27,2
+endings:
+  big:
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_happy@4,6 skeleton.kick_r@23,2
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 skeleton.float_head_left@20,4
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_happy@4,6 skeleton.upside_down@25,1
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 skeleton.float_head_right@20,5
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_happy@4,6 skeleton.standing@27,2
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 skeleton.cheer@26,1 twinkle@24,12
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_happy@4,6 skeleton.float_head_left@20,3
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 skeleton.upside_down@23,0
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_happy@4,6 skeleton.float_head_right@20,6
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 skeleton.standing@23,3
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_happy@4,6 skeleton.spin@24,2 twinkle@36,14
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 skeleton.float_head_left@20,5
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_happy@4,6 skeleton.upside_down@27,2
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 skeleton.float_head_right@20,7
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_happy@4,6 skeleton.standing@26,4 twinkle@23,9
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 skeleton.cheer@26,3 sparkle@25,0
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_happy@4,6 skeleton.spin@27,3
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 skeleton.float_head_left@20,3
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_happy@4,6 skeleton.float_head_right@20,3
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 skeleton.cheer@27,3 sparkle@23,1
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_happy@4,6 skeleton.standing@27,4 skeleton.grin@30,10
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 skeleton.cheer@27,4 sparkle@24,2
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.salute@0,2 bolt.face_happy@4,6 skeleton.cheer@27,4 twinkle@25,3
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.salute@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 skeleton.cheer@27,4
+  moderate:
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_eyes@4,6 skeleton.kick_r@23,2
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_eyes@4,6 skeleton.float_head_left@20,5
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_squint@4,6 skeleton.spin@24,4
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_squint@4,6 skeleton.upside_down@24,4
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_eyes@4,6 skeleton.upside_down@25,3
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_eyes@4,6 skeleton.upside_down@26,3
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_squint@4,6 skeleton.upside_down@27,2
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_happy@4,6 skeleton.upside_down@27,2 skeleton.grin@30,15
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 skeleton.upside_down@27,2 skeleton.grin@30,15
+  poor:
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_eyes@4,6 skeleton.headless@27,2 skeleton.skull@29,0
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@0,2 bolt.face_error@4,6 skeleton.skull@29,0 rib@23,9 pelvis@28,20 bone_h@24,2 bone_v@36,4 bone_v@27,13 bone_v@34,13
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@2,2 bolt.face_error@6,6 skeleton.skull@28,1 rib@24,8 pelvis@29,19 bone_h@26,3 bone_v@35,5 bone_v@28,14 bone_v@34,14
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@4,2 bolt.face_error@8,6 skeleton.skull@27,2 rib@25,7 pelvis@30,18 bone_h@28,4 bone_v@34,6 bone_v@29,15 bone_v@34,15
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.scan@5,2 bolt.face_eyes@9,6 skeleton.skull@26,3 rib@26,6 pelvis@24,12 bone_h@30,5 bone_v@33,7 bone_v@30,16 bone_v@34,16
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.scan@5,2 bolt.face_eyes@9,6 skeleton.skull@25,4 rib@27,5 pelvis@24,12 bone_h@28,6 bone_v@32,8 bone_v@24,15 bone_v@34,15
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.scan@5,2 bolt.face_eyes@9,6 skeleton.skull@24,5 rib@28,4 pelvis@24,12 bone_h@26,7 bone_v@31,9 bone_v@24,15 bone_v@26,15
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.scan@5,2 bolt.face_eyes@9,6 skeleton.skull@23,6 rib@24,6 pelvis@24,12 bone_h@24,8 bone_v@30,10 bone_v@24,15 bone_v@26,15
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.scan@5,2 bolt.face_eyes@9,6 skeleton.skull@22,7 rib@24,6 pelvis@24,12 bone_h@22,9 bone_v@31,12 bone_v@24,15 bone_v@26,15
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.scan@5,2 bolt.face_eyes@9,6 skeleton.skull@23,8 rib@24,6 pelvis@24,12 bone_v@22,6 bone_v@31,12 bone_v@24,15 bone_v@26,15
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.scan@5,2 bolt.face_eyes@9,6 skull_d@27,0 rib@24,6 pelvis@24,12 bone_v@22,6 bone_v@31,12 bone_v@24,15 bone_v@26,15
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.standing@5,2 bolt.face_eyes@9,6 skull_d@27,0 rib@24,6 pelvis@24,12 bone_v@22,6 bone_v@31,12 bone_v@24,15 bone_v@26,15
+    - window@14,0 lever_down@16,9 rail@38,0 bolt.salute@5,2 bolt.face_happy@9,6 bolt.antenna_green@11,2 skull_d@27,0 rib@24,6 pelvis@24,12 bone_v@22,6 bone_v@31,12 bone_v@24,15 bone_v@26,15
