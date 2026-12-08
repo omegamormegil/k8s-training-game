@@ -80,7 +80,7 @@ appears at the end.
 | 25 | Wizard Duel | quest | The Wizard out-sparkles a rival's spell | Both spells fizzle and the two wizards shrug |
 | 26 | Goo in the Engine | starship | Goo unclogs the engine and it purrs | Goo gets sucked in and pops out as a bubble |
 | 27 | Archery Contest | quest | The Halfling hits a bullseye | The arrow lands short and the Orcs laugh |
-| 28 | Enter the Glitch | both | The Glitch appears in a crackle; the Wizard and the Captain step in and shoo it, and it skitters off, trips, gets up and runs | The Glitch steals the Wizard's hat and the Captain's chair |
+| 28 | Enter the Glitch | both | The Glitch crackles in beside the Wizard and the Captain (mug in hand); the Wizard zaps a sparkle at its feet, it leaps, trips, scrambles up and flees, and the two nod at each other (the Moderate success: they chase it off, but it snatches the gold star from the Wizard's hat and runs off with it; the Wizard touches his star-less hat) | The Glitch snatches the Wizard's whole hat and the Captain's mug, and runs off wearing the hat and carrying the mug; the bald Wizard and the Captain stare |
 
 ## Act III — Crossing Over (Chapters 29–44)
 
