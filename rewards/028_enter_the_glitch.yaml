@@ -92,7 +92,7 @@ endings:
     - mug@9,13 captain.hold@0,6 wizard.standing@20,2 glitch.run_b@1,15
     - mug@9,13 captain.hold@0,6 wizard.standing@20,2 zap_a@2,17
     - mug@9,13 captain.hold@0,6 wizard.standing@20,2 wizard.shrug_left@21,13 captain.blink@4,10 zap_a@1,17
-    - mug@9,13 captain.hold@0,6 wizard.standing@20,2 wizard.shrug_left@21,13 wizard.blink@27,10 burst@1,21
+    - mug@9,5 captain.wave@0,6 wizard.standing@20,2 zap_a@19,2 wizard.staff_high@17,3
   moderate:
     - mug@9,13 captain.hold@0,6 wizard.standing@19,2 wizard.shrug_left@20,13 glitch.grin@17,15
     - mug@9,13 captain.hold@0,6 wizard.standing@18,2 glitch.hop@19,10
@@ -101,7 +101,7 @@ endings:
     - mug@9,13 captain.hold@0,6 wizard.standing@18,2 wizard.star_gone@27,5 glitch.run_a@16,15 star@17,9
     - mug@9,13 captain.hold@0,6 wizard.standing@18,2 wizard.star_gone@27,5 glitch.run_b@10,15 star@11,9
     - mug@9,13 captain.hold@0,6 wizard.standing@18,2 wizard.star_gone@27,5 glitch.run_a@4,15 star@5,9
-    - mug@9,13 captain.hold@0,6 wizard.standing@18,2 wizard.star_gone@27,5 wizard.hand_to_hat@29,5 wizard.brows@25,9 captain.mouth_open@5,12
+    - mug@9,13 captain.hold@0,6 wizard.standing@18,2 wizard.star_gone@27,5 wizard.hand_to_hat_thin@29,5 wizard.brows@25,9 captain.mouth_open@5,12
   poor:
     - mug@9,13 captain.hold@0,6 wizard.standing@20,2 glitch.grin@17,15
     - mug@9,13 captain.hold@0,6 wizard.standing@20,2 glitch.hop@19,10

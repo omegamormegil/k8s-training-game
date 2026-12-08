@@ -5,6 +5,8 @@
 # shrug_right over the sleeves) or beside it (the staff, held low or high or
 # let go, and the scroll he reads from). standing_hatless is the whole wizard
 # with his hat gone (a bald head, a few wisps), placed where `standing` goes.
+# Chapter 28 adds star_gone (a blue pixel over the hat star) and hand_to_hat /
+# hand_to_hat_thin (a raised hand touching the hat), drawn over `standing`.
 palette:
   B: "#3b5bdb"   # robe and hat
   D: "#24389c"   # robe shadow, hat brim
@@ -168,3 +170,13 @@ poses:
     ....BB
     ....BB
     ....BB
+  # A slimmer one-pixel arm for the same gesture (5 wide, placed at x+11,y+3).
+  hand_to_hat_thin: |
+    SS...
+    .SB..
+    ..B..
+    ...B.
+    ....B
+    ....B
+    ....B
+    ....B
