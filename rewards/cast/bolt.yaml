@@ -9,6 +9,7 @@
 # - faces on the screen, at bx+4, by+4: `face_eyes`, `face_happy`,
 #   `face_squint`, `face_sleepy`, `face_error` (red crosses), `face_static`,
 #   and the boot bar filling up, `boot_1`, `boot_2`, `boot_3`;
+# - `face_off` (Ch 37), the screen dead and black, at bx+4, by+4;
 # - the antenna bulb, at bx+6, by: `antenna_green`, `antenna_off`;
 # - `wheel_turn`, the wheel's shine moved round, at bx+5, by+19 (rolling).
 # Side view, for a Bolt that has to fit in a narrow space (all 22 tall): `profile`
@@ -354,3 +355,9 @@ poses:
     R.
     .R
     R.
+  # Chapter 37: screen switched off (blank, a dull reflection)
+  face_off: |
+    KKKKKK
+    KSKKKK
+    KKKKKK
+    KKKKKK
