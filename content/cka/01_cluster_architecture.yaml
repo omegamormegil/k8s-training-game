@@ -236,17 +236,58 @@ competencies:
 
       - id: cka-01-etcd-t2
         prompt: |
-          Verify the etcd snapshot at /tmp/etcd-snapshot.db is valid using
-          `etcdctl snapshot status /tmp/etcd-snapshot.db -w table`. (If there
-          is no snapshot there yet, take one first with
-          `etcdctl snapshot save`.)
+          A practice etcd member runs in the Pod `etcd-lab` in `game-lab`
+          (your k0s lab itself uses kine, not etcd), and a snapshot of it has
+          been saved to `/backup/etcd-snapshot.db` in the Pod. Its image ships
+          `etcdctl` and `etcdutl` but no shell, so run each with
+          `kubectl exec`.
+
+          Verify the snapshot with `etcdutl snapshot status`, then restore it
+          with `etcdutl snapshot restore` into a new data directory,
+          `/var/lib/etcd-from-backup`, ready for etcd to start from.
+        setup:
+          # start from a fresh member, with no restore left by an earlier Attempt
+          - "kubectl delete pod etcd-lab -n game-lab --ignore-not-found"
+          - |
+            kubectl apply -n game-lab -f - <<'EOF'
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              name: etcd-lab
+            spec:
+              containers:
+                - name: etcd
+                  image: registry.k8s.io/etcd:3.6.5-0
+                  command:
+                    - etcd
+                    - --name=etcd-lab
+                    - --data-dir=/var/lib/etcd
+                    - --listen-client-urls=http://127.0.0.1:2379
+                    - --advertise-client-urls=http://127.0.0.1:2379
+                  volumeMounts:
+                    - name: data
+                      mountPath: /var/lib/etcd
+                    - name: backup
+                      mountPath: /backup
+              volumes:
+                - name: data
+                  emptyDir: {}
+                - name: backup
+                  emptyDir: {}
+            EOF
+          - "kubectl wait --for=condition=Ready pod/etcd-lab -n game-lab --timeout=150s"
+          - "kubectl exec -n game-lab etcd-lab -- etcdctl put k8s-quest/greeting hello"
+          - "kubectl exec -n game-lab etcd-lab -- etcdctl snapshot save /backup/etcd-snapshot.db"
         hints:
-          - "You're validating an existing snapshot file — feed the snapshot's path to a status-checking subcommand."
-          - "Run `ETCDCTL_API=3 etcdctl snapshot status --help` to see output format options."
-          - "ETCDCTL_API=3 etcdctl snapshot status <path> -w table"
-          - "ETCDCTL_API=3 etcdctl snapshot status /tmp/etcd-snapshot.db -w table"
-        cleanup: none
+          - "Restoring doesn't touch the running member: it builds a brand-new data directory from the snapshot file, which etcd can then be started from. Verifying the snapshot first tells you it's readable before you rely on it."
+          - "Run `kubectl exec -n game-lab etcd-lab -- etcdutl snapshot restore --help` to find the flag that sets the new data directory, and `etcdutl snapshot status --help` for the output formats."
+          - "kubectl exec -n game-lab etcd-lab -- etcdutl snapshot status ___ -w table\nkubectl exec -n game-lab etcd-lab -- etcdutl snapshot restore ___ --data-dir ___"
+          - "kubectl exec -n game-lab etcd-lab -- etcdutl snapshot status /backup/etcd-snapshot.db -w table\nkubectl exec -n game-lab etcd-lab -- etcdutl snapshot restore /backup/etcd-snapshot.db --data-dir /var/lib/etcd-from-backup"
+        cleanup:
+          - "kubectl delete pod etcd-lab -n game-lab --ignore-not-found"
         checks:
-          - type: manual
-            prompt: "Did the snapshot status command report a valid snapshot (hash, revision, total keys)?"
-        exam_tip: "Always verify a backup immediately after taking it — a bad snapshot is worse than no backup because it creates false confidence."
+          # a restore writes the snapshot's keyspace to <data-dir>/member/snap/db, which etcdutl can read back
+          - type: command_output_contains
+            command: "kubectl exec -n game-lab etcd-lab -- etcdutl snapshot status /var/lib/etcd-from-backup/member/snap/db -w json"
+            expected: "totalKey"
+        exam_tip: "On the exam the restore is only half the job: point etcd at the new directory by editing --data-dir (and the hostPath volume) in /etc/kubernetes/manifests/etcd.yaml, then wait for the static Pod to come back."
