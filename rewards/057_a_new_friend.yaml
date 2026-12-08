@@ -1,0 +1,231 @@
+# Chapter 57, A New Friend: the Starship engine room. The engine is dark and
+# smoking, with a loose panel; the Captain scratches his head at it. The Glitch,
+# now calm and friendly, crackles in beside him, hops up, points at the engine
+# and gives a thumbs up.
+# big: the Glitch dives in through the panel, a happy crackle of sparks, and the
+#      engine roars to life (all lights, a big steady glow, rays); the Glitch
+#      pops out, the panel is back on neat, and the Captain lifts the Glitch in
+#      a cheer (bouncing it up twice, bursts of sparks). The extra beat is the
+#      celebration.
+# moderate: the Glitch hops in, the engine coughs and sputters, a foot kicks it
+#      once from inside, and it starts with a dim glow and a puff; the Glitch
+#      pops out and the Captain gives a relieved thumbs up.
+# poor: the engine lights on, off, on, off as the Glitch fixes it, un-fixes it
+#      and fixes it again, popping in and out each time; the Captain's eyes
+#      follow it, dizzy (stars circle his head). It ends with the engine off
+#      and smoking, the panel loose and the Glitch grinning.
+# Cast: the Glitch (new poses point, thumbs_up) and the Captain (new poses
+# hold_out, eyes_right, eyes_left). The engine is a one-off prop, in this file.
+theme: crossover
+status: pending
+delay: 0.15
+palette:
+  s: "#343a40"   # engine outline, dark smoke
+  S: "#868e96"   # steel
+  M: "#ced4da"   # steel highlight
+  K: "#1a1a1a"   # dark hole and window
+  g: "#6c757d"   # smoke, wires
+  R: "#7a2e1d"   # dull glow, wires
+  O: "#f08c00"   # sputtering glow
+  Y: "#ffd43b"   # bright glow, sparks
+  w: "#f8f9fa"   # glow core, sparks
+  P: "#f06595"   # static
+  C: "#22d3ee"   # static, the Glitch's foot
+  G: "#6741d9"   # the Glitch's leg
+sprites:
+  # the big engine: a chimney on top, a panel opening on the left (placed at
+  # 21,10; the panel overlays go at +2,+6), a lamp strip on top right and a
+  # round glow window on the right (+11,+6)
+  engine: |
+    ..ssssss...........
+    ..sMSSSs...........
+    sssssssssssssssssss
+    sMSSSSSSsssssssssss
+    sMSSSSSSsssssssssss
+    ssssssssssSSSSSSSSs
+    ssKKKKKKKsSSSsssSSs
+    ssKKKKKKKsSSsKKKsSs
+    ssKKKKKKKsSsKKKKKss
+    ssKKKKKKKsSsKKKKKss
+    ssKKKKKKKsSsKKKKKss
+    ssKKKKKKKsSSsKKKsSs
+    ssKKKKKKKsSSSsssSSs
+    sssssssssssssssssss
+  # the loose panel, hanging crooked from one screw (at +2,+6)
+  panel_loose: |
+    sMSSSSs
+    sMSSSSs
+    KsMSSSs
+    KsMSSSs
+    KKsMSSs
+    KKKsMSs
+    KKKKsss
+  # the panel back on, neat, with four screws (at +2,+6)
+  panel_closed: |
+    sssssss
+    sMSSSMs
+    sSSSSSs
+    sSSSSSs
+    sSSSSSs
+    sMSSSMs
+    sssssss
+  # wires inside the open hole (at +2,+6)
+  guts: |
+    .......
+    ..R....
+    ..R.gg.
+    .RR..g.
+    .R.....
+    .R..RR.
+    .......
+  # lamp strip (at +8,+3)
+  lamps_dim: |
+    .OO.RR....
+    .OO.RR....
+  lamps_bright: |
+    .YY.YY.YY.
+    .YY.YY.YY.
+  # the glow window (at +11,+6)
+  core_flick: |
+    ..sss..
+    .sRRRs.
+    sRRRRRs
+    sRRORRs
+    sRRRRRs
+    .sRRRs.
+    ..sss..
+  core_dim: |
+    ..sss..
+    .sRRRs.
+    sRROORs
+    sROOORs
+    sRROORs
+    .sRRRs.
+    ..sss..
+  core_bright: |
+    ..sss..
+    .sYYYs.
+    sYYwYYs
+    sYwwwYs
+    sYYwYYs
+    .sYYYs.
+    ..sss..
+  # a halo round the bright glow window (at +10,+5, before the window)
+  halo: |
+    .Y.YwY.Y.
+    Y.......Y
+    .........
+    Y.......w
+    w.......Y
+    Y.......Y
+    .........
+    Y.......Y
+    .Y.wYY.Y.
+  # rays over the glow (at +9,-3 and +9,-4)
+  rays: |
+    Y...w...Y.
+    .Y..Y..Y..
+    ..Y.Y.Y...
+  rays_big: |
+    Y..Y.Y..Y.
+    .Y..Y..Y..
+    ..Y.Y.Y...
+    ...YYY....
+  # sparks in the open hole (at +3,+7)
+  zap_a: |
+    C.P.C
+    .w.w.
+    P.w.P
+    .w.C.
+    C.P.w
+  zap_b: |
+    .P.C.
+    w.w.P
+    .C.w.
+    P.w.w
+    .w.P.
+  # the Glitch's leg and foot kicking out of the hole (at -4,+11)
+  foot: |
+    CCGGGG
+    CCGGGG
+  # impact star where the kick lands
+  star: |
+    .Y.
+    YwY
+    .Y.
+  # smoke over the chimney
+  smoke_a: |
+    ..sss..
+    .sgggs.
+    sgggggs
+    .sgggs.
+    ..sss..
+  smoke_b: |
+    .sss.
+    sgggs
+    sgggs
+    .sss.
+  smoke_c: |
+    .s.
+    sgs
+    .s.
+  # the Captain's dizzy stars (above his head)
+  dizzy_a: |
+    Y...Y...Y
+    .Y.....Y.
+  dizzy_b: |
+    .Y.Y.Y.Y.
+    Y.......Y
+  # a burst of cheer sparks
+  burst: |
+    Y.Y.Y
+    .YwY.
+    Y.Y.Y
+opening:
+  - captain.scratch_head@0,6 engine@21,10 panel_loose@23,16 smoke_a@22,5 smoke_c@28,2
+  - captain.scratch_head@0,6 engine@21,10 panel_loose@23,16 smoke_b@23,6 smoke_c@26,4
+  - captain.scratch_head@0,6 glitch.crackle_a@12,15 engine@21,10 panel_loose@23,16 smoke_a@24,1 smoke_c@24,6
+  - captain.standing@0,6 captain.eyes_right@2,10 glitch.crackle_b@12,15 engine@21,10 panel_loose@23,16 smoke_b@25,2 smoke_c@28,2
+  - captain.standing@0,6 captain.eyes_right@2,10 glitch.standing@12,15 engine@21,10 panel_loose@23,16 smoke_a@22,5 smoke_c@26,4
+  - captain.standing@0,6 captain.eyes_right@2,10 glitch.hop@12,12 engine@21,10 panel_loose@23,16 smoke_b@23,6 smoke_c@24,6
+  - captain.standing@0,6 captain.eyes_right@2,10 glitch.point@12,15 engine@21,10 panel_loose@23,16 smoke_a@24,1 smoke_c@28,2
+  - captain.standing@0,6 captain.eyes_right@2,10 glitch.point@12,15 engine@21,10 panel_loose@23,16 smoke_b@25,2 smoke_c@26,4
+  - captain.standing@0,6 captain.eyes_right@2,10 glitch.thumbs_up@12,15 engine@21,10 panel_loose@23,16 smoke_a@22,5 smoke_c@24,6
+  - captain.standing@0,6 captain.eyes_right@2,10 glitch.thumbs_up@12,15 engine@21,10 panel_loose@23,16 smoke_b@23,6 smoke_c@28,2
+endings:
+  big:
+    - captain.standing@0,6 captain.eyes_right@2,10 glitch.hop@15,10 engine@21,10 panel_loose@23,16 smoke_a@22,5
+    - captain.standing@0,6 captain.eyes_right@2,10 glitch.hop@19,8 engine@21,10 panel_loose@23,16 smoke_b@23,6
+    - captain.standing@0,6 captain.eyes_right@2,10 engine@21,10 guts@23,16 zap_a@24,17 smoke_c@24,6
+    - captain.standing@0,6 captain.eyes_right@2,10 engine@21,10 guts@23,16 lamps_dim@29,13 zap_b@24,17 smoke_c@26,4
+    - captain.standing@0,6 captain.eyes_right@2,10 engine@20,10 guts@22,16 lamps_dim@28,13 core_dim@31,16 zap_a@23,17
+    - captain.standing@0,6 captain.eyes_right@2,10 engine@20,10 guts@22,16 lamps_bright@28,13 halo@30,15 core_bright@31,16 rays@29,7 zap_b@23,17
+    - captain.standing@0,6 captain.eyes_right@2,10 engine@21,10 guts@23,16 lamps_bright@29,13 halo@31,15 core_bright@32,16 rays_big@30,6 zap_a@24,17
+    - captain.standing@0,6 captain.eyes_right@2,10 engine@20,10 guts@22,16 lamps_bright@28,13 halo@30,15 core_bright@31,16 rays_big@29,6 glitch.hop@21,13
+    - captain.standing@0,6 captain.eyes_right@2,10 engine@21,10 panel_closed@23,16 lamps_bright@29,13 halo@31,15 core_bright@32,16 rays_big@30,6 glitch.hop@15,8
+    - captain.hold_out@0,6 glitch.grin@11,6 engine@21,10 panel_closed@23,16 lamps_bright@29,13 halo@31,15 core_bright@32,16 rays@30,7
+    - captain.hold_out@0,3 captain.mouth_open@5,9 glitch.hands_up@11,3 burst@19,3 burst@5,0 engine@21,10 panel_closed@23,16 lamps_bright@29,13 halo@31,15 core_bright@32,16 rays_big@30,6
+    - captain.hold_out@0,6 captain.mouth_open@5,12 glitch.grin@11,6 engine@21,10 panel_closed@23,16 lamps_bright@29,13 halo@31,15 core_bright@32,16 rays@30,7
+    - captain.hold_out@0,3 captain.mouth_open@5,9 glitch.hands_up@11,3 burst@19,0 burst@6,0 engine@21,10 panel_closed@23,16 lamps_bright@29,13 halo@31,15 core_bright@32,16 rays_big@30,6
+    - captain.hold_out@0,6 glitch.grin@11,6 engine@21,10 panel_closed@23,16 lamps_bright@29,13 halo@31,15 core_bright@32,16 rays_big@30,6
+  moderate:
+    - captain.standing@0,6 captain.eyes_right@2,10 glitch.hop@15,10 engine@21,10 panel_loose@23,16 smoke_a@22,5
+    - captain.standing@0,6 captain.eyes_right@2,10 glitch.hop@19,8 engine@21,10 panel_loose@23,16 smoke_b@23,6
+    - captain.standing@0,6 captain.eyes_right@2,10 engine@21,10 guts@23,16 smoke_a@22,5 smoke_c@28,2
+    - captain.scratch_head@0,6 engine@20,10 guts@22,16 core_flick@31,16 smoke_b@22,6 smoke_c@25,4
+    - captain.scratch_head@0,6 engine@21,10 guts@23,16 core_flick@32,16 smoke_a@24,1 smoke_c@24,6
+    - captain.standing@0,6 captain.eyes_right@2,10 engine@20,10 guts@22,16 core_flick@31,16 smoke_b@22,6 foot@16,21 star@14,20
+    - captain.standing@0,6 captain.eyes_right@2,10 engine@21,10 guts@23,16 lamps_dim@29,13 core_dim@32,16 smoke_a@22,5 smoke_c@24,6
+    - captain.standing@0,6 captain.eyes_right@2,10 engine@21,10 guts@23,16 lamps_dim@29,13 core_dim@32,16 smoke_b@23,6 glitch.hop@22,13
+    - captain.standing@0,6 captain.eyes_right@2,10 engine@21,10 panel_closed@23,16 lamps_dim@29,13 core_dim@32,16 smoke_c@24,6 glitch.hop@16,10
+    - captain.thumbs_up@0,6 glitch.grin@12,15 engine@21,10 panel_closed@23,16 lamps_dim@29,13 core_dim@32,16 smoke_c@24,6
+  poor:
+    - captain.standing@0,6 captain.eyes_right@2,10 glitch.hop@15,10 engine@21,10 panel_loose@23,16 smoke_a@22,5
+    - captain.standing@0,6 captain.eyes_right@2,10 engine@21,10 guts@23,16 lamps_bright@29,13 halo@31,15 core_bright@32,16 zap_a@24,17
+    - captain.standing@0,6 captain.eyes_left@2,10 engine@21,10 guts@23,16 lamps_bright@29,13 halo@31,15 core_bright@32,16 glitch.hop@22,13
+    - captain.standing@0,6 captain.eyes_left@2,10 dizzy_a@2,3 glitch.standing@14,15 engine@21,10 guts@23,16 smoke_a@22,5 smoke_c@28,2
+    - captain.standing@0,6 captain.eyes_right@2,10 dizzy_b@2,3 glitch.hop@16,10 engine@21,10 guts@23,16 smoke_b@23,6
+    - captain.standing@0,6 captain.eyes_right@2,10 dizzy_a@2,3 engine@21,10 guts@23,16 lamps_bright@29,13 halo@31,15 core_bright@32,16 zap_b@24,17
+    - captain.standing@0,6 captain.eyes_left@2,10 dizzy_b@2,3 engine@21,10 guts@23,16 lamps_bright@29,13 halo@31,15 core_bright@32,16 glitch.hop@22,13
+    - captain.standing@0,6 captain.eyes_left@2,10 dizzy_a@2,3 glitch.grin@14,15 engine@21,10 panel_loose@23,16 smoke_a@24,1 smoke_c@28,2
+    - captain.standing@0,6 captain.eyes_left@2,10 dizzy_b@2,3 glitch.grin@14,15 engine@21,10 panel_loose@23,16 smoke_b@25,2 smoke_c@26,4
