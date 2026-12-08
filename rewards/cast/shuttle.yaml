@@ -1,0 +1,55 @@
+# The Shuttle (see rewards/STORY.md): a small boxy ferry for the Starship's
+# Crew, nose to the left, with a big cockpit window, a plain orange stripe,
+# a single engine at the back and two landing feet. Hull colours match
+# rewards/cast/starship.yaml, so the two look like one fleet.
+#
+# Poses are 13x8: fly (the empty ship) and tilt (nose up a pixel, for a
+# wobble or a correction). Overlays, placed over the window at the ship's
+# x,y plus (+2,+1) (+2,+0 on the tilted ship): the Captain at the controls
+# (pilot_captain, steady; pilot_captain_wince, small tense
+# mouth; pilot_captain_grin, pleased). Engine puffs are the Scene's own
+# sprites, placed at x+13; pilots use the Captain's colours.
+palette:
+  W: "#dfe5ec"   # hull
+  g: "#93a0b1"   # hull shadow, landing feet
+  C: "#4dabf7"   # window glass
+  A: "#f08c00"   # stripe
+  f: "#0ca678"   # fin
+  N: "#5c6470"   # engine nozzle
+  H: "#6b4423"   # pilot hair
+  S: "#e8ad84"   # pilot skin
+  K: "#1a1a1a"   # pilot eyes and mouth
+poses:
+  fly: |
+    ...WWWWWWf...
+    .WCCCCCWWWWf.
+    WWCCCCCWWWWWN
+    WWCCCCCAAAAAN
+    WWCCCCCWWWWWN
+    .WWWWWWWWWWWN
+    ..gggggggggg.
+    ..gg.....gg..
+  tilt: |
+    ...WWWWWWf...
+    .WCCCCCWWWWf.
+    WWCCCCCWWWWWN
+    WWCCCCCAAAAAN
+    .WCCCCCWWWWWN
+    ..WWWWWWWWWWN
+    ...ggggggggg.
+    ...gg....gg..
+  pilot_captain: |
+    HHHHH
+    SKSKS
+    SSSSS
+    CSSSC
+  pilot_captain_wince: |
+    HHHHH
+    SKSKS
+    SSKSS
+    CSSSC
+  pilot_captain_grin: |
+    HHHHH
+    SKSKS
+    SSSSS
+    CKKKC
