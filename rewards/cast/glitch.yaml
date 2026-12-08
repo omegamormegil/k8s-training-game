@@ -15,6 +15,8 @@
 # out to the right, 9 wide) and thumbs_up (right arm up with a cyan thumb, 9 wide).
 # Chapter 40 adds worried, sweat (a drop beside it), raspberry (tongue out) and spit.
 # Chapter 54: `worried_wavy` (7x9) is `standing` looking up, pupils high, a wobbly mouth.
+# (both arms up, to hold something above its head). Chapter 44 adds pout (a
+# frown, 5 wide, drawn over standing's mouth at x+1,y+6).
 palette:
   G: "#6741d9"   # body
   W: "#f8f9fa"   # eyes, teeth
@@ -242,3 +244,7 @@ poses:
     GKGKGKG
     .GGGGG.
     CC...CC
+  # Chapter 44: a sulky frown, placed at x+1,y+6 over `standing`.
+  pout: |
+    GKKKG
+    KGGGK
