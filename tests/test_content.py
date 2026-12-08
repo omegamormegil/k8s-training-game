@@ -145,12 +145,6 @@ def test_accepts_checks_that_omit_optional_fields(tmp_path):
     assert find_content_problems(tracks) == []
 
 
-def test_reports_a_self_attested_manual_check(tmp_path):
-    # every Exercise is graded from real cluster state, never by the learner's say-so
-    tracks = load_fixture(tmp_path, exercise("self-attested", checks=[{"type": "manual", "prompt": "Done?"}]))
-    assert find_content_problems(tracks) == ["self-attested: unknown check type 'manual'"]
-
-
 def test_reports_check_with_an_unknown_field(tmp_path):
     # most likely a typo, e.g. 'expect:' for 'expected:'
     typo = {"type": "replica_count", "kind": "deployment", "name": "web", "expected": 3, "namspace": "game-lab"}

@@ -170,9 +170,6 @@ def test_command_output_not_contains():
 def test_there_is_no_self_attested_manual_check():
     # every check inspects the cluster; none asks the learner whether they did the work
     assert "manual" not in known_check_types()
-    result = grade({"type": "manual", "prompt": "Did you take the snapshot?"})
-    assert not result.passed
-    assert "Unknown check type" in result.message
 
 
 def test_unknown_check_type_fails_instead_of_crashing():

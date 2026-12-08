@@ -196,15 +196,22 @@ competencies:
           # metrics-server briefly shows re-created Pods the usage of the old ones of the same name
           - "kubectl label pod -n game-lab -l app=top-lab k8s-quest/usage- 2>/dev/null; true"
           - "for i in 1 2 3; do kubectl exec -n game-lab top-lab-$i -- rm -f /dev/shm/ballast; done"
-          # one Pod, picked at random, fills 48 MiB of its in-memory /dev/shm, so nothing
-          # in the Pod specs gives it away; then wait (a scrape or two) until 'kubectl top'
-          # lists it first with the others near zero
+          # one Pod, picked at random, fills its in-memory /dev/shm, so nothing in the Pod
+          # specs gives it away; then wait (a scrape or two) until 'kubectl top' lists it
+          # first, with the runner-up near zero (so no stale numbers from old Pods remain)
           - |
+            ballast_mib=48      # what the chosen Pod holds: fits /dev/shm's 64 MiB and the 128Mi limit
+            near_zero_mib=8     # an idle busybox Pod shows about 0Mi
+            wait_seconds=120    # each 'kubectl top' is capped at 5 s, so this stays under the 180 s setup timeout
             n=$(awk 'BEGIN { srand(); print int(rand() * 3) + 1 }')
-            kubectl exec -n game-lab top-lab-$n -- dd if=/dev/zero of=/dev/shm/ballast bs=1M count=48
-            for i in $(seq 1 40); do
-              kubectl top pods -n game-lab -l app=top-lab --sort-by=memory --no-headers 2>/dev/null |
-                awk -v want=top-lab-$n 'NR == 1 && $1 == want { first = 1 } NR == 2 && $3 + 0 < 8 { rest = 1 } END { exit !(first && rest && NR == 3) }' && break
+            kubectl exec -n game-lab top-lab-$n -- dd if=/dev/zero of=/dev/shm/ballast bs=1M count=$ballast_mib
+            deadline=$(( $(date +%s) + wait_seconds ))
+            until kubectl top pods -n game-lab -l app=top-lab --sort-by=memory --no-headers --request-timeout=5s 2>/dev/null |
+                awk -v want=top-lab-$n -v low=$near_zero_mib 'NR == 1 { ok = ($1 == want) } NR == 2 { ok = ok && ($3 + 0 < low) } END { exit !(ok && NR == 3) }'; do
+              if [ "$(date +%s)" -ge "$deadline" ]; then
+                echo "WARNING: after ${wait_seconds}s, 'kubectl top' still doesn't list top-lab-$n first; is metrics-server running? (kubectl get apiservice v1beta1.metrics.k8s.io)" >&2
+                break
+              fi
               sleep 3
             done
             true
