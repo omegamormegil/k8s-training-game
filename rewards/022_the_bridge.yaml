@@ -11,7 +11,8 @@
 # The Captain gains two poses (seated, seated_raise) and the Science Officer
 # one (dive).
 theme: starship
-status: pending
+status: approved
+note: "needs revision because it looks strange how the science officer flies into the air."
 delay: 0.18
 palette:
   L: "#868e96"   # window frame, table top, steam

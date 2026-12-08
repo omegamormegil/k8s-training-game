@@ -7,7 +7,7 @@
 # The Shuttle is new in this Chapter: rewards/cast/shuttle.yaml (the Captain at
 # the controls); the Starship is from rewards/cast/starship.yaml.
 theme: starship
-status: pending
+status: approved
 delay: 0.16
 palette:
   G: "#40c057"   # docking light, go

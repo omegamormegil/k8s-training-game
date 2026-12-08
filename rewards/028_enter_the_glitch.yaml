@@ -15,7 +15,8 @@
 # The Glitch joins the Cast library here (rewards/cast/glitch.yaml), and the
 # Wizard gains one pose, standing_hatless.
 theme: crossover
-status: pending
+status: approved
+note: "needs revision, unclear what success is here. Is that a door or a mirror? Not clear what the difference is between moderate and big"
 delay: 0.15
 palette:
   B: "#3b5bdb"   # hat (the Wizard's blue)

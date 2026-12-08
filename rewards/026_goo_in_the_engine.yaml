@@ -11,7 +11,7 @@
 # The engine is a one-off prop, so it lives in this file. No Crew member
 # (deviation: the canvas is too small to crowd in a watcher).
 theme: starship
-status: pending
+status: approved
 delay: 0.15
 palette:
   s: "#343a40"   # engine outline, dark smoke

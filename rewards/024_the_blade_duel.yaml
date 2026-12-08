@@ -6,7 +6,8 @@
 # The Warrior and the Captain are from the Cast library; the Captain's practice
 # baton is this Scene's own.
 theme: starship
-status: pending
+status: approved
+note: "needs revision, the rod held by the sci fi guy just looks like a stick, it should look more advanced"
 delay: 0.16
 palette:
   N: "#7a5230"   # baton (the Warrior's staff colour)

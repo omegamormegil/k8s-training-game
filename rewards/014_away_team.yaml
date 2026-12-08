@@ -16,7 +16,7 @@
 # Revised after review (issue #46): the crystal is now big (9 x 13 pixels)
 # and faceted, and sits clear of the Crew.
 theme: starship
-status: pending
+status: approved
 delay: 0.15
 palette:
   A: "#adb5bd"   # rock, dust

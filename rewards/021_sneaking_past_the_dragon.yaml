@@ -8,7 +8,7 @@
 #   the Halfling hops in fright and runs away empty-handed.
 # The Halfling and the Dragon are from the Cast library.
 theme: quest
-status: pending
+status: approved
 delay: 0.15
 palette:
   P: "#845ef7"   # Dragon tail (same as the Dragon's scales)
