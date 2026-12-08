@@ -47,6 +47,14 @@ def parse_args():
     return p.parse_args()
 
 
+def set_up(exercise: Exercise, cluster: ClusterClient) -> None:
+    """Runs the Exercise's setup, if it has any. Setup may wait a while (e.g.
+    for a Pod's image to pull), so the learner is told it's running."""
+    if exercise.setup:
+        ui.info("Setting up the lab…")
+        cluster.run_commands(exercise.setup)
+
+
 def start_reattempt(exercise: Exercise, cluster: ClusterClient, progress: ProgressTracker) -> None:
     """Runs an Exercise reset and sets the Exercise up again, so the work
     starts from scratch in a new Attempt with no hints revealed. The best
@@ -60,8 +68,7 @@ def start_reattempt(exercise: Exercise, cluster: ClusterClient, progress: Progre
     else:
         ui.warn("This exercise has no cleanup commands defined.")
     progress.reset_exercise(exercise.id)
-    if exercise.setup:
-        cluster.run_commands(exercise.setup)
+    set_up(exercise, cluster)
 
 
 def reset_track(track: Track, cluster: ClusterClient, progress: ProgressTracker) -> bool:
@@ -93,8 +100,8 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
     # leaving and re-opening the exercise doesn't wipe them. Setup runs only
     # when a new Attempt starts from the starting state, so re-opening
     # doesn't undo the learner's work.
-    if progress.start_attempt(exercise.id) and exercise.setup:
-        cluster.run_commands(exercise.setup)
+    if progress.start_attempt(exercise.id):
+        set_up(exercise, cluster)
 
     while True:
         ui.clear()

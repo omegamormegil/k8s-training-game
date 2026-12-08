@@ -145,3 +145,20 @@ def test_a_reattempts_pass_replays_the_exercises_chapter_with_its_new_ending(tmp
     play(Exercise(id="ex-3", prompt="And this."), "c", "b")  # the Story carries on
 
     assert played == [(1, BIG), (2, BIG), (1, MODERATE), (3, BIG)]
+
+
+def test_the_learner_is_told_while_setup_runs(tmp_path, monkeypatch):
+    # Setup may wait minutes for an image to pull, so it shouldn't look frozen.
+    exercise = Exercise(id="ex-1", prompt="Fix it.", setup=["apply broken"], cleanup=["delete broken"])
+    shown = []
+    monkeypatch.setattr(ui, "info", shown.append)
+    open_exercise(monkeypatch, exercise, FakeCluster(), ProgressTracker(str(tmp_path / "progress.json")), "b")
+    assert shown == ["Setting up the lab…"]
+
+
+def test_nothing_is_shown_for_an_exercise_without_setup(tmp_path, monkeypatch):
+    exercise = Exercise(id="ex-1", prompt="Look around.", needs_no_cleanup=True)
+    shown = []
+    monkeypatch.setattr(ui, "info", shown.append)
+    open_exercise(monkeypatch, exercise, FakeCluster(), ProgressTracker(str(tmp_path / "progress.json")), "b")
+    assert shown == []
