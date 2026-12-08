@@ -1,0 +1,186 @@
+# Chapter 32, Orcs vs Away Team: the Orc Trio stomp in from the left, clubs
+# raised; the Captain strides in from the right with a ray gun.
+# Big success: the Captain raises the gun and fires three dazzling bursts of
+#   coloured light into the sky, one after another; the Orcs gape, drop their
+#   clubs and run off screen left, and the Captain cheers over the dropped clubs.
+# Moderate success: one plain shot; the Orcs flinch (eyes shut, a step back),
+#   then back away slowly, grumbling, and walk off with their clubs.
+# Poor outcome: the Captain raises the gun and it only clicks; the Orcs and the
+#   Captain stare at each other, then both turn and run, the Orcs off the left
+#   edge and the Captain off the right, leaving clubs and the gun on the ground.
+# The Orc Trio and the Captain are from the Cast library:
+# rewards/cast/orc_trio.yaml and rewards/cast/captain.yaml. The clubs, the ray
+# gun and the light show are this Scene's own props.
+theme: crossover
+status: pending
+delay: 0.15
+palette:
+  T: "#8b5a2b"   # club
+  t: "#5c3d1e"   # club handle
+  M: "#98a2ad"   # gun
+  K: "#1a1a1a"   # gun
+  c: "#3bc9db"   # cyan light, muzzle
+  p: "#ff8787"   # pink light
+  Y: "#ffd43b"   # yellow light
+  w: "#ffffff"   # gleams, dust
+
+sprites:
+  club: |
+    TTT
+    TTT
+    .t.
+    .t.
+    .t.
+    .t.
+  club_flat: |
+    ..TTT.
+    ttTTTT
+    ..TTT.
+  gun_up: |
+    .c.
+    .M.
+    MKM
+    MKM
+    KKK
+    .K.
+  gun_low: |
+    KK
+    MM
+    MM
+    cc
+  gun_flat: |
+    MMMMMc
+    KKKKKK
+  click: |
+    w.w
+    .w.
+    w.w
+  grr: |
+    w.w.w
+    .w.w.
+  dust: |
+    .w.
+    w.w
+    .w.
+  sparkle: |
+    .Y.
+    YwY
+    .Y.
+  ray_c: |
+    cc......
+    ..cc....
+    ....cc..
+    ......cc
+  pop_c: |
+    .c.
+    cwc
+    .c.
+  burst_c: |
+    c.c.c
+    .cwc.
+    cwwwc
+    .cwc.
+    c.c.c
+  fade_c: |
+    .c.c.
+    c...c
+    .....
+    c...c
+    .c.c.
+  ray_p: |
+    ppppp...............
+    .....ppppp..........
+    ..........ppppp.....
+    ...............ppppp
+  pop_p: |
+    .p.
+    pwp
+    .p.
+  burst_p: |
+    p.p.p
+    .pwp.
+    pwwwp
+    .pwp.
+    p.p.p
+  fade_p: |
+    .p.p.
+    p...p
+    .....
+    p...p
+    .p.p.
+  ray_y: |
+    YYYYYYY.......................
+    .......YYYYYYYY...............
+    ...............YYYYYYYY.......
+    .......................YYYYYYY
+  pop_y: |
+    .Y.
+    YwY
+    .Y.
+  burst_y: |
+    Y.Y.Y
+    .YwY.
+    YwwwY
+    .YwY.
+    Y.Y.Y
+  fade_y: |
+    .Y.Y.
+    Y...Y
+    .....
+    Y...Y
+    .Y.Y.
+opening:
+  - orc_trio.big_step_a@0,5 orc_trio.mid_step_a@2,8 orc_trio.small_step_a@4,12 club@12,12 club@11,14 club@11,15 captain.step_a@28,6 gun_low@38,18
+  - orc_trio.big_step_b@0,5 orc_trio.mid_step_b@3,8 orc_trio.small_step_b@5,12 club@12,12 club@12,14 club@12,15 captain.step_b@28,6 gun_low@38,18
+  - orc_trio.big_step_a@0,5 orc_trio.mid_step_a@5,8 orc_trio.small_step_a@8,12 club@12,12 club@14,14 club@15,15 captain.step_a@27,6 gun_low@37,18
+  - orc_trio.big_step_b@0,5 orc_trio.mid_step_b@6,8 orc_trio.small_step_b@11,12 club@12,12 club@15,14 club@18,15 captain.step_b@27,6 gun_low@37,18
+  - orc_trio.big_step_a@0,5 orc_trio.mid_step_a@8,8 orc_trio.small_step_a@14,12 club@12,12 club@17,14 club@21,15 captain.standing@26,6 gun_low@36,18
+  - orc_trio.big_fist@0,5 orc_trio.mid_fist@8,8 orc_trio.small_fist@14,12 club@13,6 club@19,9 club@23,12 captain.standing@26,6 gun_low@36,18
+  - orc_trio.big_fist@0,5 orc_trio.mid_fist@8,8 orc_trio.small_fist@14,12 club@13,6 club@19,9 club@23,12 grr@4,2 captain.standing@26,6 gun_low@36,18
+  - orc_trio.big_fist@0,5 orc_trio.mid_fist@8,8 orc_trio.small_fist@14,12 club@13,6 club@19,9 club@23,12 captain.standing@26,6 gun_low@36,18 captain.blink@30,10
+endings:
+  big:
+    - orc_trio.big_fist@0,5 orc_trio.mid_fist@8,8 orc_trio.small_fist@14,12 club@13,6 club@19,9 club@23,12 captain.arms_up@26,6 gun_up@35,4
+    - orc_trio.big_fist@0,5 orc_trio.mid_fist@8,8 orc_trio.small_fist@14,12 club@13,6 club@19,9 club@23,12 captain.arms_up@26,6 gun_up@35,4 ray_c@29,0
+    - orc_trio.big_fist@0,5 orc_trio.mid_fist@8,8 orc_trio.small_fist@14,12 club@13,6 club@19,9 club@23,12 captain.arms_up@26,6 gun_up@35,4 pop_c@27,1
+    - orc_trio.big_standing@0,5 orc_trio.mid_standing@8,8 orc_trio.small_standing@14,12 club@12,12 club@17,14 club@21,15 orc_trio.big_jaw_drop@4,13 orc_trio.mid_jaw_drop@12,15 orc_trio.small_jaw_drop@17,17 captain.arms_up@26,6 gun_up@35,4 burst_c@26,0
+    - orc_trio.big_standing@0,5 orc_trio.mid_standing@8,8 orc_trio.small_standing@14,12 club@12,12 club@17,14 club@21,15 orc_trio.big_jaw_drop@4,13 orc_trio.mid_jaw_drop@12,15 orc_trio.small_jaw_drop@17,17 captain.arms_up@26,6 gun_up@35,4 fade_c@26,0
+    - orc_trio.big_standing@0,5 orc_trio.mid_standing@8,8 orc_trio.small_standing@14,12 orc_trio.big_jaw_drop@4,13 orc_trio.mid_jaw_drop@12,15 orc_trio.small_jaw_drop@17,17 captain.arms_up@26,6 gun_up@35,4 ray_p@17,0 club_flat@3,15 club_flat@10,16 club_flat@17,17
+    - orc_trio.big_standing@0,5 orc_trio.mid_standing@8,8 orc_trio.small_standing@14,12 orc_trio.big_jaw_drop@4,13 orc_trio.mid_jaw_drop@12,15 orc_trio.small_jaw_drop@17,17 captain.arms_up@26,6 gun_up@35,4 pop_p@15,1 club_flat@3,21 club_flat@10,21 club_flat@17,21
+    - orc_trio.big_standing@0,5 orc_trio.mid_standing@8,8 orc_trio.small_standing@14,12 orc_trio.big_jaw_drop@4,13 orc_trio.mid_jaw_drop@12,15 orc_trio.small_jaw_drop@17,17 captain.arms_up@26,6 gun_up@35,4 burst_p@14,0 club_flat@3,21 club_flat@10,21 club_flat@17,21
+    - orc_trio.big_step_a@0,5 orc_trio.mid_step_a@3,8 orc_trio.small_step_a@9,12 captain.arms_up@26,6 gun_up@35,4 fade_p@14,0 ray_y@7,0 club_flat@3,21 club_flat@10,21 club_flat@17,21
+    - orc_trio.small_step_b@4,12 captain.arms_up@26,6 gun_up@35,4 pop_y@5,1 club_flat@3,21 club_flat@10,21 club_flat@17,21
+    - orc_trio.small_step_a@0,12 captain.arms_up@26,6 gun_up@35,4 burst_y@4,0 club_flat@3,21 club_flat@10,21 club_flat@17,21
+    - captain.arms_up@26,6 gun_up@35,4 fade_y@4,0 club_flat@3,21 club_flat@10,21 club_flat@17,21 burst_c@26,0
+    - captain.arms_up@26,6 gun_up@35,4 sparkle@27,1 sparkle@15,0 burst_p@14,0 club_flat@3,21 club_flat@10,21 club_flat@17,21
+    - captain.arms_up@26,6 gun_up@35,4 sparkle@5,2 sparkle@20,1 fade_c@26,0 club_flat@3,21 club_flat@10,21 club_flat@17,21
+    - captain.arms_up@26,6 gun_up@35,4 sparkle@9,0 sparkle@30,1 club_flat@3,21 club_flat@10,21 club_flat@17,21 captain.blink@30,10
+    - captain.arms_up@26,6 gun_up@35,4 sparkle@17,1 sparkle@6,0 sparkle@28,1 club_flat@3,21 club_flat@10,21 club_flat@17,21
+  moderate:
+    - orc_trio.big_fist@0,5 orc_trio.mid_fist@8,8 orc_trio.small_fist@14,12 club@13,6 club@19,9 club@23,12 captain.arms_up@26,6 gun_up@35,4
+    - orc_trio.big_fist@0,5 orc_trio.mid_fist@8,8 orc_trio.small_fist@14,12 club@13,6 club@19,9 club@23,12 captain.arms_up@26,6 gun_up@35,4 ray_c@29,0
+    - orc_trio.big_standing@0,5 orc_trio.mid_standing@8,8 orc_trio.small_standing@14,12 club@12,12 club@17,14 club@21,15 orc_trio.blink@4,10 orc_trio.blink@11,13 orc_trio.blink@16,15 captain.arms_up@26,6 gun_up@35,4 burst_c@26,0
+    - orc_trio.big_standing@0,5 orc_trio.mid_standing@7,8 orc_trio.small_standing@13,12 club@12,12 club@16,14 club@20,15 orc_trio.blink@4,10 orc_trio.blink@10,13 orc_trio.blink@15,15 captain.arms_up@26,6 gun_up@35,4 fade_c@26,0
+    - orc_trio.big_standing@0,5 orc_trio.mid_standing@7,8 orc_trio.small_standing@13,12 club@12,12 club@16,14 club@20,15 captain.standing@26,6 gun_low@36,18
+    - orc_trio.big_step_a@0,5 orc_trio.mid_step_a@6,8 orc_trio.small_step_a@12,12 club@12,12 club@15,14 club@19,15 grr@4,2 captain.standing@26,6 gun_low@36,18
+    - orc_trio.big_step_b@0,5 orc_trio.mid_step_b@4,8 orc_trio.small_step_b@10,12 club@12,12 club@13,14 club@17,15 captain.standing@26,6 gun_low@36,18
+    - orc_trio.mid_step_a@2,8 orc_trio.small_step_a@8,12 club@11,14 club@15,15 grr@3,5 captain.standing@26,6 gun_low@36,18
+    - orc_trio.mid_step_b@0,8 orc_trio.small_step_b@6,12 club@9,14 club@13,15 captain.standing@26,6 gun_low@36,18
+    - orc_trio.small_step_a@4,12 club@11,15 captain.standing@26,6 gun_low@36,18
+    - orc_trio.small_step_b@2,12 club@9,15 captain.standing@26,6 gun_low@36,18
+    - orc_trio.small_step_a@0,12 club@7,15 captain.standing@26,6 gun_low@36,18
+    - captain.nod@26,6 gun_low@36,18
+    - captain.standing@26,6 gun_low@36,18
+    - captain.standing@26,6 gun_low@36,18 captain.blink@30,10
+    - captain.standing@26,6 gun_low@36,18
+  poor:
+    - orc_trio.big_fist@0,5 orc_trio.mid_fist@8,8 orc_trio.small_fist@14,12 club@13,6 club@19,9 club@23,12 captain.arms_up@26,6 gun_up@35,4
+    - orc_trio.big_fist@0,5 orc_trio.mid_fist@8,8 orc_trio.small_fist@14,12 club@13,6 club@19,9 club@23,12 captain.arms_up@26,6 gun_up@35,4 click@35,1
+    - orc_trio.big_standing@0,5 orc_trio.mid_standing@8,8 orc_trio.small_standing@14,12 club@12,12 club@17,14 club@21,15 captain.standing@26,6 gun_low@36,18
+    - orc_trio.big_standing@0,5 orc_trio.mid_standing@8,8 orc_trio.small_standing@14,12 club@12,12 club@17,14 club@21,15 orc_trio.big_jaw_drop@4,13 orc_trio.mid_jaw_drop@12,15 orc_trio.small_jaw_drop@17,17 captain.standing@26,6 gun_low@36,18 captain.mouth_open@31,12
+    - orc_trio.big_standing@0,5 orc_trio.mid_standing@8,8 orc_trio.small_standing@14,12 club@12,12 club@17,14 club@21,15 orc_trio.big_jaw_drop@4,13 orc_trio.mid_jaw_drop@12,15 orc_trio.small_jaw_drop@17,17 captain.standing@26,6 gun_low@36,18 captain.mouth_open@31,12 captain.blink@30,10
+    - orc_trio.big_step_a@0,5 orc_trio.mid_step_a@4,8 orc_trio.small_step_a@10,12 captain.step_a@27,6 gun_flat@31,22 club_flat@3,21 club_flat@10,21 club_flat@17,21
+    - orc_trio.mid_step_b@0,8 orc_trio.small_step_b@5,12 captain.step_b@28,6 gun_flat@31,22 club_flat@3,21 club_flat@10,21 club_flat@17,21
+    - orc_trio.small_step_a@0,12 dust@30,20 gun_flat@31,22 club_flat@3,21 club_flat@10,21 club_flat@17,21
+    - gun_flat@31,22 dust@1,19 club_flat@3,21 club_flat@10,21 club_flat@17,21
+    - gun_flat@31,22 club_flat@3,21 club_flat@10,21 club_flat@17,21
