@@ -1,0 +1,224 @@
+# Chapter 14, Away Team: the Crew and Bolt explore a planet.
+# opening: the Crew walk across a planet while Bolt rolls ahead of them to the
+#   front, and spots something (a "!").
+# big: Bolt holds out its scanner and sweeps a scan line across a flower, its
+#   screen fills with a readout (a flower icon, then a tick), and the Captain
+#   and the Red Shirt cheer while Bolt salutes.
+# moderate: one plain pass of the scanner over the flower, a readout, and a
+#   small wave from the Captain.
+# poor: Bolt scans the Red Shirt, who stepped in the way, by mistake. The
+#   readout shows a little red figure, the Red Shirt sneezes, and Bolt's
+#   screen shows an error while the flower, off to the right, is left alone.
+# The Crew and Bolt are from the Cast library (captain, red_shirt and bolt;
+# the Science Officer is left out to stay within the 24-colour limit). Bolt's `scan` pose is new.
+theme: starship
+status: pending
+delay: 0.15
+palette:
+  Y: "#fcc419"   # petals, sparkle
+  R: "#fa5252"   # flower centre, readout figure
+  G: "#69db7c"   # stem, grass, tick
+  c: "#3bc9db"   # scan beam
+  w: "#ffffff"   # scan glint, sneeze spray
+sprites:
+  flower: |
+    ..YYY..
+    .YYRYY.
+    ..YYY..
+    ...G...
+    .G.G...
+    .GGG.G.
+    ...GGG.
+    ...G...
+  ground: |
+    ..G....G.....G.....G.......G....G....G..
+  scanline: |
+    c
+    w
+    c
+    w
+    c
+    w
+    c
+    w
+    c
+  bang: |
+    .Y.
+    .Y.
+    .Y.
+    ...
+    .Y.
+  sparkle: |
+    .Y.
+    YwY
+    .Y.
+  twinkle: |
+    w
+  readout_flower: |
+    .YYY..
+    YYRYY.
+    ..G...
+    .GGG..
+  readout_ok: |
+    .....G
+    G...G.
+    .G.G..
+    ..G...
+  readout_shirt: |
+    ..RR..
+    ..RR..
+    .RRRR.
+    .R..R.
+  sniff: |
+    w.
+    .w
+  spray_a: |
+    w.c
+    .w.
+    c.w
+  spray_b: |
+    .w..w.
+    w.cw.c
+    .c..w.
+    w..c.w
+  ray_19: |
+    c.
+    w.
+    c.
+    .w
+    .c
+    .w
+  ray_20: |
+    c..
+    w..
+    .c.
+    .w.
+    ..c
+    ..w
+  ray_21: |
+    c...
+    .w..
+    .c..
+    ..w.
+    ..c.
+    ...w
+  ray_22: |
+    c....
+    .w...
+    ..c..
+    ..w..
+    ...c.
+    ....w
+  ray_23: |
+    c.....
+    .w....
+    ..c...
+    ...w..
+    ....c.
+    .....w
+  ray_24: |
+    c......
+    .w.....
+    ..cw...
+    ....c..
+    .....w.
+    ......c
+  ray_25: |
+    c.......
+    .wc.....
+    ...w....
+    ....c...
+    .....wc.
+    .......w
+  rayr_20: |
+    c..
+    w..
+    .c.
+    ..w
+    ..c
+  rayr_23: |
+    c.....
+    .w....
+    ..cw..
+    ....c.
+    .....w
+  rayr_26: |
+    cw.......
+    ..c......
+    ...wcw...
+    ......c..
+    .......wc
+  rayr_29: |
+    cw..........
+    ..cwc.......
+    .....wc.....
+    .......wcw..
+    ..........cw
+opening:
+    - ground@0,23 red_shirt.step_a@0,5 captain.step_a@10,5 bolt.standing@22,2 bolt.wheel_turn@27,21
+    - ground@0,23 red_shirt.standing@0,5 captain.standing@11,5 bolt.standing@22,2 bolt.antenna_green@28,2
+    - ground@0,23 red_shirt.step_b@1,5 captain.step_b@12,5 bolt.standing@23,2 bolt.wheel_turn@28,21
+    - ground@0,23 red_shirt.standing@1,5 captain.standing@13,5 bolt.standing@24,2 bolt.antenna_green@30,2
+    - ground@0,23 red_shirt.step_a@2,5 captain.step_a@14,5 bolt.standing@25,2 bolt.wheel_turn@30,21
+    - ground@0,23 red_shirt.standing@2,5 captain.standing@15,5 bolt.standing@26,2 bolt.antenna_green@32,2
+    - ground@0,23 red_shirt.step_b@3,5 captain.step_b@16,5 bolt.standing@26,2 bolt.wheel_turn@31,21
+    - ground@0,23 red_shirt.standing@3,5 captain.standing@16,5 bolt.standing@26,2 bolt.antenna_green@32,2
+    - ground@0,23 red_shirt.standing@3,5 captain.standing@16,5 bolt.standing@26,2 bolt.face_eyes@30,6 bolt.antenna_green@32,2
+    - ground@0,23 red_shirt.standing@3,5 captain.standing@16,5 bolt.standing@26,2 bolt.face_eyes@30,6 bolt.antenna_green@32,2 bang@34,3
+    - ground@0,23 red_shirt.standing@3,5 captain.standing@16,5 bolt.standing@26,2 bolt.face_eyes@30,6 bolt.antenna_green@32,2 bang@34,3 red_shirt.blink@7,9
+    - ground@0,23 red_shirt.scratch_head@3,5 captain.standing@16,5 bolt.standing@26,2 bolt.face_eyes@30,6 bolt.antenna_green@32,2 bang@34,3
+endings:
+  big:
+    - ground@0,23 red_shirt.standing@16,5 captain.standing@27,5 flower@19,15 bolt.standing@0,2 bolt.face_eyes@4,6 bolt.antenna_green@6,2
+    - ground@0,23 red_shirt.standing@16,5 captain.standing@27,5 flower@19,15 bolt.scan@0,2 bolt.face_eyes@4,6 bolt.antenna_green@6,2
+    - ground@0,23 red_shirt.standing@16,5 captain.standing@27,5 flower@19,15 bolt.scan@0,2 bolt.boot_1@4,6 bolt.antenna_green@6,2 ray_19@18,16 scanline@19,14
+    - ground@0,23 red_shirt.standing@16,5 captain.standing@27,5 flower@19,15 bolt.scan@0,2 bolt.boot_1@4,6 bolt.antenna_green@6,2 ray_20@18,16 scanline@20,14
+    - ground@0,23 red_shirt.standing@16,5 captain.standing@27,5 flower@19,15 bolt.scan@0,2 bolt.boot_1@4,6 ray_22@18,16 scanline@22,14
+    - ground@0,23 red_shirt.standing@16,5 captain.standing@27,5 flower@19,15 bolt.scan@0,2 bolt.boot_1@4,6 bolt.antenna_green@6,2 ray_24@18,16 scanline@24,14
+    - ground@0,23 red_shirt.standing@16,5 captain.standing@27,5 flower@19,15 bolt.scan@0,2 bolt.boot_2@4,6 ray_25@18,16 scanline@25,14
+    - ground@0,23 red_shirt.standing@16,5 captain.standing@27,5 flower@19,15 bolt.scan@0,2 bolt.boot_2@4,6 bolt.antenna_green@6,2 ray_24@18,16 scanline@24,14
+    - ground@0,23 red_shirt.standing@16,5 captain.standing@27,5 flower@19,15 bolt.scan@0,2 bolt.boot_2@4,6 ray_22@18,16 scanline@22,14 red_shirt.blink@20,9
+    - ground@0,23 red_shirt.standing@16,5 captain.standing@27,5 flower@19,15 bolt.scan@0,2 bolt.boot_3@4,6 bolt.antenna_green@6,2 ray_20@18,16 scanline@20,14
+    - ground@0,23 red_shirt.standing@16,5 captain.standing@27,5 flower@19,15 bolt.scan@0,2 bolt.boot_3@4,6 ray_19@18,16 scanline@19,14
+    - ground@0,23 red_shirt.standing@16,5 captain.standing@27,5 flower@19,15 bolt.scan@0,2 bolt.boot_3@4,6 bolt.antenna_green@6,2 ray_21@18,16 scanline@21,14
+    - ground@0,23 red_shirt.standing@16,5 captain.standing@27,5 flower@19,15 bolt.scan@0,2 bolt.boot_3@4,6 ray_23@18,16 scanline@23,14
+    - ground@0,23 red_shirt.standing@16,5 captain.standing@27,5 flower@19,15 bolt.scan@0,2 bolt.boot_3@4,6 bolt.antenna_green@6,2 ray_25@18,16 scanline@25,14
+    - ground@0,23 red_shirt.standing@16,5 captain.standing@27,5 flower@19,15 bolt.scan@0,2 readout_flower@4,6 bolt.antenna_green@6,2 twinkle@22,13
+    - ground@0,23 red_shirt.standing@16,5 captain.standing@27,5 flower@19,15 bolt.scan@0,2 readout_ok@4,6 bolt.antenna_green@6,2 sparkle@21,11 twinkle@18,13
+    - ground@0,23 red_shirt.wave@16,5 captain.arms_up@27,5 flower@19,15 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 sparkle@20,12 twinkle@25,13
+    - ground@0,23 red_shirt.wave@16,5 captain.arms_up@27,5 flower@19,15 bolt.standing@0,2 bolt.face_happy@4,6 twinkle@19,12 sparkle@25,11
+    - ground@0,23 red_shirt.wave@16,5 captain.arms_up@27,5 flower@19,15 bolt.salute@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 sparkle@20,12 twinkle@4,0
+    - ground@0,23 red_shirt.wave@16,5 captain.arms_up@27,5 flower@19,15 bolt.salute@0,2 bolt.face_happy@4,6 twinkle@25,12 twinkle@13,0
+    - ground@0,23 red_shirt.wave@16,5 captain.arms_up@27,5 flower@19,15 bolt.salute@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 sparkle@19,12
+    - ground@0,23 red_shirt.wave@16,5 captain.arms_up@27,5 flower@19,15 bolt.salute@0,2 bolt.face_happy@4,6 twinkle@22,11
+    - ground@0,23 red_shirt.wave@16,5 captain.arms_up@27,5 flower@19,15 bolt.salute@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2
+    - ground@0,23 red_shirt.wave@16,5 captain.arms_up@27,5 flower@19,15 bolt.salute@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 red_shirt.blink@20,9 captain.blink@31,9
+    - ground@0,23 red_shirt.wave@16,5 captain.arms_up@27,5 flower@19,15 bolt.salute@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2
+  moderate:
+    - ground@0,23 red_shirt.standing@16,5 captain.standing@27,5 flower@19,15 bolt.standing@0,2 bolt.face_eyes@4,6 bolt.antenna_green@6,2
+    - ground@0,23 red_shirt.standing@16,5 captain.standing@27,5 flower@19,15 bolt.scan@0,2 bolt.face_eyes@4,6 bolt.antenna_green@6,2
+    - ground@0,23 red_shirt.standing@16,5 captain.standing@27,5 flower@19,15 bolt.scan@0,2 bolt.boot_1@4,6 ray_19@18,16 scanline@19,14
+    - ground@0,23 red_shirt.standing@16,5 captain.standing@27,5 flower@19,15 bolt.scan@0,2 bolt.boot_2@4,6 ray_21@18,16 scanline@21,14
+    - ground@0,23 red_shirt.standing@16,5 captain.standing@27,5 flower@19,15 bolt.scan@0,2 bolt.boot_3@4,6 ray_23@18,16 scanline@23,14
+    - ground@0,23 red_shirt.standing@16,5 captain.standing@27,5 flower@19,15 bolt.scan@0,2 bolt.boot_3@4,6 ray_25@18,16 scanline@25,14
+    - ground@0,23 red_shirt.standing@16,5 captain.standing@27,5 flower@19,15 bolt.scan@0,2 readout_flower@4,6 bolt.antenna_green@6,2
+    - ground@0,23 red_shirt.standing@16,5 captain.standing@27,5 flower@19,15 bolt.scan@0,2 readout_flower@4,6
+    - ground@0,23 red_shirt.standing@16,5 captain.wave@27,5 flower@19,15 bolt.scan@0,2 readout_ok@4,6 bolt.antenna_green@6,2
+    - ground@0,23 red_shirt.standing@16,5 captain.wave@27,5 flower@19,15 bolt.standing@0,2 bolt.face_eyes@4,6 bolt.antenna_green@6,2
+    - ground@0,23 red_shirt.standing@16,5 captain.standing@27,5 flower@19,15 bolt.standing@0,2 bolt.face_eyes@4,6 bolt.antenna_green@6,2 red_shirt.blink@20,9
+    - ground@0,23 red_shirt.standing@16,5 captain.standing@27,5 flower@19,15 bolt.standing@0,2 bolt.face_eyes@4,6
+    - ground@0,23 red_shirt.standing@16,5 captain.standing@27,5 flower@19,15 bolt.standing@0,2 bolt.face_eyes@4,6 bolt.antenna_green@6,2
+  poor:
+    - ground@0,23 flower@32,15 red_shirt.standing@20,5 bolt.standing@0,2 bolt.face_eyes@4,6 bolt.antenna_green@6,2
+    - ground@0,23 flower@32,15 red_shirt.standing@20,5 bolt.scan@0,2 bolt.face_eyes@4,6 bolt.antenna_green@6,2
+    - ground@0,23 flower@32,15 red_shirt.standing@20,5 bolt.scan@0,2 bolt.boot_1@4,6 bolt.antenna_green@6,2 rayr_20@18,16 scanline@20,5 scanline@20,14
+    - ground@0,23 flower@32,15 red_shirt.standing@20,5 bolt.scan@0,2 bolt.boot_2@4,6 rayr_23@18,16 scanline@23,5 scanline@23,14
+    - ground@0,23 flower@32,15 red_shirt.standing@20,5 bolt.scan@0,2 bolt.boot_3@4,6 bolt.antenna_green@6,2 rayr_26@18,16 scanline@26,5 scanline@26,14
+    - ground@0,23 flower@32,15 red_shirt.standing@20,5 bolt.scan@0,2 bolt.boot_3@4,6 rayr_29@18,16 scanline@29,5 scanline@29,14
+    - ground@0,23 flower@32,15 red_shirt.standing@20,5 bolt.scan@0,2 readout_shirt@4,6 bolt.antenna_green@6,2
+    - ground@0,23 flower@32,15 red_shirt.standing@20,4 red_shirt.mouth_open@25,10 bolt.scan@0,2 readout_shirt@4,6
+    - ground@0,23 flower@32,15 red_shirt.standing@21,4 red_shirt.mouth_open@26,10 bolt.scan@0,2 bolt.face_squint@4,6 spray_a@33,9
+    - ground@0,23 flower@32,15 red_shirt.standing@20,5 red_shirt.mouth_open@25,11 bolt.standing@0,2 bolt.face_squint@4,6 spray_b@32,8 spray_a@36,13
+    - ground@0,23 flower@32,15 red_shirt.standing@20,5 bolt.standing@0,2 bolt.face_error@4,6 bolt.antenna_off@6,2 spray_a@34,12
+    - ground@0,23 flower@32,15 red_shirt.scratch_head@20,5 bolt.standing@0,2 bolt.face_error@4,6 bolt.antenna_off@6,2 sniff@32,10
+    - ground@0,23 flower@32,15 red_shirt.scratch_head@20,5 bolt.standing@0,2 bolt.face_error@4,6 bolt.antenna_off@6,2 red_shirt.blink@24,9
