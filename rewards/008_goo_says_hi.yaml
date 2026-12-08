@@ -6,7 +6,8 @@
 # 4: Goo hops, splats flat on the floor, and slowly re-forms.
 # Goo is from the Cast library: rewards/cast/goo.yaml.
 theme: starship
-status: pending
+status: approved
+note: "We should avoid hearts unless there is a specific love interest intended in the story."
 delay: 0.16
 palette:
   B: "#e9ecef"   # speech bubble

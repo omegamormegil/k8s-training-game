@@ -7,7 +7,7 @@
 # 4: the big one stops dead and they trip over each other in a heap.
 # The Orc Trio are from the Cast library: rewards/cast/orc_trio.yaml.
 theme: quest
-status: pending
+status: approved
 delay: 0.15
 palette:
   D: "#adb5bd"   # dust

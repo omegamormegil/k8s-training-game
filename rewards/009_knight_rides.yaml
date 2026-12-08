@@ -8,7 +8,7 @@
 # The Knight and the horse are from the Cast library: rewards/cast/knight.yaml
 # and rewards/cast/horse.yaml.
 theme: quest
-status: pending
+status: approved
 delay: 0.15
 palette:
   G: "#b8b8b8"   # dust
