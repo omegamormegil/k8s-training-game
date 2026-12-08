@@ -166,17 +166,65 @@ competencies:
     exercises:
       - id: ckad-03-top-t1
         prompt: |
-          Run `kubectl top nodes` to check whether the metrics-server is
-          installed and reporting resource usage. (If it isn't installed,
-          that's fine — this exercise passes as long as you've run the command
-          and observed the result, confirmed manually below.)
+          Three identical Pods, `top-lab-1`, `top-lab-2` and `top-lab-3`, run
+          in `game-lab` (created for you), but one of them is using far more
+          memory than the others. Use `kubectl top` to find which one, then
+          label that Pod `k8s-quest/usage=highest`.
+        setup:
+          - |
+            for i in 1 2 3; do
+            kubectl apply -n game-lab -f - <<EOF
+            apiVersion: v1
+            kind: Pod
+            metadata:
+              name: top-lab-$i
+              labels:
+                app: top-lab
+            spec:
+              terminationGracePeriodSeconds: 1
+              containers:
+                - name: app
+                  image: busybox:1.36
+                  command: ["sleep", "infinity"]
+                  resources:
+                    requests: {cpu: 10m, memory: 16Mi}
+                    limits: {cpu: 100m, memory: 128Mi}
+            EOF
+            done
+          - "kubectl wait --for=condition=Ready pod -l app=top-lab -n game-lab --timeout=150s"
+          # start with no Pod labelled and none holding memory; existing Pods are reused, since
+          # metrics-server briefly shows re-created Pods the usage of the old ones of the same name
+          - "kubectl label pod -n game-lab -l app=top-lab k8s-quest/usage- 2>/dev/null; true"
+          - "for i in 1 2 3; do kubectl exec -n game-lab top-lab-$i -- rm -f /dev/shm/ballast; done"
+          # one Pod, picked at random, fills its in-memory /dev/shm, so nothing in the Pod
+          # specs gives it away; then wait (a scrape or two) until 'kubectl top' lists it
+          # first, with the runner-up near zero (so no stale numbers from old Pods remain)
+          - |
+            ballast_mib=48      # what the chosen Pod holds: fits /dev/shm's 64 MiB and the 128Mi limit
+            near_zero_mib=8     # an idle busybox Pod shows about 0Mi
+            wait_seconds=120    # each 'kubectl top' is capped at 5 s, so this stays under the 180 s setup timeout
+            n=$(awk 'BEGIN { srand(); print int(rand() * 3) + 1 }')
+            kubectl exec -n game-lab top-lab-$n -- dd if=/dev/zero of=/dev/shm/ballast bs=1M count=$ballast_mib
+            deadline=$(( $(date +%s) + wait_seconds ))
+            until kubectl top pods -n game-lab -l app=top-lab --sort-by=memory --no-headers --request-timeout=5s 2>/dev/null |
+                awk -v want=top-lab-$n -v low=$near_zero_mib 'NR == 1 { ok = ($1 == want) } NR == 2 { ok = ok && ($3 + 0 < low) } END { exit !(ok && NR == 3) }'; do
+              if [ "$(date +%s)" -ge "$deadline" ]; then
+                echo "WARNING: after ${wait_seconds}s, 'kubectl top' still doesn't list top-lab-$n first; is metrics-server running? (kubectl get apiservice v1beta1.metrics.k8s.io)" >&2
+                break
+              fi
+              sleep 3
+            done
+            true
         hints:
-          - "kubectl top reads live CPU/memory usage from the metrics-server API, which is a separate optional component, not part of the core control plane."
-          - "Run `kubectl top --help` to see the node and pod subcommands."
-          - "kubectl top <nodes|pods> [-n <namespace>]"
-          - "kubectl top nodes\nkubectl top pods -n game-lab"
-        cleanup: none
+          - "kubectl top shows live CPU and memory usage, read from the metrics API that metrics-server serves; it's a separate add-on, not part of the core control plane (k0s ships it). Pod specs only say what a Pod may use; top shows what it really uses."
+          - "Run `kubectl top pods --help` to see how to limit it to a namespace and sort the list, then `kubectl label --help`."
+          - "kubectl top pods -n game-lab --sort-by=___\nkubectl label pod <pod-name> -n game-lab ___=___"
+          - "kubectl top pods -n game-lab --sort-by=memory\nkubectl label pod top-lab-2 -n game-lab k8s-quest/usage=highest   # substitute the Pod at the top of the list"
+        cleanup:
+          - "kubectl delete pod -n game-lab -l app=top-lab --ignore-not-found"
         checks:
-          - type: manual
-            prompt: "Did you run 'kubectl top nodes' and 'kubectl top pods' and check whether metrics-server is available?"
-        exam_tip: "kubectl top requires metrics-server to be installed in the cluster — it is NOT part of the Kubernetes control plane by default."
+          # exactly one top-lab Pod carries the label, and it's the one holding the memory
+          - type: command_output_contains
+            command: "set -- $(kubectl get pods -n game-lab -l app=top-lab,k8s-quest/usage=highest -o name); [ $# -eq 1 ] && kubectl exec -n game-lab \"$1\" -- test -f /dev/shm/ballast && echo highest-usage-pod-labelled"
+            expected: "highest-usage-pod-labelled"
+        exam_tip: "kubectl top needs metrics-server, which kubeadm clusters don't install by default. On the exam, --sort-by=cpu or --sort-by=memory answers \"which Pod uses the most\" without eyeballing the list."

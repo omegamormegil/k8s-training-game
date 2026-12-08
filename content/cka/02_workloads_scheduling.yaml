@@ -195,7 +195,7 @@ competencies:
         exam_tip: "'kubectl run --requests / --limits' avoids hand-writing the resources: block for quick single-container Pods."
 
   - id: cka-02-daemonsets
-    title: "Manage DaemonSets and static Pods"
+    title: "Manage DaemonSets"
     exercises:
       - id: cka-02-ds-t1
         prompt: |
@@ -251,23 +251,4 @@ competencies:
             namespace: game-lab
             jsonpath: "{.status.desiredNumberScheduled}"
             expected: 1
-        exam_tip: "DaemonSets ignore the default scheduler's normal replica logic — one Pod per matching node, always."
-
-      - id: cka-02-static-t1
-        prompt: |
-          On a control-plane node, inspect the static Pod manifest directory
-          (default `/etc/kubernetes/manifests` on kubeadm, but on k0s the
-          equivalent is managed internally — instead, locate and read the
-          kube-apiserver static Pod definition on this cluster and note how
-          it's configured). Confirm you can see kube-apiserver running as a
-          Pod in the `kube-system` namespace.
-        hints:
-          - "Static/control-plane component Pods usually live in kube-system on kubeadm clusters — start by just listing what's running there."
-          - "Run `kubectl get pods --help` — nothing fancy is needed here, just list and read."
-          - "kubectl get pods -n <namespace>"
-          - "kubectl get pods -n kube-system -o wide   # then note whether kube-apiserver appears as a Pod here, or is instead a host process (k0s manages control-plane components as supervised OS processes, unlike kubeadm's static Pods)"
-        cleanup: none
-        checks:
-          - type: manual
-            prompt: "Did you inspect how the control plane components are run on this cluster (static Pods vs k0s-managed processes)?"
-        exam_tip: "The real exam runs kubeadm clusters where kube-apiserver, etcd, scheduler, and controller-manager ARE static Pods in /etc/kubernetes/manifests — know that layout even though k0s does it differently."
+        exam_tip: "DaemonSets ignore the default scheduler's normal replica logic — one Pod per matching node, always. The exam also asks about static Pods: on its kubeadm clusters, kube-apiserver, etcd, the scheduler and the controller manager ARE static Pods, run by the kubelet from manifests in /etc/kubernetes/manifests (its staticPodPath) — know that layout even though k0s runs them as supervised processes instead."

@@ -141,8 +141,7 @@ def test_reports_check_missing_a_required_field(tmp_path):
 
 
 def test_accepts_checks_that_omit_optional_fields(tmp_path):
-    tracks = load_fixture(tmp_path, exercise("cluster-scoped", checks=[{"type": "resource_exists", "kind": "node", "name": "n1"}]),
-                          exercise("self-attested", checks=[{"type": "manual"}]))
+    tracks = load_fixture(tmp_path, exercise("cluster-scoped", checks=[{"type": "resource_exists", "kind": "node", "name": "n1"}]))
     assert find_content_problems(tracks) == []
 
 

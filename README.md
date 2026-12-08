@@ -350,6 +350,9 @@ teasers" in [`rewards/README.md`](rewards/README.md)).
 Every check has a `type`; the other fields it takes are listed below. The
 content test reports a check missing a required field, or using a field its
 type doesn't take (most likely a typo, e.g. `expect:` for `expected:`).
+Every check inspects the live cluster: there is no check the learner passes
+by saying they did the work, so if a lab can't show the result in cluster
+state, design the Exercise so it can, or leave it out.
 
 | type | required fields | optional fields | purpose |
 |------|-----------------|-----------------|---------|
@@ -367,7 +370,6 @@ type doesn't take (most likely a typo, e.g. `expect:` for `expected:`).
 | `container_resources` | `kind`, `name`, `resource_name`, `expected` | `namespace`, `container`, `resource_type` | a container declares a specific request/limit (`resource_type` is `requests`, the default, or `limits`) |
 | `command_output_contains` | `command`, `expected` | | run any shell command (e.g. `kubectl auth can-i ...`) and substring-match the output — the escape hatch for anything the structured checks don't cover |
 | `command_output_not_contains` | `command`, `expected` | | run a shell command and assert its output omits `expected` |
-| `manual` | | `prompt` | learner self-attests (still used where a single-node k0s lab can't grade the work: inspecting how the control plane runs, static Pods vs k0s-managed processes, and `kubectl top`) |
 
 Adding a brand-new check type is a ~10-line method in `validator.py` named
 `_check_<your_type>`; it's auto-discovered by name, no registration needed.

@@ -25,10 +25,6 @@ class Exercise:
     needs_no_cleanup: bool = False   # declared 'cleanup: none': the exercise only reads cluster state
     folded_hints: List[int] = field(default_factory=list)  # hints written with '>' in the YAML (numbered from 1)
 
-    @property
-    def is_manual(self) -> bool:
-        return any(c.get("type") == "manual" for c in self.checks)
-
 
 @dataclass
 class Competency:
