@@ -10,6 +10,7 @@
 # Added in Chapter 55: slump (dim, sad), flinch (9 wide, leaning back, hand up),
 # reach and reach_grin (9 wide, one arm out on the left, holding something),
 # chomp (mouth wide open) and burp (round mouth, puffed cheeks).
+# Added in Chapter 49: sulk (drooping spikes, a frown).
 palette:
   G: "#6741d9"   # body
   W: "#f8f9fa"   # eyes, teeth
@@ -163,5 +164,16 @@ poses:
     GGGKKGG
     GGKWWKG
     GGGKKGG
+    .GGGGG.
+    CC...CC
+  # Chapter 49: sulk (drooping spikes, eyes down, frown).
+  sulk: |
+    .......
+    .M.C.M.
+    GGGGGGG
+    GWWGWWG
+    GKKGKKG
+    GGGGGGG
+    GGKKKGG
     .GGGGG.
     CC...CC

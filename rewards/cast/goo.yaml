@@ -7,6 +7,7 @@
 # (two eyes seven pixels apart); `wave_up` and `wave_out` are a
 # little arm stretched out of Goo's right side; `trail` is the slime it
 # leaves behind, laid along the floor.
+# Added in Chapter 49: shield_tall, shield_short (a flat wall) and jelly_l, jelly_r (wobbling).
 palette:
   G: "#51cf66"   # goo
   D: "#2b8a3e"   # goo shadow, mouth
@@ -115,3 +116,70 @@ poses:
     GGGGGGGGGGGGG.........
     GDGGGGGGGGDGG.........
     .DDDDDDDDDD...........
+  # Chapter 49: shield_tall (9x21) and shield_short (9x13) are Goo stretched into
+  # a flat wall facing right, with eyes and a firm mouth; jelly_l and jelly_r
+  # (20x13, place at idle's x-1) are idle leaning left or right, wobbling.
+  shield_tall: |
+    ..GGGGG..
+    .GGGGGGG.
+    GLGGGGGGG
+    GLGGGGGGG
+    GLWKGWKGG
+    GGGGGGGGG
+    GGGGDDGGG
+    GLGGGGGGG
+    GLGGGGGGG
+    GLGGGGGGG
+    GLGGGGGGG
+    GLGGGGGGG
+    GLGGGGGGG
+    GLGGGGGGG
+    GLGGGGGGG
+    GLGGGGGGG
+    GLGGGGGGG
+    GLGGGGGGG
+    GGGGGGGGG
+    GGDGGGGDG
+    DDDDDDDDD
+  shield_short: |
+    ..GGGGG..
+    .GGGGGGG.
+    GLGGGGGGG
+    GLGGGGGGG
+    GLWKGWKGG
+    GGGGGGGGG
+    GGGGDDGGG
+    GLGGGGGGG
+    GLGGGGGGG
+    GLGGGGGGG
+    GGGGGGGGG
+    GGDGGGGDG
+    DDDDDDDDD
+  jelly_l: |
+    .......GGGG.........
+    .....GGGGGGGG.......
+    ....GLLGGGGGGG......
+    ...GLLGGGGGGGGG.....
+    ..GGLGGGGGGGGGGG....
+    ...GGGWWGGGGGWWGG...
+    ..GGGGWKGGGGGWKGGG..
+    ..GGGGGGGGGGGGGGGG..
+    ..GGPGGDGGGGGDGPGG..
+    .GGGGGGGDDDDDGGGGGG.
+    .GGGGGGGGGGGGGGGGGG.
+    .GGGDGGGGGGGGGGDGGG.
+    ..DDDDDDDDDDDDDDDD..
+  jelly_r: |
+    .........GGGG.......
+    .......GGGGGGGG.....
+    ......GLLGGGGGGG....
+    .....GLLGGGGGGGGG...
+    ....GGLGGGGGGGGGGG..
+    ...GGGWWGGGGGWWGG...
+    ..GGGGWKGGGGGWKGGG..
+    ..GGGGGGGGGGGGGGGG..
+    ..GGPGGDGGGGGDGPGG..
+    .GGGGGGGDDDDDGGGGGG.
+    .GGGGGGGGGGGGGGGGGG.
+    .GGGDGGGGGGGGGGDGGG.
+    ..DDDDDDDDDDDDDDDD..

@@ -1,0 +1,134 @@
+# Chapter 49, Goo Shield: Goo protects the Halfling from the Glitch's sparks.
+# Opening: the Glitch winds up and flings sparks at the Halfling, who hops back;
+#   Goo drops in and oozes between them.
+# Big success: Goo stretches into a tall flat shield; every spark splats and
+#   fizzles, the Glitch runs out of sparks and sulks, Goo pops back to a blob
+#   and the Halfling runs over and hugs it.
+# Moderate success: a shorter shield blocks most sparks but one lobs over and
+#   singes the Halfling's hood (a puff of smoke); the Halfling pats it out.
+# Poor outcome: Goo only wobbles like jelly, sparks fly straight through it
+#   (and stay glowing inside) and the Halfling hops around dodging.
+# Everyone is from the Cast library (rewards/cast/).
+theme: crossover
+status: pending
+delay: 0.15
+palette:
+  Y: "#ffd43b"   # spark
+  M: "#f06595"   # spark
+  C: "#22d3ee"   # spark
+  w: "#ffffff"   # spark core
+  a: "#adb5bd"   # smoke
+  A: "#6c757d"   # smoke shadow
+  k: "#2b2b2b"   # scorch
+sprites:
+  spark: |
+    .M.
+    CwM
+    .C.
+  sparkle: |
+    .Y.
+    YwY
+    .Y.
+  splat: |
+    M.w.C
+    .YwY.
+    CwwwM
+    .YwY.
+    M.w.C
+  fizz_a: |
+    M.C
+    .Y.
+    C.M
+  fizz_b: |
+    Y.C
+    ...
+    .M.
+  scorch: |
+    .kk.
+    kkkk
+  smoke_a: |
+    .aa.
+    aAaa
+    .aa.
+  smoke_b: |
+    ..aa.
+    .aAaa
+    aaaa.
+    .aa..
+  smoke_c: |
+    a..a
+    .aa.
+  inside_a: |
+    M.Y
+    .C.
+  inside_b: |
+    C.M
+    .Y.
+opening:
+    - halfling.standing@0,7 glitch.hands_up@33,15 spark@35,12
+    - halfling.standing@0,7 halfling.blink@4,12 glitch.hands_up@32,15 spark@34,12 sparkle@30,10
+    - halfling.standing@0,7 glitch.standing@33,15 spark@29,15
+    - halfling.hop@0,6 glitch.standing@33,15 spark@22,15 spark@30,13
+    - halfling.hop@0,6 goo.ball@14,5 glitch.hands_up@33,15 spark@16,15 spark@34,12
+    - halfling.standing@0,7 goo.squash@12,15 glitch.standing@33,15 fizz_a@18,14 spark@29,15
+    - halfling.standing@0,7 goo.idle@12,11 glitch.hands_up@32,15 spark@34,12 fizz_b@28,12
+    - halfling.standing@0,7 goo.idle@12,11 glitch.hands_up@33,15 spark@35,12 spark@30,9
+endings:
+  big:
+    - halfling.standing@0,7 goo.stretch@18,3 glitch.standing@33,15 spark@29,15
+    - halfling.standing@0,7 goo.shield_tall@19,3 glitch.standing@33,15 spark@28,15
+    - halfling.standing@0,7 goo.shield_tall@19,3 glitch.standing@33,15 splat@25,14
+    - halfling.standing@0,7 goo.shield_tall@19,3 glitch.hands_up@33,15 fizz_a@24,16 spark@35,12
+    - halfling.standing@0,7 goo.shield_tall@19,3 glitch.standing@33,15 spark@29,10 fizz_b@25,19
+    - halfling.standing@0,7 goo.shield_tall@19,3 glitch.standing@33,15 splat@25,9
+    - halfling.standing@0,7 goo.shield_tall@19,3 glitch.hands_up@32,15 fizz_a@24,11 spark@34,12 sparkle@30,8
+    - halfling.standing@0,7 goo.shield_tall@19,3 glitch.standing@33,15 spark@29,15 spark@30,5
+    - halfling.standing@0,7 goo.shield_tall@19,3 glitch.standing@33,15 splat@25,14 splat@25,4
+    - halfling.standing@0,7 goo.shield_tall@19,3 glitch.hands_up@33,15 fizz_a@24,16 fizz_b@25,6
+    - halfling.standing@0,7 goo.shield_tall@19,3 glitch.standing@33,15 fizz_b@24,17
+    - halfling.standing@0,7 goo.shield_tall@19,3 glitch.hands_up@32,15
+    - halfling.standing@0,7 goo.shield_tall@19,3 glitch.standing@33,15
+    - halfling.standing@0,7 goo.shield_tall@19,3 glitch.hands_up@32,15
+    - halfling.standing@0,7 goo.shield_tall@19,3 glitch.sulk@33,15
+    - halfling.standing@0,7 goo.stretch@18,3 glitch.sulk@33,15
+    - halfling.standing@0,7 goo.squash@12,15 glitch.sulk@33,15
+    - halfling.standing@0,7 goo.idle@12,11 goo.happy_eyes@17,16 glitch.sulk@33,15
+    - halfling.step_a@2,7 goo.idle@12,11 goo.happy_eyes@17,16 glitch.sulk@33,15
+    - halfling.step_b@4,7 goo.idle@12,11 goo.happy_eyes@17,16 glitch.sulk@33,15
+    - goo.idle@12,11 halfling.arms_up@6,7 goo.happy_eyes@17,16 glitch.sulk@33,15
+    - goo.idle@12,10 halfling.arms_up@6,6 goo.happy_eyes@17,15 glitch.sulk@33,15
+    - goo.idle@12,11 halfling.arms_up@6,7 goo.happy_eyes@17,16 glitch.sulk@33,15
+  moderate:
+    - halfling.standing@0,7 goo.stretch@18,3 glitch.standing@33,15 spark@29,15
+    - halfling.standing@0,7 goo.shield_short@19,11 glitch.standing@33,15 spark@28,15
+    - halfling.standing@0,7 goo.shield_short@19,11 glitch.standing@33,15 splat@25,14
+    - halfling.standing@0,7 goo.shield_short@19,11 glitch.hands_up@33,15 fizz_a@24,16 spark@35,12
+    - halfling.standing@0,7 goo.shield_short@19,11 glitch.standing@33,15 spark@29,18
+    - halfling.standing@0,7 goo.shield_short@19,11 glitch.standing@33,15 splat@25,17
+    - halfling.standing@0,7 goo.shield_short@19,11 glitch.hands_up@32,15 fizz_b@24,19 spark@34,12 sparkle@30,8
+    - halfling.standing@0,7 goo.shield_short@19,11 glitch.standing@33,15 spark@29,7
+    - halfling.standing@0,7 goo.shield_short@19,11 glitch.standing@33,15 spark@23,5 halfling.blink@4,12
+    - halfling.standing@0,7 goo.shield_short@19,11 glitch.standing@33,15 spark@15,5
+    - halfling.hop@0,6 goo.shield_short@19,11 glitch.grin@33,15 spark@8,6
+    - halfling.standing@0,7 goo.shield_short@19,11 glitch.grin@33,15 smoke_a@4,4 scorch@4,8
+    - halfling.pat_a@0,7 goo.shield_short@19,11 glitch.standing@33,15 smoke_b@3,3 scorch@4,8
+    - halfling.pat_b@0,7 goo.shield_short@19,11 glitch.standing@33,15 smoke_a@5,2 scorch@4,8
+    - halfling.pat_a@0,7 goo.shield_short@19,11 glitch.standing@33,15 smoke_c@4,2 scorch@4,8
+    - halfling.pat_b@0,7 goo.stretch@18,3 glitch.standing@33,15 scorch@4,8
+    - halfling.standing@0,7 goo.squash@12,15 glitch.standing@33,15 scorch@4,8
+    - halfling.standing@0,7 goo.idle@12,11 glitch.standing@33,15 scorch@4,8
+    - halfling.standing@0,7 goo.idle@12,11 glitch.standing@33,15 scorch@4,8 halfling.blink@4,12
+  poor:
+    - halfling.standing@0,7 goo.jelly_l@11,11 glitch.standing@33,15 spark@29,19
+    - halfling.standing@0,7 goo.squash@12,15 glitch.standing@33,15 spark@23,19 inside_a@16,17
+    - halfling.standing@0,7 goo.jelly_r@11,11 glitch.standing@33,15 spark@15,19 inside_b@18,14
+    - halfling.hop@0,3 goo.jelly_l@11,11 glitch.hands_up@33,15 spark@7,19 inside_a@20,17 spark@35,12
+    - halfling.hop@1,5 goo.squash@12,15 glitch.standing@33,15 spark@1,19 spark@29,15 inside_b@15,19
+    - halfling.hop@3,3 goo.jelly_r@11,11 glitch.standing@33,15 spark@23,15 inside_a@19,13
+    - halfling.hop@5,5 goo.jelly_l@11,11 glitch.standing@33,15 spark@15,15 inside_b@16,19
+    - halfling.hop@2,3 goo.squash@12,15 glitch.hands_up@33,15 spark@7,15 inside_a@22,17 spark@35,12
+    - halfling.tiptoe_a@0,7 goo.jelly_r@11,11 glitch.grin@33,15 spark@1,14
+    - halfling.hop@1,4 goo.jelly_l@11,11 glitch.grin@33,15 inside_b@17,16
+    - halfling.arms_up@0,7 goo.jelly_r@11,11 glitch.grin@33,15 inside_a@20,14 inside_b@16,19
+    - halfling.standing@0,7 goo.jelly_r@11,11 glitch.grin@33,15 inside_a@18,16 inside_b@22,13 halfling.blink@4,12
+    - halfling.standing@0,7 goo.jelly_l@11,11 glitch.grin@33,15 inside_b@16,14 inside_a@21,18
