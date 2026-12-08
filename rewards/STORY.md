@@ -36,6 +36,9 @@ franchise, no recognisable designs, no quotes.
 **The trouble-maker**
 - **The Glitch:** a tiny static-crackling gremlin who breaks things, falls over, gets up and does it again. It's the Story's gentle villain, and a nod to a Pod stuck in a crash loop.
 
+**The doorway between worlds**
+- **The Portal:** a big glowing oval with a bright white-and-cyan rim around a swirling violet, magenta and cyan spiral. Torn open by the Glitch in Chapter 29; it opens, swirls, flickers, shrinks and pops shut.
+
 ## Act I — Two Worlds (Chapters 1–12)
 
 Introductions that alternate between the quest world and the starship world.
