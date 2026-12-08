@@ -1,0 +1,301 @@
+# Chapter 39, Halfling on the Bridge: the Halfling takes the wheel.
+# The Starship's bridge: a big viewscreen across the top showing stars, a
+# round wheel on a post (the Halfling is small, so it stands on a crate
+# to reach it) and, at the right, a console pillar with one big shiny red
+# button. The Captain waves the Halfling over; the Halfling walks up, hops
+# onto the crate and grips the wheel.
+# big: steady turning (the wheel's spokes swing, the Halfling leans into it);
+#      on the viewscreen the stars streak and an asteroid swells, then slides
+#      off to one side, missed by a mile; the Captain cheers, arms up.
+# moderate: jerky steering; the viewscreen's stars slant left then right, and
+#      the asteroid just scrapes by (a small spark at the screen's edge). The
+#      Captain grips a handrail nervously, then gives a relieved thumbs up.
+# poor: the Halfling lets go of the wheel, reaches for the big shiny button
+#      and presses it; the bridge goes disco (a mirror ball drops in, the
+#      screen frame and light spots cycle bright colours); the Captain looks
+#      around, then the pair do a little dancing shrug.
+theme: crossover
+status: pending
+note: ""
+delay: 0.18
+palette:
+  L: "#868e96"   # screen frame, wheel hub, pole, pillar top, ball
+  N: "#2b2f3a"   # space on the viewscreen
+  w: "#ffffff"   # stars, glints
+  A: "#b59d84"   # asteroid
+  Y: "#f2c12e"   # wheel, sparks, disco gold
+  G: "#2f9e44"   # disco green
+  M: "#ff4fd8"   # disco magenta
+  C: "#22d3ee"   # disco cyan, panel lights
+  R: "#e03131"   # the big shiny button, disco red
+  P: "#4a4f5c"   # console pillar
+  S: "#f1c27d"   # the Halfling's hands on the wheel
+  V: "#b8834a"   # crate top
+  W: "#8b5a2b"   # crate side
+sprites:
+  screen: |
+    LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+    LNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNL
+    LNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNL
+    LNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNL
+    LNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNL
+    LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+  screen_M: |
+    MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+    MNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNM
+    MNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNM
+    MNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNM
+    MNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNM
+    MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM
+  screen_C: |
+    CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+    CNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNC
+    CNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNC
+    CNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNC
+    CNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNC
+    CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC
+  screen_Y: |
+    YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+    YNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNY
+    YNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNY
+    YNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNY
+    YNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNY
+    YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+  screen_G: |
+    GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG
+    GNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNG
+    GNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNG
+    GNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNG
+    GNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNG
+    GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG
+  screen_R: |
+    RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+    RNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNR
+    RNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNR
+    RNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNR
+    RNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNR
+    RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+  stars_dim: |
+    ...w...............................w..
+    ....................w.................
+    ..............................w.......
+    ...........w..........................
+  streak_a: |
+    ..www..........www..........www.......
+    .........www..........www..........www
+    www..........www..........www.........
+    .....www..........www..........www....
+  streak_b: |
+    ........www..........www..........www.
+    ...www.........www..........www.......
+    ......www..........www..........www...
+    ...........www..........www..........w
+  streak_c: |
+    .........wwwww........wwwww........www
+    ...wwwww........wwwww........wwwww....
+    wwwww.......wwwww........wwwww........
+    ......wwwww........wwwww........wwwww.
+  streak_d: |
+    ....wwwww.......wwwww........wwwww....
+    ..........wwwww........wwwww........ww
+    .......wwwww.......wwwww........wwwww.
+    .wwwww.......wwwww........wwwww.......
+  tilt_l: |
+    .....w.......w.......w.......w.......w
+    ....w.......w.......w.......w.......w.
+    ...w.......w.......w.......w.......w..
+    ......................................
+  tilt_r: |
+    ..w.......w.......w.......w.......w...
+    ...w.......w.......w.......w.......w..
+    ....w.......w.......w.......w.......w.
+    ......................................
+  ast_s: |
+    AA
+    AA
+  ast_m: |
+    .AA.
+    AAAA
+    .AA.
+  ast_l: |
+    .AAA.
+    ALAAA
+    AAAAA
+    .AAA.
+  spark: |
+    Y.Y
+    .Y.
+    Y.Y
+  spark_s: |
+    Y.Y
+    .Y.
+  wheel_free: |
+    ...wwwwwwww...
+    .ww........ww.
+    w.....ww.....w
+    w...wwYYww...w
+    w.....ww.....w
+    .ww........ww.
+    ...wwwwwwww...
+  wheel_a: |
+    ...wwwwwwww...
+    .ww........ww.
+    S.....ww.....S
+    S...wwYYww...S
+    w.....ww.....w
+    .ww........ww.
+    ...wwwwwwww...
+  wheel_b: |
+    ...wwwwwwww...
+    .ww.w....w.ww.
+    S....w..w....S
+    S.....YY.....S
+    w....w..w....w
+    .ww.w....w.ww.
+    ...wwwwwwww...
+  post: |
+    LL
+    LL
+  crate: |
+    VVVVVVVVVVVVVVVV
+    WWWWVWWWWWWVWWWW
+  pillar: |
+    LLLLLL
+    PPPPPP
+    PPPPPP
+    PPPPPP
+    PCCCCP
+    PPPPPP
+    PPPPPP
+    PPPPPP
+  button: |
+    wRRR
+    RRRR
+    RRRR
+  button_down: |
+    RRRR
+    RRRR
+  flash: |
+    w..ww..w
+    ........
+    ........
+    w......w
+    ........
+    ........
+    w..ww..w
+  pole: |
+    LL
+    LL
+    LL
+    LL
+    LL
+    LL
+    LL
+    LL
+    LL
+    LL
+    LL
+    LL
+    LL
+    LL
+    LL
+    LL
+    LL
+  ball: |
+    ..LL..
+    ..LL..
+    .LwwL.
+    LwLLwL
+    wLwwLw
+    LwLLwL
+    .LwwL.
+  glint_a: |
+    .....w.....
+    ...........
+    ...w.......
+    ...........
+    w.........w
+    ...........
+    .......w...
+    ...........
+    .....w.....
+  glint_b: |
+    .w.......w.
+    ...........
+    .......w...
+    ...........
+    ...........
+    ...........
+    ...w.......
+    ...........
+    .w.......w.
+  spot_M: |
+    MM
+    MM
+  spotb_M: |
+    MMM
+    MMM
+    MMM
+  spot_C: |
+    CC
+    CC
+  spotb_C: |
+    CCC
+    CCC
+    CCC
+  spot_Y: |
+    YY
+    YY
+  spotb_Y: |
+    YYY
+    YYY
+    YYY
+  spot_G: |
+    GG
+    GG
+  spotb_G: |
+    GGG
+    GGG
+    GGG
+  spot_R: |
+    RR
+    RR
+  spotb_R: |
+    RRR
+    RRR
+    RRR
+opening:
+  - screen@0,0 streak_a@1,1 crate@18,22 post@25,20 pillar@34,16 button@35,13 captain.wave@0,6 halfling.step_a@11,7 wheel_free@19,13
+  - screen@0,0 streak_b@1,1 crate@18,22 post@25,20 pillar@34,16 button@35,13 captain.standing@0,6 halfling.step_b@13,7 wheel_free@19,13
+  - screen@0,0 streak_a@1,1 crate@18,22 post@25,20 pillar@34,16 button@35,13 captain.point@0,6 halfling.step_a@15,7 wheel_free@19,13
+  - screen@0,0 streak_b@1,1 crate@18,22 post@25,20 pillar@34,16 button@35,13 captain.point@0,6 halfling.hop@16,3 wheel_free@19,13
+  - screen@0,0 streak_a@1,1 crate@18,22 post@25,20 pillar@34,16 button@35,13 captain.nod@0,6 halfling.hop@19,3 wheel_free@19,13
+  - screen@0,0 streak_b@1,1 crate@18,22 post@25,20 pillar@34,16 button@35,13 captain.standing@0,6 halfling.standing@20,5 wheel_a@19,13
+  - screen@0,0 streak_a@1,1 crate@18,22 post@25,20 pillar@34,16 button@35,13 captain.standing@0,6 halfling.standing@20,5 wheel_a@19,13
+endings:
+  big:
+    - screen@0,0 streak_c@1,1 ast_s@33,2 crate@18,22 post@25,20 pillar@34,16 button@35,13 captain.standing@0,6 halfling.standing@20,5 wheel_a@19,13
+    - screen@0,0 streak_d@1,1 ast_m@27,1 crate@18,22 post@25,20 pillar@34,16 button@35,13 captain.standing@0,6 halfling.standing@19,5 wheel_b@18,13
+    - screen@0,0 streak_c@1,1 ast_l@20,1 crate@18,22 post@25,20 pillar@34,16 button@35,13 captain.nod@0,6 halfling.standing@18,5 wheel_a@17,13
+    - screen@0,0 streak_d@1,1 ast_l@11,1 crate@18,22 post@25,20 pillar@34,16 button@35,13 captain.standing@0,6 halfling.standing@18,5 wheel_b@17,13
+    - screen@0,0 streak_c@1,1 ast_m@3,1 crate@18,22 post@25,20 pillar@34,16 button@35,13 captain.arms_up@0,6 halfling.standing@19,5 wheel_a@18,13
+    - screen@0,0 streak_d@1,1 crate@18,22 post@25,20 pillar@34,16 button@35,13 captain.arms_up@0,6 halfling.standing@20,5 wheel_b@19,13
+    - screen@0,0 streak_c@1,1 crate@18,22 post@25,20 pillar@34,16 button@35,13 captain.arms_up@0,6 halfling.standing@20,5 wheel_a@19,13
+    - screen@0,0 streak_d@1,1 crate@18,22 post@25,20 pillar@34,16 button@35,13 captain.arms_up@0,6 halfling.standing@20,5 wheel_a@19,13
+  moderate:
+    - screen@0,0 tilt_l@1,1 ast_m@27,2 crate@18,22 post@25,20 pillar@34,16 button@35,13 captain.point@1,6 halfling.standing@20,5 wheel_b@19,13 pole@14,7
+    - screen@0,0 tilt_r@1,1 ast_l@24,1 crate@18,22 post@25,20 pillar@34,16 button@35,13 captain.point@2,6 halfling.standing@22,5 wheel_a@21,13 pole@14,7 halfling.mouth_open@27,12
+    - screen@0,0 tilt_l@1,1 ast_l@33,1 spark@36,2 crate@18,22 post@25,20 pillar@34,16 button@35,13 captain.point@1,6 halfling.standing@19,5 wheel_b@18,13 pole@14,7
+    - screen@0,0 tilt_r@1,1 ast_s@36,3 spark_s@34,3 crate@18,22 post@25,20 pillar@34,16 button@35,13 captain.point@2,6 halfling.standing@21,5 wheel_a@20,13 pole@14,7
+    - screen@0,0 streak_a@1,1 crate@18,22 post@25,20 pillar@34,16 button@35,13 captain.standing@1,6 halfling.standing@20,5 wheel_a@19,13
+    - screen@0,0 streak_b@1,1 crate@18,22 post@25,20 pillar@34,16 button@35,13 captain.thumbs_up@1,6 halfling.standing@20,5 wheel_a@19,13
+    - screen@0,0 streak_a@1,1 crate@18,22 post@25,20 pillar@34,16 button@35,13 captain.thumbs_up@1,6 halfling.standing@20,5 wheel_a@19,13
+  poor:
+    - screen@0,0 streak_a@1,1 crate@18,22 post@25,20 pillar@34,16 button@35,13 captain.standing@0,6 halfling.aim@20,5 wheel_free@19,13
+    - screen@0,0 streak_a@1,1 crate@18,22 post@25,20 pillar@34,16 button_down@35,14 captain.standing@0,6 halfling.aim@20,5 wheel_free@19,13 flash@32,11
+    - screen_M@0,0 stars_dim@1,1 spotb_C@13,9 spot_Y@15,18 spotb_G@35,8 spot_R@13,20 crate@18,22 post@25,20 pillar@34,16 button_down@35,14 captain.scratch_head@0,6 halfling.standing@20,5 wheel_free@19,13 glint_a@14,0 ball@17,0
+    - screen_C@0,0 stars_dim@1,1 spotb_Y@14,12 spot_M@16,8 spotb_R@36,7 spot_G@14,21 crate@18,22 post@25,20 pillar@34,16 button_down@35,14 captain.shrug@0,6 halfling.juggle_a@20,5 wheel_free@19,13 glint_b@14,0 ball@17,0
+    - screen_Y@0,0 stars_dim@1,1 spotb_M@13,14 spot_C@16,20 spotb_C@34,9 spot_G@14,8 crate@18,22 post@25,20 pillar@34,16 button_down@35,14 captain.arms_up@0,6 halfling.juggle_b@20,5 wheel_free@19,13 glint_a@14,0 ball@17,0
+    - screen_G@0,0 stars_dim@1,1 spotb_R@14,10 spot_Y@15,17 spotb_M@36,9 spot_C@13,21 crate@18,22 post@25,20 pillar@34,16 button_down@35,14 captain.shrug@0,6 halfling.juggle_a@20,5 wheel_free@19,13 glint_b@14,0 ball@17,0
+    - screen_R@0,0 stars_dim@1,1 spotb_G@13,11 spot_M@16,19 spotb_Y@35,8 spot_C@14,7 crate@18,22 post@25,20 pillar@34,16 button_down@35,14 captain.arms_up@0,6 halfling.juggle_b@20,5 wheel_free@19,13 glint_a@14,0 ball@17,0
+    - screen_C@0,0 stars_dim@1,1 spotb_Y@14,13 spot_R@15,8 spotb_G@36,8 spot_M@13,19 crate@18,22 post@25,20 pillar@34,16 button_down@35,14 captain.shrug@0,6 halfling.hop@20,4 wheel_free@19,13 glint_b@14,0 ball@17,0
