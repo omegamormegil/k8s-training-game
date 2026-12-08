@@ -1,0 +1,172 @@
+# Chapter 42, Red Shirt's Luck: the Red Shirt strolls through the forest,
+# whistling, under an apple tree. Three hazards come one at a time: a
+# falling apple, a stray arrow, a puff of smoke.
+# 0: a lucky streak. He sidesteps the apple, ducks the arrow and hops over
+#    the smoke, then strikes a proud pose in a shower of sparkles.
+# 1: he dodges the apple and the arrow, but the smoke catches him; he coughs,
+#    sooty, and shrugs.
+# 2: the apple bonks his head, an arrow pins his sleeve to the tree, and a
+#    puff of smoke leaves him sooty and blinking.
+# The Red Shirt is from the Cast library: rewards/cast/red_shirt.yaml
+# (crouch and shrug were added for this Chapter). The Halfling who loosed the
+# arrow is off-screen.
+theme: crossover
+status: pending
+delay: 0.15
+palette:
+  G: "#2b8a3e"   # leaves
+  L: "#51cf66"   # light leaves
+  T: "#6b4423"   # trunk, apple stem
+  U: "#8b5a2b"   # trunk highlight
+  A: "#ff5252"   # apple
+  W: "#ffc9c9"   # apple shine
+  S: "#e0b36b"   # arrow shaft
+  g: "#868e96"   # arrow head, smoke shade
+  F: "#ced4da"   # arrow feathers, smoke
+  Z: "#495057"   # soot
+  N: "#ffd43b"   # notes, stars, sparkles
+sprites:
+  canopy: |
+    GGLGGGGLLGGGGLGGGGLLGGGGLGGG
+    GLLGGGLGGGGLLGGGGLGGGGLLGGGL
+    GGGGLGGGGLGGGGGLLGGGGGGGGLGG
+    GG.GGG.GGGG.GGG.GGGG.GGG.GG.
+  trunk: |
+    TTUUT
+    TUTTT
+    UUTTT
+    TUUUT
+    TUUTT
+    TUTTT
+    UUTTT
+    TTUUT
+    TUUTT
+    TUTTT
+    UUTTT
+    TUUUT
+    TUUTT
+    TUTTT
+    TTUUT
+    TUUUT
+    TUUTT
+    TUTTT
+    UUTTT
+    TUUUT
+  apple: |
+    ..T..
+    .AAA.
+    AWAAA
+    AAAAA
+    .AAA.
+  arrow: |
+    .g.......FF
+    gggSSSSSSFF
+    .g.......FF
+  note: |
+    .NN
+    .N.
+    NN.
+    NN.
+  stars: |
+    .N.....N..
+    NNN...NNN.
+    .N.....N..
+  sparkle: |
+    .N.
+    NNN
+    .N.
+  puff_s: |
+    ..FFFF.FF..
+    .FFgFFFFFF.
+    FFFFFgFFFgF
+    .FgggggggF.
+  puff_big: |
+    ......FFgF......
+    .....gFFFgF.....
+    ....FFgFFFg.....
+    ...gFFFgFFFg....
+    ..FFgFFFgFFFg...
+    .gFFFgFFFgFFFgF.
+    .FgFFFgFFFgFFFgF
+    .gFgFFFgFFFgFFFg
+    .FgFgFFFgFFFgFgF
+    .gFFFgFFFgFFFgFg
+    .FgFFFgFFFgFFFg.
+    .gFgFFFgFFFgFgF.
+    .FgFgFFFgFFFgF..
+    .gFgFgFgFgFgF...
+    ..gFgF....gF....
+    ................
+  wisp: |
+    .FF..
+    FFgF.
+    .FF..
+  soot_face: |
+    ..ZZ....
+    ......Z.
+    Z......Z
+    .Z...Z..
+  soot_shirt: |
+    Z.....Z.
+    ...Z....
+    ..Z...Z.
+opening:
+    - canopy@0,0 trunk@1,4 apple@18,2 red_shirt.step_a@28,6
+    - canopy@0,0 trunk@1,4 apple@18,2 red_shirt.step_b@25,6 note@24,5
+    - canopy@0,0 trunk@1,4 apple@18,2 red_shirt.step_a@22,6
+    - canopy@0,0 trunk@1,4 apple@18,2 red_shirt.step_b@19,6
+    - canopy@0,0 trunk@1,4 apple@18,2 red_shirt.step_a@16,6
+    - canopy@0,0 trunk@1,4 apple@18,2 red_shirt.standing@16,6 note@14,5
+    - canopy@0,0 trunk@1,4 apple@18,2 red_shirt.standing@16,6 note@13,4 red_shirt.blink@20,10
+    - canopy@0,0 trunk@1,4 apple@18,2 red_shirt.standing@16,6 note@12,3
+endings:
+  big:
+    - canopy@0,0 trunk@1,4 apple@18,4 red_shirt.step_a@10,6
+    - canopy@0,0 trunk@1,4 apple@18,11 red_shirt.standing@7,6
+    - canopy@0,0 trunk@1,4 apple@18,17 red_shirt.standing@7,6
+    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.wave@7,6
+    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.standing@7,6 arrow@29,8
+    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.crouch@7,12 arrow@18,8
+    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.crouch@7,12 arrow@8,8
+    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.crouch@7,12 arrow@0,8
+    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.standing@7,6 red_shirt.blink@11,10
+    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.standing@7,6 puff_s@28,20
+    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.arms_up@7,4 puff_s@19,20
+    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.arms_up@7,1 puff_s@12,20
+    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.arms_up@7,1 puff_s@4,20
+    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.arms_up@7,3 puff_s@0,20
+    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.arms_up@7,6 sparkle@20,9 sparkle@22,15
+    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.arms_up@7,6 sparkle@21,8 sparkle@23,14 note@20,13
+    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.arms_up@7,6 sparkle@20,9 sparkle@22,15
+  moderate:
+    - canopy@0,0 trunk@1,4 apple@18,4 red_shirt.step_a@10,6
+    - canopy@0,0 trunk@1,4 apple@18,11 red_shirt.standing@7,6
+    - canopy@0,0 trunk@1,4 apple@18,17 red_shirt.standing@7,6
+    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.wave@7,6
+    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.standing@7,6 arrow@29,8
+    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.crouch@7,12 arrow@18,8
+    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.crouch@7,12 arrow@8,8
+    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.crouch@7,12 arrow@0,8
+    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.standing@7,6 red_shirt.blink@11,10
+    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.standing@7,6 puff_s@28,20
+    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.standing@7,6 puff_s@18,20
+    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.standing@7,6 red_shirt.mouth_open@12,12 puff_s@10,20
+    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.standing@7,6 puff_big@5,8
+    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.standing@7,6 soot_face@9,9 soot_shirt@10,15 red_shirt.mouth_open@12,12 wisp@18,10
+    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.standing@7,6 soot_face@9,9 soot_shirt@10,15 red_shirt.mouth_open@12,12 wisp@19,7
+    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.shrug@7,6 soot_face@9,9 soot_shirt@10,15
+    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.shrug@7,6 soot_face@9,9 soot_shirt@10,15 red_shirt.blink@11,10
+  poor:
+    - canopy@0,0 trunk@1,4 red_shirt.standing@16,6 red_shirt.mouth_open@21,12 apple@18,6 stars@14,3
+    - canopy@0,0 trunk@1,4 red_shirt.standing@16,6 apple@24,3 stars@15,4
+    - canopy@0,0 trunk@1,4 red_shirt.step_b@12,6 apple@27,11 stars@13,4
+    - canopy@0,0 trunk@1,4 red_shirt.step_a@8,6 apple@28,19 stars@9,4
+    - canopy@0,0 trunk@1,4 apple@28,19 red_shirt.standing@5,6 arrow@27,15
+    - canopy@0,0 trunk@1,4 apple@28,19 red_shirt.standing@5,6 arrow@14,15
+    - canopy@0,0 trunk@1,4 apple@28,19 red_shirt.standing@5,6 arrow@2,15
+    - canopy@0,0 trunk@1,4 apple@28,19 red_shirt.standing@5,6 red_shirt.mouth_open@10,12 arrow@2,16
+    - canopy@0,0 trunk@1,4 apple@28,19 red_shirt.standing@5,6 arrow@2,15 puff_s@24,20
+    - canopy@0,0 trunk@1,4 apple@28,19 red_shirt.standing@5,6 arrow@2,15 puff_s@14,20
+    - canopy@0,0 trunk@1,4 apple@28,19 red_shirt.standing@5,6 arrow@2,15 puff_big@3,8
+    - canopy@0,0 trunk@1,4 apple@28,19 red_shirt.standing@5,6 soot_face@7,9 soot_shirt@8,15 arrow@2,15 wisp@16,11
+    - canopy@0,0 trunk@1,4 apple@28,19 red_shirt.standing@5,6 soot_face@7,9 soot_shirt@8,15 red_shirt.blink@9,10 arrow@2,16 wisp@17,8
