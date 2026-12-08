@@ -1,0 +1,178 @@
+# Chapter 26, Goo in the Engine: the engine coughs black smoke and Goo slides
+# up to the intake.
+# big: Goo stretches out thin, squeezes into the pipe, pops the clog out of the
+#   chimney (a lump flies off), then slides back out; the engine glows bright
+#   and hums steadily while Goo wobbles happily.
+# moderate: Goo pushes in once, the clog pops out, and the engine runs, with
+#   one small leftover puff.
+# poor: Goo is sucked into the intake and pops out of the chimney as a round
+#   bubble that floats away; the engine is still clogged and smoking.
+# Goo is from the Cast library (rewards/cast/goo.yaml, new pose stretch_side).
+# The engine is a one-off prop, so it lives in this file. No Crew member
+# (deviation: the canvas is too small to crowd in a watcher).
+theme: starship
+status: pending
+delay: 0.15
+palette:
+  s: "#343a40"   # engine outline, dark smoke
+  S: "#868e96"   # steel
+  M: "#ced4da"   # steel highlight
+  K: "#1a1a1a"   # pipe hole, soot
+  R: "#7a2e1d"   # dark clogged glow
+  O: "#f08c00"   # sputtering glow
+  Y: "#ffd43b"   # bright glow
+  w: "#ffffff"   # glow core
+  C: "#66d9e8"   # hum lines
+  N: "#6b4a35"   # clog
+  n: "#3b2a20"   # clog shadow
+  B: "#74c0fc"   # bubble
+  b: "#e7f5ff"   # bubble shine
+sprites:
+  # big engine housing with a chimney on top and an intake pipe on the left;
+  # placed at 20,7, with Goo drawn first so it disappears into the pipe
+  engine: |
+    ...........ssssss...
+    ...........sMSSSs...
+    .....sssssssssssssss
+    .....sMMMMMMMSSSSSSs
+    .....sMSSSSSSSSsssss
+    .....sMSSSSSSSSSSSSs
+    ss...sMSSSSSSSSsssss
+    sMSSSsMSSSSSSSSSSSSs
+    sMKKKsMSSSSSSSSsssss
+    sMKKKsMSSSSSSSSSSSSs
+    sMKKKsMSSSSSSSSsssss
+    sMKKKsMSSSSSSSSSSSSs
+    sMKKKsMSSSSSSSSsssss
+    sMKKKsMSSSSSSSSSSSSs
+    sMKKKsMSSSSSSSSsssss
+    sMKKKsMSSSSSSSSSSSSs
+    sMKKKsssssssssssssss
+  # the glow window, placed at 29,12
+  core_dark: |
+    .RRR.
+    RKRRR
+    RRRKR
+    RRKRR
+    .RRR.
+  core_mid: |
+    .OOO.
+    OOOOO
+    OOYOO
+    OOOOO
+    .OOO.
+  core_bright: |
+    .YYY.
+    YYwYY
+    YwwwY
+    YYwYY
+    .YYY.
+  # rays round the bright glow, placed at 27,10 (before the core)
+  halo: |
+    Y...Y...Y
+    ..Y.Y.Y..
+    .........
+    .........
+    YY.....YY
+    .........
+    .........
+    ..Y.Y.Y..
+    Y...Y...Y
+  puff_a: |
+    ..sss..
+    .ssSss.
+    sssssss
+    .sssss.
+    ..sss..
+  puff_b: |
+    .sss.
+    ssSss
+    sssss
+    .sss.
+  puff_c: |
+    .s.
+    sss
+    .s.
+  lump: |
+    .NNN.
+    NNnNN
+    NnNNN
+    .NNN.
+  hum_a: |
+    C..C..C
+    .CC.CC.
+  hum_b: |
+    .CC.CC.
+    C..C..C
+  spark: |
+    .Y.
+    YwY
+    .Y.
+  # bubble outline, placed 1 pixel left and 2 above goo.ball
+  bubble: |
+    ....BBBBBB....
+    ..BBb.....BB..
+    .Bb.........B.
+    .B..........B.
+    B............B
+    B............B
+    B............B
+    B............B
+    B............B
+    B............B
+    .B..........B.
+    .B..........B.
+    ..BB......BB..
+    ....BBBBBB....
+  # air rushing into the intake
+  suck: |
+    M..M.
+    .MM.M
+    M..M.
+opening:
+  - goo.idle@0,11 engine@20,7 core_dark@29,12 puff_c@33,4
+  - goo.squash@1,15 engine@19,7 core_dark@28,12 puff_b@32,3 puff_c@34,1
+  - goo.idle@1,11 engine@20,7 core_dark@29,12 puff_a@31,2 puff_c@35,0
+  - goo.squash@1,15 engine@19,7 core_dark@28,12 puff_b@33,2 puff_a@30,0
+  - goo.idle@1,11 engine@20,7 core_dark@29,12 puff_c@34,4 puff_b@32,0
+  - goo.idle@1,11 goo.blink@6,16 engine@20,7 core_dark@29,12 puff_a@31,2
+  - goo.idle@1,11 goo.wave_up@16,12 engine@19,7 core_dark@28,12 puff_b@33,3 puff_c@31,0
+  - &look goo.idle@1,11 goo.wave_out@16,12 engine@20,7 core_dark@29,12 puff_a@31,2 puff_c@35,0
+endings:
+  big:
+    - goo.squash@3,15 engine@20,7 core_dark@29,12 puff_b@32,3
+    - goo.stretch_side@7,16 engine@20,7 core_dark@29,12 puff_a@31,2
+    - goo.stretch_side@12,16 engine@20,7 core_dark@29,12 puff_b@33,3 puff_c@31,0
+    - goo.stretch_side@17,16 engine@20,7 core_dark@29,12 puff_a@31,2
+    - goo.stretch_side@18,16 engine@20,7 core_mid@29,12 puff_c@33,4
+    - engine@20,7 core_dark@29,12 puff_c@34,3
+    - engine@20,7 core_mid@29,12 puff_b@32,3
+    - engine@20,7 core_dark@29,12 puff_a@31,2 puff_b@35,0
+    - engine@20,7 core_mid@29,12 lump@32,2 puff_a@30,0 spark@37,3
+    - engine@20,7 halo@27,10 core_bright@29,12 lump@35,0 spark@28,3 spark@34,0
+    - goo.squash@13,15 engine@20,7 halo@27,10 core_bright@29,12 hum_a@22,5
+    - goo.squash@6,15 engine@20,7 halo@27,10 core_bright@29,12 hum_b@22,5
+    - goo.idle@1,11 goo.happy_eyes@6,16 engine@20,7 halo@27,10 core_bright@29,12 hum_a@22,5
+    - goo.squash@1,15 engine@20,7 halo@27,10 core_bright@29,12 hum_b@22,5
+    - goo.idle@1,11 goo.happy_eyes@6,16 goo.wave_up@16,12 engine@20,7 halo@27,10 core_bright@29,12 hum_a@22,5
+    - goo.idle@1,11 goo.happy_eyes@6,16 goo.wave_out@16,12 engine@20,7 halo@27,10 core_bright@29,12 hum_b@22,5
+  moderate:
+    - goo.squash@5,15 engine@20,7 core_dark@29,12 puff_b@32,3
+    - goo.squash@12,15 engine@20,7 core_dark@29,12 puff_a@31,2
+    - goo.squash@19,15 engine@20,7 core_dark@29,12 puff_b@33,3
+    - engine@20,7 core_mid@29,12 puff_c@33,4
+    - engine@20,7 core_mid@29,12 lump@32,2 puff_a@30,0
+    - goo.squash@12,15 engine@20,7 core_mid@29,12 lump@35,0
+    - goo.squash@5,15 engine@20,7 core_mid@29,12
+    - goo.idle@1,11 engine@20,7 core_mid@29,12 puff_c@33,4
+    - goo.idle@1,11 goo.blink@6,16 engine@20,7 core_mid@29,12 puff_c@34,2
+  poor:
+    - goo.squash@6,15 engine@20,7 core_dark@29,12 puff_b@32,3
+    - goo.stretch_side@11,16 suck@14,17 engine@20,7 core_dark@29,12 puff_a@31,2
+    - goo.stretch_side@17,16 engine@20,7 core_dark@29,12 puff_b@33,3
+    - engine@20,7 core_dark@29,12 puff_a@31,2 puff_b@35,0
+    - goo.ball@26,2 bubble@25,0 engine@20,7 core_dark@29,12 puff_a@31,2
+    - goo.ball@19,3 bubble@18,1 engine@20,7 core_dark@29,12 puff_a@31,2 puff_c@35,1
+    - goo.ball@12,2 bubble@11,0 engine@20,7 core_dark@29,12 puff_b@33,3
+    - goo.ball@6,3 bubble@5,1 engine@20,7 core_dark@29,12 puff_a@31,2
+    - goo.ball@3,2 bubble@2,0 engine@20,7 core_dark@29,12 puff_a@31,2 puff_c@35,0
