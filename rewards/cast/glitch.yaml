@@ -6,7 +6,8 @@
 # static flicker as it pops in or out: rows shifted and sparkling, 9 wide),
 # grin (a bigger grin), hop (feet tucked, mid-jump), run_a / run_b (running),
 # fallen (flat on its back, face up, feet in the air, 12 wide, 5 tall) and hands_up
-# (both arms up, to hold something above its head).
+# (both arms up, to hold something above its head). Chapter 57 adds point (an arm
+# out to the right, 9 wide) and thumbs_up (right arm up with a cyan thumb, 9 wide).
 palette:
   G: "#6741d9"   # body
   W: "#f8f9fa"   # eyes, teeth
@@ -100,3 +101,25 @@ poses:
     GKWWWKG
     .GGGGG.
     CC...CC
+  # Chapter 57: an arm out to the right (9 wide), pointing at something.
+  point: |
+    .M.C.M...
+    .G.G.G...
+    GGGGGGG..
+    GWWGWWG..
+    GWKGWKG..
+    GGGGGGGGC
+    GKWWWKG..
+    .GGGGG...
+    CC...CC..
+  # Chapter 57: right arm up with a cyan thumb (9 wide).
+  thumbs_up: |
+    .M.C.M.C.
+    .G.G.G.GG
+    GGGGGGGGG
+    GWWGWWGGG
+    GWKGWKGG.
+    GGGGGGG..
+    GKWWWKG..
+    .GGGGG...
+    CC...CC..
