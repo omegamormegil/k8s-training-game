@@ -5,7 +5,8 @@
 # Same body and poses as rewards/cast/captain.yaml (see the notes there),
 # plus upside_down: standing, flipped top to bottom (a bad beam-in), and
 # legs_kick_a / legs_kick_b (10x6: just the legs and shirt hem sticking up,
-# kicking, as the rest dives head first into something).
+# kicking, as the rest dives head first into something). Chapter 56 adds
+# legs_dangle_a / legs_dangle_b, the same flipped (hem on top, legs below).
 palette:
   H: "#d9692b"   # hair
   S: "#f6cfae"   # skin
@@ -186,3 +187,19 @@ poses:
     ...PPPP...
     ...PPPP...
     ..DYYYYD..
+  # Chapter 56: legs_dangle_a / legs_dangle_b, legs_kick flipped top to bottom (10x6:
+  # the shirt hem on top and the legs kicking below it), for hanging from a dot.
+  legs_dangle_a: |
+    ..DYYYYD..
+    ...PPPP...
+    ...PPPP...
+    ..PP..PP..
+    .PP....PP.
+    KK......KK
+  legs_dangle_b: |
+    ..DYYYYD..
+    ...PPPP...
+    ...PPPP...
+    ...PP.PP..
+    ...PP.PP..
+    ...KK.KK..
