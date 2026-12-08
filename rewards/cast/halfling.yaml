@@ -14,6 +14,8 @@
 # hand at column 14, to hold a bow).
 # Added in Chapter 31: sit and sit_eat (12x14, sitting with feet out front; the
 # second with both hands at the mouth).
+# Added in Chapter 55: dig (a hand in the satchel) and stare (no satchel, empty
+# hands held out in front, wide eyes).
 palette:
   G: "#2f9e44"   # cloak
   g: "#1e6b2f"   # cloak shadow
@@ -262,3 +264,40 @@ poses:
     GgGbbbNbbGgG
     .GGGGGGGGGG.
     FFFFTTTTFFFF
+  # Chapter 55: Understanding the Glitch
+  dig: |
+    ............
+    .....GG.....
+    ...GGGGGG...
+    ..GGGGGGGG..
+    ..GgSSSSgG..
+    .GGSKSSKSGG.
+    .GGSSSSSSGG.
+    .GGGSmmSGGG.
+    .GGGGGGGGGG.
+    GGGbNbbbbGGG
+    GgGbbNbbbGGG
+    GgSbbbNbbGGG
+    .g.bbbbNSNN.
+    ...bbbbNnnN.
+    ...TT..NNNN.
+    .FFTT..TTFF.
+    FFFFF..FFFFF
+  stare: |
+    ............
+    .....GG.....
+    ...GGGGGG...
+    ..GGGGGGGG..
+    ..GgSSSSgG..
+    .GGSKSSKSGG.
+    .GGSSSSSSGG.
+    .GGGSmmSGGG.
+    .GGGGGGGGGG.
+    GGGSSbbSSGGG
+    GgGbbbbbbGgG
+    GgGbbbbbbGgG
+    .g.bbbbbbbb.
+    ...bbbbbbbb.
+    ...TT..TTTT.
+    .FFTT..TTFF.
+    FFFFF..FFFFF

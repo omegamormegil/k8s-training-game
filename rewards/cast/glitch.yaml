@@ -7,6 +7,9 @@
 # grin (a bigger grin), hop (feet tucked, mid-jump), run_a / run_b (running),
 # fallen (flat on its back, face up, feet in the air, 12 wide, 5 tall) and hands_up
 # (both arms up, to hold something above its head).
+# Added in Chapter 55: slump (dim, sad), flinch (9 wide, leaning back, hand up),
+# reach and reach_grin (9 wide, one arm out on the left, holding something),
+# chomp (mouth wide open) and burp (round mouth, puffed cheeks).
 palette:
   G: "#6741d9"   # body
   W: "#f8f9fa"   # eyes, teeth
@@ -98,5 +101,67 @@ poses:
     GWKGWKG
     GGGGGGG
     GKWWWKG
+    .GGGGG.
+    CC...CC
+  # Chapter 55: Understanding the Glitch
+  slump: |
+    .G...G.
+    .GG.GG.
+    GGGGGGG
+    GWWGWWG
+    GWKGWKG
+    GCGGGCG
+    GGKKKGG
+    GKGGGKG
+    CC...CC
+  flinch: |
+    ...M.C.M.
+    ...G.G.G.
+    ..GGGGGGG
+    GGGWWGWWG
+    GGGWKGKWG
+    ..GGGGGGG
+    ..GGGKGGG
+    ...GGGGG.
+    ...C...CC
+  reach: |
+    ..M.C.M..
+    ..G.G.G..
+    ..GGGGGGG
+    ..GWWGWWG
+    ..GWKGWKG
+    GGGKGGGKG
+    ..GGKKKGG
+    ...GGGGG.
+    ..CC...CC
+  reach_grin: |
+    ..M.C.M..
+    ..G.G.G..
+    ..GGGGGGG
+    ..GWWGWWG
+    ..GKWGKWG
+    GGGKWWWKG
+    ..GGKKKGG
+    ...GGGGG.
+    ..CC...CC
+  chomp: |
+    .M.C.M.
+    .G.G.G.
+    GGGGGGG
+    GWWGWWG
+    GWKGWKG
+    GKKKKKG
+    GKWWWKG
+    GKKKKKG
+    .GGGGG.
+  burp: |
+    .M.C.M.
+    .G.G.G.
+    GGGGGGG
+    GWWGWWG
+    GKWGKWG
+    GGGKKGG
+    GGKWWKG
+    GGGKKGG
     .GGGGG.
     CC...CC

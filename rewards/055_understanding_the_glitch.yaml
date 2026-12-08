@@ -1,0 +1,115 @@
+# Chapter 55, Understanding the Glitch: the Halfling finds the Glitch alone on
+# a rock, small and sad under its own little raincloud, and fishes a big red
+# apple out of its satchel.
+# 0: it hands the apple over; the Glitch's static flares bright, it grins, and
+#    the two sit side by side on the rock, eating.
+# 1: the Glitch flinches back; the Halfling sets the apple down and steps back,
+#    and the Glitch shyly takes it and nibbles, with a small smile.
+# 2: the Glitch gobbles the apple in one bite, then the satchel too, and burps;
+#    the Halfling stares at its empty hands.
+# The Halfling and the Glitch are from the Cast library.
+theme: quest
+status: pending
+delay: 0.2
+palette:
+  A: "#868e96"   # rock, raincloud
+  a: "#5c636a"   # rock shadow
+  B: "#4dabf7"   # rain
+  R: "#e03131"   # apple
+  r: "#a51d1d"   # apple shadow
+  w: "#ffffff"   # apple shine, puff
+  L: "#2f9e44"   # leaf
+  N: "#8b5a2b"   # stem
+  c: "#f3e3c3"   # apple core
+  Y: "#ffd43b"   # sparkles
+sprites:
+  rock: |
+    .....AAAAAAAAAAAAAAAA.....
+    ...AAAAAAAAAAAAAAAAAAAA...
+    ..AAAaAAAAAAAAAAAAAAaAAAA.
+    .AAAAAAAAAAAAAaAAAAAAAAAAA
+    AAAAAAAAaAAAAAAAAAAAAAAAAA
+  cloud: |
+    ..AAA..
+    .AAAAA.
+    AAAAAAA
+  rain_a: |
+    B..B..B
+    .B..B..
+  rain_b: |
+    .B..B..
+    B..B..B
+  apple: |
+    ..NL.
+    RRwRR
+    RRRRr
+    .Rrr.
+  apple_bite: |
+    ..NL.
+    RRwR.
+    RRRR.
+    .Rrr.
+  apple_core: |
+    ..N..
+    .cc..
+    .cc..
+    ..c..
+  apple_s: |
+    .NL
+    RwR
+    RRr
+  apple_bite_s: |
+    .N.
+    RwR
+    cc.
+  spark: |
+    .Y.
+    YwY
+    .Y.
+  puff: |
+    .ww.
+    wwww
+    .ww.
+opening:
+    - rock@12,19 cloud@25,3 rain_a@25,6 glitch.slump@26,10 halfling.step_a@0,7
+    - rock@12,19 cloud@25,3 rain_b@25,6 glitch.slump@26,10 halfling.step_b@2,7
+    - rock@12,19 cloud@25,3 rain_a@25,6 glitch.slump@26,10 halfling.step_a@4,7
+    - rock@12,19 cloud@25,3 rain_b@25,6 glitch.slump@26,10 halfling.step_b@6,7
+    - rock@12,19 cloud@25,3 rain_a@25,6 glitch.slump@26,10 halfling.standing@6,7
+    - rock@12,19 cloud@25,3 rain_b@25,6 glitch.slump@26,10 halfling.standing@6,7 halfling.blink@10,12
+    - rock@12,19 cloud@25,3 rain_a@25,6 glitch.slump@26,10 halfling.dig@6,7
+    - rock@12,19 cloud@25,3 rain_b@25,6 glitch.slump@26,10 halfling.dig@6,7
+    - rock@12,19 cloud@25,3 rain_a@25,6 glitch.slump@26,10 apple@19,14 halfling.aim@6,7
+    - rock@12,19 cloud@25,3 rain_b@25,6 glitch.slump@26,10 apple@19,14 halfling.aim@6,7
+endings:
+  big:
+    - rock@12,19 glitch.reach@24,10 apple@20,14 halfling.aim@7,7
+    - rock@12,19 glitch.reach@24,10 apple@21,14 halfling.aim@8,7
+    - rock@12,19 glitch.reach_grin@24,10 apple@21,14 halfling.standing@8,7 spark@23,8 spark@33,9
+    - rock@12,19 glitch.reach_grin@25,10 apple_bite@22,14 halfling.step_a@9,7 spark@22,10 spark@35,7
+    - rock@12,19 glitch.reach_grin@26,10 apple_bite@23,14 halfling.hop@11,4 spark@23,7 spark@35,11
+    - rock@12,19 glitch.reach_grin@27,10 apple_bite@24,14 halfling.sit@12,5 spark@36,8 spark@25,9
+    - rock@12,19 glitch.reach_grin@27,10 apple_bite@24,14 halfling.sit_eat@12,5 apple_s@16,13 spark@26,8 spark@35,10
+    - rock@12,19 glitch.reach_grin@27,10 apple_core@24,14 halfling.sit_eat@12,5 apple_bite_s@16,13 spark@36,7 spark@25,10
+    - rock@12,19 glitch.reach_grin@27,10 apple_core@24,14 halfling.sit@12,5 spark@26,8 spark@35,9
+    - rock@12,19 glitch.reach_grin@27,10 apple_core@24,14 halfling.sit@12,5 halfling.blink@16,10 spark@36,7 spark@25,10
+  moderate:
+    - rock@12,19 glitch.flinch@26,10 apple@19,14 halfling.aim@6,7
+    - rock@12,19 glitch.flinch@26,10 apple@19,14 halfling.aim@6,7
+    - rock@12,19 glitch.flinch@26,10 apple@20,15 halfling.standing@6,7
+    - rock@12,19 glitch.flinch@26,10 apple@20,15 halfling.step_a@5,7
+    - rock@12,19 glitch.standing@26,10 apple@20,15 halfling.step_b@3,7
+    - rock@12,19 glitch.standing@26,10 apple@20,15 halfling.standing@3,7 halfling.blink@7,12
+    - rock@12,19 glitch.reach@24,10 apple@20,15 halfling.standing@3,7
+    - rock@12,19 glitch.reach@24,10 apple@21,14 halfling.standing@3,7
+    - rock@12,19 glitch.reach@24,10 apple_bite@21,14 halfling.standing@3,7
+    - rock@12,19 glitch.reach@24,10 apple_bite@21,14 halfling.standing@3,7 halfling.blink@7,12
+  poor:
+    - rock@12,19 glitch.hop@22,8 apple@19,14 halfling.aim@6,7
+    - rock@12,19 apple@19,14 glitch.chomp@19,10 halfling.aim@6,7
+    - rock@12,19 glitch.grin@19,10 halfling.aim@6,7
+    - rock@12,19 halfling.standing@6,7 glitch.hop@14,12
+    - rock@12,19 halfling.standing@6,7 glitch.chomp@12,14
+    - rock@12,19 halfling.stare@6,7 glitch.burp@20,14 puff@27,16
+    - rock@12,19 halfling.stare@6,7 halfling.blink@10,12 glitch.burp@20,14 puff@28,14
+    - rock@12,19 halfling.stare@6,7 glitch.grin@20,14 puff@29,12
