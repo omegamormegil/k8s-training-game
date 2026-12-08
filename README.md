@@ -29,6 +29,11 @@ actual live cluster state through `kubectl`.
   skips it.
 - The game opens with a Launch teaser: a two-second pixel-art Scene picked
   at random. Any key skips it.
+- Milestone celebrations mark the big moments. Mastering the last Exercise
+  of a Competency plays a Competency celebration after that Exercise's
+  Reward, and mastering the last Exercise of a whole Track plays the Track
+  finale, the biggest piece in the game, instead. Mastering a Domain gets a
+  one-line message. Any key skips a celebration.
 
 Content is organized the same way the real exams are:
 
@@ -99,7 +104,7 @@ Useful flags:
 ```bash
 python main.py --kubeconfig /path/to/config   # point at a specific cluster
 python main.py --reset-progress               # wipe saved progress (and the Story) and exit
-python main.py --no-animations                # no Launch teaser, and no Reward Scenes after a pass
+python main.py --no-animations                # no Launch teaser, Reward Scenes or Milestone celebrations
 python main.py status                         # print every exercise's Completion level and Hint level, then exit
 python main.py status --track cka --not-mastered   # just the CKA exercises not yet Mastered
 ```
@@ -206,7 +211,8 @@ game/
   progress.py                # JSON-backed Completion levels and attempts
   feedback.py                # appends the learner's Feedback on an exercise to feedback.md
   review.py                  # which exercises the Review screen and `status` list
-  rewards.py                 # loads Scenes; picks the Story's Chapter for a pass, or a Pool Scene (Launch teasers)
+  rewards.py                 # loads Scenes; picks the Story's Chapter for a pass, or a Pool Scene (teasers, celebrations)
+  milestones.py              # which Competency, Domain and Track a pass has just mastered
   ui.py                        # all rich-based terminal rendering
 content/
   cka/track.yaml            # the CKA Track's metadata
@@ -217,6 +223,8 @@ rewards/
   README.md                  # the pixel-art guideline and Scene file format
   NNN_<scene>.yaml           # one pixel-art Scene per file, numbered by Chapter, with its three Endings
   teasers/<scene>.yaml       # the Launch teasers' Pool: one plays at random when the game starts
+  celebrations/<scene>.yaml  # the Competency celebrations' Pool: one plays when a Competency is mastered
+  finales/<scene>.yaml       # the Track finales' Pool: one plays when a Track is mastered
 scripts/
   install_k0s.sh             # single-node k0s installer
   reset_environment.sh        # wipes the game-lab namespace
@@ -342,8 +350,10 @@ length limits.
 
 Launch teasers work the same way, in `rewards/teasers/`, except that a
 teaser has just `frames:` (no Endings, no Chapter number) and runs about 2
-seconds; preview and review them with `--pool teasers` (see "Pools: Launch
-teasers" in [`rewards/README.md`](rewards/README.md)).
+seconds; preview and review them with `--pool teasers` (see "Pools" in
+[`rewards/README.md`](rewards/README.md)). Milestone celebrations are Pools
+too: Competency celebrations in `rewards/celebrations/` (`--pool
+celebrations`) and Track finales in `rewards/finales/` (`--pool finales`).
 
 ### Available check types (in `game/validator.py`)
 
@@ -393,8 +403,8 @@ exactly four hints, at least one check, only known check types with their
 required fields and no unknown ones, either
 cleanup commands or `cleanup: none`, and no manifest or command sequence
 folded onto one line), that every check type grades correctly
-against a fake cluster, and that every Scene under `rewards/` (Rewards and
-Launch teasers) follows the pixel-art guideline. Run them after editing content or art.
+against a fake cluster, and that every Scene under `rewards/` (Rewards,
+Launch teasers and Milestone celebrations) follows the pixel-art guideline. Run them after editing content or art.
 
 ## What's included vs. what you might add
 

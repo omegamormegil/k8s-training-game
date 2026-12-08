@@ -55,7 +55,7 @@ The Completion level of an Exercise the learner has passed, but only after revea
 _Avoid_: Completed with hints, partial
 
 **Mastery**:
-An Exercise is mastered when the learner has passed it without revealing any hints. A Competency is mastered when every one of its Exercises is mastered.
+An Exercise is mastered when the learner has passed it without revealing any hints. A Competency, a Domain or a Track is mastered when every one of its Exercises is mastered.
 
 **Reattempt**:
 Doing a completed Exercise again from its starting state, to try for a better Completion level. The best Completion level so far is kept.
@@ -109,11 +109,11 @@ How a Scene in the Story turns out. Every Scene in the Story has three: a **Big 
 Which Ending the learner's pass earns, set by how many hints they revealed: none (Mastered) earns the Big success, one or two earn the Moderate success, and three or four (up to the Full answer) earn the Poor outcome.
 
 **Milestone celebration**:
-A longer animation shown when the learner masters a Competency or a whole Track.
+A longer Scene played, after the Exercise's Reward, when a pass masters a Competency or a whole Track: a **Competency celebration**, or the **Track finale**, the biggest piece in the game, which plays instead when both are mastered at once. Each is picked from its own Pool. Mastering a Domain gets a one-line message instead.
 
 **Launch teaser**:
 A brief Scene, about 2 seconds, shown when the game starts, picked at random from the Launch teasers' Pool.
 
 **Pool**:
-A folder of Scenes outside the Story, such as the Launch teasers, that plays one of them at random each time. Its Scenes have no Endings and no Chapter, and are reviewed like the Story's: tossed ones never play.
+A folder of Scenes outside the Story, such as the Launch teasers or the Competency celebrations, that plays one of them at random each time. Its Scenes have no Endings and no Chapter, and are reviewed like the Story's: tossed ones never play.
 _Avoid_: playlist, set

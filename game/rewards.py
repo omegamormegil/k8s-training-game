@@ -11,8 +11,9 @@ local to each file: every sprite is resolved to real colours as it loads.
 
 Scenes outside the Story come in Pools: a folder of Scenes with no Endings,
 just `frames`, one picked at random each time it plays, such as the Launch
-teasers in rewards/teasers/. They share the Story's Scene format, Cast
-library and review status (see docs/adr/0002).
+teasers in rewards/teasers/, or the Milestone celebrations in
+rewards/celebrations/ and rewards/finales/ (see POOLS). They share the
+Story's Scene format, Cast library and review status (see docs/adr/0002).
 
 This module loads Scenes and the Cast, and picks the Chapter for a pass or
 the Scene a Pool plays; playing them in the terminal is ui's job."""
@@ -29,8 +30,8 @@ REWARDS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__fil
 CAST_FOLDER = "cast"  # the Cast library: rewards/cast/<name>.yaml
 CAST_DIR = os.path.join(REWARDS_DIR, CAST_FOLDER)
 TEASERS_DIR = os.path.join(REWARDS_DIR, "teasers")  # the Launch teasers' Pool
-# Every Pool of Scenes, by name: what scripts/preview_rewards.py --pool plays and reviews.
-POOLS = {"teasers": TEASERS_DIR}
+CELEBRATIONS_DIR = os.path.join(REWARDS_DIR, "celebrations")  # the Competency celebrations' Pool
+FINALES_DIR = os.path.join(REWARDS_DIR, "finales")  # the Track finales' Pool
 SCENE_SUFFIX = ".yaml"
 # The three Endings, best first, by the names a Scene file's `endings:` uses.
 BIG, MODERATE, POOR = "big", "moderate", "poor"
@@ -39,6 +40,9 @@ ENDING_NAMES = {BIG: "Big success", MODERATE: "Moderate success", POOR: "Poor ou
 CANVAS_WIDTH, CANVAS_HEIGHT = 40, 24  # pixels; two pixels per terminal line
 MAX_REWARD_SECONDS = 6.0  # opening + Ending; a Reward is cut off after this, whatever its Scene says
 MAX_TEASER_SECONDS = 2.5  # a Launch teaser runs about 2 seconds, and is cut off after this
+# Milestone celebrations are "bigger" by a few more frames, not cinematic:
+MAX_CELEBRATION_SECONDS = 5.0  # a Competency celebration runs 3 to 5 seconds
+MAX_FINALE_SECONDS = 8.0  # the Track finale, the biggest piece in the game, runs 5 to 8 seconds
 MAX_SCENE_COLOURS = 24  # distinct colours a Scene may show, its Cast's included
 THEMES = ("quest", "starship", "crossover")
 DEFAULT_DELAY = 0.18  # seconds per frame when a Scene doesn't say
@@ -58,6 +62,28 @@ _COLOUR = re.compile(r"#[0-9a-fA-F]{6}")
 _NAME = re.compile(r"\w+")
 _PLACEMENT = re.compile(r"(\w+(?:\.\w+)?)@(-?\d+),(-?\d+)")  # sprite@x,y, or member.pose@x,y for the Cast
 _CHAPTER_FILE = re.compile(r"(\d+)_(\w+)")  # 001_wizard_spell: Chapter 1, the Scene wizard_spell
+
+
+@dataclass(frozen=True)
+class PoolKind:
+    """Where a Pool's Scenes live and how long one runs: the bundled Scenes
+    are held to min_seconds..max_seconds, and the game cuts one off after
+    max_seconds whatever its file says."""
+
+    folder: str
+    min_seconds: float
+    max_seconds: float
+
+
+# Every Pool of Scenes, by name: what the game plays, and what
+# scripts/preview_rewards.py --pool plays and reviews. A new Pool is a folder
+# and an entry here.
+TEASERS, CELEBRATIONS, FINALES = "teasers", "celebrations", "finales"
+POOLS = {
+    TEASERS: PoolKind(TEASERS_DIR, 1.5, MAX_TEASER_SECONDS),  # one plays at launch
+    CELEBRATIONS: PoolKind(CELEBRATIONS_DIR, 3.0, MAX_CELEBRATION_SECONDS),  # a Competency is mastered
+    FINALES: PoolKind(FINALES_DIR, 5.0, MAX_FINALE_SECONDS),  # a Track is mastered
+}
 
 
 def reward_level(hints_revealed: int) -> str:

@@ -16,6 +16,7 @@ from game.rewards import (
     POOLS,
     TEASERS_DIR,
     Pool,
+    PoolKind,
     PoolScene,
     load_pool,
     parse_pool_scene,
@@ -133,7 +134,8 @@ def test_a_pool_with_nothing_that_plays_picks_nothing():
 
 
 def test_the_launch_teasers_are_a_pool():
-    assert POOLS["teasers"] == TEASERS_DIR
+    assert POOLS["teasers"].folder == TEASERS_DIR
+    assert POOLS["teasers"].max_seconds == MAX_TEASER_SECONDS
 
 
 # --- The bundled Launch teasers --------------------------------------------
@@ -156,44 +158,50 @@ def test_bundled_teaser_runs_about_two_seconds_within_the_guideline(s):
 # --- At startup ------------------------------------------------------------
 
 
-def test_a_random_teaser_plays_at_startup(tmp_path, monkeypatch):
-    (tmp_path / "wave.yaml").write_text(WAVE)
-    played = []
+def teasers_in(folder, monkeypatch):
+    """Points the Launch teasers' Pool at folder, and records what plays."""
+    monkeypatch.setitem(POOLS, "teasers", PoolKind(str(folder), 1.5, MAX_TEASER_SECONDS))
     monkeypatch.setattr(ui, "clear", lambda: None)
-    monkeypatch.setattr(ui, "play_teaser", played.append)
-    main.play_launch_teaser(teasers_dir=str(tmp_path))
-    assert [s.name for s in played] == ["wave"]
+    played = []
+    monkeypatch.setattr(ui, "play_pool_scene", lambda scene, max_seconds: played.append((scene.name, max_seconds)))
+    return played
+
+
+def test_a_random_teaser_plays_at_startup_with_its_pools_limit(tmp_path, monkeypatch):
+    (tmp_path / "wave.yaml").write_text(WAVE)
+    played = teasers_in(tmp_path, monkeypatch)
+    main.play_launch_teaser()
+    assert played == [("wave", MAX_TEASER_SECONDS)]
 
 
 def test_tossed_teasers_never_play_at_startup(tmp_path, monkeypatch):
     (tmp_path / "wave.yaml").write_text(WAVE.replace("theme: quest", "theme: quest\nstatus: tossed"))
-    played = []
-    monkeypatch.setattr(ui, "clear", lambda: None)
-    monkeypatch.setattr(ui, "play_teaser", played.append)
-    main.play_launch_teaser(teasers_dir=str(tmp_path))
-    assert [s for s in played if s is not None] == []
+    played = teasers_in(tmp_path, monkeypatch)
+    main.play_launch_teaser()
+    assert played == []
 
 
 def test_a_bad_teaser_file_is_reported_and_the_game_goes_on(tmp_path, monkeypatch):
     (tmp_path / "wave.yaml").write_text("theme: western\n")
+    played = teasers_in(tmp_path, monkeypatch)
     warned = []
     monkeypatch.setattr(ui, "warn", warned.append)
     monkeypatch.setattr(ui, "prompt", lambda *_a, **_k: "")
-    monkeypatch.setattr(ui, "play_teaser", lambda s: pytest.fail("nothing should play"))
-    main.play_launch_teaser(teasers_dir=str(tmp_path))
-    assert "wave.yaml" in warned[0]
+    main.play_launch_teaser()
+    assert played == []
+    assert "Launch teasers are off" in warned[0] and "wave.yaml" in warned[0]
 
 
 def test_no_animations_turns_off_the_teaser(monkeypatch):
     monkeypatch.setattr(sys, "argv", ["main.py", "--no-animations"])
     assert main.parse_args().no_animations
     calls = []
-    monkeypatch.setattr(main, "play_launch_teaser", lambda **_k: calls.append(1))
+    monkeypatch.setattr(main, "play_launch_teaser", lambda: calls.append(1))
     main.start_animations(no_animations=True)
     assert calls == [] and main.rewards is None
     main.start_animations(no_animations=False)
     assert calls == [1] and main.rewards is not None
-    main.rewards = None
+    main.rewards = main.milestone_pools = None
 
 
 class Keys:
@@ -216,20 +224,20 @@ class Keys:
 def test_any_key_skips_a_teaser(monkeypatch):
     keys = Keys(key_at=2)
     monkeypatch.setattr(ui, "_KeyWatcher", lambda: keys)
-    ui.play_teaser(pool_scene("wave"))
+    ui.play_pool_scene(pool_scene("wave"), POOLS["teasers"].max_seconds)
     assert keys.waits == [0.5, 0.5]  # stopped on the key, with a frame still to go
 
 
 def test_a_teaser_plays_every_frame_but_never_overruns(monkeypatch):
     keys = Keys()
     monkeypatch.setattr(ui, "_KeyWatcher", lambda: keys)
-    ui.play_teaser(pool_scene("wave"))
+    ui.play_pool_scene(pool_scene("wave"), POOLS["teasers"].max_seconds)
     assert keys.waits == [0.5, 0.5, 0.5]
     long = parse_pool_scene(WAVE.replace("delay: 0.5", "delay: 2"), name="long")
     keys.waits = []
     clock = iter(range(0, 100, 2))  # each frame takes its 2 seconds
     monkeypatch.setattr(ui, "time", type("Clock", (), {"monotonic": staticmethod(lambda: next(clock))}))
-    ui.play_teaser(long)
+    ui.play_pool_scene(long, POOLS["teasers"].max_seconds)
     assert sum(keys.waits) <= MAX_TEASER_SECONDS
 
 

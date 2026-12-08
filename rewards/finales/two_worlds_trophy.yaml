@@ -1,0 +1,78 @@
+# Track finale: the two worlds meet. The Captain strides up to the Wizard,
+# who raises his staff and conjures a golden trophy; it floats over in an arc
+# and the Captain catches it and holds it high. The two hop and cheer, and a
+# single firework pops overhead.
+# The Wizard and the Captain are from the Cast library: rewards/cast/.
+theme: crossover
+status: pending
+delay: 0.2
+palette:
+  Y: "#ffd43b"   # trophy, flare, sparks (the Wizard's gold)
+  o: "#e0a800"   # trophy shadow
+  w: "#ffffff"   # trophy shine, flare core
+  R: "#e03131"   # firework
+sprites:
+  glint: |
+    .Y.
+    YwY
+    .Y.
+  flare: |
+    ..Y..
+    .YwY.
+    YwwwY
+    .YwY.
+    ..Y..
+  trophy: |
+    YwYYYo
+    YwYYYo
+    .YYYo.
+    ..Yo..
+    .YYYo.
+  burst_red: |
+    ...R...
+    .R...R.
+    .......
+    R..Y..R
+    .......
+    .R...R.
+    ...R...
+  pop_red: |
+    .R.
+    RYR
+    .R.
+  spark: |
+    Y
+frames:
+  # The Captain strides in; the Wizard blinks and notices.
+  - captain.step_a@0,6 wizard.standing@18,2 wizard.staff_low@35,5
+  - captain.step_b@2,6 wizard.standing@18,2 wizard.staff_low@35,5
+  - captain.step_a@4,6 wizard.standing@18,2 wizard.staff_low@35,5 wizard.blink@25,10
+  - captain.step_b@6,6 wizard.standing@18,2 wizard.staff_low@35,5
+  - captain.wave@6,6 wizard.standing@18,2 wizard.staff_low@35,5
+  - captain.wave@6,6 wizard.standing@18,2 wizard.staff_low@35,5 captain.blink@10,10
+  # The Wizard raises his staff and conjures the trophy.
+  - captain.standing@6,6 wizard.standing@18,2 wizard.staff_high@33,2
+  - captain.standing@6,6 wizard.standing@18,2 wizard.staff_high@33,2 glint@36,1
+  - captain.standing@6,6 wizard.standing@18,2 wizard.staff_high@33,2 flare@35,1
+  - captain.standing@6,6 wizard.standing@18,2 wizard.staff_high@33,2 flare@35,1 spark@32,0 spark@39,6
+  - captain.standing@6,6 wizard.standing@18,2 wizard.staff_high@33,2 trophy@34,0
+  # It floats over in an arc; the Captain reaches up and catches it.
+  - captain.standing@6,6 wizard.standing@18,2 wizard.staff_high@33,2 trophy@30,0
+  - captain.standing@6,6 wizard.standing@18,2 wizard.staff_high@33,2 trophy@25,0
+  - captain.standing@6,6 wizard.standing@18,2 wizard.staff_high@33,2 trophy@20,1
+  - captain.arms_up@6,6 wizard.standing@18,2 wizard.staff_high@33,2 trophy@16,2
+  - captain.wave@6,6 wizard.standing@18,2 wizard.staff_high@33,2 trophy@13,4
+  - captain.wave@6,6 wizard.standing@18,2 wizard.staff_high@33,2 trophy@13,4 glint@11,1
+  # They hop and cheer; one firework pops overhead.
+  - captain.wave@6,3 wizard.standing@18,2 wizard.staff_high@33,2 trophy@13,1
+  - captain.wave@6,6 wizard.standing@18,1 wizard.staff_high@33,1 trophy@13,4
+  - captain.wave@6,3 wizard.standing@18,2 wizard.staff_high@33,2 trophy@13,1 pop_red@23,1
+  - captain.wave@6,6 wizard.standing@18,1 wizard.staff_high@33,1 trophy@13,4 burst_red@21,0
+  - captain.wave@6,3 wizard.standing@18,2 wizard.staff_high@33,2 trophy@13,1 spark@22,2 spark@26,1
+  - captain.wave@6,6 wizard.standing@18,1 wizard.staff_high@33,1 trophy@13,4
+  - captain.wave@6,3 wizard.standing@18,2 wizard.staff_high@33,2 trophy@13,1
+  - captain.wave@6,6 wizard.standing@18,2 wizard.staff_high@33,2 trophy@13,4
+  # They settle, proud: the trophy held high, the staff aglow.
+  - captain.wave@6,6 wizard.standing@18,2 wizard.staff_high@33,2 trophy@13,4 glint@36,1
+  - captain.wave@6,6 wizard.standing@18,2 wizard.staff_high@33,2 wizard.blink@25,10 trophy@13,4 glint@36,1
+  - captain.wave@6,6 wizard.standing@18,2 wizard.staff_high@33,2 trophy@13,4 glint@36,1

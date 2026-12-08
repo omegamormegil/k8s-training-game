@@ -4,9 +4,9 @@ A Reward is the pixel-art Scene played when the learner passes an Exercise,
 shown with the Ending their Reward level earned (see `GLOSSARY.md`). Each
 Scene is one YAML file in this folder; adding one needs no code change.
 
-The same guideline covers every other pixel-art Scene in the game, such as
-the Launch teasers, which come in Pools (see "Pools: Launch teasers" at the
-end).
+The same guideline covers every other pixel-art Scene in the game, the
+Launch teasers and the Milestone celebrations, which come in Pools (see
+"Pools" at the end).
 
 ## The Story
 
@@ -250,12 +250,32 @@ review, `--ending big` (or `moderate`, `poor`) narrows playing or `--frames`
 to one Ending. The decision is written into the file's `status:` and `note:` lines,
 leaving everything else as it was; commit those changes like any other.
 
-## Pools: Launch teasers
+## Pools
 
 Scenes outside the Story come in **Pools**: a folder of Scenes that plays
 one at random each time (see `docs/adr/0002-scenes-outside-the-story-come-in-pools.md`).
-The Launch teasers are the Pool in `rewards/teasers/`: one plays when the
-game starts. Any key skips it, and `--no-animations` turns it off.
+Any key skips one, and `--no-animations` turns them all off.
+
+| Pool | Folder | Plays when | Length |
+|------|--------|------------|--------|
+| `teasers` | `rewards/teasers/` | the game starts (a **Launch teaser**) | about 2 seconds: 1.5 to 2.5, cut off after 2.5 |
+| `celebrations` | `rewards/celebrations/` | a pass masters the last Exercise of a Competency (a **Competency celebration**) | 3 to 5 seconds, cut off after 5 |
+| `finales` | `rewards/finales/` | a pass masters the last Exercise of a Track (the **Track finale**) | 5 to 8 seconds, cut off after 8 |
+
+The Milestone celebrations play after the Exercise's own Reward, so the
+Reward still answers "how did I do on this one?" and the celebration comes
+last, as the bigger moment. When one pass masters both a Competency and its
+Track, only the Track finale plays (or, if every finale is tossed, a
+Competency celebration). Mastering a Domain gets a one-line
+message, not a Scene, and each Competency, Domain and Track mastered gets a
+line too, even with `--no-animations`.
+
+A Milestone celebration is "bigger" only in having more frames: a
+Competency celebration is about as long as a Reward, and the Track finale,
+the biggest piece in the game, a little longer, with a few beats. It's
+still small, cute and story first: characters *do* something (plant a flag,
+high-five, hand over a trophy), with effects only as accents, and never a
+cinematic scene or a background.
 
 A Pool Scene follows everything above (canvas, colours, transparent
 background, movement, story first, themes, the copyright rule and the Cast
@@ -264,8 +284,7 @@ library) with two differences:
 - **No Endings and no Chapter.** It has a `frames:` list instead of
   `opening:` and `endings:`, and its file is named for the Scene alone, e.g.
   `rewards/teasers/quest_begins.yaml` is the teaser `quest_begins`.
-- **Length:** a Launch teaser runs about 2 seconds (1.5 to 2.5), and is cut
-  off after 2.5.
+- **Length:** its Pool's, in the table above.
 
 ```yaml
 # The Halfling hurries up to the Wizard, who raises his staff.
@@ -286,6 +305,11 @@ and preview it with the same tool, adding `--pool`:
 python scripts/preview_rewards.py --pool teasers            # play each teaser
 python scripts/preview_rewards.py --pool teasers --review   # play each pending teaser, then keep or toss it
 python scripts/preview_rewards.py --pool teasers --status   # every teaser and its review status
+python scripts/preview_rewards.py --pool celebrations --review   # the same for the Competency celebrations
+python scripts/preview_rewards.py --pool finales --review        # and the Track finales
 ```
+
+A new Pool is a folder here and one entry in `POOLS` in `game/rewards.py`
+(its folder and length limits).
 
 During a review, `a` plays it again.
