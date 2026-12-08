@@ -68,7 +68,11 @@ Returning one Exercise's cluster resources to their starting state. The Exercise
 Returning a whole Track to its starting state: every Exercise in it is reset and the Track's Progress is cleared, so the learner can start the Track over.
 
 **Full reset**:
-Clearing the learner's Progress in every Track.
+Clearing the learner's Progress in every Track. Feedback is kept.
+
+**Feedback**:
+The learner's optional note on an Exercise: a one-line comment with an optional rating from 1 to 5, recorded with the Exercise, its current Attempt and the game version. It is appended to a local file for the maintainer to collect, never interrupts play, and is never read back by the game. Feedback on Reward Scenes and Launch teasers isn't collected.
+_Avoid_: review (that's the Review screen), report, rating (only one part of it)
 
 ## Rewards
 

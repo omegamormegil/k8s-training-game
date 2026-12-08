@@ -112,6 +112,7 @@ In-game, at an exercise screen:
 | `h` | Show the next hint (the first hint of an attempt asks for confirmation, since it means the attempt can't be Mastered) |
 | `r` | Reset this exercise (runs its cleanup commands, then its setup commands, and starts a new attempt with no hints revealed; your Completion level is kept) |
 | `a` | Reattempt a completed exercise (only once the current attempt has passed): after you confirm, it resets the exercise the same way as `r` so you start from scratch with no hints revealed, to try for a better Completion level; your best level is kept |
+| `f` | Leave feedback on this exercise (see [Feedback](#feedback)) |
 | `b` | Back to the exercise list |
 | `q` | Quit |
 
@@ -119,6 +120,7 @@ Once a check passes, the game prompts you directly: press `n` to jump
 straight into the next exercise in that competency, or Enter/`b` to return to
 the exercise list instead. No need to manually back out and re-select — it
 chains through every exercise in a competency if you keep pressing `c` then `n`.
+That prompt also offers `f` to leave feedback; afterwards the same prompt comes back.
 
 An attempt starts the first time you open an exercise and again whenever
 you reset it with `r` or Reattempt it with `a`. Only then do the exercise's setup commands run, so
@@ -154,6 +156,37 @@ Story isn't rewound: passing an exercise again replays the Chapter it already
 earned. To clear progress in every Track, including the Story, use "Reset all
 progress" on the main menu (or `--reset-progress`).
 
+### Feedback
+
+If an exercise wasn't very good (an unclear prompt, a wrong hint, a flaky
+check, too easy or too hard), press `f` on its screen or at the prompt after
+it passes. Rate it with a single key from 1 to 5 (or Enter to skip the rating),
+then type a one-line comment; an empty comment cancels and saves nothing.
+Feedback never interrupts play: ignore `f` and nothing changes.
+
+Each piece of feedback is appended to `~/.k8s_learning_game/feedback.md`, next
+to `progress.json`, as a Markdown entry like this:
+
+```markdown
+## Feedback on cka-01-etcd-t2
+
+- **When:** 2026-12-08 14:03 UTC
+- **Track:** CKA
+- **Competency:** Perform etcd backup and restore
+- **Exercise:** cka-01-etcd-t2
+- **Attempt:** passed, Assisted
+- **Hint level:** 2 (Discovery nudge)
+- **Version:** 0.3
+- **Rating:** 2/5
+
+> The check failed even though my restore worked.
+```
+
+Nothing is sent anywhere. To share it, paste the entries into a new issue at
+the project's GitHub Issues (or send the file to the maintainer). The game
+never reads the file back, and neither Track reset nor "Reset all progress" /
+`--reset-progress` touches it; delete it yourself once it's shared.
+
 To nuke the whole lab namespace and start fresh:
 
 ```bash
@@ -170,6 +203,7 @@ game/
   cluster.py               # thin kubectl wrapper (get/list/jsonpath/run)
   validator.py              # dispatches declarative checks -> pass/fail
   progress.py                # JSON-backed Completion levels and attempts
+  feedback.py                # appends the learner's Feedback on an exercise to feedback.md
   review.py                  # which exercises the Review screen and `status` list
   rewards.py                 # loads Scenes; picks the Story's Chapter for a pass, or a Pool Scene (Launch teasers)
   ui.py                        # all rich-based terminal rendering

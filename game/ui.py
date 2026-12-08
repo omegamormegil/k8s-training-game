@@ -257,7 +257,7 @@ def exercise_screen(exercise: Exercise, namespace_hint: Optional[str] = None, pa
     console.print(
         "[dim]Work in your own terminal against the cluster, then come back here.[/dim]\n"
         "[bold]c[/bold]heck   [bold]h[/bold]int   [bold]r[/bold]eset exercise   "
-        f"{reattempt}[bold]b[/bold]ack   [bold]q[/bold]uit"
+        f"{reattempt}[bold]f[/bold]eedback   [bold]b[/bold]ack   [bold]q[/bold]uit"
     )
 
 
@@ -465,20 +465,60 @@ def prompt(text: str) -> str:
 def prompt_next_exercise(has_next: Optional[bool]) -> str:
     """Asked after a pass. has_next says whether another Exercise follows in
     the Competency being worked through; None means the Exercise wasn't
-    opened from its Competency (e.g. from Review), so neither is mentioned."""
+    opened from its Competency (e.g. from Review), so neither is mentioned.
+    Every variant also offers f to leave Feedback."""
+    feedback = " ([bold]f[/bold] to leave feedback on this exercise)"
     if has_next is None:
         return console.input(
-            "\n[bold green]Exercise complete![/bold green] Press [bold]Enter[/bold] to go back: "
+            f"\n[bold green]Exercise complete![/bold green] Press [bold]Enter[/bold] to go back{feedback}: "
         )
     if has_next:
         return console.input(
             "\n[bold green]Exercise complete![/bold green] "
-            "Press [bold]n[/bold] for the next exercise, or [bold]Enter[/bold]/[bold]b[/bold] to return to the list: "
+            "Press [bold]n[/bold] for the next exercise, or [bold]Enter[/bold]/[bold]b[/bold] to return to the list"
+            f"{feedback}: "
         )
     return console.input(
         "\n[bold green]Exercise complete![/bold green] "
-        "That's the last exercise in this competency — press [bold]Enter[/bold] to return to the list: "
+        f"That's the last exercise in this competency — press [bold]Enter[/bold] to return to the list{feedback}: "
     )
+
+
+def read_key(text: str) -> str:
+    """Shows text and returns the next key pressed, without waiting for
+    Enter. Where keys can't be read one at a time (stdin piped, Windows), a
+    line is read instead and its first character returned."""
+    console.print(text, end="")
+    fd = None
+    if termios is not None:
+        try:
+            if sys.stdin.isatty():
+                fd = sys.stdin.fileno()
+        except (OSError, ValueError):
+            pass
+    if fd is None:
+        return (console.input("") or "\n")[0]
+    saved = termios.tcgetattr(fd)
+    try:
+        tty.setcbreak(fd)  # one key at a time, unechoed; Ctrl-C still works
+        key = os.read(fd, 1024).decode(errors="ignore")[:1] or "\n"
+    finally:
+        termios.tcsetattr(fd, termios.TCSADRAIN, saved)
+    console.print(key if key.isprintable() else "")
+    return key
+
+
+def ask_feedback() -> Optional[Tuple[Optional[int], str]]:
+    """Asks for Feedback on the Exercise: a single-key rating from 1 to 5
+    (any other key, e.g. Enter, skips it), then a one-line comment. Returns
+    (rating, comment), or None when the comment is left empty, which
+    cancels."""
+    key = read_key("[bold]Rate this exercise 1–5[/bold] [dim](Enter to skip)[/dim]: ")
+    rating = int(key) if key in ("1", "2", "3", "4", "5") else None
+    comment = console.input(
+        "[bold]What was wrong or could be better?[/bold] [dim](one line; Enter on its own cancels)[/dim] "
+    ).strip()
+    return (rating, comment) if comment else None
 
 
 def info(text: str) -> None:
