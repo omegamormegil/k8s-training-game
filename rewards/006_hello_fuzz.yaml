@@ -1,37 +1,32 @@
 # Chapter 6, Hello, Fuzz: a ball of fur rolls in, stops, and pops its eyes up on
-# their stalks.
-# 0: Fuzz boings with delight: three big bounces, side to side, hearts and
-#    sparkles everywhere.
-# 1: two happy little bounces and a heart.
-# 2: one small bounce; it wobbles on landing and sheds a tuft.
-# 3: it sneezes; a few tufts fly off.
-# 4: a huge sneeze: fur everywhere, and Fuzz is left half-bald.
+# their stalks. A rock (Big) or a pebble (Moderate) lies ahead of it.
+# big: Fuzz backs off for a run-up, rolls at the rock, springs and somersaults
+#   high over it, lands, and pops its eyes up proudly (two accent sparks).
+# moderate: Fuzz shuffles back two steps and does one plain bounce over a
+#   pebble, landing a little wobbly.
+# poor: a huge sneeze: fur everywhere, and Fuzz is left half-bald.
 # Fuzz is from the Cast library: rewards/cast/fuzz.yaml.
 theme: starship
-status: approved
-note: "k"
+status: pending
 delay: 0.15
 palette:
-  R: "#f03e3e"   # heart
-  p: "#ffa8a8"   # heart shine
-  Y: "#ffd43b"   # sparkles
-  w: "#ffffff"   # sparkle core
+  G: "#868e96"   # rock
+  g: "#495057"   # rock shadow
+  Y: "#ffd43b"   # sparks
+  w: "#ffffff"   # spark core, sneeze spray
 sprites:
-  heart: |
-    RR.RR
-    RpRRR
-    .RRR.
-    ..R..
-  heart_small: |
-    R.R
-    RRR
-    .R.
+  rock: |
+    .GGG.
+    GGGGg
+    GGGgg
+    GGggg
+  pebble: |
+    .G.
+    Ggg
   sparkle: |
     .Y.
     YwY
     .Y.
-  twinkle: |
-    Y
   achoo: |
     w...w
     .w.w.
@@ -52,37 +47,40 @@ opening:
   - fuzz.standing@13,8
 endings:
   big:
-    - fuzz.squash@12,14
-    - fuzz.stretch@14,4
-    - fuzz.stretch@14,0 heart_small@6,6
-    - fuzz.stretch@14,4
-    - fuzz.squash@12,14 heart@5,5
-    - fuzz.stretch@18,4 heart@5,3 sparkle@34,6
-    - fuzz.stretch@22,0 heart@5,2 sparkle@34,6
-    - fuzz.stretch@22,4 heart@5,2 sparkle@34,6
-    - fuzz.squash@20,14 heart@30,4 heart_small@4,8 twinkle@36,10
-    - fuzz.stretch@15,5 heart@30,3 heart_small@4,7 twinkle@36,10
-    - fuzz.stretch@8,1 heart@30,2 heart_small@4,6 twinkle@36,10
-    - fuzz.stretch@8,5 heart@30,1 heart_small@4,5 twinkle@36,10
-    - fuzz.squash@6,14 heart@30,0 sparkle@36,3
-    - fuzz.stretch@11,4 heart@31,0 sparkle@2,2
-    - fuzz.squash@12,14 sparkle@33,1 heart_small@4,2
-    - fuzz.standing@13,8 heart@2,1 heart@33,2 sparkle@27,0
-    - fuzz.standing@13,8 fuzz.blink@15,9 heart@2,0 heart@33,1 twinkle@9,3
-    - fuzz.standing@13,8 heart@2,0 heart@33,0 sparkle@9,2
-    - fuzz.standing@13,8 heart@2,0 heart@33,0
+    - rock@19,20 fuzz.standing@13,8
+    - rock@19,20 fuzz.standing@9,8
+    - rock@19,20 fuzz.standing@5,8
+    - rock@19,20 fuzz.standing@1,8
+    - rock@19,20 fuzz.squash@0,14
+    - rock@19,20 fuzz.roll_a@2,10
+    - rock@19,20 fuzz.roll_b@5,10
+    - rock@19,20 fuzz.stretch@6,6
+    - rock@19,20 fuzz.roll_b@9,3
+    - rock@19,20 fuzz.roll_c@13,0
+    - rock@19,20 fuzz.roll_d@17,0
+    - rock@19,20 fuzz.roll_a@21,3
+    - rock@19,20 fuzz.stretch@25,6
+    - rock@19,20 fuzz.squash@24,14
+    - rock@19,20 fuzz.standing@25,8
+    - rock@19,20 fuzz.proud@25,5 sparkle@22,1
+    - rock@19,20 fuzz.proud@25,5 sparkle@21,0 sparkle@37,3
+    - rock@19,20 fuzz.proud@25,5 sparkle@36,2
+    - rock@19,20 fuzz.proud@25,5 fuzz.blink@27,6
+    - rock@19,20 fuzz.proud@25,5
   moderate:
-    - fuzz.squash@12,14
-    - fuzz.stretch@14,7
-    - fuzz.stretch@14,6
-    - fuzz.stretch@14,7
-    - fuzz.squash@12,14
-    - fuzz.standing@14,8
-    - fuzz.standing@12,8 fuzz.tuft@27,12
-    - fuzz.standing@13,8 fuzz.tuft@28,15
-    - fuzz.standing@13,8 fuzz.look_left@15,9 fuzz.tuft@28,18
-    - fuzz.standing@13,8 fuzz.look_left@15,9 fuzz.tuft@29,21
-    - fuzz.standing@13,8 fuzz.tuft@29,21
+    - pebble@19,22 fuzz.standing@13,8
+    - pebble@19,22 fuzz.standing@8,8
+    - pebble@19,22 fuzz.standing@3,8
+    - pebble@19,22 fuzz.squash@2,14
+    - pebble@19,22 fuzz.stretch@8,5
+    - pebble@19,22 fuzz.stretch@14,3
+    - pebble@19,22 fuzz.stretch@20,5
+    - pebble@19,22 fuzz.squash@23,14
+    - pebble@19,22 fuzz.standing@26,8
+    - pebble@19,22 fuzz.standing@23,8
+    - pebble@19,22 fuzz.standing@25,8
+    - pebble@19,22 fuzz.standing@24,8 fuzz.look_left@26,9
+    - pebble@19,22 fuzz.standing@24,8
   poor:
     - fuzz.sneeze_windup@13,8
     - fuzz.sneeze_windup@14,8
