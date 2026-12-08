@@ -1,0 +1,120 @@
+# Chapter 23, Skeleton Dance: the Halfling wanders up to watch the Skeleton
+# dance a jig.
+# 0: a perfect, flowing jig: side-steps, kicks, spins, a final flourish and
+#    a bow, with the Halfling clapping along.
+# 1: one plain step, then a single kick, once.
+# 2: a kick, and its skull pops off, lands and rolls away along the ground;
+#    the headless body stumbles after it, arms out.
+# The Skeleton and Halfling are from the Cast library; the rolling skull is
+# this Scene's own prop (the skull *rolls*, unlike Chapter 15's duel).
+theme: quest
+status: pending
+delay: 0.15
+palette:
+  W: "#ece6d3"   # bone (same as the Skeleton's)
+  G: "#a59e88"   # bone shadow, teeth
+  K: "#1a1a1a"   # eye sockets
+  Y: "#ffd43b"   # sparkles
+  w: "#ffffff"   # sparkle core
+sprites:
+  skull_u: |
+    .WWWWWW.
+    WWWWWWWW
+    WKKWWKKW
+    WKKWWKKW
+    WWWGGWWW
+    .WWWWWW.
+  skull_d: |
+    .WWWWWW.
+    WWWGGWWW
+    WKKWWKKW
+    WKKWWKKW
+    WWWWWWWW
+    .WWWWWW.
+  skull_r: |
+    .WWWW.
+    WWKKWW
+    WWKKWW
+    WGWWWW
+    WGWWWW
+    WWKKWW
+    WWKKWW
+    .WWWW.
+  skull_l: |
+    .WWWW.
+    WWKKWW
+    WWKKWW
+    WWWWGW
+    WWWWGW
+    WWKKWW
+    WWKKWW
+    .WWWW.
+  sparkle: |
+    .Y.
+    YwY
+    .Y.
+  twinkle: |
+    Y
+opening:
+  - skeleton.standing@6,4 halfling.step_a@28,7
+  - skeleton.standing@6,4 halfling.step_b@28,7
+  - skeleton.standing@6,4 halfling.step_a@28,7
+  - skeleton.standing@6,4 halfling.standing@28,7
+  - skeleton.standing@6,4 halfling.arms_up@28,7
+  - skeleton.skitter_a@6,4 halfling.standing@28,7
+  - skeleton.standing@6,4 skeleton.grin@9,10 halfling.arms_up@28,7
+  - skeleton.standing@6,4 skeleton.grin@9,10 halfling.standing@28,7
+endings:
+  big:
+    - skeleton.skitter_a@4,4 halfling.standing@28,7
+    - skeleton.skitter_b@6,3 halfling.arms_up@28,7
+    - skeleton.skitter_a@8,4 halfling.standing@28,7
+    - skeleton.skitter_b@10,3 halfling.arms_up@28,7
+    - skeleton.kick_r@10,3 twinkle@24,16 halfling.standing@28,7
+    - skeleton.standing@10,4 halfling.arms_up@28,7
+    - skeleton.kick_r@10,3 twinkle@25,15 halfling.standing@28,7
+    - skeleton.standing@10,4 halfling.arms_up@28,7
+    - skeleton.skitter_a@8,4 halfling.standing@28,7
+    - skeleton.skitter_b@6,3 halfling.arms_up@28,7
+    - skeleton.kick_l@2,3 twinkle@5,16 halfling.standing@28,7
+    - skeleton.standing@6,4 halfling.arms_up@28,7
+    - skeleton.kick_l@2,3 twinkle@4,15 halfling.standing@28,7
+    - skeleton.standing@6,4 halfling.arms_up@28,7
+    - skeleton.cheer@6,2 halfling.standing@28,7
+    - skeleton.spin@6,3 halfling.arms_up@28,7
+    - skeleton.cheer@6,2 halfling.standing@28,7
+    - skeleton.spin@6,3 halfling.arms_up@28,7
+    - skeleton.cheer@6,3 sparkle@19,3 halfling.standing@28,7
+    - skeleton.spin@6,2 sparkle@4,5 halfling.arms_up@28,7
+    - skeleton.cheer@6,3 twinkle@20,9 halfling.standing@28,7
+    - skeleton.standing@6,4 halfling.arms_up@28,7
+    - skeleton.skitter_a@7,4 halfling.standing@28,7
+    - skeleton.skitter_b@8,3 halfling.arms_up@28,7
+    - skeleton.kick_r@8,3 twinkle@22,16 halfling.standing@28,7
+    - skeleton.kick_r@8,2 sparkle@22,12 halfling.arms_up@28,7
+    - skeleton.standing@8,4 skeleton.grin@11,10 halfling.standing@28,7
+    - skeleton.bow@8,4 halfling.arms_up@28,7
+    - skeleton.bow@8,4 halfling.arms_up@28,7
+    - skeleton.bow@8,4 halfling.arms_up@28,7
+  moderate:
+    - skeleton.skitter_a@7,4 halfling.standing@28,7
+    - skeleton.skitter_b@8,3 halfling.standing@28,7
+    - skeleton.standing@8,4 halfling.standing@28,7
+    - skeleton.kick_r@8,3 halfling.standing@28,7
+    - skeleton.kick_r@8,3 halfling.standing@28,7
+    - skeleton.standing@8,4 halfling.standing@28,7
+    - skeleton.standing@8,4 skeleton.grin@11,10 halfling.arms_up@28,7
+    - skeleton.standing@8,4 skeleton.grin@11,10 halfling.standing@28,7
+  poor:
+    - skeleton.skitter_a@8,4 halfling.standing@28,7
+    - skeleton.skitter_b@10,3 halfling.standing@28,7
+    - skeleton.kick_r@12,3 halfling.standing@28,7
+    - skeleton.dance_headless_a@12,4 skull_u@14,0 halfling.standing@28,7 halfling.mouth_open@33,14
+    - skeleton.dance_headless_a@12,4 skull_u@9,0 halfling.standing@28,7 halfling.mouth_open@33,14
+    - skeleton.dance_headless_b@11,4 skull_d@5,9 halfling.standing@28,7 halfling.mouth_open@33,14
+    - skeleton.dance_headless_a@10,4 skull_r@3,16 halfling.standing@28,7 halfling.mouth_open@33,14
+    - skeleton.dance_headless_b@10,4 skull_u@1,18 halfling.standing@28,7 halfling.mouth_open@33,14
+    - skeleton.dance_headless_a@9,4 skull_l@0,16 halfling.standing@28,7 halfling.mouth_open@33,14
+    - skeleton.dance_headless_b@9,4 skull_d@0,18 halfling.standing@28,7 halfling.mouth_open@33,14
+    - skeleton.dance_headless_a@9,4 skull_d@0,18 halfling.standing@28,7 halfling.mouth_open@33,14
+    - skeleton.dance_headless_a@9,4 skull_d@0,18 halfling.standing@28,7 halfling.mouth_open@33,14
