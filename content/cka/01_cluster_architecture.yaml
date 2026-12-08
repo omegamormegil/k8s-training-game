@@ -133,9 +133,11 @@ competencies:
 
       - id: cka-01-node-t2
         prompt: |
-          Uncordon a cordoned node so it is schedulable again. (If no node is
-          cordoned right now — `kubectl get nodes` shows `SchedulingDisabled`
-          for cordoned ones — cordon one first with `kubectl cordon <node>`.)
+          Maintenance is over, but your node has been left cordoned:
+          `kubectl get nodes` shows it as `SchedulingDisabled`. Uncordon it so
+          new Pods can be scheduled on it again.
+        setup:
+          - "for n in $(kubectl get nodes -o jsonpath='{.items[*].metadata.name}'); do kubectl cordon \"$n\"; done"
         hints:
           - "Uncordon simply reverses a cordon, making the node eligible for new pods again."
           - "Run `kubectl uncordon --help` to confirm the syntax."
@@ -144,8 +146,14 @@ competencies:
         cleanup:
           - "for n in $(kubectl get nodes -o jsonpath='{.items[*].metadata.name}'); do kubectl uncordon \"$n\"; done"
         checks:
-          - type: manual
-            prompt: "Did you run 'kubectl uncordon <node>' to make it schedulable again?"
+          # 'kubectl get nodes' lists a cordoned node as 'Ready,SchedulingDisabled'
+          - type: command_output_not_contains
+            command: "kubectl get nodes --no-headers"
+            expected: "SchedulingDisabled"
+          # guards the check above against passing on an error with no node list
+          - type: command_output_contains
+            command: "kubectl get nodes --no-headers"
+            expected: "Ready"
         exam_tip: "Always uncordon after maintenance — a forgotten cordon quietly shrinks your capacity."
 
       - id: cka-01-node-t3
