@@ -133,7 +133,8 @@ def test_a_pool_with_nothing_that_plays_picks_nothing():
 
 
 def test_the_launch_teasers_are_a_pool():
-    assert POOLS["teasers"] == TEASERS_DIR
+    assert POOLS["teasers"].folder == TEASERS_DIR
+    assert POOLS["teasers"].max_seconds == MAX_TEASER_SECONDS
 
 
 # --- The bundled Launch teasers --------------------------------------------
@@ -193,7 +194,7 @@ def test_no_animations_turns_off_the_teaser(monkeypatch):
     assert calls == [] and main.rewards is None
     main.start_animations(no_animations=False)
     assert calls == [1] and main.rewards is not None
-    main.rewards = None
+    main.rewards = main.celebrations = None
 
 
 class Keys:

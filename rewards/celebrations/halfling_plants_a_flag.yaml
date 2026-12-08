@@ -1,0 +1,80 @@
+# Competency celebration: the Halfling plants a flag. It marches in with a
+# furled flag on a pole, hoists it and drives it into the ground with a
+# thunk; the flag unfurls and flutters, and the Halfling hops and cheers.
+# The Halfling is from the Cast library: rewards/cast/halfling.yaml.
+theme: quest
+status: pending
+delay: 0.18
+palette:
+  N: "#8b5a2b"   # pole
+  Y: "#ffd43b"   # pole knob, flag stripe, sparks
+  R: "#e03131"   # flag
+  r: "#a51d1d"   # flag shadow, furled folds
+  G: "#b8b8b8"   # dust
+sprites:
+  pole: |
+    Y
+    N
+    N
+    N
+    N
+    N
+    N
+    N
+    N
+    N
+    N
+    N
+    N
+    N
+    N
+    N
+  furled: |
+    R
+    r
+    R
+    r
+    R
+  flag_half: |
+    RRRR
+    rYYR
+    RRr.
+    Rr..
+  flag_full: |
+    RRRRRRRRR
+    RYYYYYYYR
+    RRRRRRRr.
+    RRRRr....
+  flag_flutter: |
+    .RRRR.RRR
+    RRYYYYYYR
+    RRRRRRr..
+    .RRRr....
+  dust: |
+    G.G
+    .G.
+  spark: |
+    Y
+frames:
+  - halfling.step_a@0,7 pole@12,4 furled@13,5
+  - halfling.step_b@2,7 pole@14,3 furled@15,4
+  - halfling.step_a@4,7 pole@16,4 furled@17,5
+  - halfling.step_b@6,7 pole@18,3 furled@19,4
+  - halfling.step_a@8,7 pole@20,4 furled@21,5
+  - halfling.step_b@10,7 pole@22,3 furled@23,4
+  - halfling.standing@10,7 pole@22,3 furled@23,4
+  - halfling.arms_up@10,7 pole@22,0 furled@23,1
+  - halfling.standing@10,7 pole@22,8 furled@23,9 dust@19,22 dust@23,22
+  - halfling.standing@10,7 pole@22,8 furled@23,9 dust@18,21 dust@24,21
+  - halfling.standing@10,7 pole@22,8 flag_half@23,9
+  - halfling.standing@10,7 pole@22,8 flag_full@23,9
+  - halfling.standing@10,7 halfling.blink@14,12 pole@22,8 flag_flutter@23,9
+  - halfling.arms_up@10,7 pole@22,8 flag_full@23,9
+  - halfling.arms_up@10,4 pole@22,8 flag_flutter@23,9 spark@34,6
+  - halfling.arms_up@10,7 pole@22,8 flag_full@23,9 spark@35,4
+  - halfling.arms_up@10,4 pole@22,8 flag_flutter@23,9 spark@33,3
+  - halfling.arms_up@10,7 pole@22,8 flag_full@23,9
+  - halfling.standing@10,7 pole@22,8 flag_flutter@23,9
+  - halfling.standing@10,7 halfling.blink@14,12 pole@22,8 flag_full@23,9
+  - halfling.standing@10,7 pole@22,8 flag_flutter@23,9
+  - halfling.standing@10,7 pole@22,8 flag_full@23,9

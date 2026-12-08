@@ -422,8 +422,15 @@ def play_teaser(scene: Optional[PoolScene]) -> None:
     """Plays a Launch teaser (a Pool Scene: just its frames) in place. Any
     key skips to its last frame; it never runs longer than
     MAX_TEASER_SECONDS."""
+    play_pool_scene(scene, MAX_TEASER_SECONDS)
+
+
+def play_pool_scene(scene: Optional[PoolScene], max_seconds: float) -> None:
+    """Plays a Pool Scene, such as a Launch teaser or a Milestone celebration,
+    in place. Any key skips to its last frame; it never runs longer than
+    max_seconds, its Pool's limit."""
     if scene is not None:
-        play_frames(scene.rendered(), scene.delay, MAX_TEASER_SECONDS)
+        play_frames(scene.rendered(), scene.delay, max_seconds)
 
 
 def play_frames(pixel_frames: List[Pixels], delay: float, max_seconds: float) -> None:
@@ -449,13 +456,10 @@ def show_exam_tip(tip: str) -> None:
         console.print(Panel(tip, title="Exam tip", border_style="green"))
 
 
-def show_domain_complete(title: str) -> None:
-    console.print(
-        Panel.fit(
-            f"[bold green]Domain complete: {title}[/bold green]\nEvery exercise in this domain is passing on your cluster.",
-            border_style="green",
-        )
-    )
+def show_mastered(kind: str, title: str) -> None:
+    """One line saying a Competency, Domain or Track is now mastered, e.g.
+    `★ Domain mastered: Storage — every exercise passed without hints.`"""
+    console.print(f"[bold green]★ {kind} mastered: {title}[/bold green] [green]— every exercise passed without hints.[/green]")
 
 
 def prompt(text: str) -> str:

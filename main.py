@@ -6,7 +6,7 @@ Usage:
     python main.py                 # normal play
     python main.py --reset-progress
     python main.py --kubeconfig ~/.kube/k0s.config
-    python main.py --no-animations # no Launch teaser, and no Reward Scenes after a pass
+    python main.py --no-animations # no Launch teaser, Reward Scenes or Milestone celebrations
     python main.py status [--track cka] [--not-mastered]
                                    # print the Review table and exit
 """
@@ -22,7 +22,11 @@ from game.diagnostics import is_connected, run_diagnostics
 from game.models import Competency, Domain, Exercise, Track
 from game.progress import ProgressTracker
 from game.review import review_entries
-from game.rewards import REWARDS_DIR, TEASERS_DIR, Pool, Story, load_pool, load_scenes, reward_level
+from game.milestones import Milestones, milestones_reached
+from game.progress import MASTERED
+from game.rewards import (
+    CELEBRATIONS, FINALES, POOLS, REWARDS_DIR, TEASERS_DIR, Pool, Story, load_pool, load_scenes, reward_level,
+)
 from game.validator import Validator
 
 CONTENT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "content")
@@ -31,6 +35,12 @@ GAME_NAMESPACE = "game-lab"
 # The Story whose Chapters play as Rewards after a pass; set up by
 # start_animations(), and left None when --no-animations is given.
 rewards = None
+# The Milestone celebrations' Pools, by Pool name (CELEBRATIONS, FINALES);
+# set up by start_animations(), and left None when --no-animations is given.
+celebrations = None
+# Every Track, so a pass can tell which Competency, Domain and Track it
+# masters; set by main().
+all_tracks: List[Track] = []
 
 
 def parse_args():
@@ -47,7 +57,7 @@ def parse_args():
     p.add_argument("--kubeconfig", default=default_kubeconfig, help="path to kubeconfig for the k0s cluster")
     p.add_argument("--reset-progress", action="store_true", help="wipe all saved progress and exit")
     p.add_argument("--content-dir", default=CONTENT_DIR, help="override content directory")
-    p.add_argument("--no-animations", action="store_true", help="don't play the Launch teaser, or Reward Scenes after a pass")
+    p.add_argument("--no-animations", action="store_true", help="don't play the Launch teaser, Reward Scenes after a pass, or Milestone celebrations")
     commands = p.add_subparsers(dest="command", metavar="command")
     status = commands.add_parser(
         "status", help="print every exercise's Completion level and Hint level, then exit",
@@ -174,6 +184,7 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
             passed = ui.show_check_results(results)
             if passed:
                 new_pass = not progress.attempt_passed(exercise.id)
+                was_mastered = progress.completion_level(exercise.id) == MASTERED
                 level = progress.record_pass(exercise.id)
                 if new_pass and rewards is not None:
                     # The Exercise's Chapter of the Story, with the Ending this Attempt earned.
@@ -182,6 +193,8 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
                 ui.show_completion_level(
                     level, progress.attempt_hints(exercise.id), progress.completion_level(exercise.id)
                 )
+                if not was_mastered:
+                    celebrate(milestones_reached(exercise.id, all_tracks, progress))
                 ui.show_exam_tip(exercise.exam_tip)
                 nxt = ui.prompt_next_exercise(has_next).strip().lower()
                 if nxt in ("q", "quit"):
@@ -194,6 +207,20 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
 
         ui.warn(f"Unrecognized command: {choice}")
         ui.prompt("(press enter to continue)")
+
+
+def celebrate(reached: Milestones) -> None:
+    """Celebrates what a pass mastered, after the Exercise's Reward: the Track
+    finale for a Track (and then no Competency celebration), or else a
+    Competency celebration for a Competency, unless --no-animations; then
+    one line for each Competency, Domain and Track mastered."""
+    pool = FINALES if reached.track else CELEBRATIONS if reached.competency else None
+    scene = celebrations[pool].pick() if pool is not None and celebrations is not None else None
+    if scene is not None:  # none if every one is tossed
+        ui.play_pool_scene(scene, POOLS[pool].max_seconds)
+    for kind, unit in (("Competency", reached.competency), ("Domain", reached.domain), ("Track", reached.track)):
+        if unit is not None:
+            ui.show_mastered(kind, unit.name if isinstance(unit, Track) else unit.title)
 
 
 def run_competency(competency: Competency, cluster: ClusterClient, validator: Validator, progress: ProgressTracker):
@@ -230,11 +257,6 @@ def run_domain(domain: Domain, cluster: ClusterClient, validator: Validator, pro
             sys.exit(0)
         if choice.isdigit() and 1 <= int(choice) <= len(domain.competencies):
             run_competency(domain.competencies[int(choice) - 1], cluster, validator, progress)
-            done, total = progress.stats(e.id for e in domain.all_exercises())
-            if total > 0 and done == total:
-                ui.clear()
-                ui.show_domain_complete(domain.title)
-                ui.prompt("\n(press enter to continue)")
             continue
         ui.warn(f"Unrecognized selection: {choice}")
         ui.prompt("(press enter to continue)")
@@ -308,9 +330,10 @@ def run_track(track: Track, cluster: ClusterClient, validator: Validator, progre
 
 
 def start_animations(no_animations: bool) -> None:
-    """Sets up the Story whose Chapters play as Rewards, and plays a Launch
-    teaser; with --no-animations, neither."""
-    global rewards
+    """Sets up the Story whose Chapters play as Rewards and the Milestone
+    celebrations, and plays a Launch teaser; with --no-animations, none of
+    them."""
+    global rewards, celebrations
     if no_animations:
         return
     try:
@@ -318,7 +341,21 @@ def start_animations(no_animations: bool) -> None:
     except (ValueError, OSError) as e:
         ui.warn(f"Rewards are off: {e}")
         ui.prompt("(press enter to continue)")
+    celebrations = load_celebrations()
     play_launch_teaser()
+
+
+def load_celebrations(folders: Optional[dict] = None) -> Optional[dict]:
+    """The Milestone celebrations' Pools by name (CELEBRATIONS, FINALES),
+    loaded from their folders (by default, each Pool's own). A bad file is
+    reported and turns them off (None); the game carries on."""
+    folders = folders or {name: POOLS[name].folder for name in (CELEBRATIONS, FINALES)}
+    try:
+        return {name: Pool(load_pool(folder)) for name, folder in folders.items()}
+    except (ValueError, OSError) as e:
+        ui.warn(f"Milestone celebrations are off: {e}")
+        ui.prompt("(press enter to continue)")
+        return None
 
 
 def play_launch_teaser(teasers_dir: str = TEASERS_DIR) -> None:
@@ -335,6 +372,7 @@ def play_launch_teaser(teasers_dir: str = TEASERS_DIR) -> None:
 
 
 def main():
+    global all_tracks
     args = parse_args()
     progress = ProgressTracker()
 
@@ -351,6 +389,7 @@ def main():
 
     if args.command == "status":
         sys.exit(show_status(tracks, progress, args.track, args.not_mastered))
+    all_tracks = tracks
 
     cluster = ClusterClient(kubeconfig=args.kubeconfig)
     validator = Validator(cluster)

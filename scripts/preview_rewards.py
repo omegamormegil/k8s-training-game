@@ -10,6 +10,7 @@ Usage:
     python scripts/preview_rewards.py --name wizard_spell --ending moderate   # narrow any of the above
     python scripts/preview_rewards.py --cast wizard   # print every pose of a Cast member (rewards/cast/wizard.yaml)
     python scripts/preview_rewards.py --pool teasers --review   # the same for a Pool's Scenes (the Launch teasers)
+    python scripts/preview_rewards.py --pool celebrations      # the Competency celebrations (--pool finales: the Track finales)
 
 A Scene's name is its file name without the Chapter number: 001_wizard_spell.yaml
 is Chapter 1, wizard_spell. A Pool Scene has no Chapter or Endings, just its
@@ -33,7 +34,6 @@ from game.rewards import (  # noqa: E402
     ENDING_NAMES,
     ENDINGS,
     MAX_REWARD_SECONDS,
-    MAX_TEASER_SECONDS,
     PENDING,
     POOLS,
     REWARDS_DIR,
@@ -62,10 +62,11 @@ class Take:
     max_seconds: float  # the game cuts it off after this
 
 
-def takes(scene, ending=None):
-    """Every Take of a Scene, or only the one with this Ending."""
+def takes(scene, ending=None, pool=None):
+    """Every Take of a Scene, or only the one with this Ending. A Pool
+    Scene's Take is cut off after its Pool's limit."""
     if isinstance(scene, PoolScene):
-        return [Take("frames", "frames", scene.frames, MAX_TEASER_SECONDS)]
+        return [Take("frames", "frames", scene.frames, POOLS[pool].max_seconds)]
     return [
         Take(ENDING_NAMES[e].lower(), f"{ENDING_NAMES[e]} ({HINTS_FOR[e]})", scene.opening + scene.endings[e], MAX_REWARD_SECONDS)
         for e in ENDINGS
@@ -136,9 +137,9 @@ def review(scenes, args):
         ui.info("Nothing to review. Use --all to review Scenes that already have a decision.")
         return
     for n, scene in enumerate(todo, start=1):
-        replay = takes(scene, args.ending)
+        replay = takes(scene, args.ending, args.pool)
         # With several Takes (a Story Scene's Endings), each one's first letter replays it: b, m, p.
-        every = takes(scene)
+        every = takes(scene, pool=args.pool)
         by_key = {t.name[0]: t for t in every} if len(every) > 1 else {}
         keys = [f"\\[{k}]{t.name[1:]}" for k, t in by_key.items()] + ["\\[a]ll again" if by_key else "\\[a]gain"]
         where = f"the {args.pool} Pool" if args.pool else f"Chapter {scene.chapter}"
@@ -157,7 +158,7 @@ def review(scenes, args):
             elif choice == "q":
                 return
             elif choice != "s":
-                replay = [by_key[choice]] if choice in by_key else takes(scene, args.ending)
+                replay = [by_key[choice]] if choice in by_key else takes(scene, args.ending, args.pool)
                 continue
             break
     ui.info("Review done. Run with --status to see where things stand.")
@@ -172,14 +173,14 @@ def main():
     p.add_argument("--name", help="only the Scene with this name (e.g. wizard_spell)")
     p.add_argument("--ending", choices=ENDINGS, help="only this Ending: big, moderate or poor")
     p.add_argument("--cast", metavar="NAME", help="print every pose of this Cast member (e.g. wizard)")
-    p.add_argument("--pool", choices=sorted(POOLS), help="a Pool's Scenes instead of the Story's (e.g. teasers)")
+    p.add_argument("--pool", choices=sorted(POOLS), help="a Pool's Scenes instead of the Story's (teasers, celebrations or finales)")
     args = p.parse_args()
     if args.pool and args.ending:
         p.error("a Pool's Scenes have no Endings: --ending goes with the Story's Scenes")
     if args.cast:
         print_cast(args.cast)
         return
-    scenes = load_pool(POOLS[args.pool]) if args.pool else load_scenes(REWARDS_DIR)
+    scenes = load_pool(POOLS[args.pool].folder) if args.pool else load_scenes(REWARDS_DIR)
 
     if args.status:
         show_status(scenes, args)
@@ -189,7 +190,7 @@ def main():
         review(scenes, args)
     else:
         for s in selected(scenes, args):
-            for take in takes(s, args.ending):
+            for take in takes(s, args.ending, args.pool):
                 play(s, take)
                 ui.prompt("\n(press enter for the next one)")
 

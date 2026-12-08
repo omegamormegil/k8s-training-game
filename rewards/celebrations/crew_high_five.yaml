@@ -1,0 +1,42 @@
+# Competency celebration: the Crew high-five. The Captain strides over to
+# the Science Officer, who waves; they jump and slap a high five overhead,
+# then do it again and hop for joy in turn.
+# The Captain and the Science Officer are from the Cast library: rewards/cast/.
+theme: starship
+status: pending
+delay: 0.18
+palette:
+  Y: "#ffd43b"   # clap sparks
+  w: "#ffffff"   # clap flash
+sprites:
+  clap: |
+    Y.w.Y
+    .www.
+    Y.w.Y
+  clap_small: |
+    .w.
+    w.w
+    .w.
+frames:
+  - captain.step_a@0,6 science_officer.standing@25,6
+  - captain.step_b@3,6 science_officer.standing@25,6
+  - captain.step_a@6,6 science_officer.standing@25,6 science_officer.blink@29,10
+  - captain.step_b@9,6 science_officer.wave@25,6
+  - captain.step_a@12,6 science_officer.wave@25,6
+  - captain.wave@13,6 science_officer.wave@25,6
+  - captain.standing@13,6 science_officer.standing@25,6
+  - captain.arms_up@13,3 science_officer.arms_up@25,3
+  - captain.arms_up@13,0 science_officer.arms_up@25,0 clap@22,0
+  - captain.arms_up@13,3 science_officer.arms_up@25,3 clap_small@23,1
+  - captain.arms_up@13,6 science_officer.arms_up@25,6
+  - captain.arms_up@13,3 science_officer.arms_up@25,3
+  - captain.arms_up@13,0 science_officer.arms_up@25,0 clap@22,0
+  - captain.arms_up@13,3 science_officer.arms_up@25,3 clap_small@23,1
+  - captain.arms_up@13,6 science_officer.arms_up@25,6
+  - captain.arms_up@13,3 science_officer.standing@25,6
+  - captain.arms_up@13,6 science_officer.standing@25,6
+  - captain.standing@13,6 science_officer.arms_up@25,3
+  - captain.standing@13,6 science_officer.arms_up@25,6
+  - captain.wave@13,6 science_officer.wave@25,6
+  - captain.wave@13,6 science_officer.wave@25,6 captain.blink@17,10
+  - captain.wave@13,6 science_officer.wave@25,6
