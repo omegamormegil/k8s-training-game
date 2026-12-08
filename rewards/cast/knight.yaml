@@ -19,6 +19,11 @@
 # anvil (the hammer head is at its right edge, x+16); `arm_up` is the same
 # raised arm with an empty fist (12,5): draw a held item first, so the fist
 # covers its grip (a sword held high: sword grip behind the fist).
+# Charging (Chapter 33): `lance_level_a` and `lance_level_b` (15x5) are the
+# lance lowered to charge, slanting down from the riding hand over the
+# horse's neck and then level, a pennon fluttering under the tip: place at
+# hx+17, hy+4 for a horse at hx,hy, before the riding Knight (his fist covers
+# the grip); the tip is at hx+31, hy+7.
 palette:
   A: "#ced4da"   # steel
   S: "#868e96"   # steel shadow
@@ -29,6 +34,7 @@ palette:
   r: "#a61e1e"   # plume shadow
   N: "#8b5a2b"   # lance
   Y: "#ffd43b"   # pennant, stars
+  W: "#f5e6b8"   # pale wood of the levelled lance
 poses:
   riding: |
     ..RR......
@@ -242,3 +248,15 @@ poses:
     ...AA.AA..........
     ...SA.SA..........
     ..DDD.DDD.........
+  lance_level_a: |
+    ...............
+    .WW............
+    ...WWW.........
+    ......WWWWWWWAw
+    ..........YYYY.
+  lance_level_b: |
+    ...............
+    .WW............
+    ...WWW.........
+    ......WWWWWWWAw
+    ..........YYY..
