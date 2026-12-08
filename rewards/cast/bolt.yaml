@@ -11,6 +11,12 @@
 #   and the boot bar filling up, `boot_1`, `boot_2`, `boot_3`;
 # - the antenna bulb, at bx+6, by: `antenna_green`, `antenna_off`;
 # - `wheel_turn`, the wheel's shine moved round, at bx+5, by+19 (rolling).
+# Chapter 47 tracking poses, all 22 tall: `sniff` (17 wide, same body, the
+# antenna bent forward and down so its bulb nearly touches the ground, like a
+# nose on a trail) and `sniff_l` (the same facing left). Overlays for a
+# sniffing Bolt at bx,by: `sniff_tip_green` at bx+15, by+20 (`sniff_l_tip_green`
+# at bx+0, by+20 for `sniff_l`) blinks the bulb; faces at bx+4, by+4 (`sniff_l`:
+# bx+7, by+4).
 # Side view, for a Bolt that has to fit in a narrow space (all 22 tall): `profile`
 # (6 wide, facing right, screen on the right), `profile_drill_a` and
 # `profile_drill_b` (11 wide: the drill bit held out in front, alternate them
@@ -354,3 +360,56 @@ poses:
     R.
     .R
     R.
+  # Chapter 47, Bolt's Scanner (tracking nose-down along a trail)
+  sniff: |
+    .................
+    ......SSSSSSSSSS.
+    ..AAAAAAAAAA...S.
+    ..ADDDDDDDDA...S.
+    ..ADKKKKKKDA...S.
+    ..ADKKKKKKDA...S.
+    ..ADKKKKKKDA...S.
+    ..ADKKKKKKDA...S.
+    ..ADDDDDDDDA...S.
+    ..SAAAAAAAAS...S.
+    .....SSSS......S.
+    ..AAAAAAAAAA...S.
+    .SAAAAAAAAAAS..S.
+    SSAYARAGAAAASS.S.
+    SSAAAAAAAAAASS.S.
+    S.AAAAAAAAAA.S.S.
+    D.SSSSSSSSSS.D.S.
+    ......SS.......S.
+    .....DKKD......S.
+    ....DKKwKD.....S.
+    ....DKKKKD.....RR
+    .....DKKD......RR
+  sniff_l: |
+    .................
+    .SSSSSSSSSS......
+    .S...AAAAAAAAAA..
+    .S...ADDDDDDDDA..
+    .S...ADKKKKKKDA..
+    .S...ADKKKKKKDA..
+    .S...ADKKKKKKDA..
+    .S...ADKKKKKKDA..
+    .S...ADDDDDDDDA..
+    .S...SAAAAAAAAS..
+    .S......SSSS.....
+    .S...AAAAAAAAAA..
+    .S..SAAAAAAAAAAS.
+    .S.SSAAAAGARAYASS
+    .S.SSAAAAAAAAAASS
+    .S.S.AAAAAAAAAA.S
+    .S.D.SSSSSSSSSS.D
+    .S.......SS......
+    .S......DKKD.....
+    .S.....DKwKKD....
+    RR.....DKKKKD....
+    RR......DKKD.....
+  sniff_tip_green: |
+    GG
+    GG
+  sniff_l_tip_green: |
+    GG
+    GG
