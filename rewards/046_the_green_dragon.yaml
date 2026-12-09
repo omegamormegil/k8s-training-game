@@ -1,0 +1,106 @@
+# The Green Dragon slithers into the orc camp where the Brute stands guard.
+# The Dragon, long and serpent-like, can't leave the 40-wide canvas, so it slides
+# in just behind the Brute (drawn before him) and its head peeks out beside him.
+# big: it coils round the Brute (coil_back, Brute, coil_front), plucks his cleaver
+#      away in its jaws, uncoils and slithers off with it while the Brute spins
+#      dizzy; then it pauses, eyes the Knight's shield glinting at the edge of
+#      the screen, and its tongue flicks hungrily (the extra beat).
+# moderate: it lunges and grabs the cleaver, but the Brute catches its tail and
+#      there's a tug of war; it slithers off with the cleaver anyway and he
+#      lands on his rump.
+# poor: it swallows the Halfling's satchel whole (gulp, a bulge), turns and
+#      slithers off, the Halfling chasing it.
+theme: quest
+status: pending
+delay: 0.15
+palette:
+  S: "#ced4da"   # steel
+  s: "#6c757d"   # steel shadow
+  L: "#5c3d1e"   # haft
+  Y: "#ffd43b"   # dizzy stars, shield boss
+  R: "#e03131"   # shield face
+  W: "#ffffff"   # glint
+sprites:
+  cleaver: |
+    ..SSs.
+    LLSSSs
+    LLSSSs
+    ..sss.
+  stars_a: |
+    Y..Y..Y
+    .Y..Y..
+  stars_b: |
+    .Y..Y..
+    Y..Y..Y
+  shield_edge: |
+    ..sS
+    .sSS
+    sSRR
+    sSYR
+    sSYR
+    sSRR
+    .sSR
+    ..sS
+  glint_a: |
+    .W.
+    WWW
+    .W.
+  glint_b: |
+    W.W
+    .W.
+    W.W
+opening:
+  - brute.standing@4,2
+  - brute.standing@4,2
+  - green_dragon.slither_a@0,8 brute.standing@4,2
+  - green_dragon.slither_b@1,8 brute.standing@4,2
+  - green_dragon.slither_c@2,8 brute.standing@4,2
+  - green_dragon.slither_a@3,8 brute.standing@4,2
+  - green_dragon.slither_b@3,8 brute.standing@4,2 green_dragon.tongue_a@36,16
+  - green_dragon.slither_c@3,8 brute.standing@4,2 green_dragon.tongue_b@36,16
+endings:
+  big:
+    # it coils round him and squeezes
+    - green_dragon.coil_back@0,0 brute.standing@4,2 green_dragon.coil_front@0,0
+    - green_dragon.coil_back@0,0 brute.standing@4,2 brute.snarl@10,7 green_dragon.coil_front@0,0
+    # snatch: the cleaver is in its jaws
+    - green_dragon.coil_back@0,0 brute.empty@4,2 cleaver@23,3 green_dragon.coil_front@0,0
+    # uncoil and slither off, the Brute spinning dizzy
+    - green_dragon.carry_a@0,8 cleaver@31,15 brute.empty@4,2 stars_a@9,0
+    - green_dragon.carry_b@1,8 cleaver@32,15 brute.empty_l@4,2 stars_b@9,0
+    - green_dragon.carry_a@2,8 cleaver@33,15 brute.empty@4,2 stars_a@9,0
+    - green_dragon.carry_b@3,8 cleaver@34,15 brute.empty_l@4,2 stars_b@9,0
+    - green_dragon.carry_a@3,8 cleaver@34,15 brute.empty@4,2 stars_a@9,0
+    # extra beat: it pauses, eyes the shiny shield at the edge, tongue flicking
+    - green_dragon.carry_b@3,8 cleaver@34,15 brute.empty_l@4,2 stars_b@9,0 shield_edge@36,3 glint_a@33,4
+    - green_dragon.carry_a@3,8 cleaver@34,15 green_dragon.tongue_a@36,19 brute.empty@4,2 stars_a@9,0 shield_edge@36,3 glint_b@33,4
+    - green_dragon.carry_a@3,8 cleaver@34,15 green_dragon.tongue_b@36,19 brute.empty_l@4,2 stars_b@9,0 shield_edge@36,3 glint_a@33,4
+    - green_dragon.carry_a@3,8 cleaver@34,15 green_dragon.tongue_a@36,19 brute.empty@4,2 stars_a@9,0 shield_edge@36,3 glint_b@33,4
+    - green_dragon.carry_a@3,8 cleaver@34,15 green_dragon.tongue_b@36,19 brute.empty_l@4,2 stars_b@9,0 shield_edge@36,3 glint_a@33,4
+    - green_dragon.carry_a@3,8 cleaver@34,15 green_dragon.tongue_a@36,19 brute.empty@4,2 stars_a@9,0 shield_edge@36,3 glint_b@33,4
+    - green_dragon.carry_a@3,8 cleaver@34,15 green_dragon.tongue_b@36,19 brute.empty_l@4,2 stars_b@9,0 shield_edge@36,3 glint_a@33,4
+    - green_dragon.carry_a@3,8 cleaver@34,15 green_dragon.tongue_a@36,19 brute.empty@4,2 stars_a@9,0 shield_edge@36,3 glint_b@33,4
+    - green_dragon.carry_a@3,8 cleaver@34,15 green_dragon.tongue_b@36,19 brute.empty_l@4,2 stars_b@9,0 shield_edge@36,3 glint_a@33,4
+    - green_dragon.carry_a@3,8 cleaver@34,15 green_dragon.tongue_a@36,19 brute.empty@4,2 stars_a@9,0 shield_edge@36,3 glint_b@33,4
+  moderate:
+    - green_dragon.strike@0,13 brute.standing@4,2
+    - green_dragon.carry_a@0,8 cleaver@31,15 brute.empty@4,2
+    - green_dragon.carry_b@1,8 cleaver@32,15 brute.empty_l@4,4
+    - green_dragon.carry_a@0,8 cleaver@31,15 brute.empty_l@5,4
+    - green_dragon.carry_b@1,8 cleaver@32,15 brute.empty_l@4,4
+    - green_dragon.carry_a@0,8 cleaver@31,15 brute.empty_l@5,4
+    - green_dragon.carry_b@2,8 cleaver@33,15 brute.empty_l@5,4
+    - green_dragon.carry_a@3,8 cleaver@34,15 brute.fallen@4,8
+    - green_dragon.carry_b@3,8 cleaver@34,15 brute.fallen@4,8
+    - green_dragon.carry_a@3,8 cleaver@34,15 brute.fallen@4,8
+  poor:
+    - brute.standing@4,2 halfling.standing@28,7 green_dragon.strike@0,13
+    - brute.standing@4,2 halfling.stare@28,7 green_dragon.gulp_a@0,8
+    - brute.standing@4,2 halfling.stare@28,7 green_dragon.gulp_b@0,8
+    - brute.standing@4,2 green_dragon.gulp_l_b@6,8 halfling.stare@28,7
+    - brute.standing@4,2 green_dragon.gulp_l_a@4,8 halfling.stare@25,6
+    - brute.standing@4,2 green_dragon.gulp_l_b@2,8 halfling.stare@22,7
+    - brute.standing@4,2 green_dragon.gulp_l_a@0,8 halfling.stare@19,6
+    - brute.standing@4,2 green_dragon.gulp_l_b@0,8 halfling.stare@16,7
+    - brute.standing@4,2 green_dragon.gulp_l_a@0,8 halfling.stare@13,6
+    - brute.standing@4,2 green_dragon.gulp_l_b@0,8 halfling.stare@13,7
