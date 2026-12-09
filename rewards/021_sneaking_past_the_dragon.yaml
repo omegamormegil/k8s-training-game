@@ -11,8 +11,8 @@ theme: quest
 status: approved
 delay: 0.15
 palette:
-  P: "#845ef7"   # Dragon tail (same as the Dragon's scales)
-  p: "#5f3dc4"   # tail shadow
+  P: "#8b1e1e"   # Dragon tail (same as the Dragon's scales)
+  p: "#561010"   # tail shadow
   G: "#ced4da"   # snore smoke
   Y: "#ffd43b"   # gold
   O: "#f08c00"   # gold shadow

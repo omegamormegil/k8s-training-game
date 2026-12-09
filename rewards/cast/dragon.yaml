@@ -1,5 +1,5 @@
-# The Dragon (see rewards/STORY.md): big, sleepy and secretly
-# soft-hearted, a purple dragon with a cream belly, horns and folded wings.
+# The Dragon (see rewards/STORY.md): big, grumpy and greedy (the Red Dragon),
+# a dark red dragon with a cream belly, horns and folded wings.
 # Curled up, it lies facing right, its tail wrapped round under its chin, so
 # it fits the 40 x 24 canvas: `sleeping` (head on its paws, eyes shut),
 # `awake` (head on its paws, eye open) and `head_up` (head and neck raised,
@@ -14,15 +14,15 @@
 #   `up_yawn`, its jaw dropped open in a yawn, at dx+32, dy+3.
 # Chapter 43 adds `sit` and its overlays (see the comment before `sit`).
 palette:
-  P: "#845ef7"   # scales
-  p: "#5f3dc4"   # scale shadow, outline
-  W: "#b197fc"   # folded wing
+  P: "#8b1e1e"   # scales
+  p: "#561010"   # scale shadow, outline
+  W: "#b33a3a"   # folded wing
   Y: "#ffe8a3"   # belly
   H: "#fff3bf"   # horns
   K: "#1a1a1a"   # eye, soot
   w: "#ffffff"   # eye shine
-  R: "#3b1f8f"   # nostril
-  M: "#c92a2a"   # mouth
+  R: "#2e0808"   # nostril
+  M: "#f76707"   # mouth
 poses:
   sleeping: |
     ......................................
