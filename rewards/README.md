@@ -78,9 +78,12 @@ resting pose. Players can turn Rewards off with `--no-animations`.
   can accent an action, but never replace it.
 - **No hearts,** unless the Scene is deliberately about a love interest
   (allowed, but not needed).
-- **Length:** the opening plus the Big success runs at most 6 seconds;
-  the Poor outcome alone at most about 2 seconds. Duration is frames ×
-  `delay`.
+- **Length:** the Big success is clearly the longest Ending: it runs 1 to
+  2 seconds longer than the longer of the Moderate success and the Poor
+  outcome (Ending frames only, not the opening). The opening plus the Big
+  success runs at most 7.5 seconds; the Poor outcome alone at most about 2
+  seconds. Duration is frames × `delay`. The preview tool warns when a
+  Scene's Big success isn't 1 to 2 seconds longer.
 - **Themes:** `quest` (wizards, knights, orcs, dragons, halflings, hills),
   `starship` (crews in coloured uniform shirts, shuttles, consoles,
   transporter sparkles), or `crossover`, mixing the two.
@@ -111,6 +114,7 @@ theme: quest                              # quest, starship or crossover
 status: pending                           # pending (default), approved or tossed
 note: ""                                  # optional: why it was tossed, or any review note
 delay: 0.18                               # seconds per frame (default 0.18)
+caption: "Restarts: 3"                    # optional: one line under every Ending (see below)
 palette:                                  # one letter per colour; '.' is transparent
   Y: "#ffd43b"
   C: "#66d9e8"
@@ -144,6 +148,19 @@ endings:                                  # exactly three, each a list of frames
   colours as it loads, so letters never clash.
 - Write each frame as its own `- ` line: inside `[...]` YAML splits on the
   comma in `x,y`.
+- A **caption** is one line of text shown, dim and centred, under the Scene
+  for the whole Reward. Scenes are wordless, so captions are only for what
+  the art alone can't make clear, such as a gremlin that is a crash-looping
+  Pod (`"Restarts: 3"`); keep them rare and short. `caption:` is either one
+  line for every Ending, or one per Ending, and an Ending left out shows
+  none. Each is at most 40 characters (the canvas's width); quote it if it
+  has a `:`.
+
+  ```yaml
+  caption:
+    big: "Restarts: 0"
+    poor: "Restarts: 99"
+  ```
 - Overlays are cheap: a two-pixel `blink` pose placed over a character's
   eyes, or a `cough` pose over its mouth, saves redrawing the character.
 
@@ -244,8 +261,10 @@ python scripts/preview_rewards.py --review --all  # revisit Scenes that already 
 python scripts/preview_rewards.py --status        # the Chapters in Story order, their review status, and how many more are needed
 ```
 
-During a review, press `b`, `m` or `p` to replay the Big success, the
-Moderate success or the Poor outcome, or `a` to replay all three. Outside a
+The preview plays and prints a Scene's Endings worst to best: the Poor
+outcome, the Moderate success, then the Big success. During a review, press
+`p`, `m` or `b` to replay the Poor outcome, the Moderate success or the Big
+success, or `a` to replay all three. Outside a
 review, `--ending big` (or `moderate`, `poor`) narrows playing or `--frames`
 to one Ending. The decision is written into the file's `status:` and `note:` lines,
 leaving everything else as it was; commit those changes like any other.

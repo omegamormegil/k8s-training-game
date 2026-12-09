@@ -21,7 +21,7 @@ from .feedback import Feedback
 from .models import Competency, Domain, Exercise, Track
 from .progress import ASSISTED, LEVEL_NAMES, MASTERED, NOT_COMPLETED, LevelCounts, ProgressTracker, hint_level_name
 from .review import ReviewEntry
-from .rewards import MAX_REWARD_SECONDS, Pixels, PoolScene, Reward
+from .rewards import CANVAS_WIDTH, MAX_REWARD_SECONDS, Pixels, PoolScene, Reward
 from .validator import CheckResult
 
 try:
@@ -419,8 +419,9 @@ def half_block_cells(pixels: Pixels) -> List[List[Tuple[str, str]]]:
     return lines
 
 
-def pixel_art(pixels: Pixels) -> Text:
-    """A frame of pixel art as half-block text, ready to print."""
+def pixel_art(pixels: Pixels, caption: str = "") -> Text:
+    """A frame of pixel art as half-block text, ready to print, with its
+    caption (if any) dim and centred on the canvas on the line below."""
     text = Text()
     for n, line in enumerate(half_block_cells(pixels)):
         while line and line[-1] == (" ", ""):
@@ -429,15 +430,20 @@ def pixel_art(pixels: Pixels) -> Text:
             text.append("\n")
         for char, style in line:
             text.append(char, style or None)
+    if caption:
+        indent = (CANVAS_WIDTH - len(caption)) // 2
+        text.append("\n" + " " * indent)
+        text.append(caption, "dim italic")
     return text
 
 
 def play_reward(reward: Optional[Reward]) -> None:
     """Plays a Reward (a Scene's opening, then the Ending the Reward level
-    earned) in place. Any key skips to its last frame, which stays on
-    screen; it never runs longer than MAX_REWARD_SECONDS."""
+    earned, with that Ending's caption under every frame) in place. Any key
+    skips to its last frame, which stays on screen; it never runs longer than
+    MAX_REWARD_SECONDS."""
     if reward is not None:
-        play_frames(reward.frames, reward.delay, MAX_REWARD_SECONDS)
+        play_frames(reward.frames, reward.delay, MAX_REWARD_SECONDS, caption=reward.caption)
 
 
 def play_pool_scene(scene: Optional[PoolScene], max_seconds: float) -> None:
@@ -448,10 +454,11 @@ def play_pool_scene(scene: Optional[PoolScene], max_seconds: float) -> None:
         play_frames(scene.rendered(), scene.delay, max_seconds)
 
 
-def play_frames(pixel_frames: List[Pixels], delay: float, max_seconds: float) -> None:
-    """Plays frames in place, `delay` seconds each. Any key skips to the last
-    frame, which stays on screen; it stops after max_seconds whatever."""
-    frames = [pixel_art(f) for f in pixel_frames]
+def play_frames(pixel_frames: List[Pixels], delay: float, max_seconds: float, caption: str = "") -> None:
+    """Plays frames in place, `delay` seconds each, with the caption (if
+    any) under every one. Any key skips to the last frame, which stays on
+    screen; it stops after max_seconds whatever."""
+    frames = [pixel_art(f, caption) for f in pixel_frames]
 
     def show(frame: Text) -> None:
         live.update(Padding(frame, (0, 0, 0, 2)), refresh=True)
