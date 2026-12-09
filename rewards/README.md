@@ -190,9 +190,9 @@ poses:                                    # the member's sprites, each as rows o
 Groups: a character the Story treats on its own gets its own file, even
 inside a group. The Crew are `captain.yaml`, `science_officer.yaml` and
 `red_shirt.yaml`, drawn on one shared body so their poses line up. A group
-that only ever acts together and whose members aren't singled out, like the
-Orc Trio, is one file (`orc_trio.yaml`) whose pose names start with the
-member they draw (`big_standing`, `small_fallen`).
+that only ever acts together and whose members aren't singled out would be
+one file whose pose names start with the member they draw (`big_standing`,
+`small_fallen`).
 
 The file name, without `.yaml`, is the member's name (letters, digits and
 `_`). Poses are full figures or overlays drawn over one (a blink, a shrug, a

@@ -1,9 +1,8 @@
 # The Brute (see rewards/STORY.md): a big, scarred, grey-green orc with tusks
 # and an underbite, narrow mean eyes under a heavy brow, a spiked steel
 # pauldron on his left shoulder and a heavy cleaver. Menacing, but beatable
-# comically. He replaces the Orc Trio's big_ orc (rewards/cast/orc_trio.yaml,
-# kept until the Scenes that use it are redrawn); unlike the Trio he is a
-# lone individual, nothing like a family of different sizes. Faces right.
+# comically. He replaced the old Orc Trio; he is a lone individual, nothing
+# like a family of different sizes. Faces right.
 #
 # Full figures (cleaver, when held, is steel at the right edge):
 #   standing    18x20, cleaver grounded at his side, fist on the haft

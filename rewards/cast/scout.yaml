@@ -1,9 +1,7 @@
 # The Scout (see rewards/STORY.md): a wiry, hooded orc with sallow olive
 # skin, slit eyes under heavy brows, one tusk and a pointed nose, a quiver on
-# his back and a bow. Sneaky and sniggering, and a sore loser. He replaces
-# the Orc Trio's small_ orc (rewards/cast/orc_trio.yaml, kept until the
-# Scenes that use it are redrawn); he is a lone individual, not one of a
-# family. Faces right.
+# his back and a bow. Sneaky and sniggering, and a sore loser. He replaced
+# the old Orc Trio; he is a lone individual, not one of a family. Faces right.
 #
 # Full figures:
 #   standing  11x18, bow held at his side
