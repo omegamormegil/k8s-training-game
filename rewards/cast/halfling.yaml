@@ -20,6 +20,8 @@
 # Added in Chapter 45: reach_down (an overlay: the left arm reaching down to point).
 # Added in Chapter 50: prone (14x6, lying on the belly, one arm reaching down
 # at the left edge).
+# Added in Chapter 52: peek_a and peek_b (12x9, the hood, face and raised hands of arms_up
+# and hop in fewer colours, for popping up behind a wall).
 palette:
   G: "#2f9e44"   # cloak
   g: "#1e6b2f"   # cloak shadow
@@ -361,3 +363,25 @@ poses:
     SSGSSSbbGGGGgF
     S..GGGGGGGGG..
     S.............
+  # Chapter 52: peek_a and peek_b (12x9) are the top of arms_up and hop (hood, face, raised
+  # hands), for popping up behind a wall; fewer colours; place at the figure's x,y.
+  peek_a: |
+    ............
+    .....GG.....
+    ...GGGGGG...
+    ..GGGGGGGG..
+    ..GGSSSSGG..
+    SGGSKSSKSGGS
+    GGGSSSSSSGGG
+    GGGGSNNSGGGG
+    .GGGGGGGGGG.
+  peek_b: |
+    ............
+    .....GG.....
+    ...GGGGGG...
+    ..GGGGGGGG..
+    ..GGSSSSGG..
+    SGGSKSSKSGGS
+    GGGSSSSSSGGG
+    GGGGSNNSGGGG
+    .GGGGGGGGGG.

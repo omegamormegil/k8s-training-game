@@ -1,0 +1,233 @@
+# Siege of the Keep: the Brute and a Skeleton soldier storm a keep gate.
+# The wall is stone, at the left, with a wooden gate with iron bands; the Wizard
+# and the Halfling (peeking over the battlements) appear only in the Big success.
+# opening: the Brute walks on carrying a battering ram (a log with an iron
+#      head, held in both hands) and rams the gate twice: BANG, the gate shudders.
+# big: the gate flies open and the Knight bursts out, sword raised, and slashes;
+#      the Brute drops the ram and runs off the edge. A Skeleton soldier marches
+#      on; the Knight slashes and it falls apart. Then the Wizard pops up on
+#      the wall (a puff of smoke) and the Halfling beside him, cheering and
+#      high-fiving, while the Knight holds his sword up.
+# moderate: the second blow only cracks the gate; the Brute shoulders the ram and
+#      backs away to regroup; the Knight rises over the wall, panting.
+# poor: the gate gives way (planks fly), the Brute stands smug and the Knight,
+#      caught in the doorway, ducks behind his shield and peeks over it.
+# The Brute, Skeleton soldier, Knight, Wizard and Halfling are Cast; the wall,
+# gate, ram, sword and effects are this Scene's own.
+theme: quest
+status: pending
+delay: 0.15
+palette:
+  a: "#868e96"
+  b: "#6c757d"
+  N: "#8b5a2b"
+  L: "#5c3d1e"
+  D: "#495057"
+  K: "#1a1a1a"
+  A: "#ced4da"
+  G: "#6b8f5e"
+  d: "#ced4da"
+  Y: "#ffd43b"
+  W: "#ffffff"
+sprites:
+  wall: |
+    aaa..aaa..aaa..aaa..aaa..aaa..aaa..aaa..
+    aaa..aaa..aaa..aaa..aaa..aaa..aaa..aaa..
+    bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+    aaaaabaaaaabaaaaabaaaaabaaaaabaaaaabaaaa
+    aaaaabaaaaabaaaaabaaaaabaaaaabaaaaabaaaa
+    bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+    aabaaaaabaaaaabaaaaabaaaaabaaaaabaaaaaba
+    aabaaaaabaaaaabaaaaabaaaaabaaaaabaaaaaba
+    bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+    aaaaabaaaaabaaaaabaaaaabaaaaabaaaaabaaaa
+    aaaaabaaaaabaaaaabaaaaabaaaaabaaaaabaaaa
+    bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+    aabaaaaabaaaaabaaaaabaaaaabaaaaabaaaaaba
+    aabaaaaabaaaaabaaaaabaaaaabaaaaabaaaaaba
+  gate: |
+    .DDDDDDDDDDDD.
+    DNNLNNKKNNLNND
+    DNNLNNKKNNLNND
+    DDDDDDDDDDDDDD
+    DNNLNNKKNNLNND
+    DNNLNYKKYNLNND
+    DNNLNNKKNNLNND
+    DNNLNNKKNNLNND
+    DDDDDDDDDDDDDD
+    DNNLNNKKNNLNND
+    DNNLNNKKNNLNND
+    DNNLNNKKNNLNND
+  gate_cracked: |
+    .DDDDD..DDDDD.
+    DNNKNNKKNNLNND
+    DNNLKNKKNNLNND
+    DDDDDDDDDDDDDD
+    DNNLNKKKNNLNND
+    DNNLNYKKYKLNND
+    DNNLNKKKNNKNND
+    DNNKKNKKNNLNND
+    DDDDDDDDDDDDDD
+    DNNLNNKKKNLNND
+    DNNLNNKKNKLNND
+    DNNLNNKKNNKNND
+  doorway: |
+    .NLKKKKKKKKKLN
+    DNLKKKKKKKKKLN
+    DDLKKKKKKKKKLD
+    NNLKKKKKKKKKLN
+    NNLKKKKKKKKKLN
+    NNLKKKKKKKKKLN
+    NNLKKKKKKKKKLN
+    NNLKKKKKKKKKLN
+    NNLKKKKKKKKKLN
+    NNLKKKKKKKKKLN
+    NNLKKKKKKKKKLN
+    NNLKKKKKKKKKLN
+  gate_broken: |
+    .NLKKKKKKKKKLN
+    DNKKKKKKKKKKKD
+    DNKKKKKKKKKKKK
+    DDKKKKKKKKKKKK
+    DNKKKKKKKKKKKK
+    DLKKKKKKKKKKKK
+    KKKKKKKKKKKKKK
+    KKKKKKKKKKKKKN
+    KKKKKKKKKKKKKN
+    KKKKKKKKKKKKKL
+    NKKKKKKKKKKKKL
+    NNKKKKKKKKKKLN
+  ram: |
+    DDD.................
+    DDDNNNNNGGNNNNNGGNNN
+    DDDLLLLLGGLLLLLGGLLL
+    DDD.................
+  ram_down: |
+    DDD.................
+    DDDNNNNNNNNNNNNNNNNN
+    DDDLLLLLLLLLLLLLLLLL
+    DDD.................
+  ram_cut9: |
+    DDD......
+    DDDNNNNNG
+    DDDLLLLLG
+    DDD......
+  ram_cut15: |
+    DDD............
+    DDDNNNNNGGNNNNN
+    DDDLLLLLGGLLLLL
+    DDD............
+  sword_up: |
+    AA
+    AA
+    AA
+    AA
+    DD
+    NN
+  sword_h: |
+    DDAAAAAAAAAAAA
+    NNAAAAAAAAAAAA
+  bang: |
+    ....Y....
+    .Y..Y..Y.
+    ..YYYYY..
+    .YYYWYYY.
+    YYYWWWYYY
+    .YYYWYYY.
+    ..YYYYY..
+    .Y..Y..Y.
+    ....Y....
+  bang_s: |
+    ..Y..
+    .YYY.
+    YYWYY
+    .YYY.
+    ..Y..
+  chip_a: |
+    N.
+    .N
+    L.
+  plank_a: |
+    NNNNN
+    LLLLL
+  plank_b: |
+    NL
+    NL
+    NL
+    NL
+  plank_c: |
+    NNN.
+    .LLL
+  poof: |
+    .dd.dd.
+    ddWddWd
+    .ddWdd.
+    dWdddWd
+    .dd.dd.
+  poof_s: |
+    .d.
+    dWd
+    .d.
+  dust: |
+    .d.d.
+    dd.dd
+opening:
+  - wall@0,10 gate@4,12 brute.walk_a_l_cut6@34,4 ram_cut9@31,13
+  - wall@0,10 gate@4,12 brute.walk_b_l_cut12@28,4 ram_cut15@25,13
+  - wall@0,10 gate@4,12 brute.walk_a_l@22,4 ram@19,13
+  - wall@0,10 gate@4,12 brute.walk_b_l@22,4 ram@19,13
+  - wall@0,10 gate@4,12 brute.standing_l@22,4 ram@20,13
+  - wall@0,10 gate@3,12 brute.standing_l@21,4 ram@17,13 bang@12,13
+  - wall@0,10 gate@5,12 brute.standing_l@21,4 ram@17,13 bang_s@13,15 chip_a@20,14
+  - wall@0,10 gate@4,12 brute.standing_l@22,4 ram@18,13
+endings:
+  big:
+    - wall@0,10 doorway@4,12 sword_up@18,0 knight.arm_up@6,5 brute.standing_l@22,4 ram@18,13
+    - wall@0,10 doorway@4,12 sword_h@21,10 knight.arm_up@9,5 brute.standing_l@22,4 ram@18,13
+    - wall@0,10 doorway@4,12 ram_down@18,20 sword_h@23,10 knight.arm_up@11,5 brute.run_a@23,4
+    - wall@0,10 doorway@4,12 ram_down@18,20 sword_up@25,0 knight.arm_up@13,5 brute.run_b_cut11@29,4
+    - wall@0,10 doorway@4,12 ram_down@18,20 sword_up@26,0 knight.arm_up@14,5 brute.run_a_cut5@35,4
+    - wall@0,10 doorway@4,12 ram_down@18,20 sword_up@26,0 knight.arm_up@14,5
+    - wall@0,10 doorway@4,12 ram_down@18,20 sword_up@26,0 knight.arm_up@14,5 skeleton_soldier.march_a_l_cut7@33,4
+    - wall@0,10 doorway@4,12 ram_down@18,20 sword_up@26,0 knight.arm_up@14,5 skeleton_soldier.march_b_l@26,4
+    - wall@0,10 doorway@4,12 ram_down@18,20 sword_up@26,0 knight.arm_up@14,5 skeleton_soldier.attack_a_l@23,4
+    - wall@0,10 doorway@4,12 ram_down@18,20 sword_h@26,10 knight.arm_up@14,5 skeleton_soldier.headless_l@26,4 skeleton_soldier.skull@31,0
+    - wall@0,10 doorway@4,12 ram_down@18,20 sword_up@26,0 knight.arm_up@14,5 skeleton_soldier.bone_pile@26,14 skeleton_soldier.loose_bone@33,9 skeleton_soldier.loose_rib@23,12 skeleton_soldier.skull@31,6
+    - wall@0,10 doorway@4,12 ram_down@18,20 sword_up@26,0 knight.arm_up@14,5 skeleton_soldier.bone_pile@26,14 skeleton_soldier.loose_bone@33,20
+    - wall@0,10 doorway@4,12 ram_down@18,20 sword_up@26,0 knight.arm_up@14,5 skeleton_soldier.bone_pile@26,14
+    - wall@0,10 doorway@4,12 ram_down@18,20 sword_up@26,0 knight.arm_up@14,5 skeleton_soldier.bone_pile@26,14
+    - wall@0,10 doorway@4,12 ram_down@18,20 sword_up@20,0 knight.arm_up@8,5 skeleton_soldier.bone_pile@26,14
+    - wall@0,10 doorway@4,12 ram_down@18,20 sword_up@14,0 knight.arm_up@2,5 skeleton_soldier.bone_pile@26,14 poof@21,2
+    - wizard.peek@12,0 wall@0,10 doorway@4,12 ram_down@18,20 sword_up@14,0 knight.arm_up@2,5 skeleton_soldier.bone_pile@26,14 poof_s@30,3
+    - wizard.peek@12,0 wizard.high_five@28,6 halfling.peek_b@28,1 wall@0,10 doorway@4,12 ram_down@18,20 sword_up@14,0 knight.arm_up@2,5 skeleton_soldier.bone_pile@26,14
+    - wizard.peek@12,0 wizard.high_five@28,6 halfling.peek_a@28,2 wall@0,10 doorway@4,12 ram_down@18,20 sword_up@14,0 knight.arm_up@2,5 skeleton_soldier.bone_pile@26,14
+    - wizard.peek@12,0 wizard.high_five@28,6 halfling.peek_b@28,1 wall@0,10 doorway@4,12 ram_down@18,20 knight.arms_wide@2,5 skeleton_soldier.bone_pile@26,14
+    - wizard.peek@12,0 wizard.high_five@28,6 halfling.peek_a@28,2 wall@0,10 doorway@4,12 ram_down@18,20 sword_up@14,0 knight.arm_up@2,5 skeleton_soldier.bone_pile@26,14
+    - wizard.peek@12,0 wizard.high_five@28,6 halfling.peek_b@28,1 wall@0,10 doorway@4,12 ram_down@18,20 knight.arms_wide@2,5 skeleton_soldier.bone_pile@26,14
+    - wizard.peek@12,0 wizard.high_five@28,6 halfling.peek_a@28,2 wall@0,10 doorway@4,12 ram_down@18,20 sword_up@14,0 knight.arm_up@2,5 skeleton_soldier.bone_pile@26,14
+    - wizard.peek@12,0 wizard.high_five@28,6 halfling.peek_b@28,1 wall@0,10 doorway@4,12 ram_down@18,20 knight.arms_wide@2,5 skeleton_soldier.bone_pile@26,14
+  moderate:
+    - wall@0,10 gate_cracked@3,12 brute.standing_l@21,4 ram@17,13 bang@12,13
+    - wall@0,10 gate_cracked@4,12 brute.standing_l@21,4 ram@17,13 bang_s@13,15 chip_a@20,14
+    - wall@0,10 gate_cracked@4,12 brute.walk_a_l@22,4 ram@19,13
+    - wall@0,10 gate_cracked@4,12 brute.walk_b_l_cut12@28,4 ram_cut15@25,13
+    - wall@0,10 gate_cracked@4,12 brute.walk_a_l_cut6@34,4 ram_cut9@31,13
+    - wall@0,10 gate_cracked@4,12
+    - knight.standing@9,0 wall@0,10 gate_cracked@4,12
+    - knight.nod@9,1 wall@0,10 gate_cracked@4,12
+    - knight.standing@9,0 wall@0,10 gate_cracked@4,12
+    - knight.nod@9,1 wall@0,10 gate_cracked@4,12
+    - knight.standing@9,0 wall@0,10 gate_cracked@4,12
+  poor:
+    - wall@0,10 gate_cracked@3,12 brute.standing_l@21,4 ram@17,13 bang@12,13
+    - wall@0,10 gate_broken@4,12 brute.standing_l@21,4 ram@17,13 bang@12,13 plank_a@19,12 plank_b@23,17
+    - wall@0,10 gate_broken@4,12 plank_a@23,10 plank_b@28,14 plank_c@16,20 brute.walk_a_l@21,4 ram@17,13 dust@12,22
+    - wall@0,10 doorway@4,12 knight.standing@6,5 plank_a@27,8 plank_c@30,21 brute.walk_b_l@22,4 ram@19,13 dust@14,21
+    - wall@0,10 doorway@4,12 knight.standing@6,5 plank_b@29,20 brute.standing_l@22,4 ram@18,13
+    - wall@0,10 doorway@4,12 knight.crouch@5,10 knight.shield_big@5,12 brute.walk_a_l@22,4 ram@19,13
+    - wall@0,10 doorway@4,12 knight.crouch@5,6 knight.shield_big@5,12 brute.walk_b_l@22,4 ram@19,13
+    - wall@0,10 doorway@4,12 knight.crouch@6,6 knight.shield_big@6,12 brute.walk_a_l@22,4 ram@19,13
+    - wall@0,10 doorway@4,12 knight.crouch@5,6 knight.shield_big@5,12 brute.walk_b_l@22,4 ram@19,13
+    - wall@0,10 doorway@4,12 knight.crouch@6,6 knight.shield_big@6,12 brute.standing_l@22,4 ram@18,13 plank_a@14,22 plank_c@17,20 chip_a@13,20
+    - wall@0,10 doorway@4,12 knight.crouch@5,6 knight.shield_big@5,12 brute.standing_l@22,4 ram@18,13 plank_a@14,22 plank_c@17,20 chip_a@13,20
+    - wall@0,10 doorway@4,12 knight.crouch@5,6 knight.shield_big@5,12 brute.standing_l@22,4 ram@18,13 plank_a@14,22 plank_c@17,20 chip_a@13,20

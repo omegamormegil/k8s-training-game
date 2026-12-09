@@ -29,6 +29,9 @@
 # swing_down_empty_l are standing_l and swing_down_l with the cleaver gone.
 # Added in Chapter 46: `empty` and `empty_l` (18x20), `standing` without the
 #   cleaver (the fist closed on nothing), facing right and left.
+# Added in Chapter 52: the Brute facing left (standing_l, walk_a_l, walk_b_l) and cut-off
+# figures for walking on or off the canvas edge (walk_a_l_cut6, walk_b_l_cut12, run_b_cut11,
+# run_a_cut5: the leftmost columns of a pose, placed at x = 40 - width).
 palette:
   G: "#6b8f5e"   # skin, grey-green
   K: "#1a1a1a"   # brows, mouth, belt, boots
@@ -555,3 +558,87 @@ poses:
     ....BBBB.BBBB.....
     ....KKKK.KKKK.....
     ...KKKKK.KKKKK....
+  walk_a_l_cut6: |
+    ......
+    .....G
+    ....GK
+    ....GG
+    ....GG
+    ....GW
+    ....GW
+    .....G
+    ....LL
+    ....LL
+    ..GGLL
+    .GGGLL
+    .GGGKK
+    .SSSBB
+    sSSS.B
+    sSSS.B
+    sSSS.B
+    sSSS.B
+    ssSS.B
+    .ss.KK
+  walk_b_l_cut12: |
+    ......GGGGG.
+    .....GGGGGGG
+    ....GKKKGKKK
+    ....GGYGGGYG
+    ....GGGGGWGG
+    ....GWGGGGGW
+    ....GWGKKKGW
+    .....GGGGGGG
+    ....LLLLGGLL
+    ....LLLLLsLL
+    ..GGLLLLsLLL
+    .GGGLLLsLLLL
+    .GGGKKKKYYKK
+    .SSSBBLLLLLL
+    sSSS.BBBBBBB
+    sSSS.BBBBBBB
+    sSSS.BBBB.BB
+    sSSS.KKKK.BB
+    ssSS.KKKK.BB
+    .ss.......KK
+  run_b_cut11: |
+    .......GGGG
+    ......GGGGG
+    ......KKKGK
+    ......GYGGG
+    ......GGWGG
+    .....GWGGGG
+    .....GWGKKK
+    S.S.S.GGGGG
+    sSSSsLLLGGL
+    SSSSSLLLsLL
+    sSSSsLLLLsL
+    .sssLLLLLLs
+    ..GGKKKKYYK
+    ..GGBBLLLLL
+    .....BBBBBB
+    ....BBBBBBB
+    ....BBBB.BB
+    ...BBBB...B
+    ...KKKK...K
+    ..KKKKK..KK
+  run_a_cut5: |
+    .....
+    .....
+    .....
+    .....
+    .....
+    .....
+    .....
+    S.S.S
+    sSSSs
+    SSSSS
+    sSSSs
+    .sssL
+    ..GGK
+    ..GGB
+    .....
+    ....B
+    ...BB
+    ..BBB
+    .KKKK
+    .....
