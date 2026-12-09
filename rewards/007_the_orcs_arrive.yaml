@@ -1,95 +1,207 @@
-# Chapter 7, The Orcs Arrive: the Orc Trio march in, small, middling and big.
-# 0: perfect step all the way; they halt as one, stamp, and shake their fists
-#    in triumph, hopping and stamping together.
-# 1: they march well, but the small one halts a beat late.
-# 2: the small one is out of step; it and the middle one squabble.
-# 3: the small one trips and goes down; the others stop short.
-# 4: the big one stops dead and they trip over each other in a heap.
-# The Orc Trio are from the Cast library: rewards/cast/orc_trio.yaml.
+# Chapter 7, The Orcs Arrive: the Brute stomps in with the Scout slinking
+# behind him (the Scout is drawn behind the Brute, hidden at first). A grey
+# boulder and a wooden post stand ahead.
+# 0 (Big): the Brute raises his cleaver and cleaves the boulder clean in two
+#    while the Scout looses an arrow that thunks into the post; then they
+#    snarl together, the Brute roaring with his cleaver up, stamping, the
+#    Scout hopping and sniggering.
+# 1 (Moderate): one chop that only cracks the boulder; the arrow thunks into
+#    the post and wobbles. No snarl.
+# 2 (Poor): the cleaver sticks in the boulder; he yanks it free, flies
+#    backwards onto his rump while the cleaver spins away and ends up stuck
+#    in the boulder after all; the Scout sniggers.
+# The Brute and the Scout are from the Cast library:
+# rewards/cast/brute.yaml and rewards/cast/scout.yaml.
 theme: quest
-status: approved
+status: pending
 delay: 0.15
 palette:
-  D: "#adb5bd"   # dust
-  Y: "#ffd43b"   # stars
+  R: "#8a7a6a"   # rock
+  r: "#5a4d41"   # rock shadow
+  h: "#b8a894"   # rock highlight
+  S: "#ced4da"   # steel (cleaver)
+  s: "#6c757d"   # steel shadow
+  K: "#1a1a1a"   # crack
+  P: "#8b5a2b"   # post wood
+  L: "#5c3d1e"   # post shadow, cleaver haft
+  N: "#8b5a2b"   # arrow shaft
+  W: "#f4f1de"   # fletching
+  A: "#adb5bd"   # dust, arrowhead
+  Y: "#ffd43b"   # sparks, stars
   w: "#ffffff"   # star core
 sprites:
+  boulder: |
+    ..RRRR.
+    .RhhRRR
+    RhhRRRr
+    RRhRRrr
+    RRRRRrr
+    RRRRrrr
+    .RRrrr.
+    ..rrr..
+  boulder_cracked: |
+    ..RKRR.
+    .RhKRRR
+    RhhKRRr
+    RRhRKrr
+    RRRKRrr
+    RRRKrrr
+    .RRrrr.
+    ..rrr..
+  half_l: |
+    ..R
+    .Rh
+    Rhh
+    RRh
+    RRR
+    RRR
+    .RR
+    ..r
+  half_r: |
+    RRR.
+    hRRR
+    RRRr
+    RRrr
+    RRrr
+    Rrrr
+    rrr.
+    rr..
+  post: |
+    .PP
+    PPL
+    PPL
+    PPL
+    PPL
+    PPL
+    PPL
+    PPL
+    PPL
+    PPL
+    PPL
+    PPL
+  arrow: |
+    WW.....A.
+    WNNNNNNAA
+    WW.....A.
+  arrow_u: |
+    WW.......
+    .WNNN....
+    ....NNNAA
+    .........
+  arrow_d: |
+    .........
+    ....NNNAA
+    .WNNN....
+    WW.......
+  thunk: |
+    Y..Y
+    .YY.
+    Y..Y
+  impact: |
+    ..Y..
+    Y.w.Y
+    .wYw.
+    Y.w.Y
+    ..Y..
+  cleaver_v: |
+    SSSs
+    SSSs
+    SSSs
+    SSss
+    sSss
+    .LL.
+    .LL.
+    .LL.
+    .LL.
+  cleaver_h: |
+    ....SSSSS
+    LLLLSSSSs
+    LLLLSSSss
+    ....sssss
+  cleaver_d: |
+    .LL.
+    .LL.
+    .LL.
+    .LL.
+    sSss
+    SSss
+    SSSs
+    SSSs
+    SSSs
   stomp: |
-    D.D..D.D
-    .D....D.
+    A.A..A.A
+    .A....A.
   dust_big: |
-    ..DD..DD..
-    .DDDDDDDDD
-    DD.DDDD.DD
+    ..AA..AA..
+    .AAAAAAAAA
+    AA.AAAA.AA
   stars_a: |
     Y...w...Y
     ..Y...Y..
   stars_b: |
     ..w...Y..
     Y...Y...w
-  sparkle: |
-    .Y.
-    YwY
-    .Y.
-  bang: |
-    .Y.
-    .Y.
-    .Y.
-    ...
-    .Y.
   grr: |
     w.w.w
     .w.w.
 opening:
-  - orc_trio.big_step_a@0,5
-  - orc_trio.big_step_b@2,5
-  - orc_trio.big_step_a@4,5
-  - orc_trio.big_step_b@6,5
-  - orc_trio.big_step_a@8,5
-  - orc_trio.big_step_b@10,5
-  - orc_trio.big_step_a@12,5 orc_trio.mid_step_a@0,8
-  - orc_trio.big_step_b@14,5 orc_trio.mid_step_b@2,8
-  - orc_trio.big_step_a@16,5 orc_trio.mid_step_a@4,8
-  - orc_trio.big_step_b@18,5 orc_trio.mid_step_b@6,8
-  - orc_trio.big_step_a@20,5 orc_trio.mid_step_a@8,8
-  - orc_trio.big_step_b@22,5 orc_trio.mid_step_b@10,8
-  - orc_trio.big_step_a@24,5 orc_trio.mid_step_a@11,8 orc_trio.small_step_a@0,12
+  - scout.sneak_a@0,7 brute.walk_a@0,4 post@37,12 boulder@29,16
+  - scout.sneak_b@0,7 brute.walk_b@2,4 post@37,12 boulder@29,16
+  - scout.sneak_a@0,7 brute.walk_a@4,4 post@37,12 boulder@29,16
+  - scout.sneak_b@1,7 brute.walk_b@6,4 post@37,12 boulder@29,16
+  - scout.sneak_a@1,7 brute.walk_a@8,4 post@37,12 boulder@29,16
+  - scout.sneak_b@1,7 brute.walk_b@10,4 post@37,12 boulder@29,16
+  - scout.sneak_a@1,7 brute.walk_a@12,4 post@37,12 boulder@29,16
+  - scout.standing@1,6 brute.standing@13,4 stomp@14,22 post@37,12 boulder@29,16
+  - scout.standing@1,6 scout.snigger@3,12 brute.standing@13,4 brute.snarl@18,9 post@37,12 boulder@29,16
 endings:
   big:
-    - orc_trio.small_step_a@0,12 orc_trio.mid_step_a@11,8 orc_trio.big_step_a@24,5
-    - orc_trio.small_step_b@0,12 orc_trio.mid_step_b@11,8 orc_trio.big_step_b@24,5
-    - orc_trio.small_step_a@0,12 orc_trio.mid_step_a@11,8 orc_trio.big_step_a@24,5
-    - orc_trio.small_step_b@0,12 orc_trio.mid_step_b@11,8 orc_trio.big_step_b@24,5
-    - orc_trio.small_standing@0,12 orc_trio.mid_standing@11,8 orc_trio.big_standing@24,5 stomp@1,22 stomp@13,22 stomp@27,22
-    - orc_trio.small_standing@0,12 orc_trio.mid_standing@11,8 orc_trio.big_standing@24,5
-    - orc_trio.small_fist@0,12 orc_trio.mid_fist@11,8 orc_trio.big_fist@24,5
-    - orc_trio.small_fist@0,10 orc_trio.mid_fist@11,6 orc_trio.big_fist@24,3 sparkle@2,0 sparkle@36,0
-    - orc_trio.small_fist@0,12 orc_trio.mid_fist@11,8 orc_trio.big_fist@24,5 stomp@1,22 stomp@13,22 stomp@27,22 sparkle@14,1 bang@37,4
-    - orc_trio.small_fist@0,10 orc_trio.mid_fist@11,6 orc_trio.big_fist@24,3 sparkle@1,3 sparkle@31,0
-    - orc_trio.small_fist@0,12 orc_trio.mid_fist@11,8 orc_trio.big_fist@24,5 stomp@1,22 stomp@13,22 stomp@27,22 sparkle@13,0 bang@37,4
-    - orc_trio.small_fist@0,12 orc_trio.mid_fist@11,8 orc_trio.big_fist@24,5 sparkle@36,1
-    - orc_trio.small_fist@0,12 orc_trio.mid_fist@11,8 orc_trio.big_fist@24,5 orc_trio.blink@28,10
-    - orc_trio.small_fist@0,12 orc_trio.mid_fist@11,8 orc_trio.big_fist@24,5
+    - scout.standing@1,6 post@37,12 boulder@29,16 brute.swing_up@13,3
+    - scout.draw@0,6 post@37,12 boulder@29,16 brute.swing_up@13,3
+    - scout.draw@0,6 post@37,12 boulder@29,16 brute.swing_up@13,3 brute.snarl@17,9
+    - scout.draw@0,6 post@37,12 boulder_cracked@29,16 brute.swing_down@13,3 impact@31,13
+    - scout.loose@0,6 arrow@10,13 post@37,12 half_l@28,16 half_r@32,16 brute.swing_down@13,3 dust_big@28,21
+    - scout.loose@0,6 arrow@17,13 post@37,12 half_l@27,16 half_r@33,16 brute.swing_down@13,3 dust_big@28,20
+    - scout.loose@0,6 arrow@23,13 post@37,12 brute.standing@11,4 half_l@27,16 half_r@33,16
+    - scout.standing@1,6 arrow@30,13 post@37,12 brute.standing@11,4 half_l@27,16 half_r@33,16 thunk@35,9
+    - scout.standing@1,6 scout.snigger@3,12 arrow@30,13 post@37,12 brute.standing@11,4 half_l@27,16 half_r@33,16
+    - scout.standing@1,6 scout.snigger@3,12 post@37,12 arrow@30,13 half_l@27,16 half_r@33,16 brute.standing@11,4 brute.snarl@16,9
+    - scout.standing@1,5 scout.snigger@3,11 post@37,12 arrow@30,13 half_l@27,16 half_r@33,16 brute.swing_up@11,3 brute.snarl@15,9 grr@8,1
+    - scout.standing@1,6 scout.snigger@3,12 post@37,12 arrow@30,13 half_l@27,16 half_r@33,16 brute.standing@11,4 brute.snarl@16,9 stomp@12,22 stomp@27,22
+    - scout.standing@1,5 scout.snigger@3,11 post@37,12 arrow@30,13 half_l@27,16 half_r@33,16 brute.swing_up@11,3 brute.snarl@15,9 grr@8,1
+    - scout.standing@1,6 scout.snigger@3,12 post@37,12 arrow@30,13 half_l@27,16 half_r@33,16 brute.standing@11,4 brute.snarl@16,9 stomp@12,22 stomp@27,22
+    - scout.standing@1,5 scout.snigger@3,11 post@37,12 arrow@30,13 half_l@27,16 half_r@33,16 brute.swing_up@11,3 brute.snarl@15,9 grr@8,1
+    - scout.standing@1,6 scout.snigger@3,12 post@37,12 arrow@30,13 half_l@27,16 half_r@33,16 brute.standing@11,4 brute.snarl@16,9 stomp@12,22 stomp@27,22
+    - scout.standing@1,5 scout.snigger@3,11 post@37,12 arrow@30,13 half_l@27,16 half_r@33,16 brute.swing_up@11,3 brute.snarl@15,9 grr@8,1
+    - scout.standing@1,6 scout.snigger@3,12 post@37,12 arrow@30,13 half_l@27,16 half_r@33,16 brute.standing@11,4 brute.snarl@16,9 stomp@12,22 stomp@27,22
+    - scout.standing@1,6 scout.snigger@3,12 post@37,12 arrow@30,13 half_l@27,16 half_r@33,16 brute.standing@11,4 brute.snarl@16,9
+    - scout.standing@1,6 scout.snigger@3,12 post@37,12 arrow@30,13 half_l@27,16 half_r@33,16 brute.standing@11,4 brute.snarl@16,9
+    - scout.standing@1,6 scout.snigger@3,12 post@37,12 arrow@30,13 half_l@27,16 half_r@33,16 brute.standing@11,4 brute.snarl@16,9
+    - scout.standing@1,6 scout.snigger@3,12 post@37,12 arrow@30,13 half_l@27,16 half_r@33,16 brute.standing@11,4 brute.snarl@16,9
   moderate:
-    - orc_trio.small_step_b@0,12 orc_trio.mid_step_a@11,8 orc_trio.big_step_a@24,5
-    - orc_trio.small_step_a@0,12 orc_trio.mid_step_b@11,8 orc_trio.big_step_b@24,5
-    - orc_trio.small_step_b@0,12 orc_trio.mid_step_a@11,8 orc_trio.big_step_a@24,5
-    - orc_trio.small_step_a@0,12 orc_trio.mid_step_b@11,8 orc_trio.big_step_b@24,5
-    - orc_trio.small_standing@1,12 orc_trio.mid_standing@11,8 orc_trio.big_standing@24,5
-    - orc_trio.small_standing@1,12 orc_trio.mid_fist@11,8 orc_trio.big_standing@24,5 grr@12,2
-    - orc_trio.small_fist@1,12 orc_trio.mid_fist@11,8 orc_trio.big_standing@24,5 grr@2,6
-    - orc_trio.small_fist@1,12 orc_trio.mid_fist@11,8 orc_trio.big_standing@24,5 grr@14,2
-    - orc_trio.small_fist@1,12 orc_trio.mid_fist@11,8 orc_trio.big_standing@24,5 orc_trio.blink@28,10
-    - orc_trio.small_fist@1,12 orc_trio.mid_fist@11,8 orc_trio.big_standing@24,5
+    - scout.standing@1,6 post@37,12 boulder@29,16 brute.swing_up@13,3
+    - scout.draw@0,6 post@37,12 boulder@29,16 brute.swing_up@13,3
+    - scout.draw@0,6 post@37,12 boulder_cracked@29,16 brute.swing_down@13,3 impact@31,13
+    - scout.loose@0,6 arrow@10,13 post@37,12 boulder_cracked@29,16 brute.swing_down@13,3
+    - scout.loose@0,6 arrow@18,13 post@37,12 boulder_cracked@29,16 brute.standing@11,4
+    - scout.loose@0,6 arrow@24,13 post@37,12 boulder_cracked@29,16 brute.standing@11,4
+    - scout.standing@1,6 arrow@30,13 post@37,12 boulder_cracked@29,16 brute.standing@11,4 thunk@35,9
+    - scout.standing@1,6 arrow_u@30,12 post@37,12 boulder_cracked@29,16 brute.standing@11,4
+    - scout.standing@1,6 arrow_d@30,13 post@37,12 boulder_cracked@29,16 brute.standing@11,4
+    - scout.standing@1,6 arrow_u@30,12 post@37,12 boulder_cracked@29,16 brute.standing@11,4
+    - scout.standing@1,6 arrow@30,13 post@37,12 boulder_cracked@29,16 brute.standing@11,4
+    - scout.standing@1,6 arrow@30,13 post@37,12 boulder_cracked@29,16 brute.standing@11,4
   poor:
-    - orc_trio.small_step_b@0,12 orc_trio.mid_step_b@11,8 orc_trio.big_step_b@24,5
-    - orc_trio.small_step_a@2,12 orc_trio.mid_step_a@14,8 orc_trio.big_standing@24,5
-    - orc_trio.small_step_b@4,12 orc_trio.big_fallen@16,10 orc_trio.mid_fallen@17,3
-    - orc_trio.big_fallen@16,10 orc_trio.mid_fallen@19,0 orc_trio.small_fallen@4,14
-    - orc_trio.big_fallen@16,10 orc_trio.mid_fallen@19,0 orc_trio.small_upside_down@5,12 dust_big@4,21 dust_big@30,21
-    - orc_trio.big_fallen@16,10 orc_trio.mid_fallen@19,0 orc_trio.small_upside_down@5,12 dust_big@2,20 dust_big@30,20 stars_a@5,8
-    - orc_trio.big_fallen@16,10 orc_trio.mid_fallen@19,0 orc_trio.small_upside_down@5,12 stars_b@5,8
-    - orc_trio.big_fallen@16,10 orc_trio.mid_fallen@19,0 orc_trio.small_upside_down@5,12 stars_a@5,8
-    - orc_trio.big_fallen@16,10 orc_trio.mid_fallen@19,0 orc_trio.small_upside_down@5,12 stars_b@5,8
-    - orc_trio.big_fallen@16,10 orc_trio.mid_fallen@19,0 orc_trio.small_upside_down@5,12 stars_a@5,8
-    - orc_trio.big_fallen@16,10 orc_trio.mid_fallen@19,0 orc_trio.small_upside_down@5,12
+    - scout.standing@1,6 post@37,12 boulder@29,16 brute.swing_up@13,3
+    - scout.standing@1,6 post@37,12 boulder@29,16 brute.swing_down@13,3 impact@31,13
+    - scout.standing@1,6 scout.snigger@3,12 post@37,12 boulder@29,16 brute.swing_down@12,3
+    - scout.standing@1,6 scout.snigger@3,12 post@37,12 boulder@29,16 brute.swing_down@13,3
+    - scout.standing@1,5 scout.snigger@3,11 post@37,12 boulder@29,16 brute.swing_down@11,3
+    - scout.standing@1,6 scout.snigger@3,12 post@37,12 boulder@29,16 brute.swing_up@10,3 dust_big@29,21
+    - scout.standing@0,6 post@37,12 boulder@29,16 brute.fallen@11,6 cleaver_v@19,0
+    - scout.standing@0,5 scout.snigger@2,11 post@37,12 boulder@29,16 brute.fallen@11,9 cleaver_h@27,0
+    - scout.standing@0,6 scout.snigger@2,12 cleaver_h@31,12 post@37,12 boulder@29,16 brute.fallen@11,10 dust_big@10,21 thunk@35,8
+    - scout.standing@0,5 scout.snigger@2,11 cleaver_h@31,12 post@37,12 boulder@29,16 brute.fallen@11,10 stars_a@13,6
+    - scout.standing@0,6 scout.snigger@2,12 cleaver_h@31,12 post@37,12 boulder@29,16 brute.fallen@11,10 stars_b@13,6
+    - scout.standing@0,5 scout.snigger@2,11 cleaver_h@31,12 post@37,12 boulder@29,16 brute.fallen@11,10 stars_a@13,6
+    - scout.standing@0,6 scout.snigger@2,12 cleaver_h@31,12 post@37,12 boulder@29,16 brute.fallen@11,10 stars_b@13,6
