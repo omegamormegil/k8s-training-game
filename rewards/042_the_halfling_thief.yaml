@@ -1,0 +1,164 @@
+# Chapter 42, The Halfling Thief: night at the orc camp. The Brute sleeps
+# beside a map (a parchment sheet with a trail and a red X) near a small
+# campfire; the Halfling tiptoes in from the left.
+# Big success: swipes the map, tiptoes away, then unrolls it outside the camp,
+#   grins at the X and bounces with glee (the extra beat).
+# Moderate success: grabs the map, the Brute snorts and rolls over; the
+#   Halfling freezes in fright (!), then scampers off with it.
+# Poor outcome: the Brute wakes and snarls; the Halfling grabbed the Brute's
+#   sock instead (stink lines) and flees clutching it; the map stays behind.
+# The Halfling and the Brute are from the Cast library.
+theme: quest
+status: pending
+delay: 0.15
+palette:
+  P: "#f4e4b0"   # parchment
+  d: "#c9a95a"   # parchment edge
+  D: "#5c3d1e"   # ink, logs
+  R: "#e03131"   # red X, ties, stripe
+  O: "#f76707"   # flame
+  Y: "#ffd43b"   # flame core
+  Z: "#a5d8ff"   # z's and sweat
+  W: "#f4f1de"   # sock, snort puff
+  S: "#ced4da"   # dirty sock patches
+  N: "#74b816"   # stink
+sprites:
+  map_flat: |
+    dddddddd
+    dPDDPRPR
+    dPPDPPRP
+    dPDPDRPR
+    dddddddd
+  roll: |
+    .ddddd.
+    dPPRPPd
+    .ddddd.
+  map_half: |
+    .ddddddd.
+    dPPPPPPPd
+    dPDDPRPRd
+    dPPPPPRPd
+    dPDDPRPRd
+    .ddddddd.
+  map_open: |
+    dddddddddddd
+    dPPPPPPPPPPd
+    dPDDDPPPRPRd
+    dPPPPDDPPRPd
+    dPPDPDDPRPRd
+    dPPPPPPPPPPd
+    dddddddddddd
+  fire_a: |
+    ..O.
+    .OO.
+    OOYO
+    OYYO
+    OYYO
+    DDDD
+  fire_b: |
+    .O..
+    .OO.
+    OYOO
+    OYYO
+    OYYO
+    DDDD
+  z: |
+    ZZZZ
+    ..Z.
+    .Z..
+    ZZZZ
+  puff: |
+    .WW.
+    WWWW
+    .WW.
+  bang: |
+    R
+    R
+    R
+    .
+    R
+  sweat: |
+    Z
+    Z
+  glint: |
+    .Y.
+    YWY
+    .Y.
+  sock: |
+    RRRRR.
+    WWWWW.
+    WSWWW.
+    WWWWW.
+    WWWSW.
+    WWWWWW
+    WSWWWW
+  stink_a: |
+    .N.
+    N..
+    .N.
+    ..N
+    .N.
+  stink_b: |
+    .N.
+    ..N
+    .N.
+    N..
+    .N.
+opening:
+
+  - halfling.tiptoe_a@0,6 map_flat@15,18 brute.sleeping@22,9 fire_a@36,17 z@32,7 z@34,2
+  - halfling.tiptoe_b@1,6 map_flat@15,18 brute.sleeping@22,9 fire_b@36,17 z@32,7 z@34,2
+  - halfling.tiptoe_a@2,6 map_flat@15,18 brute.sleeping@22,9 fire_a@36,17 z@33,4 z@35,0
+  - halfling.tiptoe_b@3,6 map_flat@15,18 brute.sleeping@22,9 fire_b@36,17 z@33,4 z@35,0
+  - halfling.tiptoe_a@4,6 map_flat@15,18 brute.sleeping@22,9 fire_a@36,17 z@34,2 z@32,7
+  - halfling.tiptoe_b@5,6 map_flat@15,18 brute.sleeping@22,9 fire_b@36,17 z@34,2 z@32,7
+  - halfling.standing@5,6 map_flat@15,18 brute.sleeping@22,9 fire_a@36,17 z@35,0 z@33,4
+endings:
+  big:
+  - halfling.standing@5,6 map_flat@14,16 brute.sleeping@22,9 fire_b@36,17 z@35,0 z@33,4
+  - halfling.standing@5,6 brute.sleeping@22,9 fire_a@36,17 z@32,7 z@34,2 roll@13,16
+  - halfling.tiptoe_a@4,6 brute.sleeping@22,9 fire_b@36,17 z@32,7 z@34,2 roll@12,16
+  - halfling.tiptoe_b@3,6 brute.sleeping@22,9 fire_a@36,17 z@33,4 z@35,0 roll@11,16
+  - halfling.tiptoe_a@2,6 brute.sleeping@22,9 fire_b@36,17 z@33,4 z@35,0 roll@10,16
+  - halfling.tiptoe_b@1,6 brute.sleeping@22,9 fire_a@36,17 z@34,2 z@32,7 roll@9,16
+  - halfling.tiptoe_a@0,6 brute.sleeping@22,9 fire_b@36,17 z@34,2 z@32,7 roll@8,16
+  - halfling.standing@0,6 brute.sleeping@22,9 fire_a@36,17 z@35,0 z@33,4 roll@8,16
+  - halfling.standing@0,6 brute.sleeping@22,9 fire_b@36,17 z@35,0 z@33,4 map_half@8,15
+  - halfling.standing@0,6 brute.sleeping@22,9 fire_a@36,17 z@32,7 z@34,2 map_open@0,14
+  - halfling.standing@0,6 brute.sleeping@22,9 fire_b@36,17 z@32,7 z@34,2 map_open@0,14 halfling.mouth_open@5,13
+  - halfling.standing@0,6 brute.sleeping@22,9 fire_a@36,17 z@33,4 z@35,0 map_open@0,14 halfling.mouth_open@5,13 glint@9,16
+  - halfling.standing@0,6 brute.sleeping@22,9 fire_b@36,17 z@33,4 z@35,0 map_open@0,14 halfling.mouth_open@5,13
+  - halfling.standing@0,5 brute.sleeping@22,9 fire_a@36,17 z@34,2 z@32,7 map_open@0,13 halfling.mouth_open@5,12
+  - halfling.standing@0,6 brute.sleeping@22,9 fire_b@36,17 z@34,2 z@32,7 map_open@0,14 halfling.mouth_open@5,13 glint@9,16
+  - halfling.standing@0,5 brute.sleeping@22,9 fire_a@36,17 z@35,0 z@33,4 map_open@0,13 halfling.mouth_open@5,12
+  - halfling.standing@0,6 brute.sleeping@22,9 fire_b@36,17 z@35,0 z@33,4 map_open@0,14 halfling.mouth_open@5,13
+  - halfling.standing@0,5 brute.sleeping@22,9 fire_a@36,17 z@32,7 z@34,2 map_open@0,13 halfling.mouth_open@5,12 glint@9,15
+  - halfling.standing@0,6 brute.sleeping@22,9 fire_b@36,17 z@32,7 z@34,2 map_open@0,14 halfling.mouth_open@5,13
+  - halfling.standing@0,5 brute.sleeping@22,9 fire_a@36,17 z@33,4 z@35,0 map_open@0,13 halfling.mouth_open@5,12
+  - halfling.standing@0,6 brute.sleeping@22,9 fire_b@36,17 z@33,4 z@35,0 map_open@0,14 halfling.mouth_open@5,13 glint@9,16
+  moderate:
+  - halfling.standing@5,6 map_flat@14,16 brute.sleeping@22,9 fire_a@36,17 z@34,2 z@32,7
+  - halfling.standing@5,6 brute.sleeping@22,9 fire_b@36,17 z@34,2 z@32,7 roll@13,16
+  - halfling.standing@5,6 brute.sleeping@22,8 fire_a@36,17 z@35,0 z@33,4 roll@13,16 puff@36,13
+  - halfling.standing@5,6 brute.sleeping@21,9 fire_b@36,17 z@35,0 z@33,4 roll@13,16 puff@35,13 bang@10,1
+  - halfling.standing@5,6 brute.sleeping@21,9 fire_a@36,17 z@32,7 z@34,2 roll@13,16 bang@10,1 sweat@16,10
+  - halfling.standing@5,6 brute.sleeping@21,9 fire_b@36,17 z@32,7 z@34,2 roll@13,16 sweat@16,11
+  - halfling.standing@5,6 brute.sleeping@21,9 fire_a@36,17 z@33,4 z@35,0 roll@13,16
+  - halfling.step_a@3,6 brute.sleeping@21,9 fire_b@36,17 z@33,4 z@35,0 roll@11,16
+  - halfling.step_b@1,6 brute.sleeping@21,9 fire_a@36,17 z@34,2 z@32,7 roll@9,16
+  - halfling.step_a@0,6 brute.sleeping@21,9 fire_b@36,17 z@34,2 z@32,7 roll@8,16
+  - halfling.step_b@0,6 brute.sleeping@21,9 fire_a@36,17 z@35,0 z@33,4 roll@8,16
+  - halfling.step_a@0,6 brute.sleeping@21,9 fire_b@36,17 z@35,0 z@33,4 roll@8,16
+  poor:
+  - halfling.standing@5,6 map_flat@15,18 brute.fallen@22,9 fire_a@36,17 z@32,7 z@34,2 sock@14,16 bang@10,1
+  - halfling.standing@5,6 halfling.dizzy_eyes@9,11 map_flat@15,18 brute.standing@22,3 fire_b@36,17 sock@14,16 brute.snarl@27,8 stink_a@17,9
+  - halfling.standing@5,6 halfling.dizzy_eyes@9,11 map_flat@15,18 brute.walk_a@21,3 fire_a@36,17 sock@14,16 brute.snarl@26,8 stink_b@17,9
+  - halfling.step_a@4,6 map_flat@15,18 brute.walk_b@20,3 fire_b@36,17 sock@13,16 brute.snarl@25,8 stink_a@16,9
+  - halfling.step_b@3,6 map_flat@15,18 brute.walk_a@19,3 fire_a@36,17 sock@12,16 brute.snarl@24,8 stink_b@15,9
+  - halfling.step_a@2,6 map_flat@15,18 brute.walk_b@19,3 fire_b@36,17 sock@11,16 brute.snarl@24,8 stink_a@14,9
+  - halfling.step_b@1,6 map_flat@15,18 brute.walk_a@19,3 fire_a@36,17 sock@10,16 brute.snarl@24,8 stink_b@13,9
+  - halfling.step_a@0,6 map_flat@15,18 brute.walk_b@19,3 fire_b@36,17 sock@9,16 brute.snarl@24,8 stink_a@12,9
+  - halfling.step_b@0,6 map_flat@15,18 brute.walk_a@19,3 fire_a@36,17 sock@9,16 brute.snarl@24,8 stink_b@12,9
+  - halfling.step_a@0,6 map_flat@15,18 brute.walk_b@19,3 fire_b@36,17 sock@9,16 brute.snarl@24,8 stink_a@12,9
+  - halfling.step_b@0,6 map_flat@15,18 brute.standing@19,3 fire_a@36,17 sock@9,16 brute.snarl@24,8 stink_a@12,9
+  - halfling.step_a@0,6 map_flat@15,18 brute.standing@19,3 fire_b@36,17 sock@9,16 brute.snarl@24,8 stink_b@12,9
