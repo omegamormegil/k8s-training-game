@@ -9,7 +9,8 @@
 # Simplified (redo): no heroes, Skeletons, banner or treasure. The Brute and the
 # Dragon are from the Cast library; the gate, ram, fire and smoke are the Scene's own.
 theme: quest
-status: pending
+status: approved
+note: "make the battering ram bigger and have the orc move with it instead of it poking the gate."
 delay: 0.18
 palette:
   d: "#6f7882"

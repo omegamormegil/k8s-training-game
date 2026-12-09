@@ -14,7 +14,8 @@
 # poor: the pin pricks the Red Shirt, who yelps, jumps and drops the medal; the
 #   Captain shrugs.
 theme: starship
-status: pending
+status: tossed
+note: "this isn't a great animation, lets try another one"
 delay: 0.15
 palette:
   G: "#f2c12e"   # medal gold (the Captain's shirt)

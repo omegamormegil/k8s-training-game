@@ -13,7 +13,7 @@
 # poor: the Dragon slithers off the right edge with the shield, the Knight clattering after it,
 #      and stands alone, dejected.
 theme: quest
-status: pending
+status: approved
 delay: 0.15
 palette:
   W: "#ffffff"   # glint

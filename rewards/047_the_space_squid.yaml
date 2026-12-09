@@ -6,7 +6,8 @@
 # Poor outcome: the squid squeezes the ship (a squashed, bent ship pose) and lets go; the ship
 #   wobbles away dizzy, with little stars circling over it.
 theme: starship
-status: pending
+status: approved
+note: "I wasn't sure the grey object was a spacecraft, lets redraw it"
 delay: 0.2
 palette:
   P: "#9775fa"   # squid

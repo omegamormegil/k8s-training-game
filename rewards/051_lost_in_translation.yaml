@@ -9,7 +9,7 @@
 # steaming mug, Fuzz sips and its fur stands on end; the mug drops.
 # Fuzz, Captain and Bolt are from the Cast library (rewards/cast/).
 theme: starship
-status: pending
+status: approved
 delay: 0.15
 palette:
   K: "#1a1a1a"   # static

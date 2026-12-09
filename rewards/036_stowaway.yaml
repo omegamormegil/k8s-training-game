@@ -12,7 +12,7 @@
 #      the Red Shirt is left staring at the empty box and its crumbs.
 # Pip is from the Cast library: rewards/cast/pip.yaml.
 theme: starship
-status: pending
+status: approved
 delay: 0.2
 palette:
   B: "#4dabf7"   # lunchbox

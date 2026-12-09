@@ -7,7 +7,7 @@
 # Poor outcome: she sweeps his pieces off the board with her blade; they tumble to the floor and he slumps.
 # The Captain and Blade Warrior are from the Cast library; the board and pieces are this Scene's own.
 theme: starship
-status: pending
+status: approved
 delay: 0.2
 palette:
   E: "#868e96"
