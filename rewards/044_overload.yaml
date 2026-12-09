@@ -1,0 +1,181 @@
+# Chapter 44, Overload: the root cause of the Glitch's crash loop, out of memory.
+# On the bridge the Glitch (tally_3 over its head) grabs a wrench, a mug, then a
+# snack, each flying into its arms, swelling bigger with each grab (standing,
+# swell_a, swell_b) and straining. Bolt rolls up, its antenna lit.
+# Big: Bolt reaches out a claw arm and plucks the snack, the mug and the wrench
+# away one by one, stacking them on the floor, just before the Glitch pops; it
+# shrinks back to normal, worries, sweats, then grins; Bolt and the Glitch share a
+# relieved look and Bolt salutes while the Glitch hops (the extra beat). No
+# crash: the tally stays at 3.
+# Moderate: Bolt plucks the snack and the mug but the wrench is still too much:
+# the Glitch freezes, goes grey, crumbles and respawns quickly with tally_4, the
+# dropped wrench lying beside it.
+# Poor: Bolt reaches for the snack too late; the Glitch pops with a bang, its
+# load flying, the Portal tears wide behind it, and the tally races up
+# (tally_4, tally_5, tally_6) over a worried Glitch.
+# Bolt, the Glitch and the Portal are from the Cast library; the wrench, mug,
+# snack and Bolt's claw arm (drawn per frame, grey with white claw tips) are
+# this Scene's own.
+theme: starship
+status: pending
+delay: 0.15
+caption:
+  big: "Restarts: 3"
+  moderate: "Restarts: 4"
+  poor: "Restarts: 6"
+palette:
+  B: "#adb5bd"
+  S: "#6c757d"
+  C: "#22d3ee"
+  W: "#f8f9fa"
+  w: "#ffffff"
+  O: "#ff922b"
+  K: "#1a1a1a"
+sprites:
+  wrench: |
+    B.B
+    BBB
+    .B.
+    .B.
+    .B.
+    .B.
+    .B.
+    .S.
+  wrench_flat: |
+    BB......
+    .BBBBBBS
+    BB......
+  mug: |
+    ..WWWW
+    CCCCCC
+    C.CCCC
+    CCCCCC
+    ..CCCC
+  snack: |
+    .OOOO.
+    OOKOOO
+    OOOOKO
+    .OOOO.
+  arm0: |
+    w...............
+    .wS.............
+    ...S............
+    ....SS..........
+    ......S.........
+    .......SS.......
+    .........S......
+    ..........SS....
+    ............S...
+    .............SS.
+    ...............S
+  arm1: |
+    w.........
+    .w........
+    .S........
+    ..S.......
+    ...S......
+    ....S.....
+    ....S.....
+    .....S....
+    ......S...
+    .......S..
+    .......S..
+    ........S.
+    .........S
+  arm2: |
+    w...
+    .w..
+    .S..
+    ..S.
+    ...S
+  arm3: |
+    ....SSSS
+    wwSS....
+  arm4: |
+    w....
+    .w...
+    ..S..
+    ..S..
+    ...S.
+    ....S
+  arm5: |
+    w..........
+    .wS........
+    ...S.......
+    ....SS.....
+    ......S....
+    .......S...
+    ........SS.
+    ..........S
+  arm6: |
+    w.....
+    w.....
+    .S....
+    .S....
+    ..S...
+    ..S...
+    ...S..
+    ...S..
+    ....S.
+    ....S.
+    .....S
+opening:
+  - glitch.standing@5,13 glitch.tally_3@6,8 wrench@22,1
+  - glitch.standing@5,13 glitch.tally_3@6,8 wrench@19,4
+  - glitch.standing@5,13 glitch.tally_3@6,8 wrench@16,7
+  - glitch.standing@5,13 glitch.tally_3@6,8 wrench@11,10
+  - glitch.swell_a@4,12 glitch.tally_3@6,7 wrench@12,9
+  - glitch.swell_a@4,12 glitch.tally_3@6,7 wrench@12,9 mug@21,13
+  - glitch.swell_a@4,12 glitch.tally_3@6,7 wrench@12,9 mug@17,16 bolt.standing@26,1 bolt.wheel_turn@31,20
+  - glitch.swell_b@3,10 glitch.tally_3@6,1 wrench@13,8 mug@12,17 bolt.standing@26,1 bolt.face_eyes@30,5
+  - glitch.swell_b@4,10 glitch.tally_3@7,1 wrench@14,8 mug@13,17 snack@0,4 bolt.standing@25,1 bolt.face_eyes@29,5 bolt.wheel_turn@30,20
+  - glitch.swell_b@3,10 glitch.tally_3@6,1 wrench@13,8 mug@12,17 snack@3,6 bolt.standing@24,1 bolt.face_eyes@28,5 bolt.wheel_turn@29,20
+  - glitch.swell_b@2,10 glitch.tally_3@5,1 wrench@12,8 mug@11,17 snack@4,6 bolt.standing@24,1 bolt.face_error@28,5
+  - glitch.swell_b@4,10 glitch.tally_3@7,1 wrench@14,8 mug@13,17 snack@6,6 bolt.standing@24,1 bolt.face_error@28,5
+endings:
+  big:
+    - glitch.swell_b@3,10 glitch.tally_3@6,1 arm0@8,5 wrench@13,8 mug@12,17 snack@5,6 bolt.standing@24,1 bolt.face_squint@28,5
+    - glitch.swell_b@3,10 glitch.tally_3@6,1 arm1@14,3 wrench@13,8 mug@12,17 snack@11,4 bolt.standing@24,1 bolt.face_squint@28,5
+    - glitch.swell_b@3,10 glitch.tally_3@6,1 arm2@20,11 wrench@13,8 mug@12,17 snack@17,12 bolt.standing@24,1 bolt.face_squint@28,5
+    - glitch.swell_b@3,10 glitch.tally_3@6,1 arm3@16,15 wrench@13,8 mug@12,17 snack@18,19 bolt.standing@24,1 bolt.face_squint@28,5
+    - glitch.swell_a@4,12 glitch.tally_3@6,7 arm4@19,10 wrench@12,9 mug@15,11 snack@18,19 bolt.standing@24,1 bolt.face_squint@28,5
+    - glitch.swell_a@4,12 glitch.tally_3@6,7 wrench@12,9 snack@18,19 mug@18,14 bolt.standing@24,1 bolt.face_eyes@28,5
+    - glitch.swell_a@4,12 glitch.tally_3@6,7 arm5@13,8 wrench@12,9 snack@18,19 mug@18,14 bolt.standing@24,1 bolt.face_squint@28,5
+    - glitch.swell_a@4,12 glitch.tally_3@6,7 arm6@18,5 wrench@17,6 snack@18,19 mug@18,14 bolt.standing@24,1 bolt.face_squint@28,5
+    - glitch.standing@5,13 glitch.tally_3@6,8 snack@18,19 mug@18,14 wrench_flat@16,11 bolt.standing@24,1 bolt.face_happy@28,5
+    - glitch.worried@5,13 glitch.tally_3@6,8 snack@18,19 mug@18,14 wrench_flat@16,11 bolt.standing@24,1 bolt.face_happy@28,5
+    - glitch.worried@5,13 glitch.tally_3@6,8 glitch.sweat@12,13 snack@18,19 mug@18,14 wrench_flat@16,11 bolt.standing@24,1 bolt.face_happy@28,5
+    - glitch.standing@5,13 glitch.tally_3@6,8 snack@18,19 mug@18,14 wrench_flat@16,11 bolt.standing@24,1 bolt.face_happy@28,5
+    - glitch.grin@5,13 glitch.tally_3@6,8 snack@18,19 mug@18,14 wrench_flat@16,11 bolt.standing@24,1 bolt.face_happy@28,5
+    - glitch.grin@5,13 glitch.tally_3@6,8 snack@18,19 mug@18,14 wrench_flat@16,11 bolt.salute@24,1 bolt.face_happy@28,5
+    - glitch.hop@5,11 glitch.tally_3@6,6 snack@18,19 mug@18,14 wrench_flat@16,11 bolt.salute@24,1 bolt.face_happy@28,5
+    - glitch.grin@5,13 glitch.tally_3@6,8 snack@18,19 mug@18,14 wrench_flat@16,11 bolt.salute@24,1 bolt.face_happy@28,5
+    - glitch.hop@5,11 glitch.tally_3@6,6 snack@18,19 mug@18,14 wrench_flat@16,11 bolt.salute@24,1 bolt.face_happy@28,5
+    - glitch.grin@5,13 glitch.tally_3@6,8 snack@18,19 mug@18,14 wrench_flat@16,11 bolt.salute@24,1 bolt.face_happy@28,5
+    - glitch.grin@5,13 glitch.tally_3@6,8 snack@18,19 mug@18,14 wrench_flat@16,11 bolt.salute@24,1 bolt.face_happy@28,5
+    - glitch.grin@5,13 glitch.tally_3@6,8 snack@18,19 mug@18,14 wrench_flat@16,11 bolt.standing@24,1 bolt.face_happy@28,5
+    - glitch.grin@5,13 glitch.tally_3@6,8 snack@18,19 mug@18,14 wrench_flat@16,11 bolt.standing@24,1 bolt.face_happy@28,5
+  moderate:
+    - glitch.swell_b@3,10 glitch.tally_3@6,1 arm0@8,5 wrench@13,8 mug@12,17 snack@5,6 bolt.standing@24,1 bolt.face_squint@28,5
+    - glitch.swell_b@3,10 glitch.tally_3@6,1 arm1@14,3 wrench@13,8 mug@12,17 snack@11,4 bolt.standing@24,1 bolt.face_squint@28,5
+    - glitch.swell_b@3,10 glitch.tally_3@6,1 wrench@13,8 mug@12,17 snack@18,19 bolt.standing@24,1 bolt.face_squint@28,5
+    - glitch.swell_b@3,10 glitch.tally_3@6,1 arm3@16,15 wrench@13,8 mug@12,17 snack@18,19 bolt.standing@24,1 bolt.face_squint@28,5
+    - glitch.swell_a@4,12 glitch.tally_3@6,7 arm4@19,10 wrench@12,9 mug@15,11 snack@18,19 bolt.standing@24,1 bolt.face_squint@28,5
+    - glitch.swell_a@4,12 glitch.tally_3@6,7 wrench@12,9 snack@18,19 mug@18,14 bolt.standing@24,1 bolt.face_error@28,5
+    - glitch.freeze@5,13 glitch.tally_3@6,8 wrench@11,10 snack@18,19 mug@18,14 bolt.standing@24,1 bolt.face_error@28,5
+    - glitch.grey@5,13 glitch.tally_3@6,8 wrench@11,13 snack@18,19 mug@18,14 bolt.standing@24,1 bolt.face_error@28,5
+    - glitch.crumble_b@5,13 glitch.tally_3@6,8 wrench_flat@10,20 snack@18,19 mug@18,14 bolt.standing@24,1 bolt.face_error@28,5
+    - glitch.crumble_c@5,13 glitch.tally_3@6,8 wrench_flat@10,20 snack@18,19 mug@18,14 bolt.standing@24,1 bolt.face_error@28,5
+    - glitch.respawn_b@5,13 glitch.tally_4@6,8 wrench_flat@10,20 snack@18,19 mug@18,14 bolt.standing@24,1 bolt.face_eyes@28,5
+    - glitch.standing@5,13 glitch.tally_4@6,8 wrench_flat@10,20 snack@18,19 mug@18,14 bolt.salute@24,1 bolt.face_squint@28,5
+  poor:
+    - glitch.swell_b@2,10 glitch.tally_3@5,1 arm0@8,5 wrench@12,8 mug@11,17 snack@4,6 bolt.standing@24,1 bolt.face_squint@28,5
+    - glitch.swell_b@4,10 glitch.tally_3@7,1 arm0@8,5 wrench@14,8 mug@13,17 snack@6,6 bolt.standing@24,1 bolt.face_squint@28,5
+    - glitch.pop@1,8 wrench@2,3 mug@1,18 snack@10,1 bolt.standing@24,1 bolt.face_error@28,5
+    - portal.spark@11,8 glitch.pop@1,8 wrench@4,0 mug@9,18 snack@12,5 bolt.standing@24,1 bolt.face_error@28,5
+    - portal.open_b@12,7 mug@12,12 snack@13,6 bolt.standing@24,1 bolt.face_error@28,5
+    - portal.open_c@10,4 bolt.standing@24,1 bolt.face_error@28,5
+    - portal.swirl_a@9,1 glitch.respawn_a@5,13 glitch.tally_4@6,8 bolt.standing@24,1 bolt.face_error@28,5
+    - portal.swirl_b@9,1 glitch.respawn_b@5,13 glitch.tally_5@6,8 bolt.standing@24,1 bolt.face_error@28,5
+    - portal.swirl_c@9,1 glitch.worried@5,13 glitch.tally_6@6,8 bolt.standing@24,1 bolt.face_error@28,5
+    - portal.swirl_a@9,1 glitch.worried@5,13 glitch.tally_6@6,8 bolt.standing@24,1 bolt.face_error@28,5
