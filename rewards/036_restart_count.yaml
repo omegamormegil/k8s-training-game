@@ -1,0 +1,206 @@
+# Chapter 36, Restart Count: the crash loop, taught as plainly as possible.
+# The Glitch (a Pod in a crash loop) stands on a console, crashes (freeze, grey,
+# crumble, gone) and respawns at the SAME spot with the tally one higher, over
+# and over; the empty pause before each respawn doubles: 1 frame, 2, 4, 8
+# (CrashLoopBackOff). The Science Officer counts on her pad (its orange ticks
+# match the tally over the Glitch).
+# opening: the Glitch runs onto the console; crash 1 (1-frame pause), crash 2
+#      (2-frame pause); the pad ticks up each time.
+# big: crash 3 (4-frame pause) and crash 4 (8-frame pause), tally 4; the
+#      Science Officer spots the pattern: a lightbulb pops over her head and she
+#      hops for joy, pad in hand.
+# moderate: she counts the two restarts and frowns, scratching her head; no
+#      lightbulb yet.
+# poor: crash 3, but a "?" pops up, she loses count, throws up her arms and the
+#      pad flies over, and the Glitch respawns standing on top of it.
+theme: starship
+status: pending
+delay: 0.1
+caption:
+  big: "Restarts: 4"
+  moderate: "Restarts: 2"
+  poor: "Restarts: 3"
+palette:
+  B: "#adb5bd"   # console edge, pad frame, bulb base
+  D: "#495057"   # console
+  K: "#1a1a1a"   # pad screen, brows
+  O: "#ff922b"   # pad ticks, "?"
+  Y: "#ffd43b"   # lightbulb
+  N: "#2f9e44"   # console light
+  M: "#f06595"   # console light
+  C: "#22d3ee"   # console light
+sprites:
+  console: |
+    BBBBBBBBBBBBBBBBBB
+    DDNDDMDDCDDNDDMDDD
+    DDDDDDDDDDDDDDDDDD
+  pad_flat: |
+    BBBBBBBBB
+    BKOKOKOKB
+  pad_0: |
+    BBBBB
+    BKKKB
+    BKKKB
+    BKKKB
+    BKKKB
+    BBBBB
+  pad_1: |
+    BBBBB
+    BOKKB
+    BKKKB
+    BKKKB
+    BKKKB
+    BBBBB
+  pad_2: |
+    BBBBB
+    BOKOB
+    BKKKB
+    BKKKB
+    BKKKB
+    BBBBB
+  pad_3: |
+    BBBBB
+    BOKOB
+    BKKKB
+    BOKKB
+    BKKKB
+    BBBBB
+  pad_4: |
+    BBBBB
+    BOKOB
+    BKKKB
+    BOKOB
+    BKKKB
+    BBBBB
+  frown: |
+    KK..KK
+  q: |
+    OOO
+    ..O
+    .OO
+    ...
+    .O.
+  spark: |
+    .Y.
+    YOY
+    .Y.
+  bulb: |
+    .YYY.
+    YYYYY
+    YYOYY
+    .YYY.
+    .BBB.
+    ..B..
+  rays: |
+    Y.......Y
+    .........
+    ..Y...Y..
+    .........
+    Y.......Y
+opening:
+    - console@20,21 pad_0@14,12 science_officer.hold@3,6 glitch.run_a@31,12
+    - console@20,21 pad_0@14,12 science_officer.hold@3,6 glitch.run_b@28,12
+    - console@20,21 pad_0@14,12 science_officer.hold@3,6 glitch.run_a@25,12
+    - console@20,21 pad_0@14,12 science_officer.hold@3,6 glitch.standing@24,12
+    - console@20,21 pad_0@14,12 science_officer.hold@3,6 glitch.standing@24,12
+    - console@20,21 pad_0@14,12 science_officer.hold@3,6 glitch.freeze@24,12
+    - console@20,21 pad_0@14,12 science_officer.hold@3,6 glitch.grey@24,12
+    - console@20,21 pad_0@14,12 science_officer.hold@3,6 glitch.crumble_a@24,12
+    - console@20,21 pad_0@14,12 science_officer.hold@3,6 glitch.crumble_b@24,12
+    - console@20,21 pad_0@14,12 science_officer.hold@3,6 glitch.crumble_c@24,12
+    - console@20,21 pad_0@14,12 science_officer.hold@3,6
+    - console@20,21 pad_1@14,12 science_officer.hold@3,6 glitch.respawn_a@24,12
+    - console@20,21 pad_1@14,12 science_officer.hold@3,6 glitch.respawn_b@24,12 glitch.tally_1@27,7
+    - console@20,21 pad_1@14,12 science_officer.hold@3,6 glitch.standing@24,12 glitch.tally_1@27,7
+    - console@20,21 pad_1@14,12 science_officer.hold@3,6 glitch.standing@24,12 glitch.tally_1@27,7
+    - console@20,21 pad_1@14,12 science_officer.hold@3,6 glitch.freeze@24,12 glitch.tally_1@27,7
+    - console@20,21 pad_1@14,12 science_officer.hold@3,6 glitch.grey@24,12 glitch.tally_1@27,7
+    - console@20,21 pad_1@14,12 science_officer.hold@3,6 glitch.crumble_a@24,12 glitch.tally_1@27,7
+    - console@20,21 pad_1@14,12 science_officer.hold@3,6 glitch.crumble_b@24,12 glitch.tally_1@27,7
+    - console@20,21 pad_1@14,12 science_officer.hold@3,6 glitch.crumble_c@24,12 glitch.tally_1@27,7
+    - console@20,21 pad_1@14,12 science_officer.hold@3,6 glitch.tally_1@27,7
+    - console@20,21 pad_1@14,12 science_officer.hold@3,6 glitch.tally_1@27,7
+    - console@20,21 pad_2@14,12 science_officer.hold@3,6 glitch.respawn_a@24,12 glitch.tally_1@27,7
+    - console@20,21 pad_2@14,12 science_officer.hold@3,6 glitch.respawn_b@24,12 glitch.tally_2@26,7
+    - console@20,21 pad_2@14,12 science_officer.hold@3,6 glitch.standing@24,12 glitch.tally_2@26,7
+    - console@20,21 pad_2@14,12 science_officer.hold@3,6 glitch.standing@24,12 glitch.tally_2@26,7
+endings:
+  big:
+    - console@20,21 pad_2@14,12 science_officer.hold@3,6 glitch.freeze@24,12 glitch.tally_2@26,7
+    - console@20,21 pad_2@14,12 science_officer.hold@3,6 glitch.grey@24,12 glitch.tally_2@26,7
+    - console@20,21 pad_2@14,12 science_officer.hold@3,6 glitch.crumble_a@24,12 glitch.tally_2@26,7
+    - console@20,21 pad_2@14,12 science_officer.hold@3,6 glitch.crumble_b@24,12 glitch.tally_2@26,7
+    - console@20,21 pad_2@14,12 science_officer.hold@3,6 glitch.crumble_c@24,12 glitch.tally_2@26,7
+    - console@20,21 pad_2@14,12 science_officer.hold@3,6 glitch.tally_2@26,7
+    - console@20,21 pad_2@14,12 science_officer.hold@3,6 glitch.tally_2@26,7
+    - console@20,21 pad_2@14,12 science_officer.hold@3,6 glitch.tally_2@26,7
+    - console@20,21 pad_2@14,12 science_officer.hold@3,6 glitch.tally_2@26,7
+    - console@20,21 pad_3@14,12 science_officer.hold@3,6 glitch.respawn_a@24,12 glitch.tally_2@26,7
+    - console@20,21 pad_3@14,12 science_officer.hold@3,6 glitch.respawn_b@24,12 glitch.tally_3@25,7
+    - console@20,21 pad_3@14,12 science_officer.hold@3,6 glitch.standing@24,12 glitch.tally_3@25,7
+    - console@20,21 pad_3@14,12 science_officer.hold@3,6 glitch.freeze@24,12 glitch.tally_3@25,7
+    - console@20,21 pad_3@14,12 science_officer.hold@3,6 glitch.grey@24,12 glitch.tally_3@25,7
+    - console@20,21 pad_3@14,12 science_officer.hold@3,6 glitch.crumble_a@24,12 glitch.tally_3@25,7
+    - console@20,21 pad_3@14,12 science_officer.hold@3,6 glitch.crumble_b@24,12 glitch.tally_3@25,7
+    - console@20,21 pad_3@14,12 science_officer.hold@3,6 glitch.crumble_c@24,12 glitch.tally_3@25,7
+    - console@20,21 pad_3@14,12 science_officer.hold@3,6 glitch.tally_3@25,7
+    - console@20,21 pad_3@14,12 science_officer.hold@3,6 glitch.tally_3@25,7
+    - console@20,21 pad_3@14,12 science_officer.hold@3,6 glitch.tally_3@25,7
+    - console@20,21 pad_3@14,12 science_officer.hold@3,6 glitch.tally_3@25,7
+    - console@20,21 pad_3@14,12 science_officer.hold@3,6 glitch.tally_3@25,7
+    - console@20,21 pad_3@14,12 science_officer.hold@3,6 glitch.tally_3@25,7
+    - console@20,21 pad_3@14,12 science_officer.hold@3,6 glitch.tally_3@25,7
+    - console@20,21 pad_3@14,12 science_officer.hold@3,6 glitch.tally_3@25,7
+    - console@20,21 pad_4@14,12 science_officer.hold@3,6 glitch.respawn_a@24,12 glitch.tally_3@25,7
+    - console@20,21 pad_4@14,12 science_officer.hold@3,6 glitch.respawn_b@24,12 glitch.tally_4@24,7
+    - console@20,21 pad_4@14,12 science_officer.hold@3,6 glitch.standing@24,12 glitch.tally_4@24,7
+    - console@20,21 pad_4@14,12 science_officer.hold@3,6 spark@9,3 glitch.standing@24,12 glitch.tally_4@24,7
+    - console@20,21 pad_4@14,12 science_officer.hold@3,6 bulb@7,0 science_officer.mouth_open@8,12 glitch.standing@24,12 glitch.tally_4@24,7
+    - console@20,21 pad_4@14,11 science_officer.hold@3,5 rays@5,0 bulb@7,0 science_officer.mouth_open@8,11 glitch.grin@24,12 glitch.tally_4@24,7
+    - console@20,21 pad_4@14,12 science_officer.hold@3,6 rays@5,0 bulb@7,0 science_officer.mouth_open@8,12 glitch.grin@24,12 glitch.tally_4@24,7
+    - console@20,21 pad_4@14,11 science_officer.hold@3,5 rays@5,0 bulb@7,0 science_officer.mouth_open@8,11 glitch.grin@24,12 glitch.tally_4@24,7
+    - console@20,21 pad_4@14,12 science_officer.hold@3,6 rays@5,0 bulb@7,0 science_officer.mouth_open@8,12 glitch.grin@24,12 glitch.tally_4@24,7
+    - console@20,21 pad_4@14,12 science_officer.hold@3,6 bulb@7,0 glitch.grin@24,12 glitch.tally_4@24,7
+    - console@20,21 pad_4@14,12 science_officer.hold@3,6 bulb@7,0 glitch.standing@24,12 glitch.tally_4@24,7
+    - console@20,21 pad_4@14,12 science_officer.hold@3,6 bulb@7,0 glitch.grin@24,12 glitch.tally_4@24,7
+    - console@20,21 pad_4@14,12 science_officer.hold@3,6 bulb@7,0 glitch.standing@24,12 glitch.tally_4@24,7
+  moderate:
+    - console@20,21 pad_1@14,12 science_officer.hold@3,6 glitch.standing@24,12 glitch.tally_2@26,7
+    - console@20,21 pad_2@14,12 science_officer.hold@3,6 glitch.standing@24,12 glitch.tally_2@26,7
+    - console@20,21 pad_2@14,12 science_officer.hold@3,6 glitch.standing@24,12 glitch.tally_2@26,7
+    - console@20,21 pad_2@14,12 science_officer.hold@3,6 frown@6,9 glitch.standing@24,12 glitch.tally_2@26,7
+    - console@20,21 pad_2@14,12 science_officer.hold@3,6 frown@6,9 glitch.grin@24,12 glitch.tally_2@26,7
+    - console@20,21 pad_2@14,12 science_officer.hold@3,6 frown@6,9 glitch.standing@24,12 glitch.tally_2@26,7
+    - console@20,21 pad_2@14,12 science_officer.hold@3,6 frown@6,9 glitch.grin@24,12 glitch.tally_2@26,7
+    - console@20,21 pad_2@14,12 science_officer.hold@3,6 frown@6,9 glitch.standing@24,12 glitch.tally_2@26,7
+    - console@20,21 pad_2@14,12 science_officer.hold@3,6 frown@6,9 glitch.grin@24,12 glitch.tally_2@26,7
+    - console@20,21 pad_2@14,12 science_officer.hold@3,6 frown@6,9 glitch.standing@24,12 glitch.tally_2@26,7
+    - console@20,21 pad_2@14,12 science_officer.hold@3,6 frown@6,9 glitch.grin@24,12 glitch.tally_2@26,7
+    - console@20,21 science_officer.scratch_head@3,6 frown@6,9 glitch.standing@24,12 glitch.tally_2@26,7
+    - console@20,21 science_officer.scratch_head@3,6 frown@6,9 glitch.grin@24,12 glitch.tally_2@26,7
+    - console@20,21 science_officer.scratch_head@3,6 frown@6,9 glitch.standing@24,12 glitch.tally_2@26,7
+    - console@20,21 science_officer.scratch_head@3,6 frown@6,9 glitch.grin@24,12 glitch.tally_2@26,7
+    - console@20,21 science_officer.scratch_head@3,6 frown@6,9 glitch.standing@24,12 glitch.tally_2@26,7
+    - console@20,21 science_officer.scratch_head@3,6 frown@6,9 glitch.grin@24,12 glitch.tally_2@26,7
+    - console@20,21 science_officer.scratch_head@3,6 frown@6,9 glitch.standing@24,12 glitch.tally_2@26,7
+    - console@20,21 science_officer.scratch_head@3,6 frown@6,9 glitch.grin@24,12 glitch.tally_2@26,7
+    - console@20,21 science_officer.scratch_head@3,6 frown@6,9 glitch.standing@24,12 glitch.tally_2@26,7
+  poor:
+    - console@20,21 pad_2@14,12 science_officer.hold@3,6 glitch.freeze@24,12 glitch.tally_2@26,7
+    - console@20,21 pad_2@14,12 science_officer.hold@3,6 glitch.grey@24,12 glitch.tally_2@26,7
+    - console@20,21 pad_2@14,12 science_officer.hold@3,6 q@8,1 glitch.crumble_a@24,12 glitch.tally_2@26,7
+    - console@20,21 pad_2@14,12 science_officer.hold@3,6 q@8,1 glitch.crumble_b@24,12 glitch.tally_2@26,7
+    - console@20,21 pad_2@16,7 science_officer.arms_up@3,6 q@8,1 glitch.crumble_c@24,12 glitch.tally_2@26,7
+    - console@20,21 pad_2@18,2 science_officer.arms_up@3,6 q@8,1 glitch.tally_2@26,7
+    - console@20,21 pad_2@21,3 science_officer.arms_up@3,6 q@8,1 glitch.tally_2@26,7
+    - console@20,21 pad_2@23,8 science_officer.arms_up@3,6 q@8,1 glitch.tally_2@26,7
+    - console@20,21 pad_2@24,15 science_officer.arms_up@3,6 q@8,1 glitch.tally_2@26,7
+    - console@20,21 pad_flat@23,21 science_officer.shrug@3,6 q@8,1 glitch.respawn_a@24,12 glitch.tally_2@26,7
+    - console@20,21 pad_flat@23,21 science_officer.shrug@3,6 q@8,1 glitch.respawn_b@24,12 glitch.tally_3@25,7
+    - console@20,21 pad_flat@23,21 science_officer.shrug@3,6 q@8,1 glitch.grin@24,12 glitch.tally_3@25,7
+    - console@20,21 pad_flat@23,21 science_officer.shrug@3,6 q@8,1 glitch.standing@24,12 glitch.tally_3@25,7
+    - console@20,21 pad_flat@23,21 science_officer.shrug@3,6 q@8,1 glitch.grin@24,12 glitch.tally_3@25,7
+    - console@20,21 pad_flat@23,21 science_officer.shrug@3,6 q@8,1 glitch.standing@24,12 glitch.tally_3@25,7
+    - console@20,21 pad_flat@23,21 science_officer.shrug@3,6 q@8,1 glitch.grin@24,12 glitch.tally_3@25,7
+    - console@20,21 pad_flat@23,21 science_officer.shrug@3,6 q@8,1 glitch.standing@24,12 glitch.tally_3@25,7
+    - console@20,21 pad_flat@23,21 science_officer.shrug@3,6 q@8,1 glitch.grin@24,12 glitch.tally_3@25,7
