@@ -1,22 +1,23 @@
 # Chapter 4, First Light: the Starship's engine warms up, sputters, then catches.
 # 0: full burn: it climbs, zooms off into the distance on a long streak and
 #    vanishes with a twinkle, leaving sparks drifting down; then it swoops
-#    back in from the left for a victory pass and flies off again.
+#    back in from the left, weaves up and over a small asteroid (a lumpy
+#    grey rock that gives a little bump), and streaks off again.
 # 1: it climbs and flies off, steadily, into the distance.
 # 2: it lifts off and putters forward, then just hovers, bobbing.
 # 3: it hops up, the engine chokes, and it drops back down with a bump.
 # 4: the engine coughs a smoke ring and the ship lurches; the ring drifts away.
 # The Starship is from the Cast library: rewards/cast/starship.yaml.
 theme: starship
-status: approved
-note: "big success should show the craft flying by a small asteroid"
+status: pending
 delay: 0.15
 palette:
   Y: "#ffe066"   # streak, spark
   E: "#ff922b"   # streak
   w: "#f1f8ff"   # streak core, twinkle
   R: "#868e96"   # smoke
-  L: "#ced4da"   # light smoke
+  L: "#ced4da"   # light smoke, rock highlight
+  D: "#495057"   # rock craters
 sprites:
   streak_long: |
     ....EEEEEEEEYY
@@ -59,6 +60,14 @@ sprites:
     .LL.
     LRLL
     .LL.
+  rock: |
+    ..LLL...
+    .LLRRRL.
+    LRRRDDRR
+    RRDDRRDR
+    RRRRRDRR
+    .RRDRRRR
+    ..RRRR..
   dust: |
     .L...L.
     L.L.L.L
@@ -89,15 +98,16 @@ endings:
     - twinkle@35,0 spark@20,7
     - sparkle@36,0
     - twinkle@35,0
-    - starship.farther@0,10 streak_thin@0,11
-    - starship.far@2,9
-    - starship.thrust@5,9 sparkle@3,3
-    - starship.nose_up@9,5 sparkle@3,2
-    - starship.nose_up@13,2 sparkle@4,1 twinkle@30,10
-    - starship.far@27,2 streak_long@10,3 twinkle@30,10
-    - starship.farther@34,1 streak_mid@22,2 sparkle@36,5
-    - sparkle@36,0 twinkle@30,8 spark@24,6
-    - twinkle@35,0
+    - rock@14,10 starship.farther@0,12
+    - rock@14,10 starship.far@3,7
+    - rock@14,10 starship.far@8,4
+    - rock@14,10 starship.far@14,2
+    - rock@14,10 starship.far@20,3
+    - rock@14,11 starship.far@26,6
+    - rock@14,10 starship.far@27,10
+    - rock@14,10 starship.farther@33,10 streak_mid@24,11
+    - rock@14,10 starship.speck@38,10 streak_mid@28,10 streak_thin@22,11
+    - rock@14,10 twinkle@35,8
   moderate:
     - starship.thrust@7,10
     - starship.thrust@8,8
