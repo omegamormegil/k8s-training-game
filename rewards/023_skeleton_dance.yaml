@@ -1,120 +1,99 @@
-# Chapter 23, Skeleton Dance: the Halfling wanders up to watch the Skeleton
-# dance a jig.
-# 0: a perfect, flowing jig: side-steps, kicks, spins, a final flourish and
-#    a bow, with the Halfling clapping along.
-# 1: one plain step, then a single kick, once.
-# 2: a kick, and its skull pops off, lands and rolls away along the ground;
-#    the headless body stumbles after it, arms out.
-# The Skeleton and Halfling are from the Cast library; the rolling skull is
-# this Scene's own prop (the skull *rolls*, unlike Chapter 15's duel).
+# Chapter 23, The War Dance: two Skeleton soldiers face off before battle.
+# 0: they march in and stand square; a war dance in perfect time: stomp,
+#    stomp, stomp, stomp (dust at the feet), eyes flaring together, then they
+#    advance and clash shields, recoil and clash again; a big finish with a
+#    spark burst, a last pair of stomps and a flare held.
+# 1: they stomp mostly in time, one a beat late, recover, clash shields once,
+#    plainly, and stand.
+# 2: the left one's skull pops off mid-stomp and rolls across the ground; the
+#    other one's stomp kicks it away by accident, back over the headless body,
+#    which stumbles after it.
+# Both soldiers are from the Cast library (the right one uses the mirrored
+# `_l` poses); the dust puffs and sparks are this Scene's own props.
 theme: quest
-status: approved
+status: pending
 delay: 0.15
 palette:
-  W: "#ece6d3"   # bone (same as the Skeleton's)
-  G: "#a59e88"   # bone shadow, teeth
-  K: "#1a1a1a"   # eye sockets
-  Y: "#ffd43b"   # sparkles
-  w: "#ffffff"   # sparkle core
+  Y: "#ffd43b"   # sparks
+  w: "#ffffff"   # spark core
+  U: "#9a9484"   # dust
 sprites:
-  skull_u: |
-    .WWWWWW.
-    WWWWWWWW
-    WKKWWKKW
-    WKKWWKKW
-    WWWGGWWW
-    .WWWWWW.
-  skull_d: |
-    .WWWWWW.
-    WWWGGWWW
-    WKKWWKKW
-    WKKWWKKW
-    WWWWWWWW
-    .WWWWWW.
-  skull_r: |
-    .WWWW.
-    WWKKWW
-    WWKKWW
-    WGWWWW
-    WGWWWW
-    WWKKWW
-    WWKKWW
-    .WWWW.
-  skull_l: |
-    .WWWW.
-    WWKKWW
-    WWKKWW
-    WWWWGW
-    WWWWGW
-    WWKKWW
-    WWKKWW
-    .WWWW.
-  sparkle: |
+  spark: |
     .Y.
     YwY
     .Y.
-  twinkle: |
-    Y
+  burst: |
+    ..Y..Y..
+    ...YY...
+    Y.YwwY.Y
+    .YwwwwY.
+    Y.YwwY.Y
+    ...YY...
+    ..Y..Y..
+  dust: |
+    .UU.
+    UUUU
+  pop: |
+    Y.Y
+    .Y.
+    Y.Y
 opening:
-  - skeleton.standing@6,4 halfling.step_a@28,7
-  - skeleton.standing@6,4 halfling.step_b@28,7
-  - skeleton.standing@6,4 halfling.step_a@28,7
-  - skeleton.standing@6,4 halfling.standing@28,7
-  - skeleton.standing@6,4 halfling.arms_up@28,7
-  - skeleton.skitter_a@6,4 halfling.standing@28,7
-  - skeleton.standing@6,4 skeleton.grin@9,10 halfling.arms_up@28,7
-  - skeleton.standing@6,4 skeleton.grin@9,10 halfling.standing@28,7
+  - skeleton_soldier.march_a@0,4 skeleton_soldier.march_a_l@26,4
+  - skeleton_soldier.march_b@1,4 skeleton_soldier.march_b_l@25,4
+  - skeleton_soldier.march_a@1,4 skeleton_soldier.march_a_l@25,4
+  - skeleton_soldier.march_b@2,4 skeleton_soldier.march_b_l@24,4
+  - skeleton_soldier.march_a@2,4 skeleton_soldier.march_a_l@24,4
+  - skeleton_soldier.standing@3,4 skeleton_soldier.standing_l@23,4
+  - skeleton_soldier.standing@3,4 skeleton_soldier.standing_l@23,4
+  - skeleton_soldier.standing@3,4 skeleton_soldier.standing_l@23,4
 endings:
   big:
-    - skeleton.skitter_a@4,4 halfling.standing@28,7
-    - skeleton.skitter_b@6,3 halfling.arms_up@28,7
-    - skeleton.skitter_a@8,4 halfling.standing@28,7
-    - skeleton.skitter_b@10,3 halfling.arms_up@28,7
-    - skeleton.kick_r@10,3 twinkle@24,16 halfling.standing@28,7
-    - skeleton.standing@10,4 halfling.arms_up@28,7
-    - skeleton.kick_r@10,3 twinkle@25,15 halfling.standing@28,7
-    - skeleton.standing@10,4 halfling.arms_up@28,7
-    - skeleton.skitter_a@8,4 halfling.standing@28,7
-    - skeleton.skitter_b@6,3 halfling.arms_up@28,7
-    - skeleton.kick_l@2,3 twinkle@5,16 halfling.standing@28,7
-    - skeleton.standing@6,4 halfling.arms_up@28,7
-    - skeleton.kick_l@2,3 twinkle@4,15 halfling.standing@28,7
-    - skeleton.standing@6,4 halfling.arms_up@28,7
-    - skeleton.cheer@6,2 halfling.standing@28,7
-    - skeleton.spin@6,3 halfling.arms_up@28,7
-    - skeleton.cheer@6,2 halfling.standing@28,7
-    - skeleton.spin@6,3 halfling.arms_up@28,7
-    - skeleton.cheer@6,3 sparkle@19,3 halfling.standing@28,7
-    - skeleton.spin@6,2 sparkle@4,5 halfling.arms_up@28,7
-    - skeleton.cheer@6,3 twinkle@20,9 halfling.standing@28,7
-    - skeleton.standing@6,4 halfling.arms_up@28,7
-    - skeleton.skitter_a@7,4 halfling.standing@28,7
-    - skeleton.skitter_b@8,3 halfling.arms_up@28,7
-    - skeleton.kick_r@8,3 twinkle@22,16 halfling.standing@28,7
-    - skeleton.kick_r@8,2 sparkle@22,12 halfling.arms_up@28,7
-    - skeleton.standing@8,4 skeleton.grin@11,10 halfling.standing@28,7
-    - skeleton.bow@8,4 halfling.arms_up@28,7
-    - skeleton.bow@8,4 halfling.arms_up@28,7
-    - skeleton.bow@8,4 halfling.arms_up@28,7
+    - skeleton_soldier.stomp_a@3,4 skeleton_soldier.stomp_a_l@23,4
+    - skeleton_soldier.standing@3,4 skeleton_soldier.standing_l@23,4 dust@6,21 dust@27,21
+    - skeleton_soldier.stomp_b@3,4 skeleton_soldier.stomp_b_l@23,4
+    - skeleton_soldier.standing@3,4 skeleton_soldier.standing_l@23,4 dust@6,21 dust@27,21
+    - skeleton_soldier.stomp_a@3,4 skeleton_soldier.stomp_a_l@23,4
+    - skeleton_soldier.standing@3,4 skeleton_soldier.standing_l@23,4 dust@6,21 dust@27,21
+    - skeleton_soldier.stomp_b@3,4 skeleton_soldier.stomp_b_l@23,4
+    - skeleton_soldier.standing@3,4 skeleton_soldier.standing_l@23,4 dust@6,21 dust@27,21 skeleton_soldier.eyes_flare@6,7 skeleton_soldier.eyes_flare@26,7
+    - skeleton_soldier.march_a@5,4 skeleton_soldier.march_a_l@25,4 skeleton_soldier.eyes_flare@8,7 skeleton_soldier.eyes_flare@28,7
+    - skeleton_soldier.block@8,4 skeleton_soldier.block_l@24,4 spark@22,9 spark@26,12 skeleton_soldier.eyes_flare@11,7 skeleton_soldier.eyes_flare@29,7
+    - skeleton_soldier.block@8,4 skeleton_soldier.block_l@24,4 spark@25,11
+    - skeleton_soldier.march_b@4,4 skeleton_soldier.march_b_l@26,4
+    - skeleton_soldier.standing@4,4 skeleton_soldier.standing_l@26,4
+    - skeleton_soldier.march_a@6,4 skeleton_soldier.march_a_l@24,4
+    - skeleton_soldier.block@8,4 skeleton_soldier.block_l@24,4 burst@20,7 skeleton_soldier.eyes_flare@11,7 skeleton_soldier.eyes_flare@29,7
+    - skeleton_soldier.block@8,4 skeleton_soldier.block_l@24,4 burst@20,7 spark@19,15 spark@27,5 skeleton_soldier.eyes_flare@11,7 skeleton_soldier.eyes_flare@29,7
+    - skeleton_soldier.block@8,4 skeleton_soldier.block_l@24,4 spark@25,11
+    - skeleton_soldier.standing@6,4 skeleton_soldier.standing_l@22,4
+    - skeleton_soldier.stomp_a@6,4 skeleton_soldier.stomp_a_l@22,4
+    - skeleton_soldier.standing@6,4 skeleton_soldier.standing_l@22,4 dust@9,21 dust@26,21
+    - skeleton_soldier.stomp_b@6,4 skeleton_soldier.stomp_b_l@22,4
+    - skeleton_soldier.march_a@6,4 skeleton_soldier.march_a_l@24,4
+    - skeleton_soldier.block@8,4 skeleton_soldier.block_l@24,4 burst@20,7 spark@17,11 spark@28,10 skeleton_soldier.eyes_flare@11,7 skeleton_soldier.eyes_flare@29,7
+    - skeleton_soldier.block@8,4 skeleton_soldier.block_l@24,4 burst@20,7 spark@19,15 spark@27,5 spark@21,2 skeleton_soldier.eyes_flare@11,7 skeleton_soldier.eyes_flare@29,7
   moderate:
-    - skeleton.skitter_a@7,4 halfling.standing@28,7
-    - skeleton.skitter_b@8,3 halfling.standing@28,7
-    - skeleton.standing@8,4 halfling.standing@28,7
-    - skeleton.kick_r@8,3 halfling.standing@28,7
-    - skeleton.kick_r@8,3 halfling.standing@28,7
-    - skeleton.standing@8,4 halfling.standing@28,7
-    - skeleton.standing@8,4 skeleton.grin@11,10 halfling.arms_up@28,7
-    - skeleton.standing@8,4 skeleton.grin@11,10 halfling.standing@28,7
+    - skeleton_soldier.stomp_a@3,4 skeleton_soldier.stomp_a_l@23,4
+    - skeleton_soldier.standing@3,4 skeleton_soldier.standing_l@23,4 dust@6,21 dust@27,21
+    - skeleton_soldier.stomp_b@3,4 skeleton_soldier.standing_l@23,4
+    - skeleton_soldier.standing@3,4 skeleton_soldier.stomp_b_l@23,4 dust@6,21
+    - skeleton_soldier.stomp_a@3,4 skeleton_soldier.stomp_a_l@23,4
+    - skeleton_soldier.standing@3,4 skeleton_soldier.standing_l@23,4 dust@6,21 dust@27,21
+    - skeleton_soldier.march_a@5,4 skeleton_soldier.march_a_l@25,4
+    - skeleton_soldier.block@8,4 skeleton_soldier.block_l@24,4 spark@25,11
+    - skeleton_soldier.block@8,4 skeleton_soldier.block_l@24,4
+    - skeleton_soldier.standing@6,4 skeleton_soldier.standing_l@22,4
   poor:
-    - skeleton.skitter_a@8,4 halfling.standing@28,7
-    - skeleton.skitter_b@10,3 halfling.standing@28,7
-    - skeleton.kick_r@12,3 halfling.standing@28,7
-    - skeleton.dance_headless_a@12,4 skull_u@14,0 halfling.standing@28,7 halfling.mouth_open@33,14
-    - skeleton.dance_headless_a@12,4 skull_u@9,0 halfling.standing@28,7 halfling.mouth_open@33,14
-    - skeleton.dance_headless_b@11,4 skull_d@5,9 halfling.standing@28,7 halfling.mouth_open@33,14
-    - skeleton.dance_headless_a@10,4 skull_r@3,16 halfling.standing@28,7 halfling.mouth_open@33,14
-    - skeleton.dance_headless_b@10,4 skull_u@1,18 halfling.standing@28,7 halfling.mouth_open@33,14
-    - skeleton.dance_headless_a@9,4 skull_l@0,16 halfling.standing@28,7 halfling.mouth_open@33,14
-    - skeleton.dance_headless_b@9,4 skull_d@0,18 halfling.standing@28,7 halfling.mouth_open@33,14
-    - skeleton.dance_headless_a@9,4 skull_d@0,18 halfling.standing@28,7 halfling.mouth_open@33,14
-    - skeleton.dance_headless_a@9,4 skull_d@0,18 halfling.standing@28,7 halfling.mouth_open@33,14
+    - skeleton_soldier.stomp_a@4,4 skeleton_soldier.stomp_a_l@22,4
+    - skeleton_soldier.headless@4,4 skeleton_soldier.stomp_b_l@22,4 skeleton_soldier.skull@7,0
+    - skeleton_soldier.headless@4,4 skeleton_soldier.standing_l@22,4 skeleton_soldier.skull@11,0
+    - skeleton_soldier.headless@4,4 skeleton_soldier.standing_l@22,4 skeleton_soldier.skull@15,5
+    - skeleton_soldier.headless@4,4 skeleton_soldier.standing_l@22,4 skeleton_soldier.skull@17,13
+    - skeleton_soldier.headless@4,4 skeleton_soldier.standing_l@22,4 skeleton_soldier.skull@17,17
+    - skeleton_soldier.headless@4,4 skeleton_soldier.stomp_a_l@22,4 skeleton_soldier.skull@18,17
+    - skeleton_soldier.headless@4,4 skeleton_soldier.stomp_a_l@22,4 skeleton_soldier.skull@13,9 pop@19,19
+    - skeleton_soldier.headless@4,4 skeleton_soldier.standing_l@22,4 skeleton_soldier.skull@8,2
+    - skeleton_soldier.headless@3,4 skeleton_soldier.standing_l@22,4 skeleton_soldier.skull@2,6
+    - skeleton_soldier.headless@2,4 skeleton_soldier.standing_l@22,4 skeleton_soldier.skull@0,15
+    - skeleton_soldier.headless@1,4 skeleton_soldier.standing_l@22,4 skeleton_soldier.skull@0,17
+    - skeleton_soldier.headless@1,4 skeleton_soldier.standing_l@22,4 skeleton_soldier.skull@0,17
