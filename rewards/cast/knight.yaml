@@ -33,6 +33,7 @@
 # Chapter 54, Cornering the Glitch: `arms_wide` (18x19, place at stand_x-2) is
 # `standing` with both arms stretched out; `lean` (15x19, same place as
 # `standing`) tips head and shoulders forward, the feet unmoved.
+# Chapter 34: `standing_l`, `shield_l`, `shield_scorched_l` and `stub_l` face left (see the comment before them).
 palette:
   A: "#ced4da"   # steel
   S: "#868e96"   # steel shadow
@@ -382,3 +383,70 @@ poses:
     ...AA.AA.......
     ...SA.SA.......
     ..DDD.DDD......
+  # Chapter 34 (The Dragon's Mood): the Knight faces LEFT, to meet something on his left.
+  # `standing_l` (12x19) is `standing` mirrored; `shield_l` (6x10) is `shield` mirrored,
+  # held out at the front of `standing_l`: place it at stand_x-3, stand_y+6 (or stand_y+5 raised).
+  # `shield_scorched_l` is the same shield burnt black. `stub_l` is `standing_l` with the
+  # plume burnt to a charred stub.
+  standing_l: |
+    ......RRR...
+    .....RRrRR..
+    .....AAR.RR.
+    ....AAAAA.R.
+    ...AAAAAwA..
+    ...KKKKAAA..
+    ...AAAAAAA..
+    ...SAAAAAS..
+    ....SSSSS...
+    ..AAAAAAAAA.
+    .AAAAAAAAAAA
+    .AAAAAAAAAAA
+    .SA.AAAAA.AS
+    .DD.AAAAA.DD
+    ....DDDDD...
+    ....AA.AA...
+    ....AA.AA...
+    ....AS.AS...
+    ...DDD.DDD..
+  shield_l: |
+    .DDDD.
+    DAAAAD
+    DrRRAD
+    DrYYAD
+    DrYYAD
+    DrRRAD
+    DrRRAD
+    DrRRAD
+    .DrRD.
+    ..DD..
+  shield_scorched_l: |
+    .DDDD.
+    DDDDDD
+    DKKKDD
+    DKDDDD
+    DKDDDD
+    DKKKDD
+    DKKKDD
+    DKKKDD
+    .DKKD.
+    ..DD..
+  stub_l: |
+    ............
+    ............
+    .....AAK....
+    ....AAAKA...
+    ...AAAAAwA..
+    ...KKKKAAA..
+    ...AAAAAAA..
+    ...SAAAAAS..
+    ....SSSSS...
+    ..AAAAAAAAA.
+    .AAAAAAAAAAA
+    .AAAAAAAAAAA
+    .SA.AAAAA.AS
+    .DD.AAAAA.DD
+    ....DDDDD...
+    ....AA.AA...
+    ....AA.AA...
+    ....AS.AS...
+    ...DDD.DDD..
