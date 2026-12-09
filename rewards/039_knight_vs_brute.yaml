@@ -1,0 +1,175 @@
+# Knight vs Brute: a duel on foot. The Knight (sword and shield) faces the
+# Brute and his cleaver; the Brute is drawn from the mirrored `_l` poses so he
+# faces the Knight.
+# Opening: the Knight salutes with his sword while the Brute stomps up, then
+#   the Knight drops into a guard and the Brute snarls and heaves the cleaver
+#   overhead.
+# Big success: the Knight parries the cleaver twice (sparks on each clash),
+#   flicks it out of the Brute's hand; it spins away and sticks in the ground.
+#   The Brute stares at his empty fist, then runs off; the Knight raises his
+#   sword in triumph, it glints (the extra beat).
+# Moderate success: one parry (sparks), then the Knight steps in behind his
+#   shield and shoves the Brute back; the Brute retreats snarling.
+# Poor outcome: the Brute's chop cuts the Knight's sword in half, the tip
+#   flips away and clatters down, and the Knight backs away, head bowed.
+# The Knight and the Brute are from the Cast library; the sword, the flying
+#   and stuck cleaver and the sparks are this Scene's own.
+theme: quest
+status: pending
+delay: 0.15
+palette:
+  A: "#ced4da"   # steel
+  a: "#6c757d"   # steel shadow
+  w: "#ffffff"   # shine
+  Y: "#ffd43b"   # guard, sparks
+  O: "#ff922b"   # spark rays
+  N: "#8b5a2b"   # sword grip
+  L: "#5c3d1e"   # cleaver haft, dirt
+sprites:
+  sword_fwd: |
+    ..Y......
+    NNYwwwwwA
+    NNYAAAAAa
+    ..Y......
+  sword_flick: |
+    ......wA
+    .....wA.
+    ....wA..
+    ...wA...
+    ..YA....
+    NN......
+    N.......
+  sword_up: |
+    ..w.
+    .wA.
+    .wA.
+    .wA.
+    .wA.
+    .wA.
+    .wA.
+    .wA.
+    .wA.
+    YYYY
+    .NN.
+    .NN.
+    .YY.
+  sword_stub: |
+    ..Y....
+    NNYwA..
+    NNYAa..
+    ..Y....
+  tip_a: |
+    ..wA
+    .wA.
+    wA..
+  tip_b: |
+    Aw..
+    .Aw.
+    ..Aw
+  tip_flat: |
+    wAAAA
+    .aaaa
+  cl_a: |
+    ...AA
+    ..AAa
+    .LAa.
+    .L...
+    L....
+  cl_b: |
+    ....AA
+    LLLLAA
+    ....aa
+  cl_c: |
+    ....L
+    ...L.
+    .aAL.
+    .AAa.
+    AAa..
+  cl_d: |
+    AALLLL
+    aALLLL
+    a.....
+  cl_stuck: |
+    ..L..
+    ..L..
+    ..L..
+    ..L..
+    ..L..
+    .AAA.
+    AAAAa
+    LAAaL
+    LLLLL
+  spark_a: |
+    ..O..
+    O.Y.O
+    .YwY.
+    O.Y.O
+    ..O..
+  spark_b: |
+    ...O...
+    .O.Y.O.
+    ..YwY..
+    OYwwwYO
+    ..YwY..
+    .O.Y.O.
+    ...O...
+opening:
+  - sword_up@14,0 knight.arm_up@3,5 brute.walk_a_l@21,4
+  - sword_up@14,0 knight.arm_up@3,5 brute.walk_b_l@20,4
+  - sword_fwd@12,16 knight.standing@3,5 brute.walk_a_l@19,4
+  - sword_fwd@12,16 knight.standing@3,5 brute.standing_l@19,4 brute.snarl@23,9
+  - sword_fwd@12,16 knight.standing@3,5 brute.swing_up_l@19,3
+endings:
+  big:
+    # first parry
+    - sword_fwd@12,16 knight.standing@3,5 brute.swing_down_l@19,3 spark_a@16,15
+    - sword_fwd@12,16 knight.standing@3,5 brute.swing_down_l@19,3 spark_b@15,14
+    - sword_fwd@12,16 knight.standing@3,5 brute.swing_up_l@19,3
+    - sword_fwd@12,16 knight.standing@3,5 brute.swing_up_l@19,3
+    # second parry
+    - sword_fwd@12,16 knight.standing@3,5 brute.swing_down_l@19,3 spark_a@16,15
+    - sword_fwd@12,16 knight.standing@3,5 brute.swing_down_l@19,3 spark_b@15,14
+    # the flick: the cleaver leaves the Brute's hand and spins away
+    - sword_flick@12,12 knight.standing@3,5 brute.swing_down_empty_l@19,3 cl_a@20,9 spark_a@17,11
+    - sword_fwd@12,16 knight.standing@3,5 brute.swing_down_empty_l@19,3 cl_b@19,4
+    - sword_fwd@12,16 knight.standing@3,5 brute.empty_l@19,4 cl_c@18,0
+    - sword_fwd@12,16 knight.standing@3,5 brute.empty_l@19,4 cl_d@17,1
+    - sword_fwd@12,16 knight.standing@3,5 brute.empty_l@19,4 cl_a@16,6
+    - sword_fwd@12,16 knight.standing@3,5 brute.empty_l@19,4 cl_b@15,11
+    # it sticks in the ground; the Brute stares at his fist, then runs
+    - sword_up@11,7 knight.standing@3,5 brute.empty_l@19,4 cl_stuck@15,15
+    - sword_up@11,7 knight.standing@3,5 brute.run_a@19,4 cl_stuck@15,15
+    - sword_up@11,7 knight.standing@3,5 brute.run_b@21,4 cl_stuck@15,15
+    - sword_up@11,7 knight.standing@3,5 brute.run_a@23,4 cl_stuck@15,15
+    - sword_up@11,7 knight.standing@3,5 cl_stuck@15,15
+    # the Knight raises his sword in triumph, and it glints
+    - sword_up@14,0 knight.arm_up@3,5 cl_stuck@15,15
+    - sword_up@14,0 knight.arm_up@3,5 cl_stuck@15,15 spark_a@17,0
+    - sword_up@14,0 knight.arm_up@3,5 cl_stuck@15,15 spark_b@16,0
+    - sword_up@14,0 knight.arm_up@3,5 cl_stuck@15,15 spark_a@17,0
+    - sword_up@14,0 knight.arm_up@3,5 cl_stuck@15,15
+  moderate:
+    # one parry
+    - sword_fwd@12,16 knight.standing@3,5 brute.swing_down_l@19,3 spark_a@16,15
+    - sword_fwd@12,16 knight.standing@3,5 brute.swing_down_l@19,3 spark_b@15,14
+    # the shield shove: the Brute gives ground, snarling
+    - sword_fwd@12,16 knight.standing@3,5 knight.shield@13,11 brute.standing_l@19,4
+    - sword_fwd@13,16 knight.standing@4,5 knight.shield@14,11 brute.walk_a_l@20,4 brute.snarl@24,9
+    - sword_fwd@14,16 knight.standing@5,5 knight.shield@15,11 brute.walk_b_l@21,4 brute.snarl@25,9
+    - sword_fwd@15,16 knight.standing@6,5 knight.shield@16,11 brute.standing_l@22,4 brute.snarl@26,9
+    - sword_fwd@15,16 knight.standing@6,5 knight.shield@16,11 brute.walk_a_l@22,4 brute.snarl@26,9
+    - sword_fwd@15,16 knight.standing@6,5 knight.shield@16,11 brute.standing_l@22,4 brute.snarl@26,9
+    - sword_fwd@15,16 knight.standing@6,5 knight.shield@16,11 brute.walk_a_l@22,4 brute.snarl@26,9
+    - sword_fwd@15,16 knight.standing@6,5 knight.shield@16,11 brute.standing_l@22,4 brute.snarl@26,9
+    - sword_fwd@15,16 knight.standing@6,5 knight.shield@16,11 brute.standing_l@22,4 brute.snarl@26,9
+  poor:
+    # the chop
+    - sword_fwd@12,16 knight.standing@3,5 brute.swing_down_l@19,3 spark_a@16,15
+    - sword_stub@12,16 knight.standing@3,5 brute.swing_down_l@19,3 spark_b@15,14 tip_a@16,11
+    - sword_stub@11,16 knight.standing@2,5 brute.swing_down_l@19,3 tip_b@16,7
+    - sword_stub@10,16 knight.standing@1,5 brute.standing_l@19,4 brute.snarl@23,9 tip_a@15,12
+    - sword_stub@9,16 knight.standing@0,5 brute.standing_l@19,4 brute.snarl@23,9 tip_b@14,18
+    - sword_stub@9,16 knight.standing@0,5 brute.standing_l@19,4 brute.snarl@23,9 tip_flat@14,22
+    - sword_stub@9,17 knight.nod@0,5 brute.standing_l@19,4 brute.snarl@23,9 tip_flat@14,22
+    - sword_stub@9,17 knight.nod@0,5 brute.walk_a_l@19,4 brute.snarl@23,9 tip_flat@14,22
+    - sword_stub@9,17 knight.nod@0,5 brute.standing_l@19,4 brute.snarl@23,9 tip_flat@14,22
