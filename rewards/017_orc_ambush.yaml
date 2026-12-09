@@ -9,8 +9,8 @@
 #   his helmet and drops at his feet while the orcs look on.
 # The Knight, the Brute and the Scout are from the Cast library:
 # rewards/cast/knight.yaml, brute.yaml and scout.yaml. The boulder, the dropped
-# cleaver, the arrow and the sword are this Scene's own sprites. (The orcs face
-# right like all Cast figures, so they stand to the right of the Knight.)
+# cleaver, the arrow and the sword are this Scene's own sprites. (The orcs use the
+# left-facing _l poses to face the Knight, and the right-facing run poses to flee.)
 theme: quest
 status: pending
 delay: 0.15
@@ -80,10 +80,6 @@ sprites:
     .C
     CC
     CC
-  arrow_l: |
-    A.....FF
-    AANNNNFF
-    A.....FF
   arrow_up: |
     .A.
     AAA
@@ -116,26 +112,26 @@ sprites:
     ..N..
     ..Y..
 opening:
-    - brute.standing@22,2 scout.standing@27,3 rock@20,4 knight.standing@0,5 knight.shield@10,11
-    - brute.standing@22,2 scout.standing@27,3 rock@20,4 knight.standing@0,4 knight.shield@10,10
-    - brute.standing@22,1 scout.standing@28,2 rock@20,4 knight.standing@1,5 knight.shield@11,11
-    - rock@20,4 brute.swing_up@20,1 scout.run_a@25,4 knight.standing@1,4 knight.shield@11,10
-    - rock@20,4 brute.swing_up@18,2 scout.run_b@26,5 knight.standing@1,5 knight.shield@11,11
-    - rock@20,4 brute.swing_down@17,3 scout.run_a@27,6 knight.standing@1,5 knight.shield@11,11
+    - brute.standing_l@22,2 scout.standing_l@27,3 rock@20,4 knight.standing@0,5 knight.shield@10,11
+    - brute.standing_l@22,2 scout.standing_l@27,3 rock@20,4 knight.standing@0,4 knight.shield@10,10
+    - brute.standing_l@22,1 scout.standing_l@28,2 rock@20,4 knight.standing@1,5 knight.shield@11,11
+    - rock@20,4 brute.swing_up_l@20,1 scout.standing_l@25,4 knight.standing@1,4 knight.shield@11,10
+    - rock@20,4 brute.swing_up_l@18,2 scout.standing_l@26,5 knight.standing@1,5 knight.shield@11,11
+    - rock@20,4 brute.swing_down_l@17,3 scout.standing_l@27,6 knight.standing@1,5 knight.shield@11,11
 endings:
   big:
-    - rock@20,4 brute.swing_down@17,3 scout.run_a@27,5 knight.standing@1,5 knight.shield@12,11 clang@16,10
-    - rock@20,4 brute.fallen@19,5 scout.run_a@27,5 knight.standing@1,5 knight.shield@12,11 clang@16,10
-    - rock@20,4 brute.fallen@21,7 scout.fallen@25,3 knight.standing@1,5 knight.shield@11,11 stars_a@23,0
-    - rock@20,4 scout.fallen@24,8 brute.fallen@18,10 knight.standing@1,5 knight.shield@11,11 dust@28,22
-    - rock@20,4 scout.fallen@24,12 brute.fallen@18,10 knight.standing@1,5 knight.shield@11,11 stars_b@22,5
-    - rock@20,4 scout.fallen@24,12 brute.fallen@18,10 knight.standing@1,5 knight.shield@11,11 stars_a@21,6
-    - rock@20,4 brute.fallen@18,10 scout.standing@25,6 knight.standing@1,5 knight.shield@11,11 grr@25,3
+    - rock@20,4 brute.swing_down_l@17,3 scout.standing_l@27,5 knight.standing@1,5 knight.shield@12,11 clang@16,10
+    - rock@20,4 brute.fallen_l@19,5 scout.standing_l@27,5 knight.standing@1,5 knight.shield@12,11 clang@16,10
+    - rock@20,4 brute.fallen_l@21,7 scout.fallen_l@25,3 knight.standing@1,5 knight.shield@11,11 stars_a@23,0
+    - rock@20,4 scout.fallen_l@24,8 brute.fallen_l@18,10 knight.standing@1,5 knight.shield@11,11 dust@28,22
+    - rock@20,4 scout.fallen_l@24,12 brute.fallen_l@18,10 knight.standing@1,5 knight.shield@11,11 stars_b@22,5
+    - rock@20,4 scout.fallen_l@24,12 brute.fallen_l@18,10 knight.standing@1,5 knight.shield@11,11 stars_a@21,6
+    - rock@20,4 brute.fallen_l@18,10 scout.standing_l@25,6 knight.standing@1,5 knight.shield@11,11 grr@25,3
     - brute.run_a@18,4 scout.run_a@23,6 rock@20,4 knight.standing@1,5 knight.shield@11,11
     - brute.run_b@19,4 scout.run_b@24,6 rock@20,4 knight.standing@1,5 knight.shield@11,11
     - brute.run_a@20,4 scout.run_a@25,6 rock@20,4 knight.standing@1,5 knight.shield@11,11 dust@16,22
     - brute.run_b@21,4 scout.run_b@26,6 rock@20,4 knight.standing@1,5 knight.shield@11,11
-    - brute.run_a@22,4 scout.run_a@27,6 rock@20,4 knight.standing@1,5 knight.shield@11,11 dust@18,22
+    - brute.run_a@22,4 scout.standing_l@27,6 rock@20,4 knight.standing@1,5 knight.shield@11,11 dust@18,22
     - cleaver@18,21 rock@20,4 knight.standing@1,5 knight.shield@11,11 dust@19,19
     - cleaver@18,21 rock@20,4 knight.standing@1,5 knight.shield@11,11
     - sword_up@12,0 rock@20,4 cleaver@18,21 knight.arm_up@1,5 sparkle@10,0
@@ -148,26 +144,27 @@ endings:
     - sword_up@12,0 rock@20,4 cleaver@18,21 knight.arm_up@1,4 sparkle@16,1
     - sword_up@12,0 rock@20,4 cleaver@18,21 knight.arm_up@1,5
   moderate:
-    - rock@20,4 brute.swing_down@17,3 scout.standing@29,6 knight.standing@1,5 knight.shield@12,11 clang@16,10
-    - rock@20,4 brute.swing_down@18,3 scout.standing@29,6 knight.standing@0,5 knight.shield@10,11 stars_a@2,2
-    - rock@20,4 brute.standing@19,4 scout.standing@29,6 knight.standing@0,5 knight.shield@10,12 stars_b@2,2 sweat@12,5
-    - rock@20,4 brute.walk_a@20,4 scout.standing@29,6 knight.standing@1,5 knight.shield@11,11
-    - rock@20,4 brute.walk_b@21,4 scout.standing@29,6 brute.snarl@26,9 knight.standing@1,5 knight.shield@11,11
-    - rock@20,4 brute.standing@21,4 scout.standing@29,6 brute.snarl@26,9 knight.standing@1,5 knight.shield@11,11 grr@25,1
-    - rock@20,4 brute.standing@21,4 scout.standing@29,6 brute.snarl@26,9 knight.standing@1,5 knight.shield@11,11
-    - rock@20,4 brute.standing@21,4 scout.standing@29,6 brute.snarl@26,9 knight.standing@1,5 knight.shield@11,11 grr@25,1
-    - rock@20,4 brute.standing@21,4 scout.standing@29,6 brute.snarl@26,9 knight.standing@1,5 knight.shield@11,11
-    - rock@20,4 brute.standing@21,4 scout.standing@29,6 brute.snarl@26,9 knight.standing@1,5 knight.shield@11,11
+    - rock@20,4 brute.swing_down_l@17,3 scout.standing_l@29,6 knight.standing@1,5 knight.shield@12,11 clang@16,10
+    - rock@20,4 brute.swing_down_l@18,3 scout.standing_l@29,6 knight.standing@0,5 knight.shield@10,11 stars_a@2,2
+    - rock@20,4 brute.standing_l@19,4 scout.standing_l@29,6 knight.standing@0,5 knight.shield@10,12 stars_b@2,2 sweat@12,5
+    - rock@20,4 brute.walk_a_l@20,4 scout.standing_l@29,6 knight.standing@1,5 knight.shield@11,11
+    - rock@20,4 brute.walk_b_l@21,4 scout.standing_l@29,6 brute.snarl_l@25,9 knight.standing@1,5 knight.shield@11,11
+    - rock@20,4 brute.standing_l@21,4 scout.standing_l@29,6 brute.snarl_l@25,9 knight.standing@1,5 knight.shield@11,11 grr@25,1
+    - rock@20,4 brute.standing_l@21,4 scout.standing_l@29,6 brute.snarl_l@25,9 knight.standing@1,5 knight.shield@11,11
+    - rock@20,4 brute.standing_l@21,4 scout.standing_l@29,6 brute.snarl_l@25,9 knight.standing@1,5 knight.shield@11,11 grr@25,1
+    - rock@20,4 brute.standing_l@21,4 scout.standing_l@29,6 brute.snarl_l@25,9 knight.standing@1,5 knight.shield@11,11
+    - rock@20,4 brute.standing_l@21,4 scout.standing_l@29,6 brute.snarl_l@25,9 knight.standing@1,5 knight.shield@11,11
   poor:
-    - rock@20,4 brute.standing@21,4 scout.standing@29,6 knight.standing@1,5 knight.shield@11,11
-    - rock@20,4 brute.standing@21,4 scout.standing@29,6 knight.crouch@2,8 knight.shield_big@2,12 arrow_l@27,10
-    - rock@20,4 brute.standing@21,4 scout.standing@29,6 knight.crouch@2,8 knight.shield_big@2,12 arrow_l@21,10
-    - rock@20,4 brute.standing@21,4 scout.standing@29,6 knight.crouch@2,8 knight.shield_big@2,12 arrow_l@15,10
-    - rock@20,4 brute.standing@21,4 scout.standing@29,6 knight.crouch@2,8 knight.shield_big@2,12 arrow_l@10,10
-    - rock@20,4 brute.standing@21,4 scout.standing@29,6 knight.crouch@2,9 knight.shield_big@2,12 arrow_l@10,9 ping@5,6
-    - rock@20,4 brute.standing@21,4 scout.standing@29,6 knight.crouch@2,8 knight.shield_big@2,12 arrow_up@10,1 ping@5,6
-    - rock@20,4 brute.standing@21,4 scout.standing@29,6 knight.crouch@2,8 knight.shield_big@2,12 arrow_up@11,8
-    - rock@20,4 brute.standing@21,4 scout.standing@29,6 brute.snarl@26,9 knight.crouch@2,8 knight.shield_big@2,12 arrow_up@12,15
-    - rock@20,4 brute.standing@21,4 scout.standing@29,6 brute.snarl@26,9 knight.crouch@2,8 knight.shield_big@2,12 arrow_d@12,20 sweat@4,6
-    - rock@20,4 brute.standing@21,4 scout.standing@29,6 knight.crouch@2,8 knight.shield_big@2,12 arrow_d@12,20
-    - rock@20,4 brute.standing@21,4 scout.standing@29,6 knight.crouch@2,8 knight.shield_big@2,12 arrow_d@12,20
+    - rock@20,4 brute.standing_l@21,4 scout.standing_l@29,6 knight.standing@1,5 knight.shield@11,11
+    - rock@20,4 brute.standing_l@21,4 scout.standing_l@29,6 knight.crouch@2,8 knight.shield_big@2,12
+    - rock@20,4 brute.standing_l@21,4 scout.draw_l@24,5 knight.crouch@2,8 knight.shield_big@2,12
+    - rock@20,4 brute.standing_l@21,4 scout.loose_l@24,5 knight.crouch@2,8 knight.shield_big@2,12 scout.arrow_l@21,12
+    - rock@20,4 brute.standing_l@21,4 scout.standing_l@28,6 knight.crouch@2,8 knight.shield_big@2,12 scout.arrow_l@14,12
+    - rock@20,4 brute.standing_l@21,4 scout.standing_l@28,6 knight.crouch@2,8 knight.shield_big@2,12 scout.arrow_l@8,12
+    - rock@20,4 brute.standing_l@21,4 scout.standing_l@28,6 knight.crouch@2,9 knight.shield_big@2,12 scout.arrow_l@8,12 ping@5,8
+    - rock@20,4 brute.standing_l@21,4 scout.standing_l@29,6 knight.crouch@2,8 knight.shield_big@2,12 arrow_up@10,3 ping@5,8
+    - rock@20,4 brute.standing_l@21,4 scout.standing_l@29,6 knight.crouch@2,8 knight.shield_big@2,12 arrow_up@11,10
+    - rock@20,4 brute.standing_l@21,4 scout.standing_l@29,6 brute.snarl_l@25,9 knight.crouch@2,8 knight.shield_big@2,12 arrow_up@12,16
+    - rock@20,4 brute.standing_l@21,4 scout.standing_l@29,6 brute.snarl_l@25,9 knight.crouch@2,8 knight.shield_big@2,12 arrow_d@12,20 sweat@4,6
+    - rock@20,4 brute.standing_l@21,4 scout.standing_l@29,6 knight.crouch@2,8 knight.shield_big@2,12 arrow_d@12,20
+    - rock@20,4 brute.standing_l@21,4 scout.standing_l@29,6 knight.crouch@2,8 knight.shield_big@2,12 arrow_d@12,20
