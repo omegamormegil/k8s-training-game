@@ -1,115 +1,185 @@
-# Chapter 28, Enter the Glitch: the hat chase. The Captain (left, holding his
-# coffee mug) and the Wizard (right) stand in a room; a crackle of static and
-# the Glitch pops into being between them, skittering about and sparking.
-# They turn to look: brows up, mouth open.
-# big: the Wizard zaps a sparkle at the Glitch's feet; it leaps in fright,
-#      trips (flat on its back, dizzy), scrambles up and flees off screen
-#      to the left. The Wizard and the Captain nod at each other.
-# moderate: they chase it, but it leaps up and snatches the gold star off the
-#      Wizard's hat and runs off holding the star over its head; the Wizard
-#      touches his now star-less hat.
-# poor: it snatches the Wizard's whole hat, then the Captain's mug, and runs
-#      off wearing the hat (comically big on it) and carrying the mug; the
-#      bald Wizard and the Captain just stare.
-# The mug has its handle on the left, where the Captain's hand grips it (held
-# low in `hold`, raised in `wave`).
-# The Glitch joins the Cast library here (rewards/cast/glitch.yaml), and the
-# Wizard gains standing_hatless, star_gone and hand_to_hat_thin.
-theme: crossover
-status: approved
+# Chapter 28, Enter the Glitch: the Glitch's first appearance, on the bridge,
+# and the first time we see its crash-loop language. A little console sits low
+# in the middle with the Captain (left, holding his big red mug) and the
+# Science Officer (right, with her pad) either side of it. Static fizzes on the
+# console screen and the Glitch crackles out onto it, grabs the mug (the mug
+# flips round so its handle is in the Glitch's hand), hoists it up and swells,
+# strained, until it crashes: freeze, grey, crumble into static, gone, the mug
+# dropping. Every ending then respawns it at the same spot with a tally mark
+# over its head (`caption:` says "Restarts: N").
+# big: the Captain catches the mug without a spill as the Glitch respawns
+#      (tally 1) and the Science Officer notes the restart on her pad; the
+#      Glitch grabs the mug again, swells, crashes again (tally 1 over the
+#      static, a longer pause), the Captain catches it again, and the Glitch
+#      respawns with tally 2 while the Captain and Science Officer trade a
+#      knowing look.
+# moderate: the Captain catches the mug but coffee sloshes out onto the floor;
+#      the Glitch respawns with tally 1.
+# poor: the Captain lunges and misses, flops on his bottom, the mug hits the
+#      floor and splashes; the Glitch respawns, crashes again at once, then
+#      pops back in sitting on the Captain's head, holding the mug upside down
+#      and dripping, tally 2 beside it (there is no room above it on the
+#      canvas); the Science Officer facepalms.
+# The mug has its handle on the left in the Captain's hand (`mug`) and on the
+# right when the Glitch holds it (`mug_r`, `mug_inv` upside down); the little
+# purple `arm` sprites join the Glitch's body to the handle. No new Cast poses.
+theme: starship
+status: pending
 delay: 0.15
+caption:
+  big: "Restarts: 2"
+  moderate: "Restarts: 1"
+  poor: "Restarts: 2"
 palette:
-  B: "#3b5bdb"   # hat (the Wizard's blue)
-  D: "#24389c"   # hat brim
-  Y: "#ffd43b"   # hat star, dizzy stars, sparkle
-  M: "#f06595"   # static
-  C: "#22d3ee"   # static
-  W: "#f8f9fa"   # static, sparkle
   R: "#e03131"   # mug
   r: "#a61e1e"   # mug shade
   O: "#6f4518"   # coffee
+  P: "#4a4f5c"   # console body
+  A: "#868e96"   # console edge, pad frame, grey arm
+  K: "#1a1a1a"   # console screen
+  C: "#22d3ee"   # static
+  M: "#f06595"   # static
+  L: "#dee2e6"   # pad screen
+  G: "#6741d9"   # Glitch's arm
+  Q: "#ff922b"   # pad notes
 sprites:
-  zap_a: |
-    C...M
-    .W.W.
-    ..M..
-    .W.C.
-    M...C
-  zap_b: |
-    M..C...M
-    .W..W.C.
-    ..M..W..
-    C..W..M.
-    .W..C..W
-    ..M...C.
-  dizzy: |
-    Y.Y
-    .Y.
-  spark: |
-    .Y.
-    YWY
-    .Y.
-  burst: |
-    .Y.W.Y.
-    Y.YWY.Y
-    .W.Y.W.
+  console: |
+    AAAAAAAAAA
+    PKKKKKKKKP
+    PKKCKKCKKP
+    PPPPPPPPPP
+    PPAPPAPPAP
+  console_static: |
+    AAAAAAAAAA
+    PMCKMKCMKP
+    PKCMKCKMCP
+    PPPPPPPPPP
+    PPAPPAPPAP
   mug: |
     ..ROOR
     RRRRrR
     R.RRrR
     RRRRrR
     ..RRr.
-  star: |
-    ..Y..
-    .YYY.
-    YYYYY
-    .YYY.
-    .Y.Y.
-  hat: |
-    ......B......
-    .....BB......
-    ....BBB......
-    ...BBYBB.....
-    ..BBBBBBB....
-    .BBBBBBBBB...
-    DDDDDDDDDDDDD
+  mug_r: |
+    ROOR..
+    RrRRRR
+    RrRR.R
+    RrRRRR
+    .rRR..
+  mug_inv: |
+    .rRR..
+    RrRRRR
+    RrRR.R
+    RrRRRR
+    ROOR..
+  arm_a: |
+    GG
+    .G
+    .G
+    .G
+  arm_a_grey: |
+    AA
+    .A
+    .A
+    .A
+  arm_b: |
+    GG
+    .G
+    .G
+  pad: |
+    AAA
+    ALA
+    ALA
+    ALA
+    AAA
+  pad_1: |
+    AAA
+    AQA
+    ALA
+    ALA
+    AAA
+  pad_2: |
+    AAA
+    AQA
+    ALA
+    AQA
+    AAA
+  splash_big: |
+    O.O.O
+    .O.O.
+    ..O..
+  splash: |
+    O.O
+    .O.
+  puddle: |
+    .OOOOOOOO.
+  drops_a: |
+    O..O
+    ....
+  drops_b: |
+    ....
+    O..O
+  face_drips: |
+    O.O
+    O..
 opening:
-  - mug@12,14 captain.hold@0,6 wizard.standing@20,2 zap_a@19,17
-  - mug@12,14 captain.hold@0,6 wizard.standing@20,2 wizard.blink@27,10 zap_b@18,14
-  - mug@12,14 captain.hold@0,6 wizard.standing@20,2 glitch.crackle_a@17,15 zap_a@26,14
-  - mug@12,14 captain.hold@0,6 wizard.standing@20,2 glitch.crackle_b@17,15 zap_b@24,13
-  - mug@12,14 captain.hold@0,6 wizard.standing@20,2 wizard.brows@27,9 glitch.hop@18,11
-  - mug@12,14 captain.hold@0,6 wizard.standing@20,2 wizard.brows@27,9 captain.mouth_open@5,12 glitch.run_a@17,15 zap_a@25,16
-  - mug@12,14 captain.hold@0,6 wizard.standing@20,2 wizard.brows@27,9 captain.mouth_open@5,12 glitch.grin@18,15
+  - console@16,19 captain.hold@0,6 mug@12,13 pad@37,13 science_officer.hold@26,6
+  - console_static@16,19 captain.hold@0,6 mug@12,13 pad@37,13 science_officer.hold@26,6
+  - console_static@16,19 captain.hold@0,6 mug@12,13 pad@37,13 science_officer.hold@26,6 glitch.crackle_a@17,10
+  - console_static@16,19 captain.hold@0,6 mug@12,13 pad@37,13 science_officer.hold@26,6 glitch.crackle_b@19,10 captain.mouth_open@5,12
+  - console@16,19 captain.standing@0,6 mug@12,13 pad@37,13 science_officer.hold@26,6 glitch.grin@19,10 captain.mouth_open@5,12
+  - console@16,19 captain.hold@0,6 mug@12,13 pad@37,13 science_officer.hold@26,6 glitch.reach@17,10 captain.mouth_open@5,12
+  - console@16,19 captain.standing@0,6 pad@37,13 science_officer.hold@26,6 mug_r@12,13 glitch.reach_grin@17,10 captain.mouth_open@5,12
+  - console@16,19 captain.standing@0,6 pad@37,13 science_officer.hold@26,6 mug_r@12,7 glitch.swell_a@18,9 arm_a@17,9 captain.mouth_open@5,12
+  - console@16,19 captain.standing@0,6 pad@37,13 science_officer.hold@26,6 mug_r@11,6 glitch.swell_b@17,6 arm_b@16,8 captain.mouth_open@5,12
+  - console@16,19 captain.standing@0,6 pad@37,13 science_officer.hold@26,6 mug_r@12,7 glitch.freeze@19,10 arm_a@17,9 captain.mouth_open@5,12
+  - console@16,19 captain.standing@0,6 pad@37,13 science_officer.hold@26,6 mug_r@12,7 glitch.grey@19,10 arm_a_grey@17,9 captain.mouth_open@5,12
+  - console@16,19 captain.standing@0,6 pad@37,13 science_officer.hold@26,6 mug_r@12,7 glitch.crumble_a@19,10 captain.mouth_open@5,12
+  - console@16,19 captain.standing@0,6 pad@37,13 science_officer.hold@26,6 mug_r@12,8 glitch.crumble_b@19,10 captain.mouth_open@5,12
+  - console@16,19 captain.hold_out@0,6 pad@37,13 science_officer.hold@26,6 mug_r@12,9 glitch.crumble_c@19,10 captain.mouth_open@5,12
 endings:
   big:
-    - mug@12,14 captain.hold@0,6 wizard.standing@20,2 wizard.shrug_left@21,13 spark@18,12 glitch.grin@18,15
-    - mug@12,14 captain.hold@0,6 wizard.standing@20,2 wizard.shrug_left@21,13 spark@17,18 glitch.grin@18,15
-    - mug@12,14 captain.hold@0,6 wizard.standing@20,2 wizard.shrug_left@21,13 glitch.hop@17,10 burst@16,21
-    - mug@12,14 captain.hold@0,6 wizard.standing@20,2 glitch.hop@14,7 captain.mouth_open@5,12 burst@15,21
-    - mug@12,14 captain.hold@0,6 wizard.standing@20,2 glitch.fallen@12,19
-    - mug@12,14 captain.hold@0,6 wizard.standing@20,2 glitch.fallen@12,19 dizzy@14,16
-    - mug@12,14 captain.hold@0,6 wizard.standing@20,2 glitch.grin@10,15
-    - mug@12,14 captain.hold@0,6 wizard.standing@20,2 glitch.run_a@6,15
-    - mug@12,14 captain.hold@0,6 wizard.standing@20,2 glitch.run_b@1,15
-    - mug@12,14 captain.hold@0,6 wizard.standing@20,2 zap_a@2,17
-    - mug@12,14 captain.hold@0,6 wizard.standing@20,2 wizard.shrug_left@21,13 captain.blink@4,10 zap_a@1,17
-    - mug@12,8 captain.wave@0,6 wizard.standing@20,2 zap_a@19,2 wizard.staff_high@17,3
+    - console_static@16,19 captain.hold_out@0,6 pad@37,13 science_officer.hold@26,6 mug@13,11
+    - console@16,19 captain.hold_out@0,6 pad@37,13 science_officer.hold@26,6 mug@13,11 glitch.respawn_a@19,10
+    - console@16,19 captain.hold_out@0,6 pad@37,13 science_officer.hold@26,6 mug@13,11 glitch.respawn_b@19,10
+    - console@16,19 captain.hold@0,6 mug@12,13 pad@37,13 science_officer.hold@26,6 glitch.standing@19,10 glitch.tally_1@22,5
+    - console@16,19 captain.hold@0,6 mug@12,13 pad_1@37,13 science_officer.hold@26,6 glitch.grin@19,10 glitch.tally_1@22,5
+    - console@16,19 captain.hold@0,6 mug@12,13 pad_1@37,13 science_officer.hold@26,6 glitch.standing@19,10 glitch.tally_1@22,5 science_officer.blink@30,10
+    - console@16,19 captain.hold@0,6 mug@12,13 pad_1@37,13 science_officer.hold@26,6 glitch.reach@17,10 glitch.tally_1@22,5
+    - console@16,19 captain.standing@0,6 pad_1@37,13 science_officer.hold@26,6 mug_r@12,13 glitch.reach_grin@17,10 glitch.tally_1@22,5 captain.mouth_open@5,12
+    - console@16,19 captain.standing@0,6 pad_1@37,13 science_officer.hold@26,6 mug_r@12,7 glitch.swell_a@18,9 arm_a@17,9 glitch.tally_1@22,4 captain.mouth_open@5,12
+    - console@16,19 captain.standing@0,6 pad_1@37,13 science_officer.hold@26,6 mug_r@11,6 glitch.swell_b@17,6 arm_b@16,8 glitch.tally_1@22,1 captain.mouth_open@5,12
+    - console@16,19 captain.standing@0,6 pad_1@37,13 science_officer.hold@26,6 mug_r@12,7 glitch.freeze@19,10 arm_a@17,9 glitch.tally_1@22,5 captain.mouth_open@5,12
+    - console@16,19 captain.standing@0,6 pad_1@37,13 science_officer.hold@26,6 mug_r@12,7 glitch.grey@19,10 arm_a_grey@17,9 glitch.tally_1@22,5 captain.mouth_open@5,12
+    - console@16,19 captain.standing@0,6 pad_1@37,13 science_officer.hold@26,6 mug_r@12,7 glitch.crumble_a@19,10 glitch.tally_1@22,5 captain.mouth_open@5,12
+    - console@16,19 captain.standing@0,6 pad_1@37,13 science_officer.hold@26,6 mug_r@12,8 glitch.crumble_b@19,10 glitch.tally_1@22,5 captain.mouth_open@5,12
+    - console@16,19 captain.hold_out@0,6 pad_1@37,13 science_officer.hold@26,6 mug_r@12,9 glitch.crumble_c@19,10 glitch.tally_1@22,5 captain.mouth_open@5,12
+    - console@16,19 captain.hold_out@0,6 pad_1@37,13 science_officer.hold@26,6 mug@13,11 glitch.tally_1@22,5
+    - console@16,19 captain.hold_out@0,6 pad_1@37,13 science_officer.hold@26,6 mug@13,11 glitch.tally_1@22,5
+    - console@16,19 captain.hold_out@0,6 pad_1@37,13 science_officer.hold@26,6 mug@13,11 glitch.respawn_a@19,10 glitch.tally_1@22,5
+    - console@16,19 captain.hold_out@0,6 pad_1@37,13 science_officer.hold@26,6 mug@13,11 glitch.respawn_b@19,10 glitch.tally_1@22,5
+    - console@16,19 captain.hold@0,6 mug@12,13 pad_2@37,13 science_officer.hold@26,6 glitch.grin@19,10 glitch.tally_2@21,5
+    - console@16,19 captain.hold@0,6 mug@12,13 captain.eyes_right@2,10 science_officer.arms_crossed@26,6 glitch.standing@19,10 glitch.tally_2@21,5
+    - console@16,19 captain.hold@0,6 mug@12,13 captain.eyes_right@2,10 science_officer.arms_crossed@26,6 glitch.grin@19,10 glitch.tally_2@21,5
   moderate:
-    - mug@12,14 captain.hold@0,6 wizard.standing@19,2 wizard.shrug_left@20,13 glitch.grin@17,15
-    - mug@12,14 captain.hold@0,6 wizard.standing@18,2 glitch.hop@19,10
-    - mug@12,14 captain.hold@0,6 wizard.standing@18,2 glitch.hands_up@22,5
-    - mug@12,14 captain.hold@0,6 wizard.standing@18,2 wizard.star_gone@27,5 glitch.hands_up@22,5 star@23,0
-    - mug@12,14 captain.hold@0,6 wizard.standing@18,2 wizard.star_gone@27,5 glitch.run_a@16,15 star@17,9
-    - mug@12,14 captain.hold@0,6 wizard.standing@18,2 wizard.star_gone@27,5 glitch.run_b@10,15 star@11,9
-    - mug@12,14 captain.hold@0,6 wizard.standing@18,2 wizard.star_gone@27,5 glitch.run_a@4,15 star@5,9
-    - mug@12,14 captain.hold@0,6 wizard.standing@18,2 wizard.star_gone@27,5 wizard.hand_to_hat_thin@29,5 wizard.brows@25,9 captain.mouth_open@5,12
+    - console_static@16,19 captain.hold_out@0,6 pad@37,13 science_officer.hold@26,6 mug@13,11 splash_big@13,6
+    - console@16,19 captain.hold_out@0,6 pad@37,13 science_officer.hold@26,6 mug@13,11 splash_big@14,8 glitch.respawn_a@19,10
+    - console@16,19 captain.hold_out@0,6 pad@37,13 science_officer.hold@26,6 mug@13,11 splash_big@9,15 glitch.respawn_b@19,10
+    - console@16,19 captain.hold@0,6 mug@12,13 pad@37,13 science_officer.hold@26,6 glitch.standing@19,10 glitch.tally_1@22,5 splash_big@6,19 puddle@8,23
+    - console@16,19 captain.hold@0,6 mug@12,13 pad@37,13 science_officer.hold@26,6 glitch.grin@19,10 glitch.tally_1@22,5 puddle@8,23 captain.mouth_open@5,12
+    - console@16,19 captain.hold@0,6 mug@12,13 pad@37,13 science_officer.hold@26,6 glitch.standing@19,10 glitch.tally_1@22,5 puddle@8,23 captain.blink@4,10
+    - console@16,19 captain.hold@0,6 mug@12,13 pad@37,13 science_officer.hold@26,6 glitch.grin@19,10 glitch.tally_1@22,5 puddle@8,23
   poor:
-    - mug@12,14 captain.hold@0,6 wizard.standing@20,2 glitch.grin@17,15
-    - mug@12,14 captain.hold@0,6 wizard.standing@20,2 glitch.hop@19,10
-    - mug@12,14 captain.hold@0,6 wizard.standing_hatless@20,2 wizard.brows@27,9 glitch.hands_up@21,6 hat@18,0
-    - mug@12,14 captain.hold@0,6 wizard.standing_hatless@20,2 wizard.brows@27,9 glitch.standing@19,15 hat@16,13
-    - captain.standing@0,6 wizard.standing_hatless@20,2 wizard.brows@27,9 captain.mouth_open@5,12 glitch.run_a@14,15 hat@11,13 mug@21,18
-    - captain.standing@0,6 wizard.standing_hatless@20,2 wizard.brows@27,9 captain.mouth_open@5,12 glitch.run_b@8,15 hat@5,13 mug@15,18
-    - captain.standing@0,6 wizard.standing_hatless@20,2 wizard.brows@27,9 captain.mouth_open@5,12 glitch.run_a@3,15 hat@0,13 mug@10,18
-    - captain.standing@0,6 wizard.standing_hatless@20,2 wizard.brows@27,9 captain.mouth_open@5,12
+    - console@16,19 captain.arms_up@0,6 pad@37,13 science_officer.hold@26,6 mug_r@12,13 captain.mouth_open@5,12
+    - console@16,19 captain.arms_up@0,6 pad@37,13 science_officer.hold@26,6 mug_r@12,17 captain.mouth_open@5,12
+    - console@16,19 captain.sat@3,10 pad@37,13 science_officer.hold@26,6 mug_r@12,19 splash@11,17 splash@18,19
+    - console@16,19 captain.sat@3,10 pad@37,13 science_officer.hold@26,6 mug_r@12,19 puddle@7,23 glitch.respawn_a@19,10
+    - console@16,19 captain.sat@3,10 pad@37,13 science_officer.hold@26,6 mug_r@12,19 puddle@7,23 glitch.standing@19,10 glitch.tally_1@22,5
+    - console@16,19 captain.sat@3,10 pad@37,13 science_officer.hold@26,6 mug_r@12,19 puddle@7,23 glitch.freeze@19,10 glitch.tally_1@22,5
+    - console@16,19 captain.sat@3,10 pad@37,13 science_officer.hold@26,6 puddle@7,23 glitch.crumble_b@19,10 glitch.tally_1@22,5
+    - console@16,19 captain.sat@3,10 pad@37,13 science_officer.hold@26,6 puddle@7,23 glitch.tally_1@22,5
+    - console@16,19 captain.sat@3,10 pad@37,13 science_officer.hold@26,6 puddle@7,23 glitch.tally_1@22,5
+    - captain.sat@5,10 science_officer.facepalm@26,6 pad@37,13 mug_inv@1,5 glitch.respawn_b@8,2 puddle@7,23
+    - captain.sat@5,10 science_officer.facepalm@26,6 pad@37,13 mug_inv@1,5 glitch.reach@6,2 glitch.tally_2@16,3 drops_a@2,10 face_drips@12,12 puddle@7,23
+    - captain.sat@5,10 science_officer.facepalm@26,6 pad@37,13 mug_inv@1,5 glitch.reach_grin@6,2 glitch.tally_2@16,3 drops_b@2,14 face_drips@12,13 puddle@7,23 splash@3,21
