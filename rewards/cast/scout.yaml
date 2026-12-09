@@ -23,6 +23,9 @@
 #   snigger   7x2, a sneering grin with fangs, over the mouth at head x+2,
 #             head y+6: standing/draw +2,+6; sneak +3,+8; run +4,+7
 # Every pose also has a mirrored, left-facing copy named <pose>_l (overlay offsets mirror too).
+#   draw     16x18, bow drawn, arrow nocked, aimed right along y+8; the
+# Added in Chapter 27: scowl, 7x2, a frown over the mouth (placed like
+# snigger, at standing +2,+6).
 palette:
   S: "#a39b4e"   # skin, sallow olive
   K: "#1a1a1a"   # brows, mouth, belt, boots
@@ -374,3 +377,7 @@ poses:
     ....CC.CC....
     ....CC.CC....
     ...KKK.KKK...
+  # Added in Chapter 27: scowl, a frown over the mouth (scorn at a loss)
+  scowl: |
+    SWKKKSS
+    SKSSSKS
