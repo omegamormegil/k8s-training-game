@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 import yaml
+from rich.text import Text
 
 from game.rewards import (
     BIG,
@@ -14,8 +15,10 @@ from game.rewards import (
     CAST_DIR,
     DEFAULT_DELAY,
     ENDINGS,
+    MAX_BIG_SUCCESS_LEAD,
     MAX_REWARD_SECONDS,
     MAX_SCENE_COLOURS,
+    MIN_BIG_SUCCESS_LEAD,
     MODERATE,
     POOR,
     REWARDS_DIR,
@@ -249,6 +252,42 @@ def test_duration_is_the_opening_plus_the_ending():
     assert s.ending_duration(POOR) == pytest.approx(0.25 * 2)
 
 
+def scene_with_ending_lengths(big, moderate, poor, delay=0.25):
+    """A Scene whose Endings run this many frames each."""
+    dot = (Placement("dot", 0, 0),)
+    endings = {BIG: [dot] * big, MODERATE: [dot] * moderate, POOR: [dot] * poor}
+    return Scene(name="lengths", theme="quest", sprites={"dot": [[R]]}, opening=[dot], endings=endings, delay=delay)
+
+
+def test_a_reward_runs_at_most_seven_and_a_half_seconds_and_the_big_success_leads_by_one_to_two():
+    assert MAX_REWARD_SECONDS == 7.5
+    assert (MIN_BIG_SUCCESS_LEAD, MAX_BIG_SUCCESS_LEAD) == (1.0, 2.0)
+
+
+def test_the_big_success_lead_is_over_the_longer_of_the_other_two_endings():
+    assert scene_with_ending_lengths(8, 4, 2).big_success_lead == pytest.approx(1.0)  # 2 s against the Moderate success's 1 s
+    assert scene_with_ending_lengths(8, 2, 6).big_success_lead == pytest.approx(0.5)  # against the Poor outcome's 1.5 s
+    assert scene_with_ending_lengths(2, 4, 2).big_success_lead == pytest.approx(-0.5)  # shorter
+
+
+@pytest.mark.parametrize(
+    "big, moderate, poor, delay, longer",
+    [
+        (8, 4, 2, 0.25, True),  # 1 s longer
+        (12, 4, 2, 0.25, True),  # 2 s longer
+        (10, 2, 4, 0.25, True),  # the Poor outcome may be the longer of the other two
+        (7, 2, 2, 0.2, True),  # 1.4 - 0.4: exactly 1 s, give or take a float
+        (30, 10, 3, 0.1, True),  # 3.0 - 1.0: exactly 2 s, give or take a float
+        (7, 4, 2, 0.25, False),  # 0.75 s longer: not enough
+        (13, 4, 2, 0.25, False),  # 2.25 s longer: too much
+        (4, 4, 2, 0.25, False),  # no longer at all
+        (2, 4, 2, 0.25, False),  # shorter
+    ],
+)
+def test_the_big_success_runs_one_to_two_seconds_longer_than_the_other_endings(big, moderate, poor, delay, longer):
+    assert scene_with_ending_lengths(big, moderate, poor, delay).big_success_runs_longer is longer
+
+
 def test_delay_and_status_have_defaults_and_a_note_is_read():
     s = parse_scene(TINY.replace("delay: 0.25\n", "status: tossed\nnote: too busy\n"), name="dots")
     assert s.delay == DEFAULT_DELAY
@@ -329,6 +368,65 @@ def test_every_scene_file_needs_a_chapter_number_of_its_own(tmp_path, filenames)
 def test_a_bad_scene_file_names_itself(tmp_path):
     (tmp_path / "001_broken.yaml").write_text(TINY.replace("theme: quest", "theme: western"))
     with pytest.raises(ValueError, match="001_broken.yaml"):
+        load_scenes(str(tmp_path))
+
+
+# --- Captions --------------------------------------------------------------
+
+
+def with_caption(caption):
+    """TINY with a `caption:` line, given as the YAML that follows the key."""
+    return TINY.replace("delay: 0.25\n", f"delay: 0.25\ncaption:{caption}\n")
+
+
+def test_a_scene_has_no_caption_unless_it_says_so():
+    s = parse_scene(TINY, name="dots")
+    assert [s.caption(e) for e in ENDINGS] == ["", "", ""]
+    assert Reward(s, BIG).caption == ""
+
+
+def test_one_caption_shows_under_every_ending():
+    s = parse_scene(with_caption(' "Restarts: 3"'), name="dots")
+    assert [s.caption(e) for e in ENDINGS] == ["Restarts: 3"] * 3
+    assert Reward(s, POOR).caption == "Restarts: 3"
+
+
+def test_a_caption_can_be_given_per_ending_and_endings_left_out_show_none():
+    s = parse_scene(with_caption('\n  big: "Restarts: 0"\n  poor: "Restarts: 99"'), name="dots")
+    assert (s.caption(BIG), s.caption(MODERATE), s.caption(POOR)) == ("Restarts: 0", "", "Restarts: 99")
+    assert Reward(s, MODERATE).caption == ""
+
+
+@pytest.mark.parametrize(
+    "caption, message",
+    [
+        (" " + "x" * (CANVAS_WIDTH + 1), "40 characters"),  # wider than the canvas
+        ("\n  big: " + "x" * (CANVAS_WIDTH + 1), "40 characters"),  # one Ending's, too
+        (" |\n  two\n  lines", "one line"),
+        (" 3", "text"),  # not a string
+        ("\n  big: [a, b]", "text"),
+        ("\n  awful: oops", "awful"),  # an unknown Ending
+        ("\n  Big: oops", "Big"),  # Ending names are lower case
+        (" [a, b]", "text"),
+        (' ""', "empty"),  # say nothing by leaving the key out
+        (' "   "', "empty"),
+        ("\n  poor: ''", "empty"),
+        (' " Restarts: 3"', "spaces"),  # centring is the game's job
+        (' "Restarts: 3 "', "spaces"),
+    ],
+)
+def test_rejects_a_malformed_caption(caption, message):
+    with pytest.raises(ValueError, match=message):
+        parse_scene(with_caption(caption), name="bad")
+
+
+def test_a_caption_as_wide_as_the_canvas_is_fine():
+    assert parse_scene(with_caption(" " + "x" * CANVAS_WIDTH), name="dots").caption(BIG) == "x" * CANVAS_WIDTH
+
+
+def test_a_bad_caption_names_its_file(tmp_path):
+    (tmp_path / "001_dots.yaml").write_text(with_caption("\n  awful: oops"))
+    with pytest.raises(ValueError, match="001_dots.yaml"):
         load_scenes(str(tmp_path))
 
 
@@ -563,6 +661,34 @@ def test_a_frame_renders_as_twelve_lines_of_forty_cells():
     assert len(cells) == 12 and all(len(line) == 40 for line in cells)
 
 
+def test_a_caption_shows_centred_and_dim_on_the_line_under_the_scene():
+    from game.ui import pixel_art
+
+    assert len(pixel_art(blank()).plain.split("\n")) == 12  # no caption, no extra line
+    art = pixel_art(blank(), "Restarts: 3")
+    lines = art.plain.split("\n")
+    assert len(lines) == 13
+    assert lines[-1].strip() == "Restarts: 3"
+    assert lines[-1].index("R") == (CANVAS_WIDTH - len("Restarts: 3")) // 2  # centred on the 40-column canvas
+    last = art.plain.rindex("\n") + 1
+    assert [str(span.style) for span in art.spans if span.end > last] == ["dim italic"]
+
+
+def test_a_reward_shows_its_endings_caption_for_the_whole_reward(monkeypatch):
+    from game import ui
+    from tests.test_teasers import Keys
+
+    monkeypatch.setattr(ui, "_KeyWatcher", lambda: Keys())
+    shown = []
+    monkeypatch.setattr(ui, "pixel_art", lambda pixels, caption="": shown.append(caption) or Text(caption))
+    captioned = parse_scene(with_caption('\n  big: "Restarts: 0"'), name="dots")
+    ui.play_reward(Reward(captioned, BIG))
+    assert shown == ["Restarts: 0"] * 3  # the opening's two frames and the Ending's one
+    shown.clear()
+    ui.play_reward(Reward(captioned, POOR))
+    assert shown == [""] * 4
+
+
 # --- Review ----------------------------------------------------------------
 
 
@@ -612,3 +738,43 @@ def test_rejects_an_unknown_review_decision(tmp_path):
     with pytest.raises(ValueError, match="status"):
         record_review(str(path), "maybe")
     assert path.read_text() == TINY
+
+
+# --- The preview tool ------------------------------------------------------
+
+
+def test_the_preview_tool_plays_and_prints_the_endings_from_worst_to_best():
+    from scripts import preview_rewards
+
+    s = parse_scene(TINY, name="dots")
+    assert [t.name for t in preview_rewards.takes(s)] == ["poor outcome", "moderate success", "big success"]
+    assert [t.frames for t in preview_rewards.takes(s)] == [s.opening + s.endings[e] for e in (POOR, MODERATE, BIG)]
+    assert [t.max_seconds for t in preview_rewards.takes(s)] == [MAX_REWARD_SECONDS] * 3
+    labels = [label for label, _, _ in preview_rewards.sections(s)]
+    assert [label.split(" (")[0] for label in labels] == ["opening", "Poor outcome", "Moderate success", "Big success"]
+
+
+def test_the_preview_tool_shows_each_endings_caption():
+    from scripts import preview_rewards
+
+    s = parse_scene(with_caption('\n  big: "Restarts: 0"\n  poor: "Restarts: 99"'), name="dots")
+    assert [t.caption for t in preview_rewards.takes(s)] == ["Restarts: 99", "", "Restarts: 0"]
+    assert [caption for _, _, caption in preview_rewards.sections(s)] == ["", "Restarts: 99", "", "Restarts: 0"]
+    shared = parse_scene(with_caption(' "Restarts: 3"'), name="dots")
+    assert {caption for _, _, caption in preview_rewards.sections(shared)} == {"Restarts: 3"}  # the opening's too
+
+
+def test_the_preview_tool_warns_when_the_big_success_isnt_one_to_two_seconds_longer():
+    from scripts import preview_rewards
+
+    assert preview_rewards.length_warning(scene_with_ending_lengths(8, 4, 2)) is None
+    too_little = preview_rewards.length_warning(scene_with_ending_lengths(7, 4, 2))
+    assert too_little == (
+        "Length: the Big success runs 1.8 s, 0.8 s longer than the other Endings; it should run 1-2 s longer."
+    )
+    too_much = preview_rewards.length_warning(scene_with_ending_lengths(14, 4, 2))
+    assert "3.5 s, 2.5 s longer than" in too_much
+    shorter = preview_rewards.length_warning(scene_with_ending_lengths(2, 4, 2))
+    assert "0.5 s, 0.5 s shorter than" in shorter
+    same = preview_rewards.length_warning(scene_with_ending_lengths(4, 4, 2))
+    assert "1.0 s, no longer than" in same

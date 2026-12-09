@@ -3,7 +3,8 @@
 Each Scene is a YAML file under rewards/ (see rewards/README.md for the
 format and the art guideline): a palette, sprites drawn as letter grids, an
 opening, and three Endings (a Big success, a Moderate success and a Poor
-outcome), each frame placing sprites on a 40 x 24 pixel canvas. The number
+outcome), each frame placing sprites on a 40 x 24 pixel canvas, and an
+optional one-line caption shown under it. The number
 its file name starts with is its Chapter: its place in the Story. The Cast, the Story's recurring characters, are
 defined once each in rewards/cast/<name>.yaml (a palette and poses), and a
 frame places one of their poses as `<name>.<pose>@x,y`. Palette letters are
@@ -38,7 +39,10 @@ BIG, MODERATE, POOR = "big", "moderate", "poor"
 ENDINGS = (BIG, MODERATE, POOR)
 ENDING_NAMES = {BIG: "Big success", MODERATE: "Moderate success", POOR: "Poor outcome"}
 CANVAS_WIDTH, CANVAS_HEIGHT = 40, 24  # pixels; two pixels per terminal line
-MAX_REWARD_SECONDS = 6.0  # opening + Ending; a Reward is cut off after this, whatever its Scene says
+MAX_REWARD_SECONDS = 7.5  # opening + Ending; a Reward is cut off after this, whatever its Scene says
+# The Big success runs this many seconds longer than the longer of
+# the other two Endings, Ending frames only (see Scene.big_success_runs_longer).
+MIN_BIG_SUCCESS_LEAD, MAX_BIG_SUCCESS_LEAD = 1.0, 2.0
 MAX_TEASER_SECONDS = 2.5  # a Launch teaser runs about 2 seconds, and is cut off after this
 # Milestone celebrations are "bigger" by a few more frames, not cinematic:
 MAX_CELEBRATION_SECONDS = 5.0  # a Competency celebration runs 3 to 5 seconds
@@ -54,7 +58,7 @@ REVIEW_STATUSES = (PENDING, APPROVED, TOSSED)
 
 Pixels = List[List[Optional[str]]]  # rows of '#rrggbb' colours, None where transparent
 _COMMON_KEYS = {"theme", "delay", "status", "note", "palette", "sprites"}
-_SCENE_KEYS = _COMMON_KEYS | {"opening", "endings"}  # a Story Scene: an opening and three Endings
+_SCENE_KEYS = _COMMON_KEYS | {"opening", "endings", "caption"}  # a Story Scene: an opening and three Endings
 _POOL_SCENE_KEYS = _COMMON_KEYS | {"frames"}  # a Pool Scene: just its frames
 T = TypeVar("T")
 _CAST_KEYS = {"palette", "poses"}
@@ -131,11 +135,18 @@ class Scene:
     status: str = PENDING  # review status, one of REVIEW_STATUSES
     note: str = ""  # why it was tossed, or anything else the reviewer noted
     chapter: Optional[int] = None  # its place in the Story, from the file name
+    # big, moderate and poor -> the line shown under the Scene with that
+    # Ending; an Ending left out shows none
+    captions: Dict[str, str] = field(default_factory=dict)
 
     @property
     def colours(self) -> Set[str]:
         """Every colour the Scene's sprites can show, its Cast's included."""
         return _colours(self.sprites)
+
+    def caption(self, ending: str) -> str:
+        """The line shown under the Scene with this Ending, or "" for none."""
+        return self.captions.get(ending, "")
 
     def render(self, frame: Frame) -> Pixels:
         return _render(self.sprites, frame)
@@ -146,6 +157,20 @@ class Scene:
     def duration(self, ending: str) -> float:
         """How long the opening plus this Ending plays."""
         return self.delay * len(self.opening) + self.ending_duration(ending)
+
+    @property
+    def big_success_lead(self) -> float:
+        """How many seconds longer the Big success runs than the longer of the
+        Moderate success and the Poor outcome (negative if it's shorter)."""
+        return self.ending_duration(BIG) - max(self.ending_duration(MODERATE), self.ending_duration(POOR))
+
+    @property
+    def big_success_runs_longer(self) -> bool:
+        """Whether the Big success runs MIN_BIG_SUCCESS_LEAD to
+        MAX_BIG_SUCCESS_LEAD seconds longer than the other Endings, as the art
+        guideline asks."""
+        tolerance = 1e-9  # frames x delay in floats: 0.2 * 7 - 0.2 * 2 is a hair over 1
+        return MIN_BIG_SUCCESS_LEAD - tolerance <= self.big_success_lead <= MAX_BIG_SUCCESS_LEAD + tolerance
 
 
 @dataclass
@@ -206,6 +231,10 @@ class Reward:
     @property
     def delay(self) -> float:
         return self.scene.delay
+
+    @property
+    def caption(self) -> str:
+        return self.scene.caption(self.ending)
 
 
 class Story:
@@ -432,6 +461,32 @@ def _parse_endings(raw_endings, sprites: Dict[str, Pixels], cast: Dict[str, Cast
     return endings
 
 
+def _parse_captions(raw) -> Dict[str, str]:
+    """A Scene's optional `caption`: one line shown under every Ending, or a
+    mapping from Ending to its own line. Each fits the canvas's width."""
+    if raw is None:
+        return {}
+    captions = raw if isinstance(raw, dict) else dict.fromkeys(ENDINGS, raw)
+    unknown = [str(e) for e in captions if e not in ENDINGS]
+    if unknown:
+        raise ValueError(f"caption Endings are big, moderate and poor; got {', '.join(unknown)}")
+    lines = {}
+    for ending, text in captions.items():
+        if not isinstance(text, str):
+            raise ValueError(f"a caption is a line of text, got {text!r}")
+        line = text.rstrip("\n")  # a `|` block ends in one
+        if "\n" in line or "\r" in line:
+            raise ValueError(f"a caption is one line, got {text!r}")
+        if not line.strip():
+            raise ValueError("a caption can't be empty: leave out the Ending (or the key) to show none")
+        if line != line.strip():
+            raise ValueError(f"a caption has no leading or trailing spaces (the game centres it), got {text!r}")
+        if len(line) > CANVAS_WIDTH:
+            raise ValueError(f"a caption is at most {CANVAS_WIDTH} characters (the canvas's width), got {text!r}")
+        lines[ending] = line
+    return lines
+
+
 def _parse_details(data: dict) -> Tuple[dict, Dict[str, Pixels]]:
     """What every Scene file has, in the Story or a Pool: its theme, delay,
     review status and note (as keyword arguments), and its own sprites."""
@@ -472,7 +527,8 @@ def parse_scene(text: str, name: str, path: str = "", cast: Optional[Dict[str, C
     opening = _parse_frames(data.get("opening", []), sprites, cast, "opening")
     endings = _parse_endings(data.get("endings"), sprites, cast)
     _add_cast_poses(sprites, opening + [f for e in ENDINGS for f in endings[e]], cast)
-    return Scene(name=name, sprites=sprites, opening=opening, endings=endings, path=path, **details)
+    captions = _parse_captions(data.get("caption"))
+    return Scene(name=name, sprites=sprites, opening=opening, endings=endings, path=path, captions=captions, **details)
 
 
 def parse_pool_scene(text: str, name: str, path: str = "", cast: Optional[Dict[str, CastMember]] = None) -> PoolScene:

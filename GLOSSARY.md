@@ -108,6 +108,10 @@ How a Scene in the Story turns out. Every Scene in the Story has three: a **Big 
 **Reward level**:
 Which Ending the learner's pass earns, set by how many hints they revealed: none (Mastered) earns the Big success, one or two earn the Moderate success, and three or four (up to the Full answer) earn the Poor outcome.
 
+**Caption**:
+One optional line of text shown under a Scene in the Story, for what the art alone can't make clear, such as "Restarts: 3" under a crash-looping gremlin. A Scene has one Caption for every Ending or one per Ending; most Scenes have none.
+_Avoid_: subtitle, label
+
 **Milestone celebration**:
 A longer Scene played, after the Exercise's Reward, when a pass masters a Competency or a whole Track: a **Competency celebration**, or the **Track finale**, the biggest piece in the game, which plays instead when both are mastered at once. Each is picked from its own Pool. Mastering a Domain gets a one-line message instead.
 
