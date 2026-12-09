@@ -1,0 +1,342 @@
+# The Wizard raises a glowing wall of light between himself (left) and a
+# charging Skeleton soldier (right).
+# The canvas is tight: the Wizard is 20 wide and the soldier 14, so the wall
+# stands at x=20 and the soldier can only back off a few pixels.
+# big: the soldier charges, bounces off the wall and falls apart (skull, ribs
+#      and bones flying); the wall pulses brighter and the Wizard twirls his
+#      staff in a ring of sparkles.
+# moderate: the wall holds but cracks and flickers; the soldier lowers his
+#      shield, backs off a step and turns away.
+# poor: the wall flickers out, the soldier strolls through and bonks the
+#      Wizard on the hat, which crumples; stars circle his head.
+# The Wizard and the Skeleton soldier are from the Cast library; the wall,
+# sparkles and crumpled hat are the Scene's own sprites.
+theme: quest
+status: pending
+delay: 0.15
+palette:
+  C: "#b2f0f7"   # wall: pale cyan
+  c: "#66d9e8"   # wall: cyan
+  Y: "#ffd43b"   # gold
+  w: "#ffffff"   # shimmer
+  K: "#1a1a1a"   # crack
+  B: "#3b5bdb"   # crumpled hat
+  D: "#24389c"   # hat brim
+sprites:
+  wall_low: |
+    ...
+    ...
+    ...
+    ...
+    ...
+    ...
+    ...
+    ...
+    ...
+    ...
+    ...
+    ...
+    ...
+    ...
+    ...
+    ...
+    YYY
+    CwC
+    CcC
+    CCC
+    CcC
+    wCC
+    CcC
+    YYY
+  wall_mid: |
+    ...
+    ...
+    ...
+    ...
+    ...
+    ...
+    ...
+    ...
+    YYY
+    CwC
+    CcC
+    CCC
+    CcC
+    wCC
+    CcC
+    CCC
+    CcC
+    CwC
+    CcC
+    CCC
+    CcC
+    wCC
+    CcC
+    YYY
+  wall_a: |
+    YYY
+    CwC
+    CcC
+    CCC
+    CcC
+    wCC
+    CcC
+    CCC
+    CcC
+    CwC
+    CcC
+    CCC
+    CcC
+    wCC
+    CcC
+    CCC
+    CcC
+    CwC
+    CcC
+    CCC
+    CcC
+    wCC
+    CcC
+    YYY
+  wall_b: |
+    YYY
+    Ccw
+    CCC
+    CcC
+    CCC
+    CwC
+    CCC
+    CcC
+    CCC
+    Ccw
+    CCC
+    CcC
+    CCC
+    CwC
+    CCC
+    CcC
+    CCC
+    Ccw
+    CCC
+    CcC
+    CCC
+    CwC
+    CCC
+    YYY
+  wall_bright: |
+    YYY
+    wCw
+    YwY
+    www
+    YwY
+    wCw
+    YwY
+    www
+    YwY
+    wCw
+    YwY
+    www
+    YwY
+    wCw
+    YwY
+    www
+    YwY
+    wCw
+    YwY
+    www
+    YwY
+    wCw
+    YwY
+    YYY
+  wall_crack: |
+    YYY
+    CCC
+    CcC
+    CCC
+    .K.
+    KK.
+    .KC
+    CK.
+    KK.
+    .K.
+    .KK
+    CK.
+    .KK
+    KK.
+    .K.
+    CKC
+    CcC
+    CCC
+    CcC
+    CCC
+    CcC
+    CCC
+    CcC
+    YYY
+  wall_flick: |
+    ...
+    .c.
+    C.C
+    ...
+    C.C
+    .c.
+    ...
+    .c.
+    C.C
+    ...
+    C.C
+    .c.
+    ...
+    .c.
+    C.C
+    ...
+    C.C
+    .c.
+    ...
+    .c.
+    C.C
+    ...
+    C.C
+    .c.
+  wall_ghost: |
+    ...
+    ...
+    .c.
+    C..
+    ...
+    ...
+    ...
+    .c.
+    ...
+    ...
+    C..
+    ...
+    .c.
+    ...
+    ...
+    ...
+    ...
+    C..
+    ...
+    ...
+    ...
+    ...
+    .c.
+    ...
+  wall_gone: |
+    ...
+    ...
+    ...
+    ...
+    ...
+    ...
+    .w.
+    ...
+    ...
+    ...
+    ...
+    ...
+    ...
+    ...
+    .w.
+    ...
+    ...
+    ...
+    ...
+    .w.
+    ...
+    ...
+    ...
+    ...
+  ring_a: |
+    ...w...
+    .......
+    .......
+    Y.....Y
+    .......
+    .......
+    ...w...
+  ring_b: |
+    .......
+    .w...Y.
+    .......
+    .......
+    .......
+    .Y...w.
+    .......
+  ring_c: |
+    ...Y...
+    .....w.
+    .......
+    w.....w
+    .......
+    .w.....
+    ...Y...
+  hat_squash: |
+    ...BBBBB...
+    .BBBYBBBBB.
+    DDDDDDDDDDD
+  stars_a: |
+    Y...w...Y
+    .w.Y.Y.w.
+    ..Y...Y..
+  stars_b: |
+    w...Y...w
+    .Y.w.w.Y.
+    ..w...w..
+  spark: |
+    .w.
+    wYw
+    .w.
+opening:
+  - wizard.standing@0,2 wizard.staff_low@17,5 skeleton_soldier.march_a_l@26,4
+  - wizard.standing@0,2 wizard.staff_low@17,5 skeleton_soldier.march_b_l@26,4
+  - wizard.standing@0,2 wizard.staff_high@15,2 wall_low@20,0 skeleton_soldier.march_a_l@25,4
+  - wizard.standing@0,2 wizard.staff_high@15,2 wall_mid@20,0 skeleton_soldier.march_b_l@24,4
+  - wall_a@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.march_a_l@23,4
+  - wall_b@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.attack_a_l@23,4
+endings:
+  big:
+    - wall_bright@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.attack_b_l@20,4 spark@21,13
+    - wall_bright@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.headless_l@26,4 skeleton_soldier.skull@31,0 skeleton_soldier.loose_rib@24,8 skeleton_soldier.loose_bone@33,6 spark@23,10
+    - wall_a@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.bone_pile@26,14 skeleton_soldier.skull@32,0 skeleton_soldier.loose_bone@33,4 skeleton_soldier.loose_rib@24,12
+    - wall_b@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.bone_pile@26,14 skeleton_soldier.loose_bone@30,9 skeleton_soldier.loose_rib@25,17
+    - wall_a@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.bone_pile@26,14 skeleton_soldier.loose_bone@23,21 skeleton_soldier.loose_rib@34,11
+    - wall_a@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.bone_pile@26,14 skeleton_soldier.loose_bone@23,21 skeleton_soldier.loose_rib@35,19 wizard.blink@5,10
+    - wall_bright@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.bone_pile@26,14 skeleton_soldier.loose_bone@23,21 ring_a@16,0
+    - wall_bright@20,0 wizard.standing@0,2 wizard.staff_high@15,1 skeleton_soldier.bone_pile@26,14 skeleton_soldier.loose_bone@23,21 ring_b@16,0
+    - wall_a@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.bone_pile@26,14 skeleton_soldier.loose_bone@23,21 ring_c@16,0
+    - wall_bright@20,0 wizard.standing@0,2 wizard.staff_high@15,1 skeleton_soldier.bone_pile@26,14 skeleton_soldier.loose_bone@23,21 ring_a@16,0
+    - wall_a@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.bone_pile@26,14 skeleton_soldier.loose_bone@23,21 ring_b@16,0
+    - wall_bright@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.bone_pile@26,14 skeleton_soldier.loose_bone@23,21 ring_c@16,0
+    - wall_b@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.bone_pile@26,14 skeleton_soldier.loose_bone@23,21 ring_a@16,0
+    - wall_bright@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.bone_pile@26,14 skeleton_soldier.loose_bone@23,21 ring_b@16,0 spark@24,6
+    - wall_a@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.bone_pile@26,14 skeleton_soldier.loose_bone@23,21 ring_c@16,0
+    - wall_bright@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.bone_pile@26,14 skeleton_soldier.loose_bone@23,21 ring_a@16,0 spark@24,6
+    - &bigend wall_b@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.bone_pile@26,14 skeleton_soldier.loose_bone@23,21
+    - *bigend
+    - *bigend
+  moderate:
+    - wall_bright@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.attack_b_l@20,4 spark@21,13
+    - wall_crack@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.block_l@23,4
+    - wall_crack@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.block_l@24,4
+    - wall_flick@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.block_l@24,4
+    - wall_crack@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.standing_l@25,4
+    - wall_flick@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.standing_l@26,4
+    - wall_crack@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.standing_l@26,4 wizard.blink@5,10
+    - wall_crack@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.about_turn@26,4
+    - &modend wall_crack@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.standing@26,4
+    - *modend
+  poor:
+    - wall_flick@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.attack_a_l@23,4
+    - wall_ghost@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.attack_a_l@23,4
+    - wall_gone@20,0 wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.march_a_l@23,4
+    - wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.march_b_l@19,4
+    - wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.march_a_l@15,4
+    - wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.march_b_l@11,4
+    - wizard.standing@0,2 wizard.staff_high@15,2 skeleton_soldier.attack_a_l@11,4
+    - wizard.standing_hatless@0,2 hat_squash@4,6 skeleton_soldier.attack_a_l@11,4 stars_a@5,0
+    - wizard.standing_hatless@0,2 hat_squash@4,6 skeleton_soldier.attack_a_l@11,4 stars_b@5,0
+    - wizard.standing_hatless@0,2 hat_squash@4,6 skeleton_soldier.attack_a_l@11,4 stars_a@5,0
+    - &poorend wizard.standing_hatless@0,2 hat_squash@4,6 skeleton_soldier.attack_a_l@11,4 stars_b@5,0
+
