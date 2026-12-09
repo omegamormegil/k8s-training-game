@@ -1,28 +1,33 @@
-# Chapter 33, Raiders!: a spiky Raider ship swoops in and opens fire on the Starship.
-# Big success: the Starship dips under one shot and climbs over the next, turns and fires back
-#   (cyan bolt) and hits; the Raider ship limps off smoking while the Starship flies a victory loop.
-# Moderate success: it dodges most shots, one grazes its belly (a spark), it fires back once, and
-#   the Raider turns tail and flees.
-# Poor outcome: it dodges the wrong way into a shot, its tail is singed, and it spins away
-#   into the distance trailing smoke.
+# Chapter 33, Raiders!: a spiky Raider ship swoops in and opens fire on the Starship, in bursts of
+#   red-orange shots (two or three in flight at once, at different heights).
+# Big success: the Starship dips under the first burst, climbs over the second, turns and returns a
+#   volley (cyan bolts, the last one hitting); the Raider ship limps off smoking while the Starship
+#   flies a victory loop.
+# Moderate success: it ducks the first burst, a shot grazes its belly (a spark), more shots chase it,
+#   it fires back once, and the Raider turns tail and flees.
+# Poor outcome: it dodges the wrong way into the burst, its tail is singed, and it spins away
+#   into the distance trailing smoke while the Raider keeps firing after it.
 # The Starship and the Raider ship are from the Cast library; no new Cast poses. The Starship's own
-# bolts, sparks and smoke puffs are this Scene's.
+# bolts, sparks and smoke puffs, and the Raider's left-flying shot (lshot), are this Scene's.
 theme: starship
-status: approved
-note: "needs more projectiles"
+status: pending
 delay: 0.2
 palette:
   C: "#66d9e8"   # the Starship's bolt
   W: "#f1f8ff"   # bolt core
   F: "#fff0b3"   # spark core
-  Y: "#ffb347"   # spark
+  Y: "#ffb347"   # spark, shot head
   M: "#6d6d6d"   # smoke
+  R: "#e8391d"   # the Raider's shot
+  r: "#a3200f"   # shot tail
 sprites:
   cbolt: |
     .CCCW
   dshot: |
     CW
     .C
+  lshot: |
+    YRRr.
   spark: |
     .Y.
     YFY
@@ -31,49 +36,54 @@ sprites:
     .M.
     MMM
 opening:
-  - starship.idle@0,11
-  - starship.thrust@0,11
-  - raider.ship_l@21,0 starship.thrust@0,11
-  - raider.ship_l@21,3 starship.idle@0,11
-  - raider.ship_l@21,6 starship.thrust@0,11
-  - raider.ship_l@21,8 raider.ship_fire@18,13 starship.thrust@0,14
-  - raider.ship_l@21,8 raider.shot@13,13 starship.thrust@0,14
-  - raider.ship_l@21,8 raider.shot@6,13 starship.idle@0,14
+    - starship.idle@0,11
+    - starship.thrust@0,11
+    - raider.ship_l@21,0 starship.thrust@0,11
+    - raider.ship_l@21,3 starship.idle@0,11
+    - raider.ship_l@21,6 starship.thrust@0,11
+    - raider.ship_l@21,8 raider.ship_fire@18,13 starship.thrust@0,14
+    - raider.ship_l@21,8 raider.ship_fire@18,13 starship.thrust@0,14 lshot@13,13
+    - raider.ship_l@21,8 raider.ship_fire@18,13 starship.idle@0,14 lshot@7,13 lshot@13,10
 endings:
   big:
-    - raider.ship_l@21,8 raider.shot@0,13 starship.thrust@0,14
+    - raider.ship_l@21,8 raider.ship_fire@18,13 starship.thrust@0,14 lshot@1,13 lshot@7,10 lshot@13,12
+    - raider.ship_l@21,8 starship.thrust@0,14 lshot@1,10 lshot@7,12
+    - raider.ship_l@21,8 starship.thrust@0,14 lshot@1,12
     - raider.ship_l@21,8 raider.ship_fire@18,13 starship.nose_up@0,8
-    - raider.ship_l@21,8 raider.shot@13,13 starship.thrust@0,2
-    - raider.ship_l@21,8 raider.shot@6,13 starship.thrust@0,2
-    - raider.ship_l@21,8 starship.idle@0,2 dshot@26,7
-    - raider.ship_l@21,8 starship.thrust@0,2 dshot@28,9
-    - raider.ship_damaged_l@21,8 starship.idle@0,2 spark@28,9
-    - raider.ship_damaged_l@21,9 starship.thrust@0,2
+    - raider.ship_l@21,8 raider.ship_fire@18,13 starship.nose_up@0,3 lshot@13,15
+    - raider.ship_l@21,8 raider.ship_fire@18,13 starship.thrust@0,1 lshot@7,15 lshot@13,17
+    - raider.ship_l@21,8 starship.idle@0,1 lshot@1,15 lshot@7,17
+    - raider.ship_l@21,8 raider.ship_fire@18,13 starship.thrust@0,2 lshot@1,17 lshot@13,14 cbolt@26,7
+    - raider.ship_l@21,8 starship.idle@0,2 lshot@7,14 cbolt@32,7 cbolt@26,7
+    - raider.ship_l@21,8 raider.ship_fire@18,13 starship.thrust@0,2 lshot@1,14 lshot@13,16 cbolt@32,7 dshot@26,7
+    - raider.ship_l@21,8 starship.idle@0,2 lshot@7,16 dshot@28,9
+    - raider.ship_damaged_l@21,8 starship.thrust@0,2 spark@28,9
+    - raider.ship_damaged_l@21,9 starship.idle@0,2
     - raider.ship_damaged_l@21,11 starship.nose_up@0,1
     - raider.ship_damaged_l@21,13 starship.nose_up@3,0
     - puff@30,15 puff@27,18 starship.idle@6,0
     - puff@33,17 starship.nose_down@9,1
     - starship.nose_down@12,5 spark@4,7
-    - starship.nose_up@14,9
     - starship.thrust@15,11 spark@4,10
     - starship.idle@15,11 spark@10,8 spark@36,3
   moderate:
-    - raider.ship_l@21,8 raider.shot@0,13 starship.thrust@0,14
-    - raider.ship_l@21,8 raider.ship_fire@18,13 starship.nose_up@0,8
-    - raider.ship_l@21,8 raider.shot@13,13 starship.thrust@0,2
-    - raider.ship_l@21,8 raider.shot@7,13 starship.thrust@0,5
-    - raider.ship_l@21,8 starship.sputter@0,6 spark@10,12
-    - raider.ship_l@21,8 starship.thrust@0,2 cbolt@26,7
-    - raider.ship_l@21,8 starship.idle@0,2 cbolt@34,7
-    - raider.ship@21,5 starship.thrust@0,2
-    - raider.ship@21,1 starship.idle@0,2
-    - starship.thrust@0,2 spark@30,3
+    - raider.ship_l@21,8 raider.ship_fire@18,13 starship.thrust@0,14 lshot@1,13 lshot@7,10 lshot@13,12
+    - raider.ship_l@21,8 raider.ship_fire@18,13 starship.nose_up@0,8 lshot@1,10 lshot@7,12
+    - raider.ship_l@21,8 raider.ship_fire@18,13 starship.sputter@0,6 lshot@1,12 lshot@13,16 spark@10,12
+    - raider.ship_l@21,8 raider.ship_fire@18,13 starship.thrust@0,2 lshot@7,16 lshot@13,18
+    - raider.ship_l@21,8 raider.ship_fire@18,13 starship.idle@0,2 lshot@1,16 lshot@7,18 lshot@13,15 cbolt@26,7
+    - raider.ship_l@21,8 starship.thrust@0,2 lshot@1,18 lshot@7,15 cbolt@32,7
+    - raider.ship_l@21,8 starship.idle@0,2 lshot@1,15
+    - raider.ship@21,6 starship.thrust@0,2
+    - raider.ship@21,3 starship.idle@0,2
+    - raider.ship@21,1 starship.thrust@0,2
+    - starship.idle@0,2 spark@30,3
   poor:
-    - raider.ship_l@21,8 raider.ship_fire@18,13 starship.sputter@0,14
-    - raider.ship_l@21,8 raider.shot@13,13 starship.nose_up@0,11
-    - raider.ship_l@21,8 raider.shot@10,13 starship.sputter@0,11 spark@11,12
-    - raider.ship_l@21,8 starship.nose_down@0,12 puff@0,10 puff@2,8
-    - raider.ship_l@21,8 starship.nose_up@0,13 puff@1,12 puff@0,9
-    - raider.ship_l@21,8 starship.far@3,17 puff@0,15 puff@2,12
-    - raider.ship_l@21,8 starship.farther@4,19 puff@1,17
-    - raider.ship_l@21,8 starship.speck@6,20 puff@2,18
+    - raider.ship_l@21,8 raider.ship_fire@18,13 starship.sputter@0,14 lshot@1,13 lshot@7,10 lshot@13,12
+    - raider.ship_l@21,8 raider.ship_fire@18,13 starship.nose_up@0,11 lshot@1,10 lshot@7,12 lshot@13,15
+    - raider.ship_l@21,8 starship.sputter@0,11 lshot@1,12 lshot@7,15 lshot@13,11 spark@11,12
+    - raider.ship_l@21,8 raider.ship_fire@18,13 starship.nose_down@0,12 puff@0,10 puff@2,8 lshot@1,15 lshot@7,11 lshot@13,17
+    - raider.ship_l@21,8 starship.nose_up@0,13 puff@1,12 puff@0,9 lshot@1,11 lshot@7,17
+    - raider.ship_l@21,8 raider.ship_fire@18,13 starship.far@3,17 puff@0,15 puff@2,12 lshot@1,17 lshot@13,15
+    - raider.ship_l@21,8 starship.farther@4,19 puff@1,17 lshot@7,15
+    - raider.ship_l@21,8 starship.speck@6,20 puff@2,18 lshot@1,15
