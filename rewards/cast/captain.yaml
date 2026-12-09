@@ -19,7 +19,7 @@
 # hands cupped at x+12..17, y+9..10; 18 wide) and the eye overlays eyes_right
 # and eyes_left (8 wide, at +2,+4: pupils shifted, to follow something).
 # Chapter 40 adds wave_left (wave mirrored, a high five).
-# mouth_open (+5,+6). Chapter 56 adds aim (point flipped, 14 wide: the arm
+# mouth_open (+5,+6). Chapter 56 adds rub_a and rub_b (hands rubbing, to dust off). Chapter 56 also adds aim (point flipped, 14 wide: the arm
 # out to the left, to aim a gun).
 # Added in Chapter 45: reach_down and reach_right (overlays: an arm reaching out over a table to point).
 palette:
@@ -576,3 +576,11 @@ poses:
     .Y..
     ..Y.
     ...S
+  # Chapter 56: rub_a / rub_b (4x2 overlays at x+4,y+9: both hands rubbing together
+  # on the chest, to dust them off).
+  rub_a: |
+    SSSS
+    SmmS
+  rub_b: |
+    .SSS
+    SmmS

@@ -1,0 +1,105 @@
+# Chapter 56, Closing the Portal: crossover, and an ACCIDENT cleaned up. The Portal
+# (rewards/cast/portal.yaml) swirls in the middle of the canvas. The Wizard stands
+# on the left, in his world, the Captain on the right, in his. Each pushes a hand
+# against the rim from his own side and the Portal shrinks step by step.
+# big: it shrinks to a dot; just before it closes they wave goodbye to each
+#      other through the last gap; it pops shut with a little sparkle, and both
+#      dust off their hands (Wizard claps, Captain rubs), then a thumbs up.
+# moderate: it closes, but with a loud pop that knocks them both onto their
+#      bottoms, stars circling.
+# poor: the Captain steps aside and the Red Shirt takes his place at the rim (no
+#      room for a third body on this side of the canvas); the Portal shrinks to a
+#      dot and closes on his shirt tail. He tugs, it comes free, and he falls
+#      backwards onto his bottom.
+# Adds Cast poses: wizard.reach, wizard.sat, captain.rub_a/rub_b, red_shirt.sat.
+theme: crossover
+status: pending
+delay: 0.15
+palette:
+  W: "#f8f9fa"   # dust, sparkle
+  O: "#f2c12e"   # stars
+  Y: "#e03131"   # the Red Shirt's shirt tail
+  D: "#a51d1d"   # shirt-tail shadow
+sprites:
+  dust: |
+    W.W
+    .W.
+  stars: |
+    O...W...O
+    .W.O...W.
+  spark_w: |
+    .W.
+    WWW
+  tail_a: |
+    YY...
+    .DYY.
+    ...DY
+  tail_b: |
+    YYYY.
+    ...DY
+  tail_c: |
+    YYYYYD
+opening:
+  - wizard.standing@0,2 portal.swirl_a@17,4 captain.standing@28,6
+  - wizard.standing@0,2 portal.swirl_b@17,4 captain.standing@28,6 wizard.blink@5,10
+  - wizard.standing@0,2 portal.swirl_c@17,4 wizard.reach@13,14 captain.aim_left@26,6
+  - wizard.standing@0,2 portal.swirl_a@17,4 wizard.reach@13,14 captain.aim_left@26,6
+  - wizard.standing@0,2 portal.swirl_b@17,4 wizard.reach@13,14 captain.aim_left@26,6
+  - wizard.standing@0,2 portal.swirl_c@17,4 wizard.reach@13,14 captain.aim_left@26,6
+  - wizard.standing@0,2 portal.swirl_a@17,4 wizard.reach@13,14 captain.aim_left@26,6 wizard.blink@5,10
+  - wizard.standing@0,2 portal.swirl_b@17,4 wizard.reach@13,14 captain.aim_left@26,6
+  - wizard.standing@0,2 portal.swirl_c@17,4 wizard.reach@13,14 captain.aim_left@26,6
+  - wizard.standing@0,2 portal.swirl_a@17,4 wizard.reach@13,14 captain.aim_left@26,6
+endings:
+  big:
+    - wizard.standing@0,2 portal.swirl_c@17,4 wizard.reach@13,14 captain.aim_left@26,6
+    - wizard.standing@1,2 portal.shrink_a@19,7 wizard.reach@15,14 captain.aim_left@26,6
+    - wizard.standing@1,2 portal.shrink_a@19,7 wizard.reach@15,14 captain.aim_left@26,6
+    - wizard.standing@2,2 portal.shrink_b@20,10 wizard.reach@16,14 captain.aim_left@24,6
+    - wizard.standing@2,2 portal.shrink_b@20,10 wizard.reach@16,14 captain.aim_left@24,6
+    - wizard.standing@3,2 portal.shrink_c@22,13 wizard.reach@18,14 captain.aim_left@23,6
+    - wizard.standing@3,2 portal.shrink_c@22,13 wizard.reach@18,14 captain.aim_left@23,6
+    - wizard.standing@2,2 wizard.high_five@18,8 portal.shrink_c@22,13 captain.wave_left@27,6
+    - wizard.standing@2,2 wizard.high_five@17,8 portal.shrink_c@22,13 captain.wave_left@27,6
+    - wizard.standing@2,2 wizard.high_five@18,8 portal.shrink_c@22,13 captain.wave_left@27,6
+    - wizard.standing@2,2 wizard.high_five@17,8 portal.shrink_c@22,13 captain.wave_left@27,6
+    - wizard.standing@2,2 wizard.high_five@18,8 portal.shrink_c@22,13 captain.wave_left@27,6
+    - wizard.standing@2,2 wizard.high_five@17,8 portal.shrink_c@22,13 captain.wave_left@27,6
+    - wizard.standing@2,2 portal.pop@19,11 captain.standing@27,6
+    - wizard.standing@2,2 portal.spark@21,12 captain.standing@27,6
+    - wizard.standing@2,2 captain.standing@27,6
+    - wizard.standing@2,2 wizard.clap_open@7,14 captain.standing@27,6 captain.rub_a@31,15
+    - wizard.standing@2,2 wizard.clap_shut@7,14 captain.standing@27,6 captain.rub_b@31,15 dust@11,12 dust@31,13
+    - wizard.standing@2,2 wizard.clap_open@7,14 captain.standing@27,6 captain.rub_a@31,15
+    - wizard.standing@2,2 wizard.clap_shut@7,14 captain.standing@27,6 captain.rub_b@31,15 dust@11,12 dust@31,13
+    - wizard.standing@2,2 wizard.clap_open@7,14 captain.standing@27,6 captain.rub_a@31,15
+    - wizard.standing@2,2 wizard.clap_shut@7,14 captain.standing@27,6 captain.rub_b@31,15 dust@11,12 dust@31,13
+    - wizard.standing@2,2 captain.thumbs_up@27,6
+    - wizard.standing@2,2 wizard.blink@6,10 captain.thumbs_up@27,6
+  moderate:
+    - wizard.standing@1,2 portal.shrink_a@19,7 wizard.reach@15,14 captain.aim_left@26,6
+    - wizard.standing@2,2 portal.shrink_b@20,10 wizard.reach@16,14 captain.aim_left@24,6
+    - wizard.standing@3,2 portal.shrink_c@22,13 wizard.reach@18,14 captain.aim_left@23,6
+    - wizard.standing@3,2 portal.shrink_c@22,13 wizard.reach@18,14 captain.aim_left@23,6
+    - wizard.standing@3,2 portal.pop@19,11 wizard.reach@18,14 captain.aim_left@23,6
+    - wizard.standing@1,1 captain.arms_up@27,4 dust@14,12 dust@24,12
+    - wizard.standing@0,2 captain.arms_up@28,6
+    - wizard.sat@0,5 captain.sat@28,10 dust@18,20 dust@26,20
+    - wizard.sat@0,5 captain.sat@28,10 stars@3,1 stars@29,7
+    - wizard.sat@0,5 captain.sat@28,10 stars@4,2 stars@28,8
+    - wizard.sat@0,5 captain.sat@28,10 stars@3,1 stars@29,7
+    - wizard.sat@0,5 captain.sat@28,10 stars@4,2 stars@28,8
+  poor:
+    - wizard.standing@1,2 portal.shrink_a@19,7 wizard.reach@15,14 captain.aim_left@26,6
+    - wizard.standing@2,2 portal.shrink_b@20,10 wizard.reach@16,14 captain.aim_left@24,6
+    - wizard.standing@3,2 portal.shrink_c@22,13 wizard.reach@18,14 red_shirt.step_a@28,6
+    - wizard.standing@3,2 portal.shrink_c@22,13 wizard.reach@18,14 red_shirt.standing@26,6 tail_a@23,15
+    - wizard.standing@3,2 portal.pop@19,11 wizard.reach@18,14 red_shirt.standing@26,6 red_shirt.mouth_open@31,12 tail_a@23,15
+    - wizard.standing@3,2 red_shirt.step_a@27,6 tail_b@23,16 spark_w@21,15
+    - wizard.standing@3,2 red_shirt.step_b@28,6 red_shirt.mouth_open@33,12 tail_c@23,16
+    - wizard.standing@3,2 red_shirt.arms_up@28,4 dust@23,16
+    - wizard.standing@3,2 red_shirt.sat@28,10 dust@26,20 dust@36,20
+    - wizard.standing@3,2 red_shirt.sat@28,10 stars@29,7
+    - wizard.standing@3,2 red_shirt.sat@28,10 stars@28,8
+    - wizard.standing@3,2 red_shirt.sat@28,10 stars@29,7 wizard.blink@8,10
+    - wizard.standing@3,2 red_shirt.sat@28,10 stars@28,8
