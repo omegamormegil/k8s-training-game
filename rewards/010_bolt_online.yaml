@@ -7,7 +7,7 @@
 # 4: Bolt reboots three times and blinks an error face.
 # Bolt is from the Cast library: rewards/cast/bolt.yaml.
 theme: starship
-status: approved
+status: pending
 delay: 0.15
 palette:
   T: "#868e96"   # wheel tracks
@@ -95,6 +95,11 @@ endings:
     - bolt.salute@13,2 bolt.face_happy@17,6 sparkle@31,4
     - bolt.salute@13,2 bolt.face_happy@17,6 bolt.antenna_green@19,2
     - bolt.salute@13,2 bolt.face_happy@17,6 bolt.antenna_green@19,2 twinkle@31,4
+    - bolt.standing@18,2 bolt.face_happy@22,6 bolt.antenna_green@24,2 tracks@12,23 bolt.wheel_turn@25,21 star@8,10
+    - bolt.standing@22,2 bolt.face_happy@26,6 tracks@14,23 tracks@8,23 bolt.wheel_turn@29,21 sparkle@10,6
+    - bolt.standing@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2 tracks@19,23 tracks@13,23 bolt.wheel_turn@33,21 twinkle@14,8
+    - bolt.salute@26,2 bolt.face_happy@30,6 sparkle@18,4 twinkle@6,12 star@8,3 star@19,15
+    - bolt.salute@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2 twinkle@18,4 sparkle@6,12 star@9,6
   moderate:
     - bolt.standing@13,2 bolt.boot_2@17,6
     - bolt.standing@13,2 bolt.face_squint@17,6 bolt.antenna_green@19,2
