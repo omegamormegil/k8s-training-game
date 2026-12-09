@@ -1,16 +1,19 @@
-# Chapter 53: the Brute rams a gate with a big battering ram (a log with a steel
-# cap); the Red Dragon swoops in from above and sets things right.
-# big: a long jet of fire torches the ram to ash; the Brute flees with his
-#      rump smoking, and the Dragon does a loop-the-loop.
+# Chapter 53: the Brute charges the gate carrying a big battering ram (a thick
+# log with a steel cap) in both hands; the Red Dragon swoops in from above and
+# sets things right.
+# Opening: the Brute steps back, runs forward with the ram and slams the gate
+#      (impact star, the gate shakes).
+# big: a long jet of fire torches the ram in his hands to ash; the Brute flees
+#      with his rump smoking, and the Dragon does a loop-the-loop.
 # moderate: a short burst sets the ram's end alight; the Brute drops it and
 #      backs off.
 # poor: the Dragon sneezes a puff of smoke instead of fire; the Brute shrugs
-#      and keeps ramming.
-# Simplified (redo): no heroes, Skeletons, banner or treasure. The Brute and the
-# Dragon are from the Cast library; the gate, ram, fire and smoke are the Scene's own.
+#      and keeps charging with the ram.
+# The ram is drawn over the Brute with two fist sprites on it, so it always
+# touches his hands. The Brute and the Dragon are from the Cast library; the
+# gate, ram, fists, fire and smoke are the Scene's own.
 theme: quest
-status: approved
-note: "make the battering ram bigger and have the orc move with it instead of it poking the gate."
+status: pending
 delay: 0.18
 palette:
   d: "#6f7882"
@@ -26,6 +29,7 @@ palette:
   y: "#ffd43b"
   g: "#adb5bd"
   a: "#495057"
+  G: "#6b8f5e"
 sprites:
   gate: |
     d.dd.d
@@ -57,29 +61,6 @@ sprites:
     .twwKw
     .tKKKK
     .ttttt
-  ram: |
-    SSSshhhhhhhhhhhhhhhh
-    SSSsmmmwwmmmmmwwmmmm
-    SSSsmmmwwmmmmmwwmmmm
-    sssswwwwwwwwwwwwwwww
-  ram_char: |
-    SSSsaaaaaaaaaaaaaaaa
-    SSSsaaaKKaaaaaKKaaaa
-    SSSsaaaKKaaaaaKKaaaa
-    ssssKKKKKKKKKKKKKKKK
-  ram_bits: |
-    ..Ss...a.a..a....a..
-    ...s.aa..a..aa.a....
-    SSsaKa.aaKa.a..aKa..
-    ss.aaKKaaaKKaaKaaa..
-  flames_a: |
-    .F...F..F...F...F...
-    FyF.FyF.FyF.FyF.FyF.
-    FyyFFyyFFyyFFyyFFyyF
-  flames_b: |
-    ..F...F..F...F...F..
-    ..yF.FyF.FyF.FyF.FyF
-    yFFyyFFyyFFyyFFyyFFy
   flames_s: |
     .F.F.
     FyFyF
@@ -151,49 +132,89 @@ sprites:
     .g..
     ..g.
     .g..
+  ram: |
+    SSSs....................
+    SSSshhhhhaahhhhhhhaahhhh
+    SSSsmmmwwaammmmmwwaammmm
+    SSSsmmmwwaammmmmwwaammmm
+    sssswwwwwaawwwwwwwaawwww
+  ram_char: |
+    SSSs....................
+    SSSsaaaaaKKaaaaaaaKKaaaa
+    SSSsaaaKKKKaaaaaaKKKKaaa
+    SSSsaaKKaaaaaaaaaaKKaaaa
+    ssssKKKKKKKKKKKKKKKKKKKK
+  ram_bits: |
+    SS.s....................
+    S.Ss..aa.a.aa..a..aa.a.a
+    S.sa.KK..aaa.a.KK..a..aa
+    ...a.KaaK.a...a.aK.aaa..
+    ss.aKKaaaKKa.aKKa.aaK.a.
+  flames_a: |
+    .F...F...F...F...F...F..
+    FyF.FyF.FyF.FyF.FyF.FyF.
+    FyyFFyyFFyyFFyyFFyyFFyyF
+  flames_b: |
+    ..F...F...F...F...F...F.
+    ..yF.FyF..yF.FyF..yF.FyF
+    yFFyyFFyyFFyyFFyyFFyyFFy
+  fist: |
+    GGG
+    GGG
+    GGG
+    GGG
+  dust: |
+    .g.g
+    gggg
+    .gg.
 opening:
-  - gate@0,10 ram@8,13 brute.empty_l@22,4
-  - gate_hit@0,10 ram@6,13 brute.empty_l@20,4 star@4,11
-  - gate@0,10 ram@8,13 brute.empty_l@22,4
-  - gate_hit@0,10 dragon.fly_down_l@18,0 ram@6,13 brute.empty_l@20,4 star@4,11
-  - gate@0,10 dragon.fly_up_l@13,0 ram@8,13 brute.empty_l@22,4
-  - gate@0,10 dragon.fly_down_l@8,0 ram@6,13 brute.empty_l@20,4
+    - gate@0,10 brute.empty_l@16,4 ram@8,12 fist@17,13 fist@26,13
+    - gate@0,10 brute.empty_l@19,4 ram@11,12 fist@20,13 fist@29,13
+    - gate@0,10 brute.empty_l@22,4 ram@14,12 fist@23,13 fist@32,13
+    - gate@0,10 brute.empty_l@19,3 ram@11,11 fist@20,12 fist@29,12 dust@36,20
+    - gate@0,10 brute.empty_l@15,3 ram@7,11 fist@16,12 fist@25,12
+    - gate_hit@0,10 brute.empty_l@14,4 ram@6,12 fist@15,13 fist@24,13 star@2,12
+    - gate@0,10 dragon.fly_down_l@18,0 brute.empty_l@15,4 ram@7,12 fist@16,13 fist@25,13
+    - gate@0,10 dragon.fly_up_l@13,0 brute.empty_l@14,4 ram@6,12 fist@15,13 fist@24,13
+    - gate@0,10 dragon.fly_down_l@8,0 brute.empty_l@14,4 ram@6,12 fist@15,13 fist@24,13
 endings:
   big:
-    - gate@0,10 dragon.fly_up_l@8,0 ram@6,13 brute.empty_l@20,4 jet_short@6,5
-    - gate@0,10 dragon.fly_down_l@8,0 ram@6,13 brute.empty_l@20,4 jet@6,5 flames_s@6,11
-    - gate@0,10 dragon.fly_up_l@8,0 ram@6,13 brute.empty_l@20,4 jet2@6,5 flames_a@6,10
-    - gate@0,10 dragon.fly_down_l@8,0 ram@6,13 brute.empty_l@20,4 jet@6,5 flames_b@6,10
-    - gate@0,10 dragon.fly_up_l@8,0 ram_char@6,13 brute.empty_l@20,4 jet2@6,5 flames_a@6,10
-    - gate@0,10 dragon.fly_down_l@8,0 ram_char@6,13 brute.empty_l@20,3 flames_b@6,10 smoke@12,7
-    - gate@0,10 dragon.fly_up_l@8,0 ram_bits@6,13 brute.empty_l@20,4 flames_s@9,11 ash@10,21
-    - gate@0,10 dragon.fly_down_l@8,0 ash@10,21 brute.run_a@22,4 rump_fire@24,18 smoke@19,17 puff_s@10,12
-    - gate@0,10 dragon.fly_up_l@8,0 ash@10,21 brute.run_b_cut11@29,4 rump_fire@31,18 smoke@26,16 smoke@22,18
-    - gate@0,10 dragon.fly_down_l@8,0 ash@10,21 brute.run_a_cut5@35,4 rump_fire@37,18 smoke@32,16 puff_s@27,14
-    - gate@0,10 dragon.fly_up_l@8,0 ash@10,21 wisp@12,17 puff_l@30,13
-    - gate@0,10 ash@10,21 dragon.fly_down_l@6,0
-    - gate@0,10 ash@10,21 dragon.loop_dive@7,1
-    - gate@0,10 ash@10,21 dragon.loop_back@14,12
-    - gate@0,10 ash@10,21 dragon.loop_climb@27,1
-    - gate@0,10 ash@10,21 dragon.fly_up_l@14,0
-    - gate@0,10 ash@10,21 dragon.fly_down_l@8,0 wisp@12,17 puff_s@3,5
-    - gate@0,10 ash@10,21 dragon.fly_up_l@8,0 wisp@12,16
+    - gate@0,10 dragon.fly_up_l@8,0 brute.empty_l@14,4 ram@6,12 fist@15,13 fist@24,13 jet_short@6,5
+    - gate@0,10 dragon.fly_down_l@8,0 brute.empty_l@14,4 ram@6,12 fist@15,13 fist@24,13 jet@6,5 flames_s@6,11
+    - gate@0,10 dragon.fly_up_l@8,0 brute.empty_l@14,4 ram@6,12 fist@15,13 fist@24,13 jet2@6,5 flames_a@6,10
+    - gate@0,10 dragon.fly_down_l@8,0 brute.empty_l@14,4 ram@6,12 fist@15,13 fist@24,13 jet@6,5 flames_b@6,10
+    - gate@0,10 dragon.fly_up_l@8,0 brute.empty_l@14,4 ram_char@6,12 fist@15,13 fist@24,13 jet2@6,5 flames_a@6,10
+    - gate@0,10 dragon.fly_down_l@8,0 brute.empty_l@14,3 ram_char@6,11 fist@15,12 fist@24,12 flames_b@6,10 smoke@12,7
+    - gate@0,10 dragon.fly_up_l@8,0 brute.empty_l@14,4 ram_bits@6,12 fist@15,13 fist@24,13 flames_s@9,11 ash@8,21
+    - gate@0,10 dragon.fly_down_l@8,0 ash@8,21 brute.run_a@20,4 rump_fire@22,18 smoke@17,17 puff_s@10,12
+    - gate@0,10 dragon.fly_up_l@8,0 ash@8,21 brute.run_b_cut11@29,4 rump_fire@31,18 smoke@26,16 smoke@22,18
+    - gate@0,10 dragon.fly_down_l@8,0 ash@8,21 brute.run_a_cut5@35,4 rump_fire@37,18 smoke@32,16 puff_s@27,14
+    - gate@0,10 dragon.fly_up_l@8,0 ash@8,21 wisp@10,17 puff_l@30,13
+    - gate@0,10 ash@8,21 dragon.fly_down_l@6,0
+    - gate@0,10 ash@8,21 dragon.loop_dive@7,1
+    - gate@0,10 ash@8,21 dragon.loop_back@14,12
+    - gate@0,10 ash@8,21 dragon.loop_climb@27,1
+    - gate@0,10 ash@8,21 dragon.fly_up_l@14,0
+    - gate@0,10 ash@8,21 dragon.fly_down_l@8,0 wisp@10,17 puff_s@3,5
+    - gate@0,10 ash@8,21 dragon.fly_up_l@8,0 wisp@10,16
   moderate:
-    - gate@0,10 dragon.fly_up_l@8,0 ram@6,13 brute.empty_l@20,4 jet_short@6,5
-    - gate@0,10 dragon.fly_down_l@8,0 ram@6,13 brute.empty_l@20,4 jet_short@6,5 flames_s@6,11
-    - gate@0,10 dragon.fly_up_l@8,0 ram@6,13 brute.empty_l@20,3 flames_s2@6,11
-    - gate@0,10 dragon.fly_down_l@8,0 ram@6,17 brute.empty_l@20,4 flames_s2@6,14
-    - gate@0,10 dragon.fly_up_l@8,0 ram@6,20 brute.walk_a_l@21,4 flames_s2@6,17
-    - gate@0,10 dragon.fly_down_l@8,0 ram@6,20 brute.walk_b_l@22,4 flames_s@6,18
-    - gate@0,10 dragon.fly_up_l@8,0 ram@6,20 brute.empty_l@22,4 flames_s2@6,17
-    - gate@0,10 dragon.fly_down_l@8,0 ram@6,20 brute.empty_l@22,4 wisp@7,14 flames_s@6,18
+    - gate@0,10 dragon.fly_up_l@8,0 brute.empty_l@14,4 ram@6,12 fist@15,13 fist@24,13 jet_short@6,5
+    - gate@0,10 dragon.fly_down_l@8,0 brute.empty_l@14,4 ram@6,12 fist@15,13 fist@24,13 jet_short@6,5 flames_s@6,11
+    - gate@0,10 dragon.fly_up_l@8,0 brute.empty_l@14,3 ram@6,11 fist@15,12 fist@24,12 flames_s2@6,10
+    - gate@0,10 dragon.fly_down_l@8,0 brute.empty_l@14,4 ram@6,14 flames_s2@6,12
+    - gate@0,10 dragon.fly_up_l@8,0 ram@6,17 brute.empty_l@15,4 flames_s@6,15
+    - gate@0,10 dragon.fly_down_l@8,0 ram@6,19 brute.empty_l@16,4 flames_s2@6,16
+    - gate@0,10 dragon.fly_up_l@8,0 ram@6,19 brute.empty_l@17,4 flames_s@6,16
+    - gate@0,10 dragon.fly_down_l@8,0 ram@6,19 brute.empty_l@18,4 flames_s2@6,16 wisp@7,13
+    - gate@0,10 dragon.fly_up_l@8,0 ram@6,19 brute.empty_l@18,4 flames_s@6,16 wisp@7,12
   poor:
-    - gate@0,10 dragon.fly_down_l@8,0 ram@6,13 brute.empty_l@20,4
-    - gate@0,10 dragon.fly_up_l@8,0 ram@6,13 brute.empty_l@20,4 dragon.fly_sneeze@11,3 puff_s@5,5
-    - gate@0,10 dragon.fly_up_l@8,0 ram@6,13 brute.empty_l@20,4 dragon.fly_eyes_shut@11,3 puff@3,5
-    - gate@0,10 dragon.fly_down_l@8,0 ram@6,13 brute.empty_l@20,3 dragon.fly_eyes_shut@11,2 puff_l@2,7
-    - gate@0,10 dragon.fly_up_l@8,0 ram@6,13 brute.empty_l@20,4 puff_l@5,9
-    - gate@0,10 dragon.fly_down_l@8,0 ram@8,13 brute.empty_l@22,4 puff_s@6,10
-    - gate_hit@0,10 dragon.fly_up_l@8,0 ram@6,13 brute.empty_l@20,4 star@4,11
-    - gate@0,10 dragon.fly_down_l@8,0 ram@8,13 brute.empty_l@22,4
-    - gate_hit@0,10 dragon.fly_up_l@8,0 ram@6,13 brute.empty_l@20,4 star@4,11
+    - gate@0,10 dragon.fly_down_l@8,0 brute.empty_l@14,4 ram@6,12 fist@15,13 fist@24,13
+    - gate@0,10 dragon.fly_up_l@8,0 brute.empty_l@14,4 ram@6,12 fist@15,13 fist@24,13 dragon.fly_sneeze@11,3 puff_s@5,5
+    - gate@0,10 dragon.fly_up_l@8,0 brute.empty_l@14,4 ram@6,12 fist@15,13 fist@24,13 dragon.fly_eyes_shut@11,3 puff@3,5
+    - gate@0,10 dragon.fly_down_l@8,0 brute.empty_l@14,4 ram@6,12 fist@15,13 fist@24,13 dragon.fly_eyes_shut@11,2 puff_l@2,7
+    - gate@0,10 dragon.fly_up_l@8,0 brute.empty_l@14,3 ram@6,11 fist@15,12 fist@24,12 puff_l@5,9
+    - gate@0,10 dragon.fly_down_l@8,0 brute.empty_l@19,4 ram@11,12 fist@20,13 fist@29,13
+    - gate@0,10 dragon.fly_up_l@8,0 brute.empty_l@16,3 ram@8,11 fist@17,12 fist@26,12 dust@20,20
+    - gate_hit@0,10 dragon.fly_down_l@8,0 brute.empty_l@14,4 ram@6,12 fist@15,13 fist@24,13 star@2,12
+    - gate@0,10 dragon.fly_up_l@8,0 brute.empty_l@16,4 ram@8,12 fist@17,13 fist@26,13
+    - gate_hit@0,10 dragon.fly_down_l@8,0 brute.empty_l@14,4 ram@6,12 fist@15,13 fist@24,13 star@2,12
