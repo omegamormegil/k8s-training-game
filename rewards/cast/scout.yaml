@@ -22,6 +22,7 @@
 #   arrow     9x3, a flying arrow, horizontal, pointing right
 #   snigger   7x2, a sneering grin with fangs, over the mouth at head x+2,
 #             head y+6: standing/draw +2,+6; sneak +3,+8; run +4,+7
+# Every pose also has a mirrored, left-facing copy named <pose>_l (overlay offsets mirror too).
 palette:
   S: "#a39b4e"   # skin, sallow olive
   K: "#1a1a1a"   # brows, mouth, belt, boots
@@ -198,6 +199,177 @@ poses:
     ..HHHCCHHH...
     ...KKKKKK....
     ..HHHHHHHH...
+    ....CC.CC....
+    ....CC.CC....
+    ....CC.CC....
+    ...KKK.KKK...
+  # Mirrored (facing left) copies of every pose, named <pose>_l; place them like the originals.
+  standing_l: |
+    ....HHHH...
+    ...HHHHHH..
+    ..HHHHHHHH.
+    ..SKKSKKSH.
+    ..SYSSSYSH.
+    .SSSSSSSSH.
+    ..SSKKSWS.W
+    .NWSSSSS..C
+    N.WHHHHHH.C
+    N.WHHCCHHHC
+    N.WHHCCHHHC
+    NSSHHCCHHHC
+    N.WKKKKKK.C
+    N.WHHHHHHH.
+    N.WCC.CC...
+    .NWCC.CC...
+    ..NCC.CC...
+    ..KKK.KKK..
+  sneak_a_l: |
+    ............
+    ............
+    ....HHHH....
+    ...HHHHHH...
+    ..HHHHHHHH..
+    ..SKKSKKSH..
+    ..SYSSSYSH..
+    .SSSSSSSSH.W
+    .NSSKKSWSH.C
+    .N.SSSSSHHHC
+    .N.WHHCCHHHC
+    .NSSHHCCHHHC
+    .N.WKKKKKK.C
+    .N.WHHHHHHHC
+    .N.WC..CC...
+    ..NWK..KKK..
+    ...N........
+  sneak_b_l: |
+    ............
+    ............
+    ....HHHH....
+    ...HHHHHH...
+    ..HHHHHHHH..
+    ..SKKSKKSH..
+    ..SYSSSYSH..
+    .SSSSSSSSH.W
+    .NSSKKSWSH.C
+    .N.SSSSSHHHC
+    .N.WHHCCHHHC
+    .NSSHHCCHHHC
+    .N.WKKKKKK.C
+    .N.WHHHHHHHC
+    .N.WCC.CC...
+    ..NWKK.KKK..
+    ...N........
+  draw_l: |
+    .........HHHH...
+    ........HHHHHH..
+    .......HHHHHHHH.
+    ...W...SKKSKKSH.
+    ..N.W..SYSSSYSH.
+    .N...WSSSSSSSSH.
+    .N....WSSKKSWS.W
+    .N.....WSSSSS..C
+    ANNNNNNNWHHHHH.C
+    .SSSSSSWHHCCHHHC
+    .N....WHHHCCHHHC
+    .N...W.HHHCCHHHC
+    ..N.W...KKKKKK.C
+    ...W...HHHHHHHH.
+    ........CC.CC...
+    .......CC...CC..
+    .......CC...CC..
+    ......KKK...KKK.
+  loose_l: |
+    .........HHHH...
+    ........HHHHHH..
+    .......HHHHHHHH.
+    ...N...SKKSKKSH.
+    ..NW...SYSSSYSH.
+    .N.W..SSSSSSSSH.
+    .N.W...SSKKSWS.W
+    .N.W....SSSSS..C
+    .N.W....HHHHHH.C
+    .SSSSSSHHHCCHHHC
+    .N.W...HHSCCHHHC
+    .N.W...HHSSCHHHC
+    ..NW....KKKKKK.C
+    ...N...HHHHHHHH.
+    ........CC.CC...
+    .......CC...CC..
+    .......CC...CC..
+    ......KKK...KKK.
+  arrow_l: |
+    .A.....WW
+    AANNNNNNW
+    .A.....WW
+  snigger_l: |
+    SWKWKWS
+    .SKKKS.
+  run_a_l: |
+    .............
+    ....HHHH.....
+    ...HHHHHH....
+    ..HHHHHHHH...
+    ..SKKSKKSH...
+    ..SYSSSYSH...
+    .SSSSSSSSH.W.
+    .NSSKKSWS..C.
+    .NSSSSSSHH.C.
+    .N.WHHCCHHHC.
+    .N.WHHCCHHHC.
+    .N.WHHCCHHHC.
+    .N.WKKKKKK.C.
+    .N.WHHHHHHH..
+    ..NWC....CC..
+    ..CN......CC.
+    ..KK.......CC
+    ...........KK
+  run_b_l: |
+    .............
+    ....HHHH.....
+    ...HHHHHH....
+    ..HHHHHHHH...
+    ..SKKSKKSH...
+    ..SYSSSYSH...
+    .SSSSSSSSH.W.
+    .NSSKKSWS..C.
+    .NSSSSSSHH.C.
+    .N.WHHCCHHHC.
+    .N.WHHCCHHHC.
+    .N.WHHCCHHHC.
+    .N.WKKKKKK.C.
+    .N.WHHHHHHH..
+    ..NWCCC.CCC..
+    ...NCC...CC..
+    ....KKK..KKK.
+    ....KKK..KKK.
+  fallen_l: |
+    ........HHHH...
+    .......HHHHHH..
+    ......HHHHHHHH.
+    ......SSSSSSSH.
+    ......SKSSSKSH.
+    .....SSSSSSSSHW
+    ......SSKKSWS.C
+    .......SSSSS..C
+    .......HHHHHH.C
+    KK....HHHCCHHH.
+    KKCCCCCCCCCHHH.
+    CCCCCCCCCCCCHH.
+  broken_l: |
+    .....HHHH....
+    NW..HHHHHH.WN
+    NW.HHHHHHHHWN
+    N..SKKSKKSH.N
+    N..SYSSSYSH.N
+    N.SSSSSSSSH.N
+    S..SKKKKWS..S
+    S...SKKKS...S
+    SS..HHHHHH.SS
+    .S.HHHCCHHHS.
+    ...HHHCCHHH..
+    ...HHHCCHHH..
+    ....KKKKKK...
+    ...HHHHHHHH..
     ....CC.CC....
     ....CC.CC....
     ....CC.CC....
