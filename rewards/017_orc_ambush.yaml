@@ -1,22 +1,55 @@
-# Chapter 17, Orc Ambush: the Orc Trio charge the Knight, small one first.
-# Big success: the Knight braces behind the shield and bounces each Orc away in
-#   turn, expertly: the small one flips off, the middle one tumbles, the big one
-#   flies back into the heap, and the Knight raises the shield.
-# Moderate success: one block that bounces the small Orc back; it costs the
-#   Knight a wobble, and the other two hang back and grumble.
-# Poor outcome: the Knight ducks behind the shield, peeks out, ducks again; the
-#   Orcs thump the shield and look puzzled.
-# The Knight and the Orc Trio are from the Cast library:
-# rewards/cast/knight.yaml and rewards/cast/orc_trio.yaml.
+# Chapter 17, Orc Ambush: the Brute and the Scout leap out from behind a rock
+# at the Knight, who is walking along on foot with his shield.
+# Big success: the shield bounces the Brute back into the Scout and the pair
+#   tumble away in a heap, then scramble up and flee behind the rock (the
+#   Brute dropping his cleaver); the Knight raises his sword, plume waving.
+# Moderate success: the shield blocks the Brute's cleaver and both stagger; the
+#   orcs back off, snarling.
+# Poor outcome: the Knight hides behind his shield; the Scout's arrow pings off
+#   his helmet and drops at his feet while the orcs look on.
+# The Knight, the Brute and the Scout are from the Cast library:
+# rewards/cast/knight.yaml, brute.yaml and scout.yaml. The boulder, the dropped
+# cleaver, the arrow and the sword are this Scene's own sprites. (The orcs face
+# right like all Cast figures, so they stand to the right of the Knight.)
 theme: quest
-status: approved
+status: pending
 delay: 0.15
 palette:
+  g: "#868e96"   # rock
+  l: "#ced4da"   # rock highlight, steel
+  d: "#495057"   # rock shadow
   D: "#adb5bd"   # dust
-  Y: "#ffd43b"   # stars, sparkle
-  w: "#ffffff"   # star core
+  Y: "#ffd43b"   # stars, sparkle, sword guard
+  w: "#ffffff"   # star core, shine
   C: "#74c0fc"   # sweat drop
+  N: "#8b5a2b"   # arrow shaft, sword grip
+  A: "#ced4da"   # arrowhead, blade
+  S: "#868e96"   # blade shadow
+  F: "#f4f1de"   # fletching
+  L: "#5c3d1e"   # cleaver haft
+  s: "#6c757d"   # cleaver steel shadow
 sprites:
+  rock: |
+    .......llgggg.......
+    .....llllgggggg.....
+    ....llllgggggggg....
+    ...llllglgggggggg...
+    ..llgggggggggggggd..
+    ..llgggggggggggggdd.
+    .lllgggggggggggggdd.
+    .llggggggggggggggddd
+    llglgggggddddggggddd
+    gggggggggddddggggddd
+    gggggggggggggggggddd
+    gggggggggggggggggddd
+    ggggdddggggggggggddd
+    gggggggggggggggggddd
+    gggggggggggggddggddd
+    gggggggggggggggggddd
+    gggggggggggggggggddd
+    gggggggggggggggggddd
+    dddddddddddddddddddd
+    dddddddddddddddddddd
   clang: |
     w.Y.w
     .YwY.
@@ -36,70 +69,105 @@ sprites:
   dust: |
     .D.
     DDD
-  thunk: |
-    w.w
-    .Y.
-    w.w
   grr: |
     w.w.w
     .w.w.
-  q: |
-    YYY
-    ..Y
-    .Y.
-    ...
-    .Y.
+  ping: |
+    w.Y.w
+    .YwY.
+    w.Y.w
   sweat: |
     .C
     CC
     CC
+  arrow_l: |
+    A.....FF
+    AANNNNFF
+    A.....FF
+  arrow_up: |
+    .A.
+    AAA
+    .N.
+    .N.
+    .N.
+    .N.
+    FNF
+    F.F
+  arrow_d: |
+    ......A
+    FNNNNAA
+    ......A
+  cleaver: |
+    ..lllll
+    LLLsslls
+    ..sssss
+  sword_up: |
+    ..A..
+    .AwA.
+    .AwS.
+    .AwS.
+    .AwS.
+    .AwS.
+    .AwS.
+    .AwS.
+    .ASS.
+    YYYYY
+    ..N..
+    ..N..
+    ..Y..
 opening:
-  - orc_trio.big_standing@26,5 orc_trio.mid_standing@25,8 orc_trio.small_standing@28,12 knight.standing@1,5 knight.shield@11,11
-  - orc_trio.big_fist@25,5 orc_trio.mid_fist@25,8 orc_trio.small_fist@28,12 knight.standing@1,5 knight.shield@11,11
-  - orc_trio.big_step_a@25,5 orc_trio.mid_step_a@24,8 orc_trio.small_step_a@25,12 knight.standing@1,5 knight.shield@11,11
-  - orc_trio.big_step_b@24,5 orc_trio.mid_step_b@23,8 orc_trio.small_step_b@22,12 knight.standing@1,5 knight.shield@11,11
-  - orc_trio.big_step_a@24,5 orc_trio.mid_step_a@22,8 orc_trio.small_step_a@19,12 knight.standing@1,5 knight.shield@12,11
+    - brute.standing@22,2 scout.standing@27,3 rock@20,4 knight.standing@0,5 knight.shield@10,11
+    - brute.standing@22,2 scout.standing@27,3 rock@20,4 knight.standing@0,4 knight.shield@10,10
+    - brute.standing@22,1 scout.standing@28,2 rock@20,4 knight.standing@1,5 knight.shield@11,11
+    - rock@20,4 brute.swing_up@20,1 scout.run_a@25,4 knight.standing@1,4 knight.shield@11,10
+    - rock@20,4 brute.swing_up@18,2 scout.run_b@26,5 knight.standing@1,5 knight.shield@11,11
+    - rock@20,4 brute.swing_down@17,3 scout.run_a@27,6 knight.standing@1,5 knight.shield@11,11
 endings:
   big:
-    - orc_trio.big_step_b@23,5 orc_trio.mid_step_b@21,8 orc_trio.small_standing@18,12 knight.standing@1,5 knight.shield@12,11 clang@14,14
-    - orc_trio.big_step_a@22,5 orc_trio.mid_step_a@20,8 orc_trio.small_upside_down@23,3 knight.standing@1,5 knight.shield@11,11
-    - orc_trio.big_step_b@21,5 orc_trio.mid_step_b@19,8 orc_trio.small_upside_down@29,0 knight.standing@1,5 knight.shield@11,11
-    - orc_trio.big_step_a@20,5 orc_trio.mid_step_a@18,8 orc_trio.small_fallen@28,13 knight.standing@1,5 knight.shield@11,11 dust@30,22
-    - orc_trio.big_step_b@20,5 orc_trio.mid_standing@18,8 orc_trio.small_fallen@28,13 knight.standing@1,5 knight.shield@12,11 clang@14,14
-    - orc_trio.big_step_a@19,5 orc_trio.mid_fallen@21,3 orc_trio.small_fallen@28,13 knight.standing@1,5 knight.shield@11,11
-    - orc_trio.big_step_b@18,5 orc_trio.mid_fallen@24,0 orc_trio.small_fallen@28,13 knight.standing@1,5 knight.shield@11,11
-    - orc_trio.big_standing@18,5 orc_trio.mid_fallen@24,0 orc_trio.small_fallen@28,13 knight.standing@1,5 knight.shield@12,11 clang@14,12
-    - orc_trio.big_standing@20,5 orc_trio.mid_fallen@24,0 orc_trio.small_fallen@28,13 knight.standing@1,5 knight.shield@11,11 stars_a@21,2
-    - orc_trio.big_fallen@21,9 orc_trio.mid_fallen@24,0 orc_trio.small_fallen@28,13 knight.standing@1,5 knight.shield@11,11
-    - orc_trio.big_fallen@21,10 orc_trio.mid_fallen@24,0 orc_trio.small_fallen@28,13 knight.standing@1,5 knight.shield@11,11 dust@19,22
-    - orc_trio.big_fallen@21,10 orc_trio.mid_fallen@24,0 orc_trio.small_fallen@28,13 knight.standing@1,5 knight.shield@11,11 stars_b@27,8
-    - orc_trio.big_fallen@21,10 orc_trio.mid_fallen@24,0 orc_trio.small_fallen@28,13 knight.standing@1,5 knight.shield@11,7 sparkle@12,2
-    - orc_trio.big_fallen@21,10 orc_trio.mid_fallen@24,0 orc_trio.small_fallen@28,13 knight.standing@1,5 knight.shield@11,7 stars_a@27,8
-    - orc_trio.big_fallen@21,10 orc_trio.mid_fallen@24,0 orc_trio.small_fallen@28,13 knight.standing@1,5 knight.shield@11,7 sparkle@15,1
-    - orc_trio.big_fallen@21,10 orc_trio.mid_fallen@24,0 orc_trio.small_fallen@28,13 knight.standing@1,5 knight.shield@11,7 stars_b@27,8
-    - orc_trio.big_fallen@21,10 orc_trio.mid_fallen@24,0 orc_trio.small_fallen@28,13 knight.standing@1,5 knight.shield@11,7
+    - rock@20,4 brute.swing_down@17,3 scout.run_a@27,5 knight.standing@1,5 knight.shield@12,11 clang@16,10
+    - rock@20,4 brute.fallen@19,5 scout.run_a@27,5 knight.standing@1,5 knight.shield@12,11 clang@16,10
+    - rock@20,4 brute.fallen@21,7 scout.fallen@25,3 knight.standing@1,5 knight.shield@11,11 stars_a@23,0
+    - rock@20,4 scout.fallen@24,8 brute.fallen@18,10 knight.standing@1,5 knight.shield@11,11 dust@28,22
+    - rock@20,4 scout.fallen@24,12 brute.fallen@18,10 knight.standing@1,5 knight.shield@11,11 stars_b@22,5
+    - rock@20,4 scout.fallen@24,12 brute.fallen@18,10 knight.standing@1,5 knight.shield@11,11 stars_a@21,6
+    - rock@20,4 brute.fallen@18,10 scout.standing@25,6 knight.standing@1,5 knight.shield@11,11 grr@25,3
+    - brute.run_a@18,4 scout.run_a@23,6 rock@20,4 knight.standing@1,5 knight.shield@11,11
+    - brute.run_b@19,4 scout.run_b@24,6 rock@20,4 knight.standing@1,5 knight.shield@11,11
+    - brute.run_a@20,4 scout.run_a@25,6 rock@20,4 knight.standing@1,5 knight.shield@11,11 dust@16,22
+    - brute.run_b@21,4 scout.run_b@26,6 rock@20,4 knight.standing@1,5 knight.shield@11,11
+    - brute.run_a@22,4 scout.run_a@27,6 rock@20,4 knight.standing@1,5 knight.shield@11,11 dust@18,22
+    - cleaver@18,21 rock@20,4 knight.standing@1,5 knight.shield@11,11 dust@19,19
+    - cleaver@18,21 rock@20,4 knight.standing@1,5 knight.shield@11,11
+    - sword_up@12,0 rock@20,4 cleaver@18,21 knight.arm_up@1,5 sparkle@10,0
+    - sword_up@12,0 rock@20,4 cleaver@18,21 knight.arm_up@1,4 sparkle@16,2
+    - sword_up@12,0 rock@20,4 cleaver@18,21 knight.arm_up@1,5 sparkle@10,1
+    - sword_up@12,0 rock@20,4 cleaver@18,21 knight.arm_up@1,4 sparkle@16,0
+    - sword_up@12,0 rock@20,4 cleaver@18,21 knight.arm_up@1,5 sparkle@9,2
+    - sword_up@12,0 rock@20,4 cleaver@18,21 knight.arm_up@1,4 sparkle@15,2
+    - sword_up@12,0 rock@20,4 cleaver@18,21 knight.arm_up@1,5 sparkle@10,0
+    - sword_up@12,0 rock@20,4 cleaver@18,21 knight.arm_up@1,4 sparkle@16,1
+    - sword_up@12,0 rock@20,4 cleaver@18,21 knight.arm_up@1,5
   moderate:
-    - orc_trio.big_standing@24,5 orc_trio.mid_standing@19,8 orc_trio.small_standing@18,12 knight.standing@1,5 knight.shield@12,11 clang@14,14
-    - orc_trio.big_standing@24,5 orc_trio.mid_standing@19,8 orc_trio.small_upside_down@23,4 knight.standing@0,5 knight.shield@10,11
-    - orc_trio.big_standing@24,5 orc_trio.mid_standing@19,8 orc_trio.small_upside_down@29,0 knight.standing@0,5 knight.shield@10,11
-    - orc_trio.big_standing@24,5 orc_trio.mid_standing@19,8 orc_trio.small_fallen@28,13 knight.standing@1,5 knight.shield@11,11 dust@30,22
-    - orc_trio.big_standing@24,5 orc_trio.mid_standing@19,8 orc_trio.small_fallen@28,13 knight.standing@1,5 knight.shield@11,11 sweat@12,3
-    - orc_trio.big_standing@24,5 orc_trio.mid_standing@19,8 orc_trio.small_fallen@28,13 knight.standing@1,5 knight.shield@11,11 sweat@12,4
-    - orc_trio.big_standing@24,5 orc_trio.mid_fist@19,8 orc_trio.small_standing@30,12 knight.standing@1,5 knight.shield@11,11
-    - orc_trio.big_standing@24,5 orc_trio.mid_fist@19,8 orc_trio.small_fist@30,12 knight.standing@1,5 knight.shield@11,11 grr@24,2
-    - orc_trio.big_standing@24,5 orc_trio.mid_fist@19,8 orc_trio.small_fist@30,12 knight.standing@1,5 knight.shield@11,11
-    - orc_trio.big_standing@24,5 orc_trio.mid_fist@19,8 orc_trio.small_fist@30,12 knight.standing@1,5 knight.shield@11,11
+    - rock@20,4 brute.swing_down@17,3 scout.standing@29,6 knight.standing@1,5 knight.shield@12,11 clang@16,10
+    - rock@20,4 brute.swing_down@18,3 scout.standing@29,6 knight.standing@0,5 knight.shield@10,11 stars_a@2,2
+    - rock@20,4 brute.standing@19,4 scout.standing@29,6 knight.standing@0,5 knight.shield@10,12 stars_b@2,2 sweat@12,5
+    - rock@20,4 brute.walk_a@20,4 scout.standing@29,6 knight.standing@1,5 knight.shield@11,11
+    - rock@20,4 brute.walk_b@21,4 scout.standing@29,6 brute.snarl@26,9 knight.standing@1,5 knight.shield@11,11
+    - rock@20,4 brute.standing@21,4 scout.standing@29,6 brute.snarl@26,9 knight.standing@1,5 knight.shield@11,11 grr@25,1
+    - rock@20,4 brute.standing@21,4 scout.standing@29,6 brute.snarl@26,9 knight.standing@1,5 knight.shield@11,11
+    - rock@20,4 brute.standing@21,4 scout.standing@29,6 brute.snarl@26,9 knight.standing@1,5 knight.shield@11,11 grr@25,1
+    - rock@20,4 brute.standing@21,4 scout.standing@29,6 brute.snarl@26,9 knight.standing@1,5 knight.shield@11,11
+    - rock@20,4 brute.standing@21,4 scout.standing@29,6 brute.snarl@26,9 knight.standing@1,5 knight.shield@11,11
   poor:
-    - orc_trio.big_step_b@23,5 orc_trio.mid_step_b@21,8 orc_trio.small_step_b@16,12 knight.standing@1,5 knight.shield@11,11
-    - orc_trio.big_step_a@22,5 orc_trio.mid_step_a@20,8 orc_trio.small_step_a@15,12 knight.crouch@2,8 knight.shield_big@2,12
-    - orc_trio.big_step_b@22,5 orc_trio.mid_step_b@19,8 orc_trio.small_standing@14,12 knight.crouch@2,10 knight.shield_big@2,12
-    - orc_trio.big_standing@22,5 orc_trio.mid_standing@18,8 orc_trio.small_standing@14,12 knight.crouch@3,10 knight.shield_big@3,12 thunk@16,14
-    - orc_trio.big_standing@22,5 orc_trio.mid_fist@18,8 orc_trio.small_fist@14,12 knight.crouch@2,10 knight.shield_big@2,12 grr@17,4
-    - orc_trio.big_standing@22,5 orc_trio.mid_standing@18,8 orc_trio.small_standing@14,12 knight.crouch@2,10 knight.shield_big@2,12
-    - orc_trio.big_standing@22,5 orc_trio.mid_standing@18,8 orc_trio.small_standing@14,12 knight.crouch@2,6 knight.shield_big@2,12
-    - orc_trio.big_standing@22,5 orc_trio.mid_standing@18,8 orc_trio.small_standing@14,12 knight.crouch@2,6 knight.shield_big@2,12 q@24,0
-    - orc_trio.big_standing@22,5 orc_trio.mid_fist@18,8 orc_trio.small_fist@14,12 knight.crouch@2,10 knight.shield_big@2,12 grr@17,4
-    - orc_trio.big_standing@22,5 orc_trio.mid_standing@18,8 orc_trio.small_standing@14,12 knight.crouch@2,10 knight.shield_big@2,12
-    - orc_trio.big_standing@22,5 orc_trio.mid_standing@18,8 orc_trio.small_standing@14,12 knight.crouch@2,6 knight.shield_big@2,12 sweat@14,6
-    - orc_trio.big_standing@22,5 orc_trio.mid_standing@18,8 orc_trio.small_standing@14,12 knight.crouch@2,6 knight.shield_big@2,12 orc_trio.blink@22,10
-    - orc_trio.big_standing@22,5 orc_trio.mid_standing@18,8 orc_trio.small_standing@14,12 knight.crouch@2,6 knight.shield_big@2,12
+    - rock@20,4 brute.standing@21,4 scout.standing@29,6 knight.standing@1,5 knight.shield@11,11
+    - rock@20,4 brute.standing@21,4 scout.standing@29,6 knight.crouch@2,8 knight.shield_big@2,12 arrow_l@27,10
+    - rock@20,4 brute.standing@21,4 scout.standing@29,6 knight.crouch@2,8 knight.shield_big@2,12 arrow_l@21,10
+    - rock@20,4 brute.standing@21,4 scout.standing@29,6 knight.crouch@2,8 knight.shield_big@2,12 arrow_l@15,10
+    - rock@20,4 brute.standing@21,4 scout.standing@29,6 knight.crouch@2,8 knight.shield_big@2,12 arrow_l@10,10
+    - rock@20,4 brute.standing@21,4 scout.standing@29,6 knight.crouch@2,9 knight.shield_big@2,12 arrow_l@10,9 ping@5,6
+    - rock@20,4 brute.standing@21,4 scout.standing@29,6 knight.crouch@2,8 knight.shield_big@2,12 arrow_up@10,1 ping@5,6
+    - rock@20,4 brute.standing@21,4 scout.standing@29,6 knight.crouch@2,8 knight.shield_big@2,12 arrow_up@11,8
+    - rock@20,4 brute.standing@21,4 scout.standing@29,6 brute.snarl@26,9 knight.crouch@2,8 knight.shield_big@2,12 arrow_up@12,15
+    - rock@20,4 brute.standing@21,4 scout.standing@29,6 brute.snarl@26,9 knight.crouch@2,8 knight.shield_big@2,12 arrow_d@12,20 sweat@4,6
+    - rock@20,4 brute.standing@21,4 scout.standing@29,6 knight.crouch@2,8 knight.shield_big@2,12 arrow_d@12,20
+    - rock@20,4 brute.standing@21,4 scout.standing@29,6 knight.crouch@2,8 knight.shield_big@2,12 arrow_d@12,20
