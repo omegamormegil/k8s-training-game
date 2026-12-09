@@ -7,12 +7,44 @@
 # grin (a bigger grin), hop (feet tucked, mid-jump), run_a / run_b (running),
 # fallen (flat on its back, face up, feet in the air, 12 wide, 5 tall) and hands_up
 # (both arms up, to hold something above its head).
+#
+# The Glitch is a Pod in a crash loop. These poses tell that loop the same way in
+# every Scene: freeze (stiff, flat-line eyes, 7x9 like standing, same spot) ->
+# grey (whole Glitch in greys, 7x9, same spot) -> crumble_a/b/c (falling apart
+# into static, 7x9, same spot, each sparser) -> gone -> respawn_a/b (static
+# gathering back, 7x9, same spot) -> standing; every restart, show the tally
+# above it. Root cause: it carries too much (swell_a/b, hold_full, pop). Fix: a
+# backpack it can't overfill (backpack, backpack_run_a/b, glow_green).
+# Offsets are from the top-left (x,y) of a `standing` Glitch:
+#   freeze, grey, crumble_a/b/c, respawn_a/b: 7x9, place at x,y.
+#   tally_1..tally_6: orange tally marks, 3 tall, 1 gap row above the spikes.
+#     Widths 1,3,5,7,7,9 (tally_5 is four strokes with a cross-stroke, tally_6 a
+#     fifth group plus one stroke). Place at y-4 and x+3, x+2, x+1, x, x, x-1.
+#   swell_a: 9x10 (rounder, strained), place at x-1,y-1.
+#   swell_b: 11x12 (bloated, brows and gritted teeth), place at x-2,y-3.
+#   hold_full: 9x10, arms full of a mug (cyan), a snack (orange) and a wrench
+#     (grey), place at x-1,y-1.
+#   pop: 15x16 ring of static for the crash, centred on swell_b: place at x-4,y-5.
+#   backpack, backpack_run_a/b, glow_green: 9x9, the 2 left columns are the
+#     brown backpack on its back, so place at x-2,y (the body stays at x..x+6).
+#     glow_green is the green, fixed Glitch with a calm smile (static is light
+#     green).
+# Extra letters: A (grey body), B (dark grey, also the wrench), L (light grey
+# eyes), N (green body), E (light green static), O (tally orange, snack),
+# T (backpack brown).
 palette:
   G: "#6741d9"   # body
   W: "#f8f9fa"   # eyes, teeth
   K: "#1a1a1a"   # pupils, mouth
   M: "#f06595"   # static
   C: "#22d3ee"   # static, feet
+  A: "#868e96"   # grey body (frozen)
+  B: "#495057"   # dark grey static and feet (frozen), wrench
+  L: "#dee2e6"   # light grey eyes (frozen)
+  N: "#2f9e44"   # green body (fixed)
+  E: "#69db7c"   # light green static and feet (fixed)
+  O: "#ff922b"   # tally marks, snack
+  T: "#a0612b"   # backpack
 poses:
   standing: |
     .M.C.M.
@@ -100,3 +132,189 @@ poses:
     GKWWWKG
     .GGGGG.
     CC...CC
+  freeze: |
+    .M.C.M.
+    .G.G.G.
+    GGGGGGG
+    GWWGWWG
+    GKKGKKG
+    GGGGGGG
+    GKKKKKG
+    .GGGGG.
+    CC...CC
+  grey: |
+    .B.B.B.
+    .A.A.A.
+    AAAAAAA
+    ALLALLA
+    AKKAKKA
+    AAAAAAA
+    AKKKKKA
+    .AAAAA.
+    BB...BB
+  crumble_a: |
+    .M.C.M.
+    .G...G.
+    GG.GGGG
+    GWWG.WG
+    G.KGWKG
+    GGGGGG.
+    .KW.WKG
+    .G.GG..
+    C..M.C.
+  crumble_b: |
+    ...C...
+    ..G....
+    G....G.
+    .W..W..
+    ..K..G.
+    .G...G.
+    ...W...
+    G.M..G.
+    C..G..C
+  crumble_c: |
+    .......
+    .......
+    ...M...
+    .......
+    ..G....
+    .....C.
+    .......
+    .C...G.
+    ..M....
+  respawn_a: |
+    .......
+    ...C...
+    .......
+    .G...G.
+    ...W...
+    ..G.G..
+    .......
+    .C...M.
+    ...G...
+  respawn_b: |
+    .M...M.
+    .G.C.G.
+    GG.GGGG
+    G.WGW.G
+    GWK.WKG
+    .GGGGG.
+    GKWWW.G
+    .GG.GG.
+    C..M.CC
+  tally_1: |
+    O
+    O
+    O
+  tally_2: |
+    O.O
+    O.O
+    O.O
+  tally_3: |
+    O.O.O
+    O.O.O
+    O.O.O
+  tally_4: |
+    O.O.O.O
+    O.O.O.O
+    O.O.O.O
+  tally_5: |
+    O.O.O.O
+    OOOOOOO
+    O.O.O.O
+  tally_6: |
+    O.O.O.O.O
+    OOOOOOO.O
+    O.O.O.O.O
+  swell_a: |
+    ..M.C.M..
+    ..G.G.G..
+    .GGGGGGG.
+    GGGGGGGGG
+    GWWGGGWWG
+    GWKGGGWKG
+    GGGGGGGGG
+    GGKWKWKGG
+    .GGGGGGG.
+    .CC...CC.
+  swell_b: |
+    ...M.C.M...
+    ...G.G.G...
+    ..GGGGGGG..
+    .GGGGGGGGG.
+    GGKKGGGKKGG
+    GGWWGGGWWGG
+    GGWKGGGWKGG
+    GGGGGGGGGGG
+    GGKWKWKWKGG
+    .GGGGGGGGG.
+    ..GGGGGGG..
+    ..CC...CC..
+  hold_full: |
+    ..M.C.M..
+    ..G.G.G.B
+    .GGGGGGGB
+    .GWWGWWGB
+    .GWKGWKG.
+    CCGGGGGGB
+    CCGOOOOGB
+    GGGOOOOGG
+    .GGGGGGG.
+    .CC...CC.
+  pop: |
+    ......C.G......
+    ....M.....O....
+    .....G...G.....
+    ..O.........M..
+    ...............
+    .G.G.......G.C.
+    ...............
+    ...............
+    C.G.........G.M
+    ...............
+    .M...........C.
+    ...............
+    ..O.G.....G.G..
+    .......G.......
+    ....G.....O....
+    ......C.M......
+  backpack: |
+    ...M.C.M.
+    ...G.G.G.
+    ..GGGGGGG
+    .TGWWGWWG
+    TTGWKGWKG
+    TTGGGGGGG
+    TTGKWWWKG
+    ...GGGGG.
+    ..CC...CC
+  backpack_run_a: |
+    ...M.C.M.
+    ...G.G.G.
+    ..GGGGGGG
+    .TGWWGWWG
+    TTGWKGWKG
+    TTGGGGGGG
+    TTGKWWWKG
+    ...GGGGGG
+    ..CC...C.
+  backpack_run_b: |
+    ...M.C.M.
+    ...G.G.G.
+    ..GGGGGGG
+    .TGWWGWWG
+    TTGWKGWKG
+    TTGGGGGGG
+    TTGKWWWKG
+    ..GGGGGG.
+    ...C..CC.
+  glow_green: |
+    ...E.E.E.
+    ...N.N.N.
+    ..NNNNNNN
+    .TNWWNWWN
+    TTNWKNWKN
+    TTNNNNNNN
+    TTNKNNNKN
+    ...NKKKN.
+    ..EE...EE
