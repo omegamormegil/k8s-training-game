@@ -1,0 +1,122 @@
+# Alien Chess: the Captain and the Blade Warrior play on a simplified 4x4 board.
+# Opening: a couple of moves (a pawn and a rook hop to new squares).
+# Big success: the Captain's rook slides in for the last move, the Warrior's king wobbles and topples,
+#   she bows, he bows back, then they celebrate together (the extra beat).
+# Moderate success: he hovers and scratches his head, makes the move; her king only wobbles and stands.
+#   A draw: a shrug and a nod.
+# Poor outcome: she sweeps his pieces off the board with her blade; they tumble to the floor and he slumps.
+# The Captain and Blade Warrior are from the Cast library; the board and pieces are this Scene's own.
+theme: starship
+status: pending
+delay: 0.2
+palette:
+  E: "#868e96"
+  e: "#343a40"
+  G: "#f2c12e"
+  V: "#cc5de8"
+  B: "#6b4423"
+sprites:
+  board: |
+    EEEEeeeeEEEEeeee
+    EEEEeeeeEEEEeeee
+    eeeeEEEEeeeeEEEE
+    eeeeEEEEeeeeEEEE
+    EEEEeeeeEEEEeeee
+    EEEEeeeeEEEEeeee
+    eeeeEEEEeeeeEEEE
+    eeeeEEEEeeeeEEEE
+  table: |
+    .BB.
+    BBBB
+  cp: |
+    .G.
+    GGG
+    GGG
+  cr: |
+    G.G
+    GGG
+    GGG
+    GGG
+  ck: |
+    .G.
+    GGG
+    .G.
+    GGG
+    GGG
+  wp: |
+    .V.
+    VVV
+    VVV
+  wr: |
+    V.V
+    VVV
+    VVV
+    VVV
+  wk: |
+    .V.
+    VVV
+    .V.
+    VVV
+    VVV
+  wkl: |
+    ..V.
+    .VVV
+    ..V.
+    .VVV
+    VVV.
+  wl: |
+    .V.VV
+    VVVVV
+    .V.VV
+  gk: |
+    GGGG.
+    GG.GG
+  gr: |
+    GGG
+    G.G
+  gp: |
+    GG
+    GG
+opening:
+  - captain.standing@0,6 blade_warrior.left_standing@26,3 board@12,14 table@18,22 wr@25,12 ck@13,13 wp@21,15 cp@17,17 wk@25,15 cr@13,18
+  - captain.hold@0,6 blade_warrior.left_standing@26,3 board@12,14 table@18,22 wr@25,12 ck@13,13 wp@21,15 cp@17,17 wk@25,15 cr@13,18
+  - captain.hold@0,6 blade_warrior.left_standing@26,3 board@12,14 table@18,22 wr@25,12 ck@13,13 wp@21,15 cp@17,14 wk@25,15 cr@13,18
+  - captain.standing@0,6 blade_warrior.left_nod@26,3 board@12,14 table@18,22 wr@25,12 ck@13,13 cp@17,15 wp@21,15 wk@25,15 cr@13,18
+  - captain.standing@0,6 blade_warrior.left_standing@26,3 board@12,14 table@18,22 wr@24,9 ck@13,13 cp@17,15 wp@21,15 wk@25,15 cr@13,18
+  - captain.standing@0,6 blade_warrior.left_standing@26,3 board@12,14 table@18,22 wr@21,12 ck@13,13 cp@17,15 wp@21,15 wk@25,15 cr@13,18
+endings:
+  big:
+    - captain.hold@0,6 blade_warrior.left_standing@26,3 board@12,14 table@18,22 wr@21,12 ck@13,13 cp@17,15 wp@21,15 wk@25,15 cr@13,18
+    - captain.hold@0,6 blade_warrior.left_standing@26,3 board@12,14 table@18,22 wr@21,12 ck@13,13 cp@17,15 wp@21,15 wk@25,15 cr@16,15
+    - captain.hold@0,6 blade_warrior.left_standing@26,3 board@12,14 table@18,22 wr@21,12 ck@13,13 cp@17,15 wp@21,15 wk@25,15 cr@20,15
+    - captain.standing@0,6 blade_warrior.left_standing@26,3 board@12,14 table@18,22 wr@21,12 ck@13,13 cp@17,15 wp@21,15 wk@25,15 cr@25,18
+    - captain.standing@0,6 blade_warrior.left_lean@23,3 board@12,14 table@18,22 wr@21,12 ck@13,13 cp@17,15 wp@21,15 wk@26,15 cr@25,18
+    - captain.standing@0,6 blade_warrior.left_standing@26,3 board@12,14 table@18,22 wr@21,12 ck@13,13 cp@17,15 wp@21,15 wl@22,16 cr@25,18
+    - captain.standing@0,6 blade_warrior.left_nod@26,3 board@12,14 table@18,22 wr@21,12 ck@13,13 cp@17,15 wp@21,15 wl@22,16 cr@25,18
+    - captain.standing@0,6 blade_warrior.left_nod@26,3 board@12,14 table@18,22 wr@21,12 ck@13,13 cp@17,15 wp@21,15 wl@22,16 cr@25,18
+    - captain.bow@0,6 blade_warrior.left_nod@26,3 board@12,14 table@18,22 wr@21,12 ck@13,13 cp@17,15 wp@21,15 wl@22,16 cr@25,18
+    - captain.bow@0,6 blade_warrior.left_nod@26,3 board@12,14 table@18,22 wr@21,12 ck@13,13 cp@17,15 wp@21,15 wl@22,16 cr@25,18
+    - captain.standing@0,6 blade_warrior.left_standing@26,3 board@12,14 table@18,22 wr@21,12 ck@13,13 cp@17,15 wp@21,15 wl@22,16 cr@25,18
+    - captain.arms_up@0,6 blade_warrior.left_victory@26,3 board@12,14 table@18,22 wr@21,12 ck@13,13 cp@17,15 wp@21,15 wl@22,16 cr@25,18 blade_warrior.blade_up@24,0
+    - captain.standing@0,6 blade_warrior.left_victory@26,3 board@12,14 table@18,22 wr@21,12 ck@13,13 cp@17,15 wp@21,15 wl@22,16 cr@25,18 blade_warrior.blade_up@24,0
+    - captain.arms_up@0,6 blade_warrior.left_victory@26,3 board@12,14 table@18,22 wr@21,12 ck@13,13 cp@17,15 wp@21,15 wl@22,16 cr@25,18 blade_warrior.blade_up@24,0
+    - captain.arms_up@0,6 blade_warrior.left_victory@26,3 board@12,14 table@18,22 wr@21,12 ck@13,13 cp@17,15 wp@21,15 wl@22,16 cr@25,18 blade_warrior.blade_up@24,0
+  moderate:
+    - captain.hold@0,6 blade_warrior.left_standing@26,3 board@12,14 table@18,22 wr@21,12 ck@13,13 cp@17,15 wp@21,15 wk@25,15 cr@13,18
+    - captain.scratch_head@0,6 blade_warrior.left_standing@26,3 board@12,14 table@18,22 wr@21,12 ck@13,13 cp@17,15 wp@21,15 wk@25,15 cr@13,18
+    - captain.scratch_head@0,6 blade_warrior.left_standing@26,3 board@12,14 table@18,22 wr@21,12 ck@13,13 cp@17,15 wp@21,15 wk@25,15 cr@13,18
+    - captain.hold@0,6 blade_warrior.left_standing@26,3 board@12,14 table@18,22 wr@21,12 ck@13,13 cp@17,15 wp@21,15 wk@25,15 cr@17,15
+    - captain.standing@0,6 blade_warrior.left_lean@23,3 board@12,14 table@18,22 wr@21,12 ck@13,13 cp@17,15 wp@21,15 wkl@25,15 cr@25,18
+    - captain.standing@0,6 blade_warrior.left_standing@26,3 board@12,14 table@18,22 wr@21,12 ck@13,13 cp@17,15 wp@21,15 wk@25,15 cr@25,18
+    - captain.shrug@0,6 blade_warrior.left_nod@26,3 board@12,14 table@18,22 wr@21,12 ck@13,13 cp@17,15 wp@21,15 wk@25,15 cr@25,18
+    - captain.shrug@0,6 blade_warrior.left_nod@26,3 board@12,14 table@18,22 wr@21,12 ck@13,13 cp@17,15 wp@21,15 wk@25,15 cr@25,18
+  poor:
+    - captain.standing@0,6 blade_warrior.left_lean@23,3 board@12,14 table@18,22 wr@21,12 ck@13,13 cp@17,15 wp@21,15 wk@25,15 cr@13,18
+    - captain.standing@0,6 blade_warrior.left_standing@26,3 board@12,14 table@18,22 wr@21,12 ck@13,13 cp@17,15 wp@21,15 wk@25,15 cr@13,18 blade_warrior.left_blade_low@13,15
+    - captain.standing@0,6 blade_warrior.left_standing@26,3 board@12,14 table@18,22 wr@21,12 ck@10,8 cp@14,10 wp@21,15 wk@25,15 cr@10,13 blade_warrior.left_blade_low@13,15
+    - captain.facepalm@0,6 blade_warrior.left_standing@26,3 board@12,14 table@18,22 wr@21,12 ck@7,2 cp@11,4 wp@21,15 wk@25,15 cr@7,7 blade_warrior.left_blade_low@13,15
+    - captain.facepalm@0,6 blade_warrior.left_standing@26,3 board@12,14 table@18,22 wr@21,12 ck@4,5 cp@8,7 wp@21,15 wk@25,15 cr@4,10 blade_warrior.left_blade_low@13,15
+    - captain.facepalm@0,6 blade_warrior.left_standing@26,3 board@12,14 table@18,22 wr@21,12 wp@21,15 wk@25,15 gk@13,22 gr@10,22 gp@5,22 blade_warrior.left_blade_low@13,15
+    - captain.bow@0,6 blade_warrior.left_standing@26,3 board@12,14 table@18,22 wr@21,12 wp@21,15 wk@25,15 gk@13,22 gr@10,22 gp@5,22 blade_warrior.left_blade_low@13,15
+    - captain.sat@0,10 blade_warrior.left_standing@26,3 board@12,14 table@18,22 wr@21,12 wp@21,15 wk@25,15 gk@13,22 gr@10,22 gp@5,22 blade_warrior.left_blade_low@13,15
+    - captain.sat@0,10 blade_warrior.left_standing@26,3 board@12,14 table@18,22 wr@21,12 wp@21,15 wk@25,15 gk@13,22 gr@10,22 gp@5,22 blade_warrior.left_blade_low@13,15
