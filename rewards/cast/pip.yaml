@@ -1,0 +1,136 @@
+# Pip (see rewards/STORY.md): a tiny green alien with two antennae tipped with
+# yellow bulbs. Cute and hungry. First seen peeking up in Chapter 2, where
+# the peek poses are drawn in the Scene itself; they are copied here
+# unchanged so later Chapters can reuse them.
+#
+# Poses (all 9 wide): peek_tips (9x3), peek_mid (9x4), peek_full (9x6) and
+# peek_blink (9x6): rising from below an edge; hand_a / hand_b (2x3) are a
+# raised hand, placed at the peek's x+9, y+3.
+# Added in Chapter 36 (full figures, 9 wide): stand (9x9), hold (9x10: both
+# hands out in front at rows 6-7, to hold a sandwich placed at x+2,y+6),
+# hold_chew (the same, mouth open), hop (9x9: arms up, legs tucked), sit
+# (9x9: no feet, hands in front, to perch on a shoulder; hold a bite at
+# x+3,y+6), sit_chew (mouth open), gulp (9x9: cheeks puffed, no mouth) and
+# burp (9x9: eyes shut, mouth wide open).
+palette:
+  A: "#8ce06a"   # body
+  a: "#4a9a3a"   # shadow, antenna stalks, feet, shut eyes
+  Y: "#ffd43b"   # antenna bulbs
+  w: "#ffffff"   # eyes
+  K: "#1a1a1a"   # pupils, open mouth
+poses:
+  peek_tips: |
+    .Y.....Y.
+    .a.....a.
+    .a.....a.
+  peek_mid: |
+    .Y.....Y.
+    .a.....a.
+    .AAAAAAA.
+    AAAAAAAAA
+  peek_full: |
+    .Y.....Y.
+    .a.....a.
+    .AAAAAAA.
+    AAwwAwwAA
+    AAwKAwKAA
+    .AAaaaAA.
+  peek_blink: |
+    .Y.....Y.
+    .a.....a.
+    .AAAAAAA.
+    AAAAAAAAA
+    AAaaAaaAA
+    .AAaaaAA.
+  hand_a: |
+    A.
+    AA
+    .A
+  hand_b: |
+    .A
+    AA
+    A.
+  # Chapter 36
+  stand: |
+    .Y.....Y.
+    .a.....a.
+    .AAAAAAA.
+    AAwwAwwAA
+    AAwKAwKAA
+    .AAaaaAA.
+    .AAAAAAA.
+    .AAAAAAA.
+    ..aa.aa..
+  hold: |
+    .Y.....Y.
+    .a.....a.
+    .AAAAAAA.
+    AAwwAwwAA
+    AAwKAwKAA
+    .AAaaaAA.
+    AAAAAAAAA
+    AAAAAAAAA
+    .AAAAAAA.
+    ..aa.aa..
+  hold_chew: |
+    .Y.....Y.
+    .a.....a.
+    .AAAAAAA.
+    AAwwAwwAA
+    AAwKAwKAA
+    .AAKKKAA.
+    AAAAAAAAA
+    AAAAAAAAA
+    .AAAAAAA.
+    ..aa.aa..
+  hop: |
+    AY.....YA
+    Aa.....aA
+    .AAAAAAA.
+    AAwwAwwAA
+    AAwKAwKAA
+    .AAaaaAA.
+    ..AAAAA..
+    ..AAAAA..
+    ..a...a..
+  sit: |
+    .Y.....Y.
+    .a.....a.
+    .AAAAAAA.
+    AAwwAwwAA
+    AAwKAwKAA
+    .AAaaaAA.
+    AAAAAAAAA
+    AAAAAAAAA
+    .aaaaaaa.
+  sit_chew: |
+    .Y.....Y.
+    .a.....a.
+    .AAAAAAA.
+    AAwwAwwAA
+    AAwKAwKAA
+    .AAKKKAA.
+    AAAAAAAAA
+    AAAAAAAAA
+    .aaaaaaa.
+  gulp: |
+    .Y.....Y.
+    .a.....a.
+    .AAAAAAA.
+    AAwwAwwAA
+    AAwKAwKAA
+    AAAAAAAAA
+    AAAAAAAAA
+    .AAAAAAA.
+    ..aa.aa..
+  burp: |
+    .Y.....Y.
+    .a.....a.
+    .AAAAAAA.
+    AAAAAAAAA
+    AAaaAaaAA
+    .AAKKKAA.
+    AAAKKKAAA
+    AAAAAAAAA
+    .AAAAAAA.
+    ..aa.aa..

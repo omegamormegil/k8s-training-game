@@ -1,0 +1,169 @@
+# Chapter 36, Stowaway: the Red Shirt opens his lunchbox and Pip, the little
+# green alien from Chapter 2, pops out holding his sandwich.
+# opening: a big blue lunchbox with a handle sits on a console; the Red Shirt
+#      points at it, the lid lifts, Pip rises out holding the sandwich.
+# big: the Red Shirt takes the sandwich, tears it in half and offers Pip his
+#      half; Pip hops over his head onto his shoulder and they munch together,
+#      crumbs flying (the extra beat), then Pip blinks happily.
+# moderate: a brief tug-of-war over the sandwich; the Red Shirt wins it back
+#      but Pip keeps a crust and sinks back into the box, chewing, while the
+#      Red Shirt eats the bitten sandwich.
+# poor: Pip gulps the whole sandwich in one go, burps, and ducks out of sight;
+#      the Red Shirt is left staring at the empty box and its crumbs.
+# Pip is from the Cast library: rewards/cast/pip.yaml.
+theme: starship
+status: pending
+delay: 0.2
+palette:
+  B: "#4dabf7"   # lunchbox
+  b: "#1c7ed6"   # lunchbox shadow, seam
+  N: "#0b3a66"   # inside of the box
+  L: "#868e96"   # handle, console top, puff
+  G: "#4a4f5c"   # console
+  Y: "#ffd43b"   # latch, cheese
+  T: "#e8c27a"   # bread, crumbs
+  t: "#b5803f"   # crust
+  p: "#e8788a"   # ham
+sprites:
+  console: |
+    LLLLLLLLLLLLLLLLLLLL
+    GGGGGGGGGGGGGGGGGGGG
+    GGGGGGGGGGGGGGGGGGGG
+    GGGGGGGGGGGGGGGGGGGG
+  box_shut: |
+    ...LLLLLLL...
+    ..L.......L..
+    ..L.......L..
+    BBBBBBBBBBBBB
+    BBBBBBBBBBBBB
+    bbbbbbbbbbbbb
+    BBBBBBYBBBBBB
+    BBBBBBYBBBBBB
+    BBBBBBBBBBBBB
+    BBBBBBBBBBBBB
+    bbbbbbbbbbbbb
+  box_open: |
+    BBBBBBBBBBBBB
+    bNNNNNNNNNNNb
+    BBBBBBBBBBBBB
+    BBBBBBYBBBBBB
+    BBBBBBYBBBBBB
+    BBBBBBBBBBBBB
+    BBBBBBBBBBBBB
+    bbbbbbbbbbbbb
+  lid_ajar: |
+    ...LLLLLLL...
+    ..L.......L..
+    BBBBBBBBBBBBB
+    bbbbbbbbbbbbb
+    .NNNNNNNNNNN.
+  lid_up: |
+    Bb
+    Bb
+    Bb
+    Bb
+    Bb
+    Bb
+    Bb
+  sandwich: |
+    tTTTt
+    pYpYp
+    TTTTT
+  half: |
+    tTT
+    pYp
+    TTT
+  bite: |
+    tTT..
+    pYpYp
+    TTTTT
+  half_bite: |
+    tT.
+    pYp
+    TTT
+  crust: |
+    tTT
+    TT.
+  crumbs: |
+    T..T
+    .T..
+  crumb: |
+    T
+  puff_small: |
+    .LL.
+    LLLL
+    .LL.
+  puff_big: |
+    ..LL...
+    .LLLLL.
+    LLLLLLL
+    .LLLLL.
+    ..L.L..
+  wisp: |
+    .L
+    L.
+    .L
+opening:
+  - console@20,20 box_shut@25,9 red_shirt.standing@9,6
+  - console@20,20 box_shut@25,9 red_shirt.standing@9,6 red_shirt.blink@13,10
+  - console@20,20 box_shut@25,9 red_shirt.point@9,6
+  - console@20,20 box_open@25,12 lid_ajar@25,7 red_shirt.point@9,6
+  - console@20,20 pip.peek_tips@27,9 box_open@25,12 lid_up@38,6 red_shirt.point@9,6
+  - console@20,20 pip.peek_mid@27,8 box_open@25,12 lid_up@38,6 red_shirt.point@9,6
+  - console@20,20 pip.peek_full@27,6 box_open@25,12 lid_up@38,6 red_shirt.standing@9,6 red_shirt.mouth_open@14,12
+  - console@20,20 pip.hold@25,3 sandwich@27,9 box_open@25,12 lid_up@38,6 red_shirt.standing@9,6 red_shirt.mouth_open@14,12
+  - console@20,20 pip.hold@25,2 sandwich@27,8 box_open@25,12 lid_up@38,6 red_shirt.standing@9,6 red_shirt.mouth_open@14,12
+  - console@20,20 pip.hold@25,2 sandwich@27,8 box_open@25,12 lid_up@38,6 red_shirt.standing@9,6 red_shirt.blink@13,10
+endings:
+  big:
+    - console@20,20 pip.hold@25,2 sandwich@21,8 box_open@25,12 lid_up@38,6 red_shirt.wave@9,6
+    - console@20,20 pip.hold_chew@25,2 sandwich@21,8 box_open@25,12 lid_up@38,6 red_shirt.wave@9,6 red_shirt.mouth_open@14,12
+    - console@20,20 pip.stand@26,2 box_open@25,12 lid_up@38,6 red_shirt.wave@9,6 sandwich@21,8
+    - console@20,20 pip.stand@26,2 box_open@25,12 lid_up@38,6 red_shirt.wave@9,6 half@21,8 half@24,6
+    - console@20,20 pip.hold@25,2 half@28,8 box_open@25,12 lid_up@38,6 red_shirt.wave@9,6 half@21,8
+    - console@20,20 pip.hop@22,0 half@25,6 box_open@25,12 lid_up@38,6 red_shirt.wave@9,6 half@21,8
+    - console@20,20 pip.hop@15,0 half@18,6 lid_up@38,6 box_open@25,12 red_shirt.wave@9,6 half@21,8
+    - console@20,20 pip.hop@5,2 half@8,8 lid_up@38,6 box_open@25,12 red_shirt.wave@9,6 half@21,8
+    - console@20,20 pip.sit@3,7 half@6,13 lid_up@38,6 box_open@25,12 red_shirt.wave@9,6 half@21,8
+    - console@20,20 pip.sit_chew@3,7 half@6,13 lid_up@38,6 box_open@25,12 red_shirt.wave@9,6 red_shirt.mouth_open@14,12 half@21,8
+    - console@20,20 pip.sit@3,7 half@6,13 lid_up@38,6 box_open@25,12 red_shirt.wave@9,6 half@21,8 crumbs@0,3
+    - console@20,20 pip.sit_chew@3,7 half@6,13 lid_up@38,6 box_open@25,12 red_shirt.wave@9,6 red_shirt.mouth_open@14,12 half@21,8
+    - console@20,20 pip.sit@3,7 half@6,13 lid_up@38,6 box_open@25,12 red_shirt.wave@9,6 half@21,8 crumbs@20,3
+    - console@20,20 pip.sit_chew@3,7 half_bite@6,13 lid_up@38,6 box_open@25,12 red_shirt.wave@9,6 red_shirt.mouth_open@14,12 half_bite@21,8
+    - console@20,20 pip.sit@3,7 half_bite@6,13 lid_up@38,6 box_open@25,12 red_shirt.wave@9,6 half_bite@21,8 crumbs@0,3
+    - console@20,20 pip.sit_chew@3,7 half_bite@6,13 lid_up@38,6 box_open@25,12 red_shirt.wave@9,6 red_shirt.mouth_open@14,12 half_bite@21,8
+    - console@20,20 pip.sit@3,7 half_bite@6,13 lid_up@38,6 box_open@25,12 red_shirt.wave@9,6 half_bite@21,8 crumbs@20,3
+    - console@20,20 pip.sit_chew@3,7 half_bite@6,13 lid_up@38,6 box_open@25,12 red_shirt.wave@9,6 red_shirt.mouth_open@14,12 half_bite@21,8
+    - console@20,20 pip.sit@3,7 crust@6,14 lid_up@38,6 box_open@25,12 red_shirt.wave@9,6 crust@21,9 crumbs@0,3
+    - console@20,20 pip.sit_chew@3,7 crust@6,14 lid_up@38,6 box_open@25,12 red_shirt.wave@9,6 red_shirt.mouth_open@14,12 crust@21,9
+    - console@20,20 pip.sit@3,7 crust@6,14 lid_up@38,6 box_open@25,12 red_shirt.wave@9,6 crust@21,9 crumbs@20,3
+    - console@20,20 pip.sit_chew@3,7 lid_up@38,6 box_open@25,12 red_shirt.wave@9,6 red_shirt.mouth_open@14,12
+    - console@20,20 pip.sit@3,7 lid_up@38,6 box_open@25,12 red_shirt.wave@9,6
+    - console@20,20 pip.sit@3,7 lid_up@38,6 box_open@25,12 red_shirt.wave@9,6 red_shirt.blink@13,10
+  moderate:
+    - console@20,20 pip.hold@25,2 sandwich@21,8 box_open@25,12 lid_up@38,6 red_shirt.wave@9,6
+    - console@20,20 pip.hold_chew@26,2 sandwich@22,8 box_open@25,12 lid_up@38,6 red_shirt.wave@10,6 red_shirt.mouth_open@15,12
+    - console@20,20 pip.hold_chew@25,2 sandwich@21,8 box_open@25,12 lid_up@38,6 red_shirt.wave@9,6 red_shirt.mouth_open@14,12
+    - console@20,20 pip.hold_chew@26,2 sandwich@22,8 box_open@25,12 lid_up@38,6 red_shirt.wave@10,6 red_shirt.mouth_open@15,12
+    - console@20,20 pip.hold_chew@25,2 sandwich@21,8 box_open@25,12 lid_up@38,6 red_shirt.wave@9,6 red_shirt.mouth_open@14,12
+    - console@20,20 pip.hold_chew@26,2 sandwich@22,8 box_open@25,12 lid_up@38,6 red_shirt.wave@10,6 red_shirt.mouth_open@15,12
+    - console@20,20 pip.stand@27,2 box_open@25,12 lid_up@38,6 red_shirt.wave@9,6 bite@21,8 crust@30,8
+    - console@20,20 pip.hold_chew@25,3 crust@28,9 box_open@25,12 lid_up@38,6 red_shirt.wave@9,6 red_shirt.mouth_open@14,12 bite@21,8
+    - console@20,20 pip.hold@25,4 crust@28,10 box_open@25,12 lid_up@38,6 red_shirt.wave@9,6 bite@21,8
+    - console@20,20 pip.hold_chew@25,5 crust@28,11 box_open@25,12 lid_up@38,6 red_shirt.wave@9,6 red_shirt.mouth_open@14,12 bite@21,8
+    - console@20,20 pip.hold_chew@25,5 crust@28,11 box_open@25,12 lid_up@38,6 red_shirt.wave@9,6 red_shirt.mouth_open@14,12 bite@21,8
+    - console@20,20 pip.hold@25,5 crust@28,11 box_open@25,12 lid_up@38,6 red_shirt.wave@9,6 bite@21,8
+    - console@20,20 pip.hold_chew@25,5 crust@28,11 box_open@25,12 lid_up@38,6 red_shirt.wave@9,6 red_shirt.mouth_open@14,12 bite@21,8 crumb@23,12
+    - console@20,20 pip.hold@25,5 crust@28,11 box_open@25,12 lid_up@38,6 red_shirt.wave@9,6 bite@21,8
+    - console@20,20 pip.hold_chew@25,5 crust@28,11 box_open@25,12 lid_up@38,6 red_shirt.wave@9,6 red_shirt.mouth_open@14,12 bite@21,8
+    - console@20,20 pip.hold@25,5 crust@28,11 box_open@25,12 lid_up@38,6 red_shirt.wave@9,6 bite@21,8
+  poor:
+    - console@20,20 pip.hold_chew@25,2 sandwich@27,6 box_open@25,12 lid_up@38,6 red_shirt.standing@9,6 red_shirt.mouth_open@14,12
+    - console@20,20 pip.hold_chew@25,2 bite@27,5 box_open@25,12 lid_up@38,6 red_shirt.standing@9,6 red_shirt.mouth_open@14,12
+    - console@20,20 pip.gulp@25,2 crumbs@26,0 box_open@25,12 lid_up@38,6 red_shirt.standing@9,6 red_shirt.mouth_open@14,12
+    - console@20,20 pip.burp@25,2 puff_small@34,3 box_open@25,12 lid_up@38,6 red_shirt.standing@9,6 red_shirt.blink@13,10
+    - console@20,20 pip.burp@25,2 puff_big@33,0 box_open@25,12 lid_up@38,6 red_shirt.standing@9,6 red_shirt.mouth_open@14,12
+    - console@20,20 pip.peek_full@27,6 box_open@25,12 lid_up@38,6 red_shirt.standing@9,6 wisp@35,2
+    - console@20,20 pip.peek_tips@27,9 box_open@25,12 lid_up@38,6 red_shirt.standing@9,6 red_shirt.mouth_open@14,12
+    - console@20,20 box_open@25,12 lid_up@38,6 red_shirt.standing@9,6 red_shirt.mouth_open@14,12 crumbs@28,10
+    - console@20,20 box_open@25,12 lid_up@38,6 red_shirt.standing@9,6 red_shirt.blink@13,10 crumbs@28,10 wisp@30,8
