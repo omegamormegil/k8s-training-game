@@ -1,0 +1,245 @@
+# Chapter 35, Boarding Party (starship): a Raider bursts through a hatch on the bridge.
+# Opening: the hatch rattles and swings open, a Raider bursts out and swipes its claw
+#   at the Captain, with the Red Shirt cowering behind.
+# Big success: the Captain ducks the swipe, shoves the Raider back to the hatch, the
+#   Red Shirt crosses the bridge and slams the hatch (BANG), spins the wheel to lock it,
+#   and the Captain and the Red Shirt high-five (the extra beat).
+# Moderate success: the Captain shoves it back and the Red Shirt pushes the hatch shut, but
+#   it takes two tries: the Raider's claw jams the first, then it withdraws and the second
+#   closes with a small clunk.
+# Poor outcome: the Raider chases the Red Shirt round the bridge, left to right and back
+#   (in the foreground lane), mandibles clacking, while the Captain stays ducked.
+# The hatch is a framed door panel on the left (Scene sprites); the Raider faces right
+# except in the chase (the Cast's mirrored `_l` poses). Depth: the Raider is drawn behind
+# the hatch frame and door while inside the doorway, in front once it is out.
+theme: starship
+status: pending
+delay: 0.15
+palette:
+  B: "#66717f"   # hatch frame
+  A: "#4a4f5c"   # hatch shadow
+  W: "#9aa5b1"   # hatch shine
+  D: "#1a1a1a"   # dark doorway
+  E: "#ff5a1f"   # glowing eyes
+  Y: "#f2c12e"   # wheel
+  y: "#b8860b"   # wheel shade
+  O: "#ffb347"   # bang
+  w: "#fff0b3"   # bang core
+sprites:
+  frame: |
+    WWWWWWWWWWWWWWW
+    BBBBBBBBBBBBBBB
+    B.............A
+    B.............A
+    B.............A
+    B.............A
+    B.............A
+    B.............A
+    B.............A
+    B.............A
+    B.............A
+    B.............A
+    B.............A
+    B.............A
+    B.............A
+    B.............A
+    B.............A
+    B.............A
+    B.............A
+    B.............A
+  dark: |
+    DDDDDDDDDDDDD
+    DDDDDDDDDDDDD
+    DDDDDDDDDDDDD
+    DDDDDDDDDDDDD
+    DDDDDDDDDDDDD
+    DDDDDDDDDDDDD
+    DDDDDDDDDDDDD
+    DDDDDDDDDDDDD
+    DDDDDDDDDDDDD
+    DDDDDDDDDDDDD
+    DDDDDDDDDDDDD
+    DDDDDDDDDDDDD
+    DDDDDDDDDDDDD
+    DDDDDDDDDDDDD
+    DDDDDDDDDDDDD
+    DDDDDDDDDDDDD
+    DDDDDDDDDDDDD
+    DDDDDDDDDDDDD
+  eyes: |
+    EE..EE
+    EE..EE
+  leaf_closed: |
+    WWWWWWWWWWWWW
+    WBBBBBBBBBBBA
+    WBWBBBBBBBWBA
+    WBBBBBBBBBBBA
+    WBBBBBBBBBBBA
+    WBBBBBBBBBBBA
+    WBBBBBBBBBBBA
+    WBBBBBBBBBBBA
+    WBBBBBBBBBBBA
+    WBBBBBBBBBBBA
+    WBBBBBBBBBBBA
+    WBBBBBBBBBBBA
+    WBBBBBBBBBBBA
+    WBBBBBBBBBBBA
+    WBBBBBBBBBBBA
+    WBWBBBBBBBWBA
+    WBBBBBBBBBBBA
+    AAAAAAAAAAAAA
+  leaf_b: |
+    WWWWWWWWWW
+    WBBBBBBBBA
+    WBWBBBBWBA
+    WBBBBBBBBA
+    WBBBBBBBBA
+    WBBBBBBBBA
+    WBBBBBBBBA
+    WBBBBBBBBA
+    WBBBBBBBBA
+    WBBBBBBBBA
+    WBBBBBBBBA
+    WBBBBBBBBA
+    WBBBBBBBBA
+    WBBBBBBBBA
+    WBBBBBBBBA
+    WBWBBBBWBA
+    WBBBBBBBBA
+    AAAAAAAAAA
+  leaf_a: |
+    WWWWWW
+    WBBBBA
+    WBBBBA
+    WBBBBA
+    WBBBBA
+    WBBBBA
+    WBBBBA
+    WBBBBA
+    WBBBBA
+    WBBBBA
+    WBBBBA
+    WBBBBA
+    WBBBBA
+    WBBBBA
+    WBBBBA
+    WBBBBA
+    WBBBBA
+    AAAAAA
+  leaf_open: |
+    WW
+    WA
+    WA
+    WA
+    WA
+    WA
+    WA
+    WA
+    WA
+    WA
+    WA
+    WA
+    WA
+    WA
+    WA
+    WA
+    WA
+    AA
+  wheel_a: |
+    ..Y..
+    .YyY.
+    YyYyY
+    .YyY.
+    ..Y..
+  wheel_b: |
+    Y...Y
+    .Y.Y.
+    ..y..
+    .Y.Y.
+    Y...Y
+  bang: |
+    O...O...O
+    .O..w..O.
+    ..O.w.O..
+    ...OwO...
+    OwwwwwwwO
+    ...OwO...
+    ..O.w.O..
+    .O..w..O.
+    O...O...O
+  clunk: |
+    O.w.O
+    .OwO.
+    wwwww
+    .OwO.
+    O.w.O
+opening:
+    - dark@1,4 frame@0,2 leaf_closed@1,4 captain.standing@19,4 red_shirt.standing@28,4
+    - dark@1,4 frame@0,2 leaf_closed@1,4 captain.standing@19,4 red_shirt.standing@28,4
+    - dark@1,4 frame@0,2 leaf_closed@2,4 captain.standing@19,4 red_shirt.standing@28,4
+    - dark@1,4 frame@0,2 leaf_closed@0,4 captain.standing@19,4 red_shirt.arms_up@28,4
+    - dark@1,4 frame@0,2 leaf_closed@2,4 captain.standing@19,4 red_shirt.arms_up@28,4
+    - dark@1,4 frame@0,2 leaf_a@8,4 eyes@4,10 captain.standing@19,4 red_shirt.arms_up@28,4
+    - dark@1,4 raider.burst@0,5 frame@0,2 leaf_open@12,4 captain.standing@19,4 red_shirt.arms_up@28,4
+    - dark@1,4 frame@0,2 leaf_open@12,4 raider.burst@4,5 captain.standing@19,4 red_shirt.arms_up@28,4
+    - dark@1,4 frame@0,2 leaf_open@12,4 raider.swipe@5,1 captain.standing@19,4 red_shirt.arms_up@28,4
+endings:
+  big:
+    - dark@1,4 frame@0,2 leaf_open@12,4 raider.swipe@6,1 captain.duck@19,15 red_shirt.arms_up@28,4
+    - dark@1,4 frame@0,2 leaf_open@12,4 raider.swipe@6,1 captain.duck@19,15 red_shirt.standing@28,4
+    - dark@1,4 frame@0,2 leaf_open@12,4 raider.standing@5,3 raider.clack@14,9 captain.standing@19,4 red_shirt.standing@28,4
+    - dark@1,4 frame@0,2 leaf_open@12,4 raider.walk_a@4,3 raider.clack@13,9 captain.aim_left@17,4 red_shirt.standing@28,4
+    - dark@1,4 frame@0,2 leaf_open@12,4 raider.walk_b@3,3 raider.clack@12,9 captain.aim_left@16,4 red_shirt.standing@28,4
+    - dark@1,4 frame@0,2 leaf_open@12,4 raider.walk_a@2,3 raider.clack@11,9 captain.aim_left@15,4 red_shirt.standing@28,4
+    - dark@1,4 frame@0,2 leaf_open@12,4 raider.walk_b@1,3 raider.clack@10,9 captain.aim_left@14,4 red_shirt.standing@28,4
+    - dark@1,4 raider.standing@0,3 frame@0,2 leaf_open@12,4 raider.clack@9,9 captain.aim_left@13,4 red_shirt.standing@28,4
+    - dark@1,4 raider.standing@0,3 frame@0,2 leaf_open@12,4 raider.clack@9,9 captain.step_a@18,4 red_shirt.step_a@25,6
+    - dark@1,4 raider.standing@0,3 frame@0,2 leaf_open@12,4 captain.step_b@22,4 red_shirt.step_b@20,6
+    - dark@1,4 raider.standing@0,3 frame@0,2 leaf_open@12,4 captain.step_a@26,4 red_shirt.step_a@17,5
+    - dark@1,4 raider.standing@0,3 frame@0,2 leaf_open@12,4 captain.standing@28,4 red_shirt.push_left@14,4
+    - dark@1,4 raider.standing@0,3 frame@0,2 leaf_b@4,4 captain.standing@28,4 red_shirt.push_left@14,4
+    - dark@1,4 frame@0,2 leaf_closed@1,4 bang@9,8 captain.standing@28,4 red_shirt.push_left@14,4
+    - dark@1,4 frame@0,2 leaf_closed@1,4 wheel_a@9,11 bang@9,8 captain.standing@28,4 red_shirt.push_left@14,4
+    - dark@1,4 frame@0,2 leaf_closed@1,4 wheel_b@9,11 captain.standing@28,4 red_shirt.push_left@14,4
+    - dark@1,4 frame@0,2 leaf_closed@1,4 wheel_a@9,11 captain.standing@28,4 red_shirt.push_left@14,4
+    - dark@1,4 frame@0,2 leaf_closed@1,4 wheel_b@9,11 captain.standing@28,4 red_shirt.push_left@14,4
+    - dark@1,4 frame@0,2 leaf_closed@1,4 wheel_a@9,11 captain.standing@28,4 red_shirt.push_left@14,4
+    - dark@1,4 frame@0,2 leaf_closed@1,4 wheel_a@9,11 captain.standing@28,4 red_shirt.standing@16,4
+    - dark@1,4 frame@0,2 leaf_closed@1,4 wheel_a@9,11 captain.wave_left@28,4 red_shirt.wave@16,4
+    - dark@1,4 frame@0,2 leaf_closed@1,4 wheel_a@9,11 captain.wave_left@28,4 red_shirt.wave@16,4
+    - dark@1,4 frame@0,2 leaf_closed@1,4 wheel_a@9,11 captain.wave_left@28,4 red_shirt.wave@16,4
+    - dark@1,4 frame@0,2 leaf_closed@1,4 wheel_a@9,11 captain.thumbs_up@28,4 red_shirt.arms_up@16,4
+    - dark@1,4 frame@0,2 leaf_closed@1,4 wheel_a@9,11 captain.thumbs_up@28,4 red_shirt.arms_up@16,4
+    - dark@1,4 frame@0,2 leaf_closed@1,4 wheel_a@9,11 captain.thumbs_up@28,4 red_shirt.arms_up@16,4
+  moderate:
+    - dark@1,4 frame@0,2 leaf_open@12,4 raider.swipe@6,1 captain.duck@19,15 red_shirt.arms_up@28,4
+    - dark@1,4 frame@0,2 leaf_open@12,4 raider.standing@4,3 raider.clack@13,9 captain.standing@19,4 red_shirt.standing@28,4
+    - dark@1,4 frame@0,2 leaf_open@12,4 raider.walk_a@3,3 raider.clack@12,9 captain.aim_left@16,4 red_shirt.standing@28,4
+    - dark@1,4 frame@0,2 leaf_open@12,4 raider.walk_b@1,3 raider.clack@10,9 captain.aim_left@14,4 red_shirt.standing@28,4
+    - dark@1,4 raider.standing@0,3 frame@0,2 leaf_open@12,4 captain.aim_left@13,4 red_shirt.standing@28,4
+    - dark@1,4 raider.standing@0,3 frame@0,2 leaf_open@12,4 captain.step_a@18,4 red_shirt.step_a@25,6
+    - dark@1,4 raider.standing@0,3 frame@0,2 leaf_open@12,4 captain.standing@28,4 red_shirt.step_b@19,5
+    - dark@1,4 raider.standing@0,3 frame@0,2 leaf_open@12,4 captain.standing@28,4 red_shirt.push_left@14,4
+    - dark@1,4 raider.standing@0,3 frame@0,2 leaf_a@8,4 captain.standing@28,4 red_shirt.push_left@14,4
+    - dark@1,4 raider.swipe@0,4 frame@0,2 leaf_a@8,4 captain.standing@28,4 red_shirt.shrug@19,4
+    - dark@1,4 raider.swipe@0,4 frame@0,2 leaf_open@12,4 captain.standing@28,4 red_shirt.shrug@19,4
+    - dark@1,4 raider.standing@0,3 frame@0,2 leaf_open@12,4 captain.standing@28,4 red_shirt.standing@16,4
+    - dark@1,4 raider.standing@0,3 frame@0,2 leaf_open@12,4 captain.standing@28,4 red_shirt.push_left@14,4
+    - dark@1,4 raider.standing@0,3 frame@0,2 leaf_a@8,4 captain.standing@28,4 red_shirt.push_left@14,4
+    - dark@1,4 raider.standing@0,3 frame@0,2 leaf_b@4,4 captain.standing@28,4 red_shirt.push_left@14,4
+    - dark@1,4 frame@0,2 leaf_closed@1,4 clunk@10,9 captain.standing@28,4 red_shirt.push_left@14,4
+    - dark@1,4 frame@0,2 leaf_closed@1,4 captain.nod@28,4 red_shirt.standing@16,4
+    - dark@1,4 frame@0,2 leaf_closed@1,4 captain.nod@28,4 red_shirt.shrug@16,4
+  poor:
+    - dark@1,4 frame@0,2 leaf_open@12,4 raider.swipe@6,1 captain.duck@19,15 red_shirt.arms_up@28,4
+    - dark@1,4 frame@0,2 leaf_open@12,4 raider.standing@5,3 raider.clack@14,9 captain.duck@19,15 red_shirt.step_a@25,6
+    - dark@1,4 frame@0,2 leaf_open@12,4 raider.walk_a@7,3 raider.clack@16,9 captain.duck@19,15 red_shirt.step_b@17,6
+    - dark@1,4 frame@0,2 leaf_open@12,4 raider.walk_b@8,3 raider.clack@17,9 captain.duck@19,15 red_shirt.step_a@9,6
+    - dark@1,4 frame@0,2 leaf_open@12,4 raider.standing_l@11,3 raider.clack_l@11,9 captain.duck@19,15 red_shirt.step_b@1,6
+    - dark@1,4 frame@0,2 leaf_open@12,4 raider.walk_a_l@9,3 raider.clack_l@9,9 captain.duck@19,15 red_shirt.arms_up@1,6
+    - dark@1,4 frame@0,2 leaf_open@12,4 raider.walk_b_l@7,3 raider.clack_l@7,9 captain.duck@19,15 red_shirt.step_a@5,6
+    - dark@1,4 frame@0,2 leaf_open@12,4 raider.standing_l@5,3 raider.clack_l@5,9 captain.duck@19,15 red_shirt.step_b@11,6
+    - dark@1,4 frame@0,2 leaf_open@12,4 raider.standing@5,3 raider.clack@14,9 captain.duck@19,15 red_shirt.step_a@18,6
+    - dark@1,4 frame@0,2 leaf_open@12,4 raider.walk_a@8,3 raider.clack@17,9 captain.duck@19,15 red_shirt.step_b@25,6
+    - dark@1,4 frame@0,2 leaf_open@12,4 raider.walk_b@11,3 raider.clack@20,9 captain.duck@19,15 red_shirt.step_a@28,6
+    - dark@1,4 frame@0,2 leaf_open@12,4 raider.standing@13,3 raider.clack@22,9 captain.duck@19,15 red_shirt.arms_up@28,6

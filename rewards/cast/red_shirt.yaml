@@ -10,6 +10,7 @@
 # (12x18, hands out at the shoulders).
 # kicking, as the rest dives head first into something). Chapter 56 adds
 # legs_dangle_a / legs_dangle_b, the same flipped (hem on top, legs below).
+# Added in Chapter 35: push_left (14x18, arm out level to the left; place at the standing x minus 2).
 palette:
   H: "#d9692b"   # hair
   S: "#f6cfae"   # skin
@@ -239,3 +240,23 @@ poses:
     ...PP.PP..
     ...PP.PP..
     ...KK.KK..
+  # Chapter 35: push_left (14x18, body at x+2: right arm out level to the left, hand at x+0,y+8..9; place at the standing x minus 2).
+  push_left: |
+    ..............
+    ......HHHHHH..
+    ....HHHHHHHHH.
+    ....HSSSSSSH..
+    ....SSKSSKSS..
+    ....SFSSSSFS..
+    .....SSmmSS...
+    ......YSSY....
+    SYYYYYYYYYYY..
+    S...YYYYYYYYY.
+    ....DYYYYYYDY.
+    ....DYYYYYYDY.
+    ....DYYYYYYDS.
+    .....PPPPPP...
+    .....PPPPPP...
+    .....PP..PP...
+    .....PP..PP...
+    ....KKK..KKK..
