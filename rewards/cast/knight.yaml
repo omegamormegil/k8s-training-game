@@ -33,6 +33,7 @@
 # Chapter 54, Cornering the Glitch: `arms_wide` (18x19, place at stand_x-2) is
 # `standing` with both arms stretched out; `lean` (15x19, same place as
 # `standing`) tips head and shoulders forward, the feet unmoved.
+# Chapter 46: `shield_cut5` is the leftmost 5 columns of `shield`, leaving the right edge.
 # Chapter 34: `standing_l`, `shield_l`, `shield_scorched_l` and `stub_l` face left (see the comment before them).
 palette:
   A: "#ced4da"   # steel
@@ -450,3 +451,15 @@ poses:
     ....AA.AA...
     ....AS.AS...
     ...DDD.DDD..
+  # Chapter 46: shield_cut5 is the leftmost 5 columns of shield, leaving the right edge (place at x=35).
+  shield_cut5: |
+    .DDDD
+    DAAAA
+    DARRr
+    DAYYr
+    DAYYr
+    DARRr
+    DARRr
+    DARRr
+    .DRrD
+    ..DD.
