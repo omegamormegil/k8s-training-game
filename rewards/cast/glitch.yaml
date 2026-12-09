@@ -13,6 +13,8 @@
 # Added in Chapter 49: sulk (drooping spikes, a frown).
 # (both arms up, to hold something above its head). Chapter 57 adds point (an arm
 # out to the right, 9 wide) and thumbs_up (right arm up with a cyan thumb, 9 wide).
+# Chapter 57 also adds the fixed (green) Glitch's own hop and crash: glow_hop (feet tucked),
+# glow_freeze, glow_grey, glow_crumble_a/b/c (9x9, place like glow_green); letter S is a dark grey.
 # Chapter 40 adds worried, sweat (a drop beside it), raspberry (tongue out) and spit.
 # Chapter 54: `worried_wavy` (7x9) is `standing` looking up, pupils high, a wobbly mouth.
 # (both arms up, to hold something above its head). Chapter 44 adds pout (a
@@ -55,6 +57,7 @@ palette:
   E: "#69db7c"   # light green static and feet (fixed)
   O: "#ff922b"   # tally marks, snack
   T: "#a0612b"   # backpack
+  S: "#6c757d"   # dark grey (the frozen, fixed Glitch)
 poses:
   standing: |
     .M.C.M.
@@ -472,3 +475,64 @@ poses:
     TTNKNNNKN
     ...NKKKN.
     ..EE...EE
+  # Chapter 57: the fixed Glitch hops, freezes, greys and crumbles (all 9x9).
+  glow_hop: |
+    ...E.E.E.
+    ...N.N.N.
+    ..NNNNNNN
+    .TNWWNWWN
+    TTNWKNWKN
+    TTNNNNNNN
+    TTNKNNNKN
+    ...NKKKN.
+    ....E.E..
+  glow_freeze: |
+    ...E.E.E.
+    ...N.N.N.
+    ..NNNNNNN
+    .TNWWNWWN
+    TTNKKNKKN
+    TTNNNNNNN
+    TTNKKKKKN
+    ...NNNNN.
+    ..EE...EE
+  glow_grey: |
+    ...B.B.B.
+    ...S.S.S.
+    ..SSSSSSS
+    .SSWWSWWS
+    SSSKKSKKS
+    SSSSSSSSS
+    SSSKKKKKS
+    ...SSSSS.
+    ..BB...BB
+  glow_crumble_a: |
+    ...E.E.E.
+    ...N...N.
+    ..NN.NNNN
+    ..NWWN.WN
+    ..N.KNWKN
+    ..NNNNNN.
+    ...KW.WKN
+    ...N.NN..
+    ..E..E.E.
+  glow_crumble_b: |
+    .....E...
+    ....N....
+    ..N....N.
+    ...W..W..
+    ....K..N.
+    ...N...N.
+    .....W...
+    ..N.E..N.
+    ..E..N..E
+  glow_crumble_c: |
+    .....E...
+    .........
+    ....N.N..
+    ...N.W.N.
+    .....K...
+    ...N.....
+    ....N..N.
+    .........
+    ..E....E.
