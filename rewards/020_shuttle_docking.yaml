@@ -7,7 +7,7 @@
 # The Shuttle is new in this Chapter: rewards/cast/shuttle.yaml (the Captain at
 # the controls); the Starship is from rewards/cast/starship.yaml.
 theme: starship
-status: approved
+status: pending
 delay: 0.16
 palette:
   G: "#40c057"   # docking light, go
@@ -67,6 +67,13 @@ endings:
   - starship.wide@0,15 shuttle.fly@10,8 shuttle.pilot_captain_grin@12,9 lg@10,16 lg@16,16 lg@22,16
   - starship.wide@0,15 shuttle.fly@10,8 shuttle.pilot_captain_grin@12,9 lo@10,16 lo@16,16 lo@22,16
   - starship.wide@0,15 shuttle.fly@10,8 shuttle.pilot_captain_grin@12,9 lg@10,16 lg@16,16 lg@22,16
+  - starship.wide@0,15 shuttle.fly@10,8 shuttle.pilot_captain_grin@12,9 lg@10,16 lg@16,16 lg@22,16
+  - starship.wide@0,15 shuttle.fly@10,6 shuttle.pilot_captain_grin@12,7 puff_dn@15,14 lo@10,16 lo@16,16 lo@22,16
+  - starship.wide@0,15 shuttle.fly@10,4 shuttle.pilot_captain_grin@12,5 puff_dn@15,12 lo@10,16 lo@16,16 lo@22,16
+  - starship.wide@0,15 shuttle.fly@10,2 shuttle.pilot_captain_grin@12,3 puff_dn@15,10 lo@10,16 lo@16,16 lo@22,16
+  - starship.wide@0,15 shuttle.fly@10,4 shuttle.pilot_captain_grin@12,5 puff_dn@15,12 lo@10,16 lo@16,16 lo@22,16
+  - starship.wide@0,15 shuttle.fly@10,6 shuttle.pilot_captain_grin@12,7 puff_dn@15,14 lo@10,16 lo@16,16 lo@22,16
+  - starship.wide@0,15 shuttle.fly@10,8 shuttle.pilot_captain_grin@12,9 lg@10,16 lo@16,16 lo@22,16
   - starship.wide@0,15 shuttle.fly@10,8 shuttle.pilot_captain_grin@12,9 lg@10,16 lg@16,16 lg@22,16
   moderate:
   - starship.wide@0,15 shuttle.fly@15,1 shuttle.pilot_captain@17,2 puff_s@28,4

@@ -10,7 +10,7 @@
 # floppy bent hat with a band) is a one-off, so it is drawn here, with
 # this Scene's beams and effects.
 theme: quest
-status: approved
+status: pending
 delay: 0.15
 palette:
   P: "#7b2cbf"   # rival robe and hat
@@ -223,6 +223,11 @@ endings:
     - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,5 r_staff_free@26,2 spk_m@31,0 tw@38,2 spk_c@34,1
     - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,2 r_staff_free@26,2 r_hatarm@30,7 tw@32,0 spk_c@36,0
     - wizard.standing@1,2 wizard.staff_high@16,2 wizard.blink@8,10 r_body@29,10 r_hat@29,2 r_staff_free@26,2 r_hatarm@30,7 spk_m@32,0 tw@38,1
+    - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 wbt@20,1 wbt@21,1 wbt@22,1 wbt@23,1 wbt@24,1 wbt@25,1 clash_s@26,0 r_hat@29,2 r_staff_free@26,2 r_hatarm@30,7 
+    - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 burst@23,0 r_hat@29,2 r_staff_free@26,2 r_hatarm@30,7 spk_c@27,0
+    - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 burst_b@24,0 r_hat@29,2 r_staff_free@26,2 r_hatarm@30,7 tw@23,3
+    - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 wizard.blink@8,10 spk_c@25,0 spk_m@33,0 tw@36,3 tw@23,4 r_hat@29,2 r_staff_free@26,2 r_hatarm@30,7 
+    - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 spk_m@28,0 tw@36,1 spk_c@22,1 r_hat@29,2 r_staff_free@26,2 r_hatarm@30,7 
   moderate:
     - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,5 r_staff_up@26,2 wb@20,2 wb@21,2 rb@26,2 rb@27,2 clash@22,1
     - wizard.standing@1,2 wizard.staff_high@16,2 r_body@29,10 r_hat@29,5 r_staff_up@26,2 wb@20,2 wb@21,2 rb@26,2 rb@27,2 clash_b@22,1
