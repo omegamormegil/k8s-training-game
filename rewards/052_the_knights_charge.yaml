@@ -11,7 +11,8 @@
 # The Knight and the horse are from the Cast library; the storm is a ground
 # band in the portal's colours (rewards/cast/portal.yaml).
 theme: crossover
-status: pending
+status: approved
+note: "Not shure what he's jumping over, lets make it fire. The ideal outcome should be more interesting."
 delay: 0.15
 palette:
   W: "#f8f9fa"   # storm: bright

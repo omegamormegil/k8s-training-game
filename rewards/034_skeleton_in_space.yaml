@@ -11,7 +11,7 @@
 # The Skeleton and Bolt are from the Cast library; the cabin window, the
 # gravity lever, the handrail and the loose bones are this Scene's own props.
 theme: crossover
-status: pending
+status: approved
 delay: 0.15
 palette:
   S: "#6c757d"   # window frame

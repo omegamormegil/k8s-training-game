@@ -9,7 +9,8 @@
 # The Orc Trio and Bolt are from the Cast library (Bolt's arm out to a lever, profile_reach and
 # profile_pull, is new in this Chapter). The planks, wheel, spoon, catapult and post are this Scene's own.
 theme: crossover
-status: pending
+status: approved
+note: "Lets try again with one orc engineer, make it more clear that they are moving levers."
 delay: 0.14
 palette:
   T: "#8b5a2b"   # wood

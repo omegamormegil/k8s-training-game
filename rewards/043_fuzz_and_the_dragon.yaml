@@ -9,7 +9,8 @@
 # Fuzz and the Dragon are from the Cast library. The Dragon sits at the left edge
 # and Fuzz rolls in from the right, so Fuzz tumbles only to the right edge.
 theme: crossover
-status: pending
+status: tossed
+note: "doesn't make sense"
 delay: 0.15
 palette:
   G: "#ced4da"   # smoke

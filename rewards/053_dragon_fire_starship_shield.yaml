@@ -11,7 +11,8 @@
 # The Dragon uses its fly_up/fly_down poses; its fly_sneeze overlay stands in for
 # an open mouth while breathing fire.
 theme: crossover
-status: pending
+status: tossed
+note: "not sure what they are shooting at."
 delay: 0.18
 palette:
   w: "#f1f8ff"   # sparkle, popcorn, glint

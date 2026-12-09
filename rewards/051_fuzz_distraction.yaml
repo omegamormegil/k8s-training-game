@@ -9,7 +9,8 @@
 #   into a bristling ball and the Captain's net crackles and flops.
 # Fuzz, the Glitch and the Captain are from the Cast library (Fuzz gains `puffed`).
 theme: crossover
-status: pending
+status: approved
+note: "something bad should happen with the poor outcome."
 delay: 0.15
 palette:
   n: "#adb5bd"   # net rim

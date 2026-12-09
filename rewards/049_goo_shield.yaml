@@ -10,7 +10,8 @@
 #   (and stay glowing inside) and the Halfling hops around dodging.
 # Everyone is from the Cast library (rewards/cast/).
 theme: crossover
-status: pending
+status: approved
+note: "poor outcome, hobbit should be smoking"
 delay: 0.15
 palette:
   Y: "#ffd43b"   # spark

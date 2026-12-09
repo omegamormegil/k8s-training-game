@@ -19,7 +19,8 @@
 # legs_dangle_a/b (legs_kick flipped). The gun, beams, flashes and the
 # handshake arms are this Scene's own props.
 theme: crossover
-status: pending
+status: tossed
+note: "poor quality"
 delay: 0.15
 palette:
   B: "#3b5bdb"   # the Wizard's sleeve

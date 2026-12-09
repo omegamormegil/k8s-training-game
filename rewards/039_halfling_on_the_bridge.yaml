@@ -12,7 +12,8 @@
 #   disco colours as it spins in circles, then drifts off upside down.
 # The Shuttle's Halfling pilot, mirrored and upside-down poses are new Cast poses.
 theme: crossover
-status: pending
+status: tossed
+note: "unclear whats happening"
 delay: 0.17
 palette:
   A: "#8d7b68"   # asteroid

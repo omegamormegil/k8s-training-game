@@ -11,7 +11,7 @@
 # (crouch and shrug were added for this Chapter). The Halfling who loosed the
 # arrow is off-screen.
 theme: crossover
-status: pending
+status: approved
 delay: 0.15
 palette:
   G: "#2b8a3e"   # leaves

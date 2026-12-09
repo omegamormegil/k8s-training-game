@@ -17,7 +17,8 @@
 # Cast: the Glitch (new poses point, thumbs_up) and the Captain (new poses
 # hold_out, eyes_right, eyes_left). The engine is a one-off prop, in this file.
 theme: crossover
-status: pending
+status: tossed
+note: "too many involve glitch"
 delay: 0.15
 palette:
   s: "#343a40"   # engine outline, dark smoke

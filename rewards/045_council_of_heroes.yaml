@@ -11,7 +11,7 @@
 #   the smoking scrap.
 # Everything but the table, the map and the effects is from the Cast library.
 theme: crossover
-status: pending
+status: approved
 delay: 0.15
 palette:
   T: "#6b4f2a"

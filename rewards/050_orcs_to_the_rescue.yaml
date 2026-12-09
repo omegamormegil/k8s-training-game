@@ -17,7 +17,8 @@
 # (rewards/cast/orc_trio.yaml, rewards/cast/halfling.yaml). The cliffs, the
 # chasm, the pebble and the sneeze are this Scene's own props.
 theme: crossover
-status: pending
+status: tossed
+note: "too much going on, unclear what's happening"
 delay: 0.16
 palette:
   G: "#2f9e44"   # grass on the cliff top

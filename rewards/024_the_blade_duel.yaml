@@ -8,7 +8,8 @@
 # his fist (Captain hold_baton poses) closes over the baton grip whenever he holds
 # it (only the thrown and dropped baton in the poor Ending is loose).
 theme: starship
-status: pending
+status: approved
+note: "sci fi guy should win the duel, alien's spear should be cut in half with the blade dropping"
 delay: 0.16
 palette:
   P: "#ff2bd6"   # energy baton glow

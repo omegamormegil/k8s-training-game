@@ -12,7 +12,7 @@
 # The Wizard and Bolt are from the Cast library; the lantern, stump and
 # effects are this Scene's own.
 theme: crossover
-status: pending
+status: approved
 delay: 0.15
 palette:
   Y: "#fcc419"   # sparkle, lit glass

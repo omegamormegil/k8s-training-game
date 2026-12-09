@@ -9,7 +9,8 @@
 #    the Halfling stares at its empty hands.
 # The Halfling and the Glitch are from the Cast library.
 theme: quest
-status: pending
+status: tossed
+note: "too many scenes involve the glitch."
 delay: 0.2
 palette:
   A: "#868e96"   # rock, raincloud

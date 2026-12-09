@@ -14,7 +14,6 @@
 # so a frame with pads is the ship and one without is the planet.
 theme: starship
 status: approved
-note: ""
 delay: 0.15
 palette:
   C: "#66d9e8"   # transporter shimmer, lit pad

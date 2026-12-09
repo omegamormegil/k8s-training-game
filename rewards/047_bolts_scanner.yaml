@@ -13,7 +13,8 @@
 # Bolt and the Glitch are from the Cast library; the bush, footprints, wheel
 # marks and the ! and ? marks are this Scene's own.
 theme: crossover
-status: pending
+status: approved
+note: "poor outcome leads to glitch getting away"
 delay: 0.16
 palette:
   g: "#2f9e44"   # bush

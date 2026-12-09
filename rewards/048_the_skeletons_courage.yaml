@@ -9,7 +9,8 @@
 # The Skeleton and the Knight are from the Cast library; the sword, the rock,
 # sparkles and sweat are props.
 theme: crossover
-status: pending
+status: approved
+note: "unclear what the big success is, lets improve it"
 delay: 0.15
 palette:
   A: "#ced4da"   # blade

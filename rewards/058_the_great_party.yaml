@@ -25,7 +25,8 @@
 # bursts, the bolts and the ray gun are this Scene's own; the rolling skull
 # is Chapter 23's. Every colour is one the Cast already uses.
 theme: crossover
-status: pending
+status: tossed
+note: "weird"
 delay: 0.12
 palette:
   C: "#22d3ee"   # cyan (the Glitch's static): spots, spells, ray-gun bolts

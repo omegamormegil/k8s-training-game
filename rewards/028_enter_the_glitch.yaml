@@ -16,7 +16,7 @@
 # The Glitch joins the Cast library here (rewards/cast/glitch.yaml), and the
 # Wizard gains standing_hatless, star_gone and hand_to_hat_thin.
 theme: crossover
-status: pending
+status: approved
 delay: 0.15
 palette:
   B: "#3b5bdb"   # hat (the Wizard's blue)

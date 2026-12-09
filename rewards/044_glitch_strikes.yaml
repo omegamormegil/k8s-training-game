@@ -13,7 +13,8 @@
 # The Glitch gains one pose, pout. The jar, lid, hat, gun and sparks are this
 # Scene's own sprites.
 theme: crossover
-status: pending
+status: approved
+note: "it's unclear whats happening"
 delay: 0.15
 palette:
   S: "#f1c27d"   # the Wizard's hands
