@@ -1,96 +1,103 @@
-# Chapter 5, Bones Before Breakfast: the Skeleton grins, rattles, and sets off
-# across the screen.
-# 0: it skitters all the way across without losing a limb, then leaps and
-#    cheers in a shower of sparkles.
-# 1: it skitters across, wobbles at the end, and gives a little cheer.
-# 2: an arm pops off mid-run; it chases it down and clicks it back on.
-# 3: an arm falls off behind it; it carries on one-armed, then notices.
-# 4: it loses an arm, then a leg, and hops off holding them.
-# The Skeleton is from the Cast library: rewards/cast/skeleton.yaml.
+# Chapter 5, Bones Before Breakfast: a Skeleton sentry (the Skeleton soldier,
+# rewards/cast/skeleton_soldier.yaml) marches its morning patrol.
+# Opening: it snaps to attention, its eyes glint, and it sets off marching.
+# Big: it marches the whole patrol across the screen, about-turns smartly,
+#   marches back, about-turns again, flares its eyes, slashes its sword twice
+#   and finishes with a stomping victory dance, eyes flaring.
+# Moderate: a rib pops out of its chest mid-march and flies off; it stops,
+#   goes to fetch it, shoves it back into place with a click, and marches on.
+# Poor: it trips over its own sword and collapses into a pile of bones, the
+#   skull on top, eyes blinking.
 theme: quest
-status: approved
-note: "More obvious differences in each result are better."
+status: pending
 delay: 0.15
 palette:
-  Y: "#ffd43b"   # sparkles
-  w: "#ffffff"   # sparkle core, click
-  D: "#a59e88"   # dust
+  Y: "#ffd43b"   # click sparkle
+  k: "#1a1a1a"   # shut eyelids on the bone pile
+  W: "#c9c2a6"   # bone, to match the Cast
 sprites:
-  sparkle: |
-    .Y.
-    YwY
-    .Y.
-  twinkle: |
-    Y
   click: |
-    w.w
-    .w.
-    w.w
-  dust: |
-    .D.
-    D.D
-  rattle: |
-    w...w
-    .....
-    w...w
+    Y.Y
+    .Y.
+    Y.Y
+  shut: |
+    kkWWkk
 opening:
-  - skeleton.standing@1,4
-  - skeleton.standing@1,4 skeleton.grin@4,10
-  - skeleton.standing@1,4
-  - skeleton.standing@2,4 rattle@5,1
-  - skeleton.standing@0,4 rattle@4,1
-  - skeleton.standing@2,4
-  - skeleton.standing@1,4 skeleton.eyes_wide@4,7
-  - skeleton.standing@1,4
+  - skeleton_soldier.standing@0,4
+  - skeleton_soldier.standing@0,4 skeleton_soldier.eyes_flare@3,7
+  - skeleton_soldier.standing@0,4
+  - skeleton_soldier.march_a@1,4
+  - skeleton_soldier.march_b@2,4
+  - skeleton_soldier.march_a@4,4
 endings:
   big:
-    - skeleton.skitter_a@3,4 dust@1,22
-    - skeleton.skitter_b@5,3
-    - skeleton.skitter_a@7,4
-    - skeleton.skitter_b@9,3 dust@7,22
-    - skeleton.skitter_a@11,4
-    - skeleton.skitter_b@13,3
-    - skeleton.skitter_a@15,4 dust@13,22
-    - skeleton.skitter_b@17,3
-    - skeleton.skitter_a@19,4
-    - skeleton.skitter_b@21,3 dust@19,22
-    - skeleton.skitter_a@23,4
-    - skeleton.skitter_b@25,3
-    - skeleton.skitter_a@27,4 dust@25,22
-    - skeleton.cheer@27,4 sparkle@23,1 twinkle@38,4
-    - skeleton.cheer@27,1 sparkle@37,0 sparkle@24,6 twinkle@22,1
-    - skeleton.cheer@27,4 sparkle@22,3 twinkle@37,6 dust@26,22 dust@35,22
-    - skeleton.cheer@27,1 sparkle@36,4 sparkle@23,0 twinkle@38,1
-    - skeleton.cheer@27,4 sparkle@22,5 twinkle@25,0
-    - skeleton.cheer@27,4 skeleton.grin@30,10 twinkle@37,2
-    - skeleton.cheer@27,4 skeleton.grin@30,10
-    - skeleton.cheer@27,4 skeleton.grin@30,10
+    - skeleton_soldier.march_b@6,4
+    - skeleton_soldier.march_a@8,4
+    - skeleton_soldier.march_b@10,4
+    - skeleton_soldier.march_a@12,4
+    - skeleton_soldier.march_b@14,4
+    - skeleton_soldier.march_a@16,4
+    - skeleton_soldier.march_b@18,4
+    - skeleton_soldier.march_a@20,4
+    - skeleton_soldier.march_b@22,4
+    - skeleton_soldier.march_a@24,4
+    - skeleton_soldier.about_turn@24,4
+    - skeleton_soldier.about_turn@24,4 skeleton_soldier.eyes_flare@27,7
+    - skeleton_soldier.standing_l@24,4
+    - skeleton_soldier.march_b_l@22,4
+    - skeleton_soldier.march_a_l@20,4
+    - skeleton_soldier.march_b_l@18,4
+    - skeleton_soldier.march_a_l@16,4
+    - skeleton_soldier.march_b_l@14,4
+    - skeleton_soldier.march_a_l@12,4
+    - skeleton_soldier.about_turn@12,4
+    - skeleton_soldier.standing@12,4
+    - skeleton_soldier.standing@12,4 skeleton_soldier.eyes_flare@15,7
+    - skeleton_soldier.attack_a@12,4 skeleton_soldier.eyes_flare@15,7
+    - skeleton_soldier.attack_b@12,4
+    - skeleton_soldier.attack_a@12,4
+    - skeleton_soldier.attack_b@12,4
+    - skeleton_soldier.stomp_a@12,4 skeleton_soldier.eyes_flare@15,7
+    - skeleton_soldier.stomp_b@12,4 skeleton_soldier.eyes_flare@15,7
+    - skeleton_soldier.stomp_a@12,4 skeleton_soldier.eyes_flare@15,7
+    - skeleton_soldier.stomp_b@12,4 skeleton_soldier.eyes_flare@15,7
+    - skeleton_soldier.standing@12,4 skeleton_soldier.eyes_flare@15,7
+    - skeleton_soldier.standing@12,4 skeleton_soldier.eyes_flare@15,7
+    - skeleton_soldier.standing@12,4
   moderate:
-    - skeleton.skitter_a@3,4
-    - skeleton.skitter_b@5,3
-    - skeleton.skitter_a@7,4
-    - skeleton.skitter_b@9,3
-    - skeleton.skitter_a@11,4
-    - skeleton.no_arm_skitter@13,4 skeleton.loose_arm@13,2
-    - skeleton.no_arm_skitter@15,3 skeleton.loose_arm@19,0
-    - skeleton.no_arm_skitter@17,4 skeleton.loose_arm@25,1
-    - skeleton.no_arm_skitter@19,3 skeleton.loose_arm@29,9
-    - skeleton.no_arm_skitter@21,4 skeleton.loose_arm@30,21
-    - skeleton.no_arm@23,4 skeleton.loose_arm@30,21 skeleton.eyes_wide@26,7
-    - skeleton.no_arm@25,4 skeleton.loose_arm@30,21
-    - skeleton.standing@26,4 click@26,11
-    - skeleton.standing@26,4 skeleton.grin@29,10
-    - skeleton.standing@26,4
+    - skeleton_soldier.march_b@6,4
+    - skeleton_soldier.march_a@8,4
+    - skeleton_soldier.march_b@10,4
+    - skeleton_soldier.march_a@12,4
+    - skeleton_soldier.march_b@14,4 skeleton_soldier.loose_rib@22,14
+    - skeleton_soldier.march_a@16,4 skeleton_soldier.loose_rib@25,8
+    - skeleton_soldier.march_b@18,4 skeleton_soldier.loose_rib@28,4
+    - skeleton_soldier.march_a@20,4 skeleton_soldier.loose_rib@31,8
+    - skeleton_soldier.standing@20,4 skeleton_soldier.loose_rib@34,15
+    - skeleton_soldier.standing@20,4 skeleton_soldier.loose_rib@34,21
+    - skeleton_soldier.standing@20,4 skeleton_soldier.loose_rib@34,21 skeleton_soldier.eyes_flare@23,7
+    - skeleton_soldier.march_b@21,4 skeleton_soldier.loose_rib@34,21
+    - skeleton_soldier.standing@22,4 skeleton_soldier.loose_rib@34,21
+    - skeleton_soldier.standing@22,4 skeleton_soldier.loose_rib@32,17
+    - skeleton_soldier.standing@22,4 skeleton_soldier.loose_rib@30,15 click@33,12
+    - skeleton_soldier.standing@22,4 skeleton_soldier.loose_rib@30,15
+    - skeleton_soldier.march_a@23,4 skeleton_soldier.loose_rib@31,15
+    - skeleton_soldier.march_b@24,4 skeleton_soldier.loose_rib@32,15
+    - skeleton_soldier.march_a@25,4 skeleton_soldier.loose_rib@33,15
+    - skeleton_soldier.standing@26,4 skeleton_soldier.loose_rib@34,15
+    - skeleton_soldier.standing@26,4 skeleton_soldier.loose_rib@34,15
+    - skeleton_soldier.standing@26,4 skeleton_soldier.loose_rib@34,15
   poor:
-    - skeleton.skitter_a@3,4
-    - skeleton.no_arm_skitter@5,3 skeleton.loose_arm@4,12
-    - skeleton.no_arm@7,4 skeleton.loose_arm@4,21 skeleton.eyes_wide@10,7
-    - skeleton.one_leg@7,4 skeleton.loose_arm@4,21 skeleton.loose_leg@8,20
-    - skeleton.one_leg@7,4 skeleton.loose_arm@4,21 skeleton.loose_leg@8,21 skeleton.eyes_wide@10,7
-    - skeleton.hop_holding@7,4
-    - skeleton.hop_holding@10,2
-    - skeleton.hop_holding@13,4
-    - skeleton.hop_holding@16,2
-    - skeleton.hop_holding@19,4
-    - skeleton.hop_holding@22,2
-    - skeleton.hop_holding@23,4
+    - skeleton_soldier.march_b@6,4
+    - skeleton_soldier.march_a@8,4
+    - skeleton_soldier.attack_b@10,4
+    - skeleton_soldier.attack_b@12,4
+    - skeleton_soldier.headless@14,4 skeleton_soldier.skull@16,1
+    - skeleton_soldier.bone_pile@16,10 skeleton_soldier.loose_rib@12,16
+    - skeleton_soldier.bone_pile@16,14 skeleton_soldier.loose_rib@12,21 skeleton_soldier.loose_bone@26,21
+    - skeleton_soldier.bone_pile@16,14 skeleton_soldier.loose_rib@12,21 skeleton_soldier.loose_bone@26,21 shut@20,17
+    - skeleton_soldier.bone_pile@16,14 skeleton_soldier.loose_rib@12,21 skeleton_soldier.loose_bone@26,21
+    - skeleton_soldier.bone_pile@16,14 skeleton_soldier.loose_rib@12,21 skeleton_soldier.loose_bone@26,21 shut@20,17
+    - skeleton_soldier.bone_pile@16,14 skeleton_soldier.loose_rib@12,21 skeleton_soldier.loose_bone@26,21
+    - skeleton_soldier.bone_pile@16,14 skeleton_soldier.loose_rib@12,21 skeleton_soldier.loose_bone@26,21 shut@20,17
+    - skeleton_soldier.bone_pile@16,14 skeleton_soldier.loose_rib@12,21 skeleton_soldier.loose_bone@26,21
