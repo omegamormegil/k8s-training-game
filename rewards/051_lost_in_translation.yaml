@@ -1,0 +1,179 @@
+# Chapter 51, Lost in Translation: Fuzz squeaks at the Captain, who can't understand
+# it (the opening: a bubble of squiggles over Fuzz). Bolt rolls up to translate;
+# its meaning appears in a big bubble beside its head.
+# Big: the bubble shows a cookie; the Captain hands Fuzz a cookie, Fuzz eats it and
+# bounces; the Captain cheers, Bolt salutes in a shower of sparkles (extra beat).
+# Moderate: Bolt shows static first, gets a thump on the head, then the cookie;
+# Fuzz is handed it and gives one small hop.
+# Poor: Bolt proudly shows the wrong picture (a mug); the Captain hands Fuzz a
+# steaming mug, Fuzz sips and its fur stands on end; the mug drops.
+# Fuzz, Captain and Bolt are from the Cast library (rewards/cast/).
+theme: starship
+status: pending
+delay: 0.15
+palette:
+  K: "#1a1a1a"   # static
+  W: "#ffffff"   # bubble fill
+  B: "#d9923b"   # cookie
+  c: "#6b4423"   # chocolate chips, coffee
+  M: "#fa5252"   # mug
+  E: "#ced4da"   # steam
+  G: "#6c757d"   # static
+  Y: "#f2c12e"   # sparkles, thump
+sprites:
+  tail_d: |
+    G
+    G
+  tail_r: |
+    G.
+    .G
+  bub_sq_a: |
+    .GGGGGGGGGG.
+    GKKWWWWKKWWG
+    GWWKWWKWWKWG
+    GWWWKKWWWWKG
+    GKKWWWWKKWWG
+    GWWKWWKWWKWG
+    GWWWKKWWWWKG
+    .GGGGGGGGGG.
+  bub_sq_b: |
+    .GGGGGGGGGG.
+    GKWWKKWWWWKG
+    GWKWWWKWWKWG
+    GWWKWWWKKWWG
+    GKWWKKWWWWKG
+    GWKWWWKWWKWG
+    GWWKWWWKKWWG
+    .GGGGGGGGGG.
+  bub_cookie: |
+    .GGGGGGGGGG.
+    GWWWBBBBWWWG
+    GWWBBBBBBWWG
+    GWWBBcBBBWWG
+    GWWBBBBcBWWG
+    GWWBcBBBBWWG
+    GWWWBBBBWWWG
+    .GGGGGGGGGG.
+  bub_mug: |
+    .GGGGGGGGGG.
+    GWWWWEWEWWWG
+    GWWMMMMMMMWG
+    GWWMMMMMWWMG
+    GWWMMMMMMMWG
+    GWWWMMMMWWWG
+    GWWWWWWWWWWG
+    .GGGGGGGGGG.
+  bub_static_a: |
+    .GGGGGGGGGG.
+    GKWGKWKWGKWG
+    GWGKWKWKWGKG
+    GGKWKGWKGWKG
+    GKWKGWKWKGWG
+    GWKGWKGWKWGG
+    GGWKWGKWGKWG
+    .GGGGGGGGGG.
+  bub_static_b: |
+    .GGGGGGGGGG.
+    GKWGKWKWGKWG
+    GGKWKWGKKWGG
+    GWKGWKKGWKGG
+    GGWKWKGWKGWG
+    GKWGWKGWKGWG
+    GWGWKWGKWKGG
+    .GGGGGGGGGG.
+  cookie: |
+    .BB.
+    BcBB
+    BBcB
+    .BB.
+  mug: |
+    ..MMMM
+    MMMMMM
+    M.MMMM
+    MMMMMM
+  mug_down: |
+    .MM.....
+    MMMMcc..
+    MMMMcccc
+  steam_a: |
+    .E.E
+    E.E.
+    .E..
+  steam_b: |
+    E.E.
+    .E.E
+    ..E.
+  thump: |
+    Y.Y
+    .Y.
+    Y.Y
+  sparkle: |
+    .Y.
+    YWY
+    .Y.
+  twinkle: |
+    Y.Y
+    .W.
+    Y.Y
+opening:
+  - bub_sq_a@13,0 tail_d@18,8 fuzz.standing@11,8 captain.standing@0,6
+  - bub_sq_b@13,0 tail_d@18,8 fuzz.stretch@12,7 captain.standing@0,6
+  - bub_sq_a@13,0 tail_d@18,8 fuzz.standing@11,8 captain.scratch_head@0,6
+  - bub_sq_b@13,0 tail_d@18,8 fuzz.stretch@12,7 captain.scratch_head@0,6
+  - bub_sq_a@13,0 tail_d@18,8 fuzz.standing@11,8 captain.scratch_head@0,6
+  - bub_sq_b@13,0 tail_d@18,8 fuzz.stretch@12,7 captain.shrug@0,6
+  - bub_sq_a@13,0 tail_d@18,8 fuzz.standing@11,8 captain.scratch_head@0,6 bolt.profile@34,2
+  - bub_sq_b@13,0 tail_d@18,8 fuzz.standing@11,8 captain.scratch_head@0,6 bolt.profile@31,2
+  - bub_sq_a@13,0 tail_d@18,8 fuzz.standing@11,8 captain.scratch_head@0,6 bolt.profile@28,2
+  - bub_sq_b@13,0 tail_d@18,8 fuzz.standing@11,8 captain.standing@0,6 bolt.side@26,2
+  - bub_sq_a@13,0 tail_r@25,6 fuzz.standing@11,8 captain.standing@0,6 bolt.standing@26,2 bolt.face_squint@30,6 bolt.antenna_green@32,2
+  - bub_sq_b@13,0 tail_r@25,6 fuzz.stretch@12,7 captain.standing@0,6 bolt.standing@26,2 bolt.face_squint@30,6 bolt.antenna_green@32,2
+  - bub_sq_a@13,0 tail_r@25,6 fuzz.standing@11,8 captain.nod@0,6 bolt.standing@26,2 bolt.face_squint@30,6 bolt.antenna_green@32,2
+  - bub_sq_b@13,0 tail_r@25,6 fuzz.stretch@12,7 captain.nod@0,6 bolt.standing@26,2 bolt.face_eyes@30,6 bolt.antenna_green@32,2
+  - bub_sq_a@13,0 tail_r@25,6 fuzz.standing@11,8 captain.nod@0,6 bolt.standing@26,2 bolt.face_squint@30,6 bolt.antenna_green@32,2
+endings:
+  big:
+    - bub_cookie@13,0 tail_r@25,6 fuzz.standing@11,8 captain.standing@0,6 bolt.standing@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2
+    - bub_cookie@13,0 tail_r@25,6 fuzz.standing@11,8 captain.nod@0,6 bolt.standing@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2
+    - bub_cookie@13,0 tail_r@25,6 fuzz.stretch@12,7 captain.hold@0,6 cookie@12,14 bolt.standing@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2
+    - bub_cookie@13,0 tail_r@25,6 fuzz.standing@11,8 captain.hold@0,6 cookie@12,14 bolt.standing@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2
+    - fuzz.standing@11,8 captain.standing@0,6 cookie@16,18 bolt.standing@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2
+    - fuzz.squash@10,14 captain.standing@0,6 bolt.standing@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2
+    - fuzz.stretch@12,3 captain.arms_up@0,6 bolt.salute@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2
+    - fuzz.squash@10,14 captain.arms_up@0,6 bolt.salute@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2 sparkle@28,0
+    - fuzz.stretch@12,1 captain.arms_up@0,6 bolt.salute@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2 twinkle@36,0 sparkle@13,0
+    - fuzz.squash@10,14 captain.arms_up@0,6 bolt.salute@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2 sparkle@36,0 twinkle@2,0
+    - fuzz.stretch@12,3 captain.wave@0,6 bolt.salute@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2 twinkle@28,0
+    - fuzz.squash@10,14 captain.wave@0,6 bolt.salute@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2 sparkle@2,0
+    - fuzz.stretch@12,1 captain.arms_up@0,6 bolt.salute@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2 sparkle@13,0 twinkle@36,0
+    - fuzz.squash@10,14 captain.arms_up@0,6 bolt.salute@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2 twinkle@2,0
+    - fuzz.stretch@12,3 captain.arms_up@0,6 bolt.salute@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2 sparkle@36,0
+    - fuzz.squash@10,14 captain.arms_up@0,6 bolt.salute@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2 twinkle@13,0
+    - fuzz.standing@11,8 captain.arms_up@0,6 bolt.salute@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2 sparkle@2,0 sparkle@36,0
+    - fuzz.standing@11,8 captain.wave@0,6 bolt.salute@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2
+    - fuzz.standing@11,8 captain.standing@0,6 bolt.salute@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2
+    - fuzz.standing@11,8 captain.standing@0,6 bolt.salute@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2
+  moderate:
+    - bub_static_a@13,0 tail_r@25,6 fuzz.standing@11,8 captain.standing@0,6 bolt.standing@26,2 bolt.face_static@30,6 bolt.antenna_green@32,2
+    - bub_static_b@13,0 tail_r@25,6 fuzz.standing@11,8 captain.scratch_head@0,6 bolt.standing@26,2 bolt.face_static@30,6 bolt.antenna_green@32,2
+    - bub_static_a@13,0 tail_r@25,6 fuzz.stretch@12,7 captain.scratch_head@0,6 bolt.standing@26,2 bolt.face_static@30,6 bolt.antenna_green@32,2
+    - bub_static_b@13,0 tail_r@25,6 fuzz.standing@11,8 captain.shrug@0,6 bolt.standing@26,0 bolt.face_static@30,4 bolt.antenna_green@32,0 thump@36,0
+    - bub_static_a@13,0 tail_r@25,6 fuzz.standing@11,8 captain.standing@0,6 bolt.standing@26,2 bolt.face_squint@30,6 bolt.antenna_green@32,2
+    - bub_cookie@13,0 tail_r@25,6 fuzz.standing@11,8 captain.nod@0,6 bolt.standing@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2
+    - bub_cookie@13,0 tail_r@25,6 fuzz.standing@11,8 captain.hold@0,6 cookie@12,14 bolt.standing@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2
+    - fuzz.standing@11,8 captain.standing@0,6 cookie@16,18 bolt.standing@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2
+    - fuzz.squash@10,14 captain.standing@0,6 bolt.standing@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2
+    - fuzz.stretch@12,7 captain.standing@0,6 bolt.standing@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2
+    - fuzz.squash@10,14 captain.nod@0,6 bolt.standing@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2
+    - fuzz.standing@11,8 captain.nod@0,6 bolt.standing@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2
+  poor:
+    - bub_mug@13,0 tail_r@25,6 fuzz.standing@11,8 captain.standing@0,6 bolt.standing@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2
+    - bub_mug@13,0 tail_r@25,6 fuzz.standing@11,8 captain.hold@0,6 mug@12,14 steam_a@15,10 bolt.standing@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2
+    - bub_mug@13,0 tail_r@25,6 fuzz.stretch@12,7 captain.hold@0,6 mug@12,14 steam_b@15,10 bolt.standing@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2
+    - fuzz.standing@11,6 captain.hold@0,6 mug@12,14 steam_a@15,10 bolt.standing@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2
+    - fuzz.standing@11,6 fuzz.blink@13,7 captain.hold@0,6 mug@12,14 steam_b@15,10 bolt.standing@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2
+    - fuzz.puffed@10,6 captain.hold@0,6 mug@12,14 bolt.standing@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2
+    - fuzz.puffed@10,2 captain.shrug@0,6 mug@12,18 bolt.standing@26,2 bolt.face_eyes@30,6 bolt.antenna_green@32,2
+    - fuzz.puffed@10,2 captain.scratch_head@0,6 mug_down@11,21 bolt.standing@26,2 bolt.face_eyes@30,6 bolt.antenna_green@32,2
+    - fuzz.puffed@10,8 captain.facepalm@0,6 mug_down@11,21 bolt.standing@26,2 bolt.face_error@30,6 bolt.antenna_green@32,2
+    - fuzz.puffed@10,8 captain.facepalm@0,6 mug_down@11,21 bolt.standing@26,2 bolt.face_error@30,6 bolt.antenna_green@32,2
