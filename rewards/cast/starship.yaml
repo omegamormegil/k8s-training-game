@@ -27,6 +27,8 @@ palette:
 # scorched_nose_down (25x11, tilted) and far_scorched (13x5), for a Starship that lost a fight.
 # Added in Chapter 47: far_edge, far_flip, far_up, far_inv, far_down (the small ship barrel-rolling and
 # looping) and far_squashed (11x6, bent from a squeeze).
+# Added in Chapter 47 (redraw): edge (25x3, rolling edge-on), flip (25x9, upside down) and
+# squashed (25x8, bent from a squeeze), all full size.
 poses:
   idle: |
     ...............WWWW......
@@ -197,3 +199,27 @@ poses:
     .WWAAAAWWW.
     ..gWWWWWg..
     ...gggggg..
+  # Chapter 47 redraw, The Space Squid: full-size roll and squeeze poses
+  edge: |
+    ....NNgggggggggggggggggg.
+    ....NEWWAAAAAAAAAAAAAWWWW
+    ....NNgggggggggggggggggg.
+  flip: |
+    .....ff..gggggggggggggg..
+    .....fffgWWWWWWWWWWWWWg..
+    ....NNggWWWWWWWWWWWWWWWW.
+    ....NEWWAAAAAAAAAAAAAWWWW
+    ....NNWWWWWWWWWWWWWWWWWW.
+    .....fffWWWWWWCCCCCCWW...
+    .....ff..WWWWWCCwwCCW....
+    ...........WWWWCCCCW.....
+    ...............WWWW......
+  squashed: |
+    ......................WW.
+    .....................WCCW
+    .....ff.........WW.WWWCwC
+    .....fffWWWWWWWW.WWWWWCCW
+    ....NNWWWAAAAAAAAAAAWWWW.
+    ....NRggWWWWWWWWWWWWWWg..
+    .....fffgggggg.ggggggg...
+    .....ff..................

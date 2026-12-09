@@ -1,13 +1,12 @@
 # Chapter 47, The Space Squid: a huge friendly space squid (big eyes, purple, five tentacles; one-off,
-#   so it is drawn here) drifts in and wraps its tentacles round the small Starship (starship.far).
+#   so it is drawn here) drifts in and wraps its tentacles round the Starship (full size; the squid is mostly off the canvas: a huge eye at the right edge, tentacles from the top and bottom).
 # Big success: the Starship barrel-rolls free (a clear spin: edge-on, upside down, edge-on, upright),
 #   loops once, and flies off while the squid waves goodbye with its fifth tentacle (extra beat).
 # Moderate success: the ship wriggles free one tentacle at a time and limps off, low and wobbling.
 # Poor outcome: the squid squeezes the ship (a squashed, bent ship pose) and lets go; the ship
 #   wobbles away dizzy, with little stars circling over it.
 theme: starship
-status: approved
-note: "I wasn't sure the grey object was a spacecraft, lets redraw it"
+status: pending
 delay: 0.2
 palette:
   P: "#9775fa"   # squid
@@ -17,66 +16,6 @@ palette:
   k: "#1a1a1a"   # pupil
   Y: "#ffe066"   # dizzy stars
 sprites:
-  squid: |
-    .....pppppp.....
-    ...pppPPPPppp...
-    ..pPPPLLPPPPPp..
-    .pPPPPPLPPPPPPp.
-    .pPeeePPPPeeePp.
-    .pPekePPPPekePp.
-    .pPeeePPPPeeePp.
-    .pPPPPPppPPPPPp.
-    ..pPPPPPPPPPPp..
-    .Pp.Pp.Pp.Pp.Pp.
-    .Pp.Pp.Pp.Pp.Pp.
-    ..PPp...PPp...Pp
-    ..PPp...PPp...Pp
-    .Lp.Lp.Lp.Lp.Lp.
-  squid_b: |
-    .....pppppp.....
-    ...pppPPPPppp...
-    ..pPPPLLPPPPPp..
-    .pPPPPPLPPPPPPp.
-    .pPeeePPPPeeePp.
-    .pPekePPPPekePp.
-    .pPeeePPPPeeePp.
-    .pPPPPPppPPPPPp.
-    ..pPPPPPPPPPPp..
-    .Pp.Pp.Pp.Pp.Pp.
-    .Pp.Pp.Pp.Pp.Pp.
-    Pp...PPp...PPp..
-    Pp...PPp...PPp..
-    .Lp.Lp.Lp.Lp.Lp.
-  squid_w: |
-    .....pppppp.....
-    ...pppPPPPppp...
-    ..pPPPLLPPPPPp..
-    .pPPPPPLPPPPPPp.
-    .pPeeePPPPeeePp.
-    .pPekePPPPekePp.
-    .pPeeePPPPeeePp.
-    .pPPPPPppPPPPPp.
-    ..pPPPPPPPPPPp..
-    .Pp.Pp.Pp.Pp....
-    .Pp.Pp.Pp.Pp....
-    ..PPp...PPp.....
-    ..PPp...PPp.....
-    .Lp.Lp.Lp.Lp....
-  squid_w_b: |
-    .....pppppp.....
-    ...pppPPPPppp...
-    ..pPPPLLPPPPPp..
-    .pPPPPPLPPPPPPp.
-    .pPeeePPPPeeePp.
-    .pPekePPPPekePp.
-    .pPeeePPPPeeePp.
-    .pPPPPPppPPPPPp.
-    ..pPPPPPPPPPPp..
-    .Pp.Pp.Pp.Pp....
-    .Pp.Pp.Pp.Pp....
-    Pp...PPp...Pp...
-    Pp...PPp...Pp...
-    .Lp.Lp.Lp.Lp....
   arm_a: |
     .PP..
     .LP..
@@ -95,36 +34,109 @@ sprites:
     .PP..
     PP...
     P....
-  wrap_a: |
-    ..Lp.........
-    ..Pp.........
-    ..Pp.........
-    ..Lp.........
-    ..Pp.........
-    ..Pp.........
-    ..Lp.........
-    ..Pp.........
-    ..Pp.........
-  wrap_b: |
-    ......Lp.....
-    ......Pp.....
-    ......Pp.....
-    ......Lp.....
-    ......Pp.....
-    ......Pp.....
-    ......Lp.....
-    ......Pp.....
-    ......Pp.....
-  wrap_c: |
-    ..........Lp.
-    ..........Pp.
-    ..........Pp.
-    ..........Lp.
-    ..........Pp.
-    ..........Pp.
-    ..........Lp.
-    ..........Pp.
-    ..........Pp.
+  head: |
+    ....pppppppp.
+    ..ppPPPPPPPPp
+    .pPPLPPPPLPPp
+    .pPeeeeeePPPP
+    pPeeeeeeeePPP
+    pPekkkeeePPPP
+    pPekkkeeePPPP
+    pPekkkeeePPPP
+    pPeeeeeeeePPP
+    .pPPeeeePPPPp
+    .pPPPPPPPPPPp
+    ..pPPPPPPPPpp
+    ..Pp.Pp.Pp.Pp
+    ..Pp.Pp.Pp.Pp
+    ..Lp.Lp.Lp.Lp
+  head_peek: |
+    .pppp
+    pPeee
+    pekkk
+    pekkk
+    pPeee
+    .pPPP
+    ..pPP
+    ..Pp.
+  tip: |
+    .Lp
+    .Pp
+    .Pp
+    .Lp
+  tent_t: |
+    pPPp..
+    pLPp..
+    .pPPp.
+    .pPPp.
+    ..pPPp
+    ..pLPp
+    ..pPPp
+    .pPPp.
+    .pPPp.
+    pLPp..
+    pPPp..
+    pPPp..
+    .pPPp.
+    .pLPp.
+    ..pPPp
+    ..pPPp
+    ..pPPp
+    .pLPp.
+    .pPPp.
+  tent_t_m: |
+    pPPp..
+    pLPp..
+    .pPPp.
+    .pPPp.
+    ..pPPp
+    ..pLPp
+    ..pPPp
+    .pPPp.
+    .pPPp.
+    pLPp..
+    pPPp..
+    pPPp..
+    .pPPp.
+    .pLPp.
+    .pPPp.
+  tent_t_s: |
+    pPPp..
+    pLPp..
+    .pPPp.
+    .pPPp.
+    ..pPPp
+    ..pLPp
+    ..pPPp
+    .pPPp.
+    .pPPp.
+    .pPPp.
+  tent_b: |
+    .pPPp.
+    ..pPPp
+    .pLPp.
+    .pPPp.
+    pPPp..
+    pPPp..
+    pLPp..
+    .pPPp.
+    .pPPp.
+    ..pPPp
+    ..pLPp
+    ..pPPp
+    .pPPp.
+    .pPPp.
+    pLPp..
+    pPPp..
+  tent_b_s: |
+    .pPPp.
+    ..pPPp
+    ..pLPp
+    ..pPPp
+    .pPPp.
+    .pPPp.
+    pLPp..
+    pPPp..
   stars_a: |
     Y...Y
     .Y.Y.
@@ -134,50 +146,50 @@ sprites:
     ..Y..
     .Y.Y.
 opening:
-  - squid@24,4 starship.far@4,14
-  - squid_b@20,4 starship.far@4,14
-  - squid@16,4 starship.far@4,14
-  - squid_b@11,4 starship.far@4,14
-  - squid@6,4 starship.far@4,14
-  - squid_b@2,4 starship.far@4,14
-  - squid@2,4 starship.far@4,14 wrap_a@4,12 wrap_c@4,12
-  - squid_b@2,4 starship.far@4,14 wrap_a@4,12 wrap_b@4,12 wrap_c@4,12
+    - starship.thrust@2,9 tip@36,0
+    - starship.thrust@3,9 head_peek@35,3
+    - starship.thrust@2,9 head@27,0
+    - starship.thrust@3,9 head@27,0 tent_t_s@8,0
+    - starship.glow@2,9 head@27,0 tent_t_m@8,0 tent_b_s@14,16
+    - starship.glow@3,9 head@27,0 tent_t@8,0 tent_b@14,8
+    - starship.sputter@2,9 head@27,0 tent_t@8,0 tent_b@14,8 tent_t@20,0
+    - starship.sputter@3,9 head@27,0 tent_t@9,0 tent_b@15,8 tent_t@21,0
 endings:
   big:
-    - squid@2,4 starship.far@4,14 wrap_a@4,12 wrap_b@4,12 wrap_c@4,12
-    - squid_b@2,4 starship.far@5,14 wrap_a@5,12 wrap_b@5,12 wrap_c@5,12
-    - squid@2,4 starship.far_edge@6,15
-    - squid_b@2,4 starship.far_flip@9,14
-    - squid@2,4 starship.far_edge@12,15
-    - squid_b@2,4 starship.far@15,14
-    - squid@2,4 starship.far@20,17
-    - squid_b@2,4 starship.far_up@34,6
-    - squid@2,4 starship.far_inv@23,1
-    - squid_w@2,4 arm_a@16,5 starship.far_down@21,5
-    - squid_w_b@2,4 arm_b@16,5 starship.far@24,17
-    - squid_w@2,4 arm_a@16,5 starship.far@26,15
-    - squid_w_b@2,4 arm_b@16,5 starship.farther@32,13
-    - squid_w@2,4 arm_a@16,5 starship.farther@34,11
-    - squid_w_b@2,4 arm_b@16,5 starship.speck@37,9
-    - squid_w@2,4 arm_a@16,5 starship.speck@38,8
+    - starship.sputter@2,9 head@27,0 tent_t@8,0 tent_b@14,8 tent_t@20,0
+    - starship.thrust@3,9 head@27,0 tent_t@9,0 tent_b@15,8 tent_t@21,0
+    - starship.thrust@3,10 head@27,0 tent_t_s@9,0 tent_b_s@15,16
+    - starship.edge@2,12 head@27,0
+    - starship.flip@2,9 head@27,0
+    - starship.edge@2,12 head@27,0
+    - starship.thrust@2,9 head@27,0
+    - starship.nose_up@2,6 head@27,0
+    - starship.flip@2,2 head@27,0
+    - starship.nose_down@2,6 head@27,0
+    - starship.thrust@4,15 head@27,0 arm_a@22,6
+    - starship.thrust@10,15 head@27,0 arm_b@22,6
+    - starship.far@24,17 head@27,0 arm_a@22,6
+    - starship.farther@31,19 head@27,0 arm_b@22,6
+    - starship.speck@37,21 head@27,0 arm_a@22,6
+    - head@27,0 arm_b@22,6
   moderate:
-    - squid@2,4 starship.far@4,14 wrap_a@4,12 wrap_b@4,12 wrap_c@4,12
-    - squid_b@2,4 starship.far@5,14 wrap_a@5,12 wrap_b@5,12
-    - squid@2,4 starship.far@4,14 wrap_a@4,12 wrap_b@4,12
-    - squid_b@2,4 starship.far@5,14 wrap_a@5,12
-    - squid@2,4 starship.far@6,15
-    - squid_b@2,4 starship.far@9,14
-    - squid@2,4 starship.far@13,15
-    - squid_b@2,4 starship.far@17,14
-    - squid@2,4 starship.far@21,15
-    - squid_b@2,4 starship.farther@28,14
+    - starship.sputter@2,9 head@27,0 tent_t@8,0 tent_b@14,8 tent_t@20,0
+    - starship.sputter@3,9 head@27,0 tent_t@9,0 tent_b@14,8 tent_t@20,0
+    - starship.sputter@2,9 head@27,0 tent_b@14,8 tent_t@20,0
+    - starship.sputter@3,9 head@27,0 tent_b@14,8
+    - starship.sputter@2,10 head@27,0
+    - starship.sputter@4,12 head@27,0
+    - starship.sputter@7,14 head@27,0
+    - starship.sputter@10,13 head@27,0
+    - starship.sputter@13,15 head@27,0
+    - starship.far@18,17 head@27,0
   poor:
-    - squid@2,4 starship.far@4,14 wrap_a@4,12 wrap_b@4,12 wrap_c@4,12
-    - squid_b@2,4 starship.far_squashed@5,14 wrap_a@5,12 wrap_b@5,12 wrap_c@5,12
-    - squid@2,4 starship.far_squashed@5,14 wrap_a@5,12 wrap_b@5,12 wrap_c@5,12
-    - squid_b@2,4 starship.far_squashed@5,15 stars_a@6,11
-    - squid@2,4 starship.far_squashed@9,14 stars_b@10,10
-    - squid_b@2,4 starship.far_squashed@13,15 stars_a@14,11
-    - squid@2,4 starship.far_squashed@17,14 stars_b@18,10
-    - squid_b@2,4 starship.far_squashed@21,15 stars_a@22,11
-    - squid@2,4 starship.far_squashed@25,14 stars_b@26,10
+    - starship.sputter@2,9 head@27,0 tent_t@8,0 tent_b@14,8 tent_t@20,0
+    - starship.squashed@2,9 head@27,0 tent_t@8,0 tent_b@14,8 tent_t@20,0
+    - starship.squashed@2,9 head@27,0 tent_t@8,0 tent_b@14,8 tent_t@20,0
+    - starship.squashed@3,12 head@27,0 stars_a@8,6
+    - starship.squashed@6,14 head@27,0 stars_b@11,8
+    - starship.squashed@9,13 head@27,0 stars_a@14,7
+    - starship.squashed@12,15 head@27,0 stars_b@17,9
+    - starship.squashed@14,14 head@27,0 stars_a@19,8
+    - starship.squashed@13,16 head@27,0 stars_b@18,10
