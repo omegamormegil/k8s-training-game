@@ -1,0 +1,182 @@
+# Chapter 47, The Space Squid: a huge friendly space squid (big eyes, purple, five tentacles; one-off,
+#   so it is drawn here) drifts in and wraps its tentacles round the small Starship (starship.far).
+# Big success: the Starship barrel-rolls free (a clear spin: edge-on, upside down, edge-on, upright),
+#   loops once, and flies off while the squid waves goodbye with its fifth tentacle (extra beat).
+# Moderate success: the ship wriggles free one tentacle at a time and limps off, low and wobbling.
+# Poor outcome: the squid squeezes the ship (a squashed, bent ship pose) and lets go; the ship
+#   wobbles away dizzy, with little stars circling over it.
+theme: starship
+status: pending
+delay: 0.2
+palette:
+  P: "#9775fa"   # squid
+  p: "#6741d9"   # squid shade
+  L: "#d0bfff"   # squid spots, suckers
+  e: "#ffffff"   # eye
+  k: "#1a1a1a"   # pupil
+  Y: "#ffe066"   # dizzy stars
+sprites:
+  squid: |
+    .....pppppp.....
+    ...pppPPPPppp...
+    ..pPPPLLPPPPPp..
+    .pPPPPPLPPPPPPp.
+    .pPeeePPPPeeePp.
+    .pPekePPPPekePp.
+    .pPeeePPPPeeePp.
+    .pPPPPPppPPPPPp.
+    ..pPPPPPPPPPPp..
+    .Pp.Pp.Pp.Pp.Pp.
+    .Pp.Pp.Pp.Pp.Pp.
+    ..PPp...PPp...Pp
+    ..PPp...PPp...Pp
+    .Lp.Lp.Lp.Lp.Lp.
+  squid_b: |
+    .....pppppp.....
+    ...pppPPPPppp...
+    ..pPPPLLPPPPPp..
+    .pPPPPPLPPPPPPp.
+    .pPeeePPPPeeePp.
+    .pPekePPPPekePp.
+    .pPeeePPPPeeePp.
+    .pPPPPPppPPPPPp.
+    ..pPPPPPPPPPPp..
+    .Pp.Pp.Pp.Pp.Pp.
+    .Pp.Pp.Pp.Pp.Pp.
+    Pp...PPp...PPp..
+    Pp...PPp...PPp..
+    .Lp.Lp.Lp.Lp.Lp.
+  squid_w: |
+    .....pppppp.....
+    ...pppPPPPppp...
+    ..pPPPLLPPPPPp..
+    .pPPPPPLPPPPPPp.
+    .pPeeePPPPeeePp.
+    .pPekePPPPekePp.
+    .pPeeePPPPeeePp.
+    .pPPPPPppPPPPPp.
+    ..pPPPPPPPPPPp..
+    .Pp.Pp.Pp.Pp....
+    .Pp.Pp.Pp.Pp....
+    ..PPp...PPp.....
+    ..PPp...PPp.....
+    .Lp.Lp.Lp.Lp....
+  squid_w_b: |
+    .....pppppp.....
+    ...pppPPPPppp...
+    ..pPPPLLPPPPPp..
+    .pPPPPPLPPPPPPp.
+    .pPeeePPPPeeePp.
+    .pPekePPPPekePp.
+    .pPeeePPPPeeePp.
+    .pPPPPPppPPPPPp.
+    ..pPPPPPPPPPPp..
+    .Pp.Pp.Pp.Pp....
+    .Pp.Pp.Pp.Pp....
+    Pp...PPp...Pp...
+    Pp...PPp...Pp...
+    .Lp.Lp.Lp.Lp....
+  arm_a: |
+    .PP..
+    .LP..
+    ..PP.
+    ..PP.
+    ..PP.
+    .PP..
+    PP...
+    P....
+  arm_b: |
+    ..PP.
+    ..PL.
+    ..PP.
+    ..PP.
+    ..PP.
+    .PP..
+    PP...
+    P....
+  wrap_a: |
+    ..Lp.........
+    ..Pp.........
+    ..Pp.........
+    ..Lp.........
+    ..Pp.........
+    ..Pp.........
+    ..Lp.........
+    ..Pp.........
+    ..Pp.........
+  wrap_b: |
+    ......Lp.....
+    ......Pp.....
+    ......Pp.....
+    ......Lp.....
+    ......Pp.....
+    ......Pp.....
+    ......Lp.....
+    ......Pp.....
+    ......Pp.....
+  wrap_c: |
+    ..........Lp.
+    ..........Pp.
+    ..........Pp.
+    ..........Lp.
+    ..........Pp.
+    ..........Pp.
+    ..........Lp.
+    ..........Pp.
+    ..........Pp.
+  stars_a: |
+    Y...Y
+    .Y.Y.
+    ..Y..
+  stars_b: |
+    .Y.Y.
+    ..Y..
+    .Y.Y.
+opening:
+  - squid@24,4 starship.far@4,14
+  - squid_b@20,4 starship.far@4,14
+  - squid@16,4 starship.far@4,14
+  - squid_b@11,4 starship.far@4,14
+  - squid@6,4 starship.far@4,14
+  - squid_b@2,4 starship.far@4,14
+  - squid@2,4 starship.far@4,14 wrap_a@4,12 wrap_c@4,12
+  - squid_b@2,4 starship.far@4,14 wrap_a@4,12 wrap_b@4,12 wrap_c@4,12
+endings:
+  big:
+    - squid@2,4 starship.far@4,14 wrap_a@4,12 wrap_b@4,12 wrap_c@4,12
+    - squid_b@2,4 starship.far@5,14 wrap_a@5,12 wrap_b@5,12 wrap_c@5,12
+    - squid@2,4 starship.far_edge@6,15
+    - squid_b@2,4 starship.far_flip@9,14
+    - squid@2,4 starship.far_edge@12,15
+    - squid_b@2,4 starship.far@15,14
+    - squid@2,4 starship.far@20,17
+    - squid_b@2,4 starship.far_up@34,6
+    - squid@2,4 starship.far_inv@23,1
+    - squid_w@2,4 arm_a@16,5 starship.far_down@21,5
+    - squid_w_b@2,4 arm_b@16,5 starship.far@24,17
+    - squid_w@2,4 arm_a@16,5 starship.far@26,15
+    - squid_w_b@2,4 arm_b@16,5 starship.farther@32,13
+    - squid_w@2,4 arm_a@16,5 starship.farther@34,11
+    - squid_w_b@2,4 arm_b@16,5 starship.speck@37,9
+    - squid_w@2,4 arm_a@16,5 starship.speck@38,8
+  moderate:
+    - squid@2,4 starship.far@4,14 wrap_a@4,12 wrap_b@4,12 wrap_c@4,12
+    - squid_b@2,4 starship.far@5,14 wrap_a@5,12 wrap_b@5,12
+    - squid@2,4 starship.far@4,14 wrap_a@4,12 wrap_b@4,12
+    - squid_b@2,4 starship.far@5,14 wrap_a@5,12
+    - squid@2,4 starship.far@6,15
+    - squid_b@2,4 starship.far@9,14
+    - squid@2,4 starship.far@13,15
+    - squid_b@2,4 starship.far@17,14
+    - squid@2,4 starship.far@21,15
+    - squid_b@2,4 starship.farther@28,14
+  poor:
+    - squid@2,4 starship.far@4,14 wrap_a@4,12 wrap_b@4,12 wrap_c@4,12
+    - squid_b@2,4 starship.far_squashed@5,14 wrap_a@5,12 wrap_b@5,12 wrap_c@5,12
+    - squid@2,4 starship.far_squashed@5,14 wrap_a@5,12 wrap_b@5,12 wrap_c@5,12
+    - squid_b@2,4 starship.far_squashed@5,15 stars_a@6,11
+    - squid@2,4 starship.far_squashed@9,14 stars_b@10,10
+    - squid_b@2,4 starship.far_squashed@13,15 stars_a@14,11
+    - squid@2,4 starship.far_squashed@17,14 stars_b@18,10
+    - squid_b@2,4 starship.far_squashed@21,15 stars_a@22,11
+    - squid@2,4 starship.far_squashed@25,14 stars_b@26,10
