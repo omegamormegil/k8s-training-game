@@ -1,0 +1,136 @@
+# Chapter 38, The Sample: the Science Officer studies a dab of Goo in a glass jar on
+# the lab bench; it oozes up over the rim.
+# big: the blob leaps out and she catches it neatly in a second jar, screws the
+#   lid on and holds it up; the Goo inside waves at her and she bobs the jar back.
+# moderate: the blob clips the jar's rim and half splats on the bench; she scoops
+#   the rest in with a spatula, caps the jar and shrugs.
+# poor: it escapes, lands on her, climbs up past her face and sits on her head.
+# The Goo here is a small blob drawn in this file (the Cast Goo is too big for a
+# jar). The Science Officer is from the Cast library; no new Cast poses.
+theme: starship
+status: pending
+delay: 0.2
+palette:
+  c: "#a5d8ff"   # glass, left wall
+  C: "#4dabf7"   # glass, right wall and base
+  d: "#495057"   # lid shadow, spatula handle
+  l: "#adb5bd"   # lid
+  M: "#ced4da"   # spatula blade
+  b: "#a9825a"   # bench top
+  B: "#6b4a35"   # bench shadow and legs
+  G: "#51cf66"   # goo
+  D: "#2b8a3e"   # goo shadow
+  L: "#d3f9d8"   # goo shine
+  K: "#1a1a1a"   # eyes
+  Y: "#ffd43b"   # sparkle
+sprites:
+  jar: |
+    c.....C
+    c.....C
+    c.....C
+    c.....C
+    c.....C
+    c.....C
+    c.....C
+    c.....C
+    .cCCCC.
+  lid: |
+    .lllll.
+    ddddddd
+  blob: |
+    .GGG.
+    GLGGG
+    GKGKG
+    GGDGG
+  goo_lo: |
+    .GGG.
+    GLGGG
+    GGGGG
+  goo_hi: |
+    .GGG.
+    GLGGG
+    GGGGG
+    GGGGG
+  splat: |
+    .GG.
+    GGGG
+  smear: |
+    GG
+  arm_up: |
+    G
+    G
+  arm_mid: |
+    G
+  sparkle: |
+    .Y.
+    YYY
+    .Y.
+  sp_down: |
+    dddddd...
+    .....dMM.
+    ......MMM
+  sp_up: |
+    .....MMM
+    .....MMM
+    ....d...
+    ..dd....
+    dd......
+  sp_up_goo: |
+    .....GGG
+    .....MMM
+    ....d...
+    ..dd....
+    dd......
+  bench: |
+    bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+    BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+    .B....................................B.
+    .B....................................B.
+    .B....................................B.
+opening:
+  - bench@0,19 science_officer.standing@8,6 jar@22,10 jar@33,10 blob@34,14
+  - bench@0,19 science_officer.point@8,6 jar@22,10 jar@33,10 blob@34,13
+  - bench@0,19 science_officer.standing@8,6 jar@22,10 jar@33,10 blob@34,12
+  - bench@0,19 science_officer.standing@8,6 science_officer.mouth_open@13,12 jar@22,10 jar@33,10 blob@34,10
+  - bench@0,19 science_officer.standing@8,6 science_officer.mouth_open@13,12 jar@22,10 jar@33,10 blob@34,7
+endings:
+  big:
+    - bench@0,19 science_officer.step_a@9,6 jar@22,10 jar@33,10 blob@34,6
+    - bench@0,19 science_officer.hold@10,6 jar@22,10 jar@33,10 blob@30,3
+    - bench@0,19 science_officer.hold@10,6 jar@22,10 jar@33,10 blob@26,3
+    - bench@0,19 science_officer.hold@10,6 jar@22,10 jar@33,10 blob@23,6
+    - bench@0,19 science_officer.hold@10,6 jar@22,10 jar@33,10 blob@23,9
+    - bench@0,19 science_officer.hold@10,6 jar@22,10 jar@33,10 blob@23,14
+    - bench@0,19 science_officer.hold@10,6 jar@22,10 jar@33,10 blob@23,14 lid@22,6
+    - bench@0,19 science_officer.hold@10,6 jar@22,10 jar@33,10 blob@23,14 lid@22,8
+    - bench@0,19 science_officer.hold@10,6 jar@22,10 jar@33,10 blob@23,14 lid@22,9
+    - bench@0,19 science_officer.hold@10,6 jar@22,10 jar@33,10 blob@23,14 lid@23,9
+    - bench@0,19 science_officer.hold@10,6 jar@22,10 jar@33,10 blob@23,14 lid@22,9
+    - bench@0,19 science_officer.wave@10,6 jar@33,10 jar@22,8 blob@23,12 lid@22,7
+    - bench@0,19 science_officer.wave@10,6 jar@33,10 jar@22,6 blob@23,10 lid@22,5
+    - bench@0,19 science_officer.wave@10,6 jar@33,10 jar@22,6 blob@23,10 lid@22,5 arm_up@23,9
+    - bench@0,19 science_officer.wave@10,6 jar@33,10 jar@22,7 blob@23,11 lid@22,6 arm_mid@23,11
+    - bench@0,19 science_officer.wave@10,6 jar@33,10 jar@22,6 blob@23,10 lid@22,5 arm_up@23,9 sparkle@28,3 sparkle@17,2
+    - bench@0,19 science_officer.wave@10,6 jar@33,10 jar@22,7 blob@23,11 lid@22,6 arm_mid@23,11
+    - bench@0,19 science_officer.wave@10,6 jar@33,10 jar@22,6 blob@23,10 lid@22,5 arm_up@23,9 sparkle@28,3 sparkle@17,2
+  moderate:
+    - bench@0,19 science_officer.step_a@9,6 jar@22,10 jar@33,10 blob@34,6
+    - bench@0,19 science_officer.hold@10,6 jar@22,10 jar@33,10 blob@30,3
+    - bench@0,19 science_officer.hold@10,6 jar@22,10 jar@33,10 blob@27,6
+    - bench@0,19 science_officer.hold@10,6 science_officer.mouth_open@15,12 jar@22,10 jar@33,10 blob@27,10
+    - bench@0,19 science_officer.hold@10,6 science_officer.mouth_open@15,12 jar@22,10 jar@33,10 goo_lo@23,15 splat@29,17
+    - bench@0,19 science_officer.point@10,6 jar@22,10 jar@33,10 goo_lo@23,15 splat@29,17 sp_down@22,15
+    - bench@0,19 science_officer.point@10,6 jar@22,10 jar@33,10 goo_lo@23,15 smear@30,18 sp_up_goo@22,11
+    - bench@0,19 science_officer.point@10,6 jar@22,10 jar@33,10 goo_hi@23,14 smear@30,18 sp_up@22,11
+    - bench@0,19 science_officer.hold@10,6 jar@22,10 jar@33,10 goo_hi@23,14 smear@30,18 lid@22,7
+    - bench@0,19 science_officer.shrug@10,6 jar@22,10 jar@33,10 goo_hi@23,14 smear@30,18 lid@22,9
+  poor:
+    - bench@0,19 science_officer.step_a@9,6 jar@22,10 jar@33,10 blob@34,6
+    - bench@0,19 science_officer.hold@10,6 jar@22,10 jar@33,10 blob@30,2
+    - bench@0,19 science_officer.hold@10,6 science_officer.mouth_open@15,12 jar@22,10 jar@33,10 blob@25,1
+    - bench@0,19 science_officer.hold@10,6 science_officer.mouth_open@15,12 jar@22,10 jar@33,10 blob@19,13
+    - bench@0,19 science_officer.hold@10,6 jar@22,10 jar@33,10 blob@19,10
+    - bench@0,19 science_officer.standing@10,6 science_officer.mouth_open@15,12 jar@22,10 jar@33,10 blob@18,5
+    - bench@0,19 science_officer.standing@10,6 jar@22,10 jar@33,10 blob@13,3
+    - bench@0,19 science_officer.standing@10,6 jar@22,10 jar@33,10 blob@13,2
+    - bench@0,19 science_officer.shrug@10,6 jar@22,10 jar@33,10 blob@13,3
