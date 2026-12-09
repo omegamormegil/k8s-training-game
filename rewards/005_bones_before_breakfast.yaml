@@ -9,7 +9,7 @@
 # Poor: it trips over its own sword and collapses into a pile of bones, the
 #   skull on top, eyes blinking.
 theme: quest
-status: pending
+status: approved
 delay: 0.15
 palette:
   Y: "#ffd43b"   # click sparkle

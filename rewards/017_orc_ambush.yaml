@@ -12,7 +12,7 @@
 # cleaver, the arrow and the sword are this Scene's own sprites. (The orcs use the
 # left-facing _l poses to face the Knight, and the right-facing run poses to flee.)
 theme: quest
-status: pending
+status: approved
 delay: 0.15
 palette:
   g: "#868e96"   # rock

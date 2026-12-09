@@ -13,7 +13,8 @@
 # tally is the Scene's own yellow sprite (the Glitch's orange tally would be a 25th);
 # the lights and mug reuse the Cast's colours.
 theme: starship
-status: pending
+status: tossed
+note: "odd, lets replace it"
 delay: 0.15
 caption:
   poor: "Restarts: 6"

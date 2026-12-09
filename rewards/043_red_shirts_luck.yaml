@@ -15,7 +15,7 @@
 # rewards/cast/bolt.yaml); the console, panel, bulkhead and effects are this
 # Scene's own. No fantasy elements: it is all Starship.
 theme: starship
-status: pending
+status: approved
 delay: 0.15
 palette:
   S: "#6c757d"   # metal shade

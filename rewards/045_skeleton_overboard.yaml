@@ -17,7 +17,7 @@
 # Scene's own props; the Portal stays open in the poor outcome (it closes in
 # Chapter 56).
 theme: crossover
-status: pending
+status: approved
 delay: 0.15
 palette:
   D: "#343a40"   # deck, as Bolt's bezel

@@ -11,7 +11,7 @@
 # Both soldiers are from the Cast library (the right one uses the mirrored
 # `_l` poses); the dust puffs and sparks are this Scene's own props.
 theme: quest
-status: pending
+status: approved
 delay: 0.15
 palette:
   Y: "#ffd43b"   # sparks

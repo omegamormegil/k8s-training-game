@@ -5,7 +5,7 @@
 # Poor outcome: Goo hops, splats flat on the floor, and slowly re-forms.
 # Goo is from the Cast library: rewards/cast/goo.yaml.
 theme: starship
-status: pending
+status: approved
 delay: 0.16
 palette:
   B: "#e9ecef"   # speech bubble, landing dust

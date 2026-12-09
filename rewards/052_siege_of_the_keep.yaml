@@ -15,7 +15,7 @@
 # The Brute, Skeleton soldier, Knight, Wizard and Halfling are Cast; the wall,
 # gate, ram, sword and effects are this Scene's own.
 theme: quest
-status: pending
+status: approved
 delay: 0.15
 palette:
   a: "#868e96"

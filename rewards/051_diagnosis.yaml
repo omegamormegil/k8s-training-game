@@ -13,7 +13,8 @@
 # The Science Officer, Bolt and the Glitch are from the Cast library; the thought
 # bubble, ! and ? marks, spark and pad are this Scene's own.
 theme: starship
-status: pending
+status: tossed
+note: "Lets do something else for this one"
 delay: 0.2
 caption:
   big: "Restarts: 5  Cause: too much"

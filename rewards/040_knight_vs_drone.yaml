@@ -19,7 +19,7 @@
 # The Knight, the horse and the Portal are from the Cast library; the drone
 # (matching Chapter 18's, but smaller) and the effects are this Scene's own.
 theme: crossover
-status: pending
+status: approved
 delay: 0.15
 palette:
   g: "#8c96a3"   # drone body

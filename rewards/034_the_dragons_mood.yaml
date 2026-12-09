@@ -12,7 +12,7 @@
 # (the left-facing poses added for this Chapter). Flames, smoke and embers are
 # this Scene's own sprites.
 theme: quest
-status: pending
+status: approved
 delay: 0.15
 palette:
   O: "#f76707"   # flame orange

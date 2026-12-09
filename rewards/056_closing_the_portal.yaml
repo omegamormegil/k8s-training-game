@@ -13,7 +13,7 @@
 #      backwards onto his bottom.
 # Adds Cast poses: wizard.reach, wizard.sat, captain.rub_a/rub_b, red_shirt.sat.
 theme: crossover
-status: pending
+status: approved
 delay: 0.15
 palette:
   W: "#f8f9fa"   # dust, sparkle

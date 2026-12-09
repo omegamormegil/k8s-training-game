@@ -17,7 +17,7 @@
 # snack and Bolt's claw arm (drawn per frame, grey with white claw tips) are
 # this Scene's own.
 theme: starship
-status: pending
+status: approved
 delay: 0.15
 caption:
   big: "Restarts: 3"

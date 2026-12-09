@@ -12,7 +12,7 @@
 # The Wizard and the Skeleton soldier are from the Cast library; the wall,
 # sparkles and crumpled hat are the Scene's own sprites.
 theme: quest
-status: pending
+status: approved
 delay: 0.15
 palette:
   C: "#b2f0f7"   # wall: pale cyan

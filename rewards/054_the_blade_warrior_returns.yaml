@@ -6,7 +6,8 @@
 # poor: she beams in facing the wrong way (her back to the Raider), and it ties her up.
 # Cast: captain, blade_warrior, raider (left-facing poses added for this Chapter).
 theme: starship
-status: pending
+status: approved
+note: "big success the bad alien should leave"
 delay: 0.15
 palette:
   C: "#99e9f2"   # transporter shimmer, flash

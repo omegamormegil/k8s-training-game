@@ -15,7 +15,8 @@
 # The Dragon, Skeletons, Wizard and Green Dragon are from the Cast library;
 # the wall, gate, ram, banner, fire, smoke and chest are the Scene's own.
 theme: quest
-status: pending
+status: tossed
+note: "too much happening, unclear"
 delay: 0.18
 palette:
   s: "#6f7882"

@@ -11,7 +11,7 @@
 #   a stick; Fuzz sheds tufts as it flees off screen.
 # Fuzz and the Halfling are from the Cast library; the Portal is rewards/cast/portal.yaml.
 theme: crossover
-status: pending
+status: approved
 delay: 0.15
 palette:
   L: "#2f9e44"   # leaves

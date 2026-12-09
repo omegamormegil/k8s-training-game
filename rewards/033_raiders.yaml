@@ -8,7 +8,8 @@
 # The Starship and the Raider ship are from the Cast library; no new Cast poses. The Starship's own
 # bolts, sparks and smoke puffs are this Scene's.
 theme: starship
-status: pending
+status: approved
+note: "needs more projectiles"
 delay: 0.2
 palette:
   C: "#66d9e8"   # the Starship's bolt

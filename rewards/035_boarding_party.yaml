@@ -13,7 +13,7 @@
 # except in the chase (the Cast's mirrored `_l` poses). Depth: the Raider is drawn behind
 # the hatch frame and door while inside the doorway, in front once it is out.
 theme: starship
-status: pending
+status: approved
 delay: 0.15
 palette:
   B: "#66717f"   # hatch frame

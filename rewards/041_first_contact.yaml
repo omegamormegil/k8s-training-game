@@ -6,7 +6,7 @@
 # moderate: it accepts the mug and returns the same mug, polished; the Captain shrugs.
 # poor: the alien sneezes and the bridge and the Captain are coated in goo.
 theme: starship
-status: pending
+status: approved
 delay: 0.18
 palette:
   L: "#868e96"

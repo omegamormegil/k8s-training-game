@@ -24,7 +24,7 @@
 # right when the Glitch holds it (`mug_r`, `mug_inv` upside down); the little
 # purple `arm` sprites join the Glitch's body to the handle. No new Cast poses.
 theme: starship
-status: pending
+status: approved
 delay: 0.15
 caption:
   big: "Restarts: 2"

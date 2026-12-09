@@ -10,7 +10,7 @@
 # The Knight and the Skeleton soldier are from the Cast library; the swords
 # are props.
 theme: quest
-status: pending
+status: approved
 delay: 0.15
 palette:
   A: "#ced4da"   # blade

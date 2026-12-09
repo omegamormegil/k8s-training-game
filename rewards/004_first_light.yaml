@@ -8,7 +8,8 @@
 # 4: the engine coughs a smoke ring and the ship lurches; the ring drifts away.
 # The Starship is from the Cast library: rewards/cast/starship.yaml.
 theme: starship
-status: pending
+status: approved
+note: "big success should show the craft flying by a small asteroid"
 delay: 0.15
 palette:
   Y: "#ffe066"   # streak, spark

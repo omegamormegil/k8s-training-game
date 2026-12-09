@@ -8,7 +8,7 @@
 # The Goo here is a small blob drawn in this file (the Cast Goo is too big for a
 # jar). The Science Officer is from the Cast library; no new Cast poses.
 theme: starship
-status: pending
+status: approved
 delay: 0.2
 palette:
   c: "#a5d8ff"   # glass, left wall

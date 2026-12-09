@@ -14,7 +14,7 @@
 # The Halfling and the Scout are from the Cast library; the bow, arrows, target,
 # post and grass are this Scene's own props.
 theme: quest
-status: pending
+status: approved
 delay: 0.15
 palette:
   R: "#a8322d"   # target red

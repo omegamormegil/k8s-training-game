@@ -11,7 +11,8 @@
 # poor: it swallows the Halfling's satchel whole (gulp, a bulge), turns and
 #      slithers off, the Halfling chasing it.
 theme: quest
-status: pending
+status: tossed
+note: "redo, too much happening. unclear"
 delay: 0.15
 palette:
   S: "#ced4da"   # steel

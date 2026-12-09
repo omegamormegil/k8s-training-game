@@ -12,7 +12,7 @@
 # Length pass: Big adds a third, highest bounce with a mid-air high point of sparkles.
 # Fuzz and Goo are from the Cast library: rewards/cast/fuzz.yaml, goo.yaml.
 theme: starship
-status: pending
+status: approved
 delay: 0.15
 palette:
   Y: "#ffd43b"   # sparkle

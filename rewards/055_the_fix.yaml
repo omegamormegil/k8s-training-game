@@ -17,7 +17,8 @@
 # Deviation: the pack in the Science Officer's hand is the little one; the poor
 # Ending's oversized pack appears as soon as the Glitch puts it on.
 theme: starship
-status: pending
+status: tossed
+note: "this doesn't make sense, too many ambiguous scenes with the glitch. We should do more with aliens instead"
 delay: 0.1
 caption:
   big: "Restarts: 6  Status: Running"

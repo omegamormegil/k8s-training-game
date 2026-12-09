@@ -12,7 +12,7 @@
 # three (dive, hold, lunge). She runs, lunges and slides along the floor (the
 # dive pose placed low) to catch the mug: no flying.
 theme: starship
-status: pending
+status: approved
 delay: 0.18
 palette:
   L: "#868e96"   # window frame, table top, steam

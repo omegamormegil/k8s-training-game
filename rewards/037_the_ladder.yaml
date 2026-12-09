@@ -15,7 +15,7 @@
 # each tipping angle. The canvas is only 24 tall, so the Wizard stands behind
 # the battlement and only his upper body shows; a single Skeleton climbs.
 theme: quest
-status: pending
+status: approved
 delay: 0.15
 palette:
   N: "#8b5a2b"   # ladder wood, as the Wizard's staff

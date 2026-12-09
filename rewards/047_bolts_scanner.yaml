@@ -17,7 +17,8 @@
 # Bolt, the Glitch and the Science Officer are from the Cast library; the vent,
 # eyes, footprints, wheel marks, pad and the ! and ? marks are this Scene's own.
 theme: starship
-status: pending
+status: tossed
+note: "unclear what's happening"
 delay: 0.16
 palette:
   S: "#6c757d"   # vent frame

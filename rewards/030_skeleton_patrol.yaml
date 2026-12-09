@@ -12,7 +12,8 @@
 # The Skeleton soldiers and the Halfling are from the Cast library; the rock,
 # the "?" and "!", wide eyes and tongue are this Scene's own sprites.
 theme: quest
-status: pending
+status: approved
+note: "the hobbit is clearly in view of the skeletons. The rock should be between the hobbit and the skeletons"
 delay: 0.15
 palette:
   L: "#868e96"   # rock

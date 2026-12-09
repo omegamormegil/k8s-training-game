@@ -9,7 +9,7 @@
 #   sock instead (stink lines) and flees clutching it; the map stays behind.
 # The Halfling and the Brute are from the Cast library.
 theme: quest
-status: pending
+status: approved
 delay: 0.15
 palette:
   P: "#f4e4b0"   # parchment

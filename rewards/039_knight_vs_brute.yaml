@@ -15,7 +15,7 @@
 # The Knight and the Brute are from the Cast library; the sword, the flying
 #   and stuck cleaver and the sparks are this Scene's own.
 theme: quest
-status: pending
+status: approved
 delay: 0.15
 palette:
   A: "#ced4da"   # steel

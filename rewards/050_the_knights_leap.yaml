@@ -13,7 +13,7 @@
 # The Knight, the horse and the Skeleton soldier are from the Cast library; the
 # fire is a ground band of flickering flames, in the Scene's own colours.
 theme: quest
-status: pending
+status: approved
 delay: 0.15
 palette:
   Y: "#ffd43b"   # fire: yellow core, ember

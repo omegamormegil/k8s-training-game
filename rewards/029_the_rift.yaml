@@ -17,7 +17,7 @@
 # Uses the Glitch's crash-loop poses (swell, pop, freeze, crumble, tally, respawn)
 # and the Red Shirt's upside_down, arms_up and legs_kick poses; adds no Cast poses.
 theme: crossover
-status: pending
+status: approved
 delay: 0.15
 palette:
   R: "#adb5bd"   # handrail

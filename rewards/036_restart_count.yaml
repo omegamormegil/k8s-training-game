@@ -14,7 +14,8 @@
 # poor: crash 3, but a "?" pops up, she loses count, throws up her arms and the
 #      pad flies over, and the Glitch respawns standing on top of it.
 theme: starship
-status: pending
+status: tossed
+note: "this one doesn't make sense"
 delay: 0.1
 caption:
   big: "Restarts: 4"

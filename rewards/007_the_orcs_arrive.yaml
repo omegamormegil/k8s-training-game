@@ -13,7 +13,7 @@
 # The Brute and the Scout are from the Cast library:
 # rewards/cast/brute.yaml and rewards/cast/scout.yaml.
 theme: quest
-status: pending
+status: approved
 delay: 0.15
 palette:
   R: "#8a7a6a"   # rock

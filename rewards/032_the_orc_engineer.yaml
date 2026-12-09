@@ -15,7 +15,7 @@
 # The Brute is from the Cast library (lever_a, lever_b, walk, swing_up, run_a). The catapult, its two
 # levers, the boulder, the dummy and the straw are this Scene's own.
 theme: quest
-status: pending
+status: approved
 delay: 0.14
 palette:
   T: "#8b5a2b"   # wood

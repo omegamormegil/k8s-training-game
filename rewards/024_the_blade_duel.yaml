@@ -12,7 +12,7 @@
 # poses) closes over the baton grip whenever he holds it (only the thrown and
 # dropped baton in the poor Ending is loose).
 theme: starship
-status: pending
+status: approved
 delay: 0.16
 palette:
   P: "#ff2bd6"   # energy baton glow
