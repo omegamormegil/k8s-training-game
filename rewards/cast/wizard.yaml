@@ -12,7 +12,8 @@
 # Chapter 40 adds bent (placed where `standing` goes) and high_five (an arm, over it).
 # clap_shut. Chapter 46 adds staff_low_left (the staff held in his left hand,
 # placed at x-1 of `standing`) and dusty (the whole wizard covered in white
-# chalk dust, placed where `standing` goes).
+# chalk dust, placed where `standing` goes). Chapter 37 adds staff_push (the
+# staff held out sideways to the left).
 palette:
   B: "#3b5bdb"   # robe and hat
   D: "#24389c"   # robe shadow, hat brim
@@ -292,3 +293,10 @@ poses:
     ..GWWWWWGWWWWWWGG...
     ..GWGWGGGGGGGWWWG...
     ...GGG.......GGG....
+  # Chapter 37: the staff held out sideways to the LEFT, pushing (13 wide, 3
+  # tall); its right end is the hand, placed at x-11 of `standing` and y+12 so
+  # the hand rests on his left sleeve.
+  staff_push: |
+    .Y...........
+    YwYNNNNNNNNNS
+    .Y...........
