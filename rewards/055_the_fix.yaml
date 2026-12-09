@@ -1,0 +1,238 @@
+# Chapter 55, The Fix: the Glitch's crash loop is resolved with a limit.
+# On the bridge the Glitch (tally_6 over its head, as in Chapters 28 and 36) is
+# about to grab things again, so the Science Officer holds out a little backpack
+# and Bolt cheers her on. The pack is the Pod's resource limit: it can't be
+# overfilled. A supply crate (mug, snack, wrench) and the engine console, a
+# wall panel with red lights, are on the right.
+# opening: the Glitch lunges for the crate; the Science Officer offers the pack.
+# big: it wears it, stuffs in the mug and the snack, reaches for the wrench, the
+#      pack is full so it stops and sets the wrench back (no swelling); it glows
+#      steady green, the tally fades, it zips to the console, reaches up (a spark,
+#      then the lights go green), and hops back to the crew for a cheer.
+# moderate: it wears the pack and overfills it, wobbles (swells), the wrench
+#      pops out and drops, and it steadies, glowing green (tally still showing).
+# poor: the pack is far too big (it droops to the floor), so it stuffs
+#      everything in, swells, crashes, and respawns with two more tally marks
+#      (tally_6 plus two small ticks). The Science Officer shrugs.
+# Deviation: the pack in the Science Officer's hand is the little one; the poor
+# Ending's oversized pack appears as soon as the Glitch puts it on.
+theme: starship
+status: pending
+delay: 0.1
+caption:
+  big: "Restarts: 6  Status: Running"
+  moderate: "Restarts: 6"
+  poor: "Restarts: 8"
+palette:
+  B: "#adb5bd"   # panel frame, wrench
+  D: "#4a4f5c"   # panel
+  K: "#1a1a1a"   # panel screen, pack clasp
+  R: "#fa5252"   # panel lights (broken)
+  N: "#2f9e44"   # panel lights (fixed), green arm
+  C: "#22d3ee"   # mug
+  O: "#ff922b"   # snack, tally ticks, spark
+  Y: "#fcc419"   # spark
+  G: "#6741d9"   # Glitch's arm
+  T: "#a0612b"   # backpack, crate
+sprites:
+  panel_red: |
+    BBBBBBBBBBB
+    BDDDDDDDDDB
+    BDRDRDRDRDB
+    BDDDDDDDDDB
+    BDKKKKKKKDB
+    BDKRKRKRKDB
+    BDKKKKKKKDB
+    BDDDDDDDDDB
+    BBBBBBBBBBB
+  panel_green: |
+    BBBBBBBBBBB
+    BDDDDDDDDDB
+    BDNDNDNDNDB
+    BDDDDDDDDDB
+    BDKKKKKKKDB
+    BDKNNNNNKDB
+    BDKKKKKKKDB
+    BDDDDDDDDDB
+    BBBBBBBBBBB
+  crate: |
+    TTTTTTTT
+    TKTTTTKT
+    TTTTTTTT
+    TTTTTTTT
+  mug: |
+    CC.
+    CCC
+    CC.
+  snack: |
+    OO
+    OO
+  wrench: |
+    B.B
+    BBB
+    .B.
+  pack: |
+    .T.
+    TTT
+    TKT
+    TTT
+    TTT
+  pack_o: |
+    .T
+    TT
+    TT
+    TT
+  bigpack: |
+    .TT.
+    TTTT
+    TKKT
+    TTTT
+    TTTT
+    TKKT
+    TTTT
+    TTTT
+    .TT.
+  arm_1: |
+    G
+  arm_m: |
+    GG
+  arm_up: |
+    N
+    N
+    N
+    N
+    N
+  peek_1: |
+    .C
+    .C
+  peek_2: |
+    .C
+    .C
+    O.
+  peek_x: |
+    B.
+    BC
+    OC
+    OC
+  pb_a: |
+    CC..
+    CC..
+  pb_b: |
+    CCOO
+    CCOO
+  pb_c: |
+    CCOO
+    CCBB
+  plus2: |
+    O.O
+    O.O
+    O.O
+    O.O
+  spark: |
+    .Y.
+    YOY
+    .Y.
+opening:
+    - panel_red@29,5 crate@32,20 mug@32,17 snack@35,18 wrench@37,17 bolt.standing@0,2 bolt.face_eyes@4,6 science_officer.standing@11,6 glitch.standing@25,15 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 mug@32,17 snack@35,18 wrench@37,17 bolt.standing@0,2 bolt.face_eyes@4,6 science_officer.standing@11,6 glitch.standing@25,15 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 mug@32,17 snack@35,18 wrench@37,17 bolt.standing@0,2 bolt.face_eyes@4,6 science_officer.standing@11,6 glitch.grin@25,15 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 mug@32,17 snack@35,18 wrench@37,17 bolt.standing@0,2 bolt.face_eyes@4,6 science_officer.standing@11,6 glitch.standing@25,15 arm_m@32,19 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 mug@32,17 snack@35,18 wrench@37,17 bolt.standing@0,2 bolt.face_squint@4,6 science_officer.standing@11,6 glitch.grin@25,15 arm_m@32,19 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 mug@32,17 snack@35,18 wrench@37,17 bolt.standing@0,2 bolt.face_squint@4,6 science_officer.standing@11,6 glitch.worried@25,15 arm_m@32,19 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 mug@32,17 snack@35,18 wrench@37,17 pack@22,13 bolt.standing@0,2 bolt.face_happy@4,6 science_officer.hold@11,6 glitch.worried@25,15 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 mug@32,17 snack@35,18 wrench@37,17 pack@22,13 bolt.standing@0,2 bolt.face_happy@4,6 science_officer.hold@11,6 glitch.worried@25,15 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 mug@32,17 snack@35,18 wrench@37,17 pack@22,13 bolt.standing@0,2 bolt.face_happy@4,6 science_officer.hold@11,6 glitch.standing@25,15 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 mug@32,17 snack@35,18 wrench@37,17 pack@22,13 bolt.standing@0,2 bolt.face_happy@4,6 science_officer.hold@11,6 glitch.standing@25,15 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 mug@32,17 snack@35,18 wrench@37,17 pack@22,13 bolt.standing@0,2 bolt.face_happy@4,6 science_officer.hold@11,6 glitch.standing@25,15 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 mug@32,17 snack@35,18 wrench@37,17 pack@22,13 bolt.standing@0,2 bolt.face_happy@4,6 science_officer.hold@11,6 glitch.grin@25,15 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 mug@32,17 snack@35,18 wrench@37,17 pack@22,13 bolt.standing@0,2 bolt.face_happy@4,6 science_officer.hold@11,6 glitch.grin@25,15 glitch.tally_6@24,10
+endings:
+  big:
+    - panel_red@29,5 crate@32,20 mug@32,17 snack@35,18 wrench@37,17 bolt.standing@0,2 bolt.face_happy@4,6 science_officer.hold@11,6 glitch.backpack@23,15 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 mug@32,17 snack@35,18 wrench@37,17 bolt.standing@0,2 bolt.face_happy@4,6 science_officer.standing@11,6 glitch.backpack@23,15 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 mug@32,17 snack@35,18 wrench@37,17 bolt.standing@0,2 bolt.face_happy@4,6 science_officer.standing@11,6 glitch.backpack_run_a@23,15 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 mug@32,17 snack@35,18 wrench@37,17 bolt.standing@0,2 bolt.face_happy@4,6 science_officer.standing@11,6 glitch.backpack@23,15 arm_m@32,19 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 snack@35,18 wrench@37,17 bolt.standing@0,2 bolt.face_happy@4,6 science_officer.standing@11,6 glitch.backpack@23,15 arm_1@32,19 mug@33,17 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 snack@35,18 wrench@37,17 bolt.standing@0,2 bolt.face_happy@4,6 science_officer.standing@11,6 pack_o@23,18 glitch.hands_up@25,15 mug@24,12 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 snack@35,18 wrench@37,17 bolt.standing@0,2 bolt.face_happy@4,6 science_officer.standing@11,6 glitch.backpack@23,15 peek_1@23,16 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 snack@35,18 wrench@37,17 bolt.standing@0,2 bolt.face_happy@4,6 science_officer.standing@11,6 glitch.backpack@23,15 peek_1@23,16 arm_m@32,19 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 wrench@37,17 bolt.standing@0,2 bolt.face_happy@4,6 science_officer.standing@11,6 glitch.backpack@23,15 peek_1@23,16 arm_1@32,19 snack@33,18 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 wrench@37,17 bolt.standing@0,2 bolt.face_happy@4,6 science_officer.standing@11,6 pack_o@23,18 glitch.hands_up@25,15 peek_1@23,16 snack@24,13 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 wrench@37,17 bolt.standing@0,2 bolt.face_happy@4,6 science_officer.standing@11,6 glitch.backpack@23,15 peek_2@23,16 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 wrench@37,17 bolt.standing@0,2 bolt.face_happy@4,6 science_officer.standing@11,6 glitch.backpack@23,15 peek_2@23,16 arm_m@32,19 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bolt.standing@0,2 bolt.face_happy@4,6 science_officer.standing@11,6 glitch.backpack@23,15 peek_2@23,16 arm_1@32,19 wrench@32,17 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bolt.standing@0,2 bolt.face_squint@4,6 science_officer.standing@11,6 pack_o@23,18 glitch.hands_up@25,15 peek_2@23,16 wrench@24,12 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bolt.standing@0,2 bolt.face_squint@4,6 science_officer.standing@11,6 pack_o@23,18 glitch.worried@25,15 peek_2@23,16 wrench@32,17 arm_1@32,19 glitch.sweat@22,14 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 wrench@37,17 bolt.standing@0,2 bolt.face_happy@4,6 science_officer.standing@11,6 glitch.backpack@23,15 peek_2@23,16 arm_m@32,19 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 wrench@37,17 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.standing@11,6 glitch.glow_green@23,15 peek_2@23,16 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 wrench@37,17 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.standing@11,6 glitch.glow_green@23,15 peek_2@23,16 glitch.tally_4@25,10
+    - panel_red@29,5 crate@32,20 wrench@37,17 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.standing@11,6 glitch.glow_green@23,15 peek_2@23,16 glitch.tally_2@27,10
+    - panel_red@29,5 crate@32,20 wrench@37,17 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.thumbs_up@11,6 glitch.glow_green@23,15 peek_2@23,16
+    - panel_red@29,5 crate@32,20 wrench@37,17 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.thumbs_up@11,6 glitch.glow_green@25,14 peek_2@25,15
+    - panel_red@29,5 crate@32,20 wrench@37,17 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.thumbs_up@11,6 glitch.glow_green@27,14 peek_2@27,15
+    - panel_red@29,5 crate@32,20 wrench@37,17 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.thumbs_up@11,6 glitch.glow_green@27,15 peek_2@27,16
+    - panel_red@29,5 crate@32,20 wrench@37,17 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.thumbs_up@11,6 glitch.glow_green@27,15 peek_2@27,16 arm_up@36,14
+    - panel_red@29,5 crate@32,20 wrench@37,17 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.thumbs_up@11,6 glitch.glow_green@27,15 peek_2@27,16 arm_up@36,14 spark@34,10
+    - panel_red@29,5 crate@32,20 wrench@37,17 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.thumbs_up@11,6 glitch.glow_green@27,15 peek_2@27,16 arm_up@36,14 spark@30,8
+    - panel_green@29,5 crate@32,20 wrench@37,17 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.thumbs_up@11,6 glitch.glow_green@27,15 peek_2@27,16 arm_up@36,14 spark@34,9
+    - panel_green@29,5 crate@32,20 wrench@37,17 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.thumbs_up@11,6 glitch.glow_green@27,15 peek_2@27,16
+    - panel_green@29,5 crate@32,20 wrench@37,17 bolt.salute@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.thumbs_up@11,6 glitch.glow_green@25,13 peek_2@25,14
+    - panel_green@29,5 crate@32,20 wrench@37,17 bolt.salute@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.thumbs_up@11,6 glitch.glow_green@24,15 peek_2@24,16
+    - panel_green@29,5 crate@32,20 wrench@37,17 bolt.salute@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.thumbs_up@11,6 glitch.glow_green@23,13 peek_2@23,14
+    - panel_green@29,5 crate@32,20 wrench@37,17 bolt.salute@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.thumbs_up@11,6 glitch.glow_green@23,15 peek_2@23,16
+    - panel_green@29,5 crate@32,20 wrench@37,17 bolt.salute@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.thumbs_up@11,6 glitch.glow_green@23,13 peek_2@23,14
+    - panel_green@29,5 crate@32,20 wrench@37,17 bolt.salute@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.thumbs_up@11,6 glitch.glow_green@23,15 peek_2@23,16
+    - panel_green@29,5 crate@32,20 wrench@37,17 bolt.salute@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.thumbs_up@11,6 glitch.glow_green@23,13 peek_2@23,14
+    - panel_green@29,5 crate@32,20 wrench@37,17 bolt.salute@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.thumbs_up@11,6 glitch.glow_green@23,15 peek_2@23,16
+    - panel_green@29,5 crate@32,20 wrench@37,17 bolt.salute@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.thumbs_up@11,6 glitch.glow_green@23,15 peek_2@23,16
+    - panel_green@29,5 crate@32,20 wrench@37,17 bolt.salute@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.thumbs_up@11,6 glitch.glow_green@23,15 peek_2@23,16
+    - panel_green@29,5 crate@32,20 wrench@37,17 bolt.salute@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.thumbs_up@11,6 glitch.glow_green@23,15 peek_2@23,16
+    - panel_green@29,5 crate@32,20 wrench@37,17 bolt.salute@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.thumbs_up@11,6 glitch.glow_green@23,15 peek_2@23,16
+  moderate:
+    - panel_red@29,5 crate@32,20 mug@32,17 snack@35,18 wrench@37,17 bolt.standing@0,2 bolt.face_eyes@4,6 science_officer.hold@11,6 glitch.backpack@23,15 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 mug@32,17 snack@35,18 wrench@37,17 bolt.standing@0,2 bolt.face_eyes@4,6 science_officer.standing@11,6 glitch.backpack@23,15 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 mug@32,17 snack@35,18 wrench@37,17 bolt.standing@0,2 bolt.face_eyes@4,6 science_officer.standing@11,6 glitch.backpack@23,15 arm_m@32,19 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 snack@35,18 wrench@37,17 bolt.standing@0,2 bolt.face_eyes@4,6 science_officer.standing@11,6 glitch.backpack@23,15 arm_1@32,19 mug@33,17 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 snack@35,18 wrench@37,17 bolt.standing@0,2 bolt.face_eyes@4,6 science_officer.standing@11,6 glitch.backpack@23,15 peek_1@23,16 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 snack@35,18 wrench@37,17 bolt.standing@0,2 bolt.face_eyes@4,6 science_officer.standing@11,6 glitch.backpack@23,15 peek_1@23,16 arm_m@32,19 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 wrench@37,17 bolt.standing@0,2 bolt.face_eyes@4,6 science_officer.standing@11,6 glitch.backpack@23,15 peek_1@23,16 arm_1@32,19 snack@33,18 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 wrench@37,17 bolt.standing@0,2 bolt.face_eyes@4,6 science_officer.standing@11,6 glitch.backpack@23,15 peek_2@23,16 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 wrench@37,17 bolt.standing@0,2 bolt.face_eyes@4,6 science_officer.standing@11,6 glitch.backpack@23,15 peek_2@23,16 arm_m@32,19 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bolt.standing@0,2 bolt.face_eyes@4,6 science_officer.standing@11,6 glitch.backpack@23,15 peek_2@23,16 arm_1@32,19 wrench@32,17 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bolt.standing@0,2 bolt.face_eyes@4,6 science_officer.standing@11,6 glitch.backpack@23,15 peek_x@23,15 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bolt.standing@0,2 bolt.face_squint@4,6 science_officer.standing@11,6 pack_o@22,18 glitch.swell_a@24,14 peek_x@22,15 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bolt.standing@0,2 bolt.face_squint@4,6 science_officer.standing@11,6 glitch.backpack@23,15 peek_x@23,15 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bolt.standing@0,2 bolt.face_squint@4,6 science_officer.standing@11,6 pack_o@22,18 glitch.swell_a@24,14 peek_x@22,15 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bolt.standing@0,2 bolt.face_squint@4,6 science_officer.standing@11,6 pack_o@22,18 glitch.swell_a@24,14 peek_x@22,15 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bolt.standing@0,2 bolt.face_squint@4,6 science_officer.standing@11,6 glitch.backpack@23,15 peek_2@23,16 wrench@21,10 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bolt.standing@0,2 bolt.face_eyes@4,6 science_officer.standing@11,6 glitch.backpack@23,15 peek_2@23,16 wrench@21,16 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bolt.standing@0,2 bolt.face_eyes@4,6 science_officer.standing@11,6 glitch.backpack@23,15 peek_2@23,16 wrench@22,21 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bolt.standing@0,2 bolt.face_eyes@4,6 science_officer.standing@11,6 glitch.backpack@23,15 peek_2@23,16 wrench@22,21 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.standing@11,6 glitch.glow_green@23,15 peek_2@23,16 wrench@22,21 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.standing@11,6 glitch.glow_green@23,15 peek_2@23,16 wrench@22,21 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.standing@11,6 glitch.glow_green@23,15 peek_2@23,16 wrench@22,21 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.standing@11,6 glitch.glow_green@23,15 peek_2@23,16 wrench@22,21 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.standing@11,6 glitch.glow_green@23,15 peek_2@23,16 wrench@22,21 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.standing@11,6 glitch.glow_green@23,15 peek_2@23,16 wrench@22,21 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.standing@11,6 glitch.glow_green@23,15 peek_2@23,16 wrench@22,21 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bolt.standing@0,2 bolt.face_happy@4,6 bolt.antenna_green@6,2 science_officer.standing@11,6 glitch.glow_green@23,15 peek_2@23,16 wrench@22,21 glitch.tally_6@24,10
+  poor:
+    - panel_red@29,5 crate@32,20 mug@32,17 snack@35,18 wrench@37,17 bigpack@21,15 bolt.standing@0,2 bolt.face_squint@4,6 science_officer.standing@11,6 glitch.standing@25,15 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 mug@32,17 snack@35,18 wrench@37,17 bigpack@21,15 bolt.standing@0,2 bolt.face_squint@4,6 science_officer.standing@11,6 glitch.grin@25,15 arm_m@32,19 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 snack@35,18 wrench@37,17 bigpack@21,15 bolt.standing@0,2 bolt.face_squint@4,6 science_officer.standing@11,6 glitch.grin@25,15 arm_1@32,19 mug@33,17 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 snack@35,18 wrench@37,17 bigpack@21,15 pb_a@21,13 bolt.standing@0,2 bolt.face_squint@4,6 science_officer.standing@11,6 glitch.grin@25,15 arm_m@32,19 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 wrench@37,17 bigpack@21,15 pb_b@21,13 bolt.standing@0,2 bolt.face_squint@4,6 science_officer.standing@11,6 glitch.grin@25,15 arm_m@32,19 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bigpack@21,15 pb_c@21,13 bolt.standing@0,2 bolt.face_error@4,6 science_officer.standing@11,6 glitch.standing@25,15 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bigpack@20,15 pb_c@21,13 bolt.standing@0,2 bolt.face_error@4,6 science_officer.standing@11,6 glitch.swell_a@24,14 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bigpack@19,15 pb_c@20,13 bolt.standing@0,2 bolt.face_error@4,6 science_officer.standing@11,6 glitch.swell_b@23,12 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bigpack@19,15 pb_c@20,13 bolt.standing@0,2 bolt.face_error@4,6 science_officer.standing@11,6 glitch.swell_b@23,12 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bigpack@21,15 pb_c@21,13 bolt.standing@0,2 bolt.face_error@4,6 science_officer.shrug@11,6 glitch.freeze@25,15 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bigpack@21,15 pb_c@21,13 bolt.standing@0,2 bolt.face_error@4,6 science_officer.shrug@11,6 glitch.grey@25,15 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bigpack@21,15 pb_c@21,13 bolt.standing@0,2 bolt.face_error@4,6 science_officer.shrug@11,6 glitch.crumble_a@25,15 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bigpack@21,15 pb_c@21,13 bolt.standing@0,2 bolt.face_error@4,6 science_officer.shrug@11,6 glitch.crumble_b@25,15 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bigpack@21,15 pb_c@21,13 bolt.standing@0,2 bolt.face_error@4,6 science_officer.shrug@11,6 glitch.crumble_c@25,15 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bigpack@21,15 pb_c@21,13 bolt.standing@0,2 bolt.face_error@4,6 science_officer.shrug@11,6 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bigpack@21,15 pb_c@21,13 bolt.standing@0,2 bolt.face_error@4,6 science_officer.shrug@11,6 glitch.respawn_a@25,15 glitch.tally_6@24,10
+    - panel_red@29,5 crate@32,20 bigpack@21,15 pb_c@21,13 bolt.standing@0,2 bolt.face_static@4,6 science_officer.shrug@11,6 glitch.respawn_b@25,15 glitch.tally_6@24,10 plus2@34,10
+    - panel_red@29,5 crate@32,20 bigpack@21,15 pb_c@21,13 bolt.standing@0,2 bolt.face_static@4,6 science_officer.shrug@11,6 glitch.standing@25,15 glitch.tally_6@24,10 plus2@34,10
+    - panel_red@29,5 crate@32,20 bigpack@21,15 pb_c@21,13 bolt.standing@0,2 bolt.face_static@4,6 science_officer.shrug@11,6 glitch.standing@25,15 glitch.tally_6@24,10 plus2@34,10
