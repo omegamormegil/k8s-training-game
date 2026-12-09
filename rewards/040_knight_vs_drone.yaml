@@ -1,9 +1,14 @@
-# Knight vs Drone: a target drone from the starship world buzzes into the
-# quest-world meadow, and the Knight lowers his lance.
-# Opening: the drone wobbles in from the corner and buzzes about; the Knight
-#   lowers his lance and the horse paws the ground.
-# Big success: one clean charge, the lance taps the drone, it spins and drops
-#   to the ground with a puff; the Knight raises the lance, the horse rears.
+# Chapter 40, Knight vs Drone (a crossover, and an ACCIDENT): the Portal
+# flickers open in the sky and a target drone from the starship world tumbles
+# out, wobbling and bewildered; the Portal pops shut behind it. The Knight, who
+# knows nothing of starships, lowers his lance.
+# Opening: the Portal tears open (spark, opening up, swirling), the drone
+#   tumbles out and drops; the Portal flickers, shrinks and pops. The drone
+#   wobbles under a question mark; the Knight lowers his lance and the horse
+#   paws the ground.
+# Big success: one clean charge, the lance clips the drone and knocks it
+#   spinning up out of the sky; it comes down on the raised lance tip. The
+#   horse rears and the Knight holds the smoking wreck aloft in triumph.
 # Moderate success: the first charge goes under the drone; the pair vanish
 #   off the right and thunder back in for a second pass that clips it, and the
 #   drone wobbles down and lands crookedly.
@@ -11,16 +16,16 @@
 #   pull up, he swings the lance wildly at it, fumbles it, and it falls and
 #   clatters flat on the ground. He looks down at it (a question mark) while
 #   the drone hovers cheekily above.
-# The Knight and the horse are from the Cast library; the drone (matching
-# Chapter 18's, but smaller) and the effects are this Scene's own.
+# The Knight, the horse and the Portal are from the Cast library; the drone
+# (matching Chapter 18's, but smaller) and the effects are this Scene's own.
 theme: crossover
-status: approved
+status: pending
 delay: 0.15
 palette:
   g: "#8c96a3"   # drone body
   d: "#4a5160"   # dark metal
   R: "#e03131"   # drone eye
-  c: "#3bc9db"   # drone wings
+  c: "#22d3ee"   # drone wings (the Portal's cyan)
   Y: "#ffd43b"   # sparks
   w: "#ffffff"   # sparks core
   G: "#b8b8b8"   # puff
@@ -53,6 +58,19 @@ sprites:
     .ddRc
     dggd.
     .d.dd
+  wreck: |
+    c..d.
+    dgdgd
+    .dRd.
+    d.d.c
+  smoke: |
+    .G.
+    G..
+    .G.
+  smoke2: |
+    ..G
+    .G.
+    G..
   puff: |
     .GGG.
     GGGGG
@@ -125,19 +143,24 @@ sprites:
     ...
     .Y.
 opening:
-    - horse.stand@0,6 knight.lance_a@13,0 knight.riding@9,2 drone_a@35,0
-    - horse.stand@0,6 knight.lance_a@13,0 knight.riding@9,2 drone_b@34,2
-    - horse.stand@0,6 knight.lance_a@13,0 knight.riding@9,2 drone_a@35,4
-    - horse.stand@0,6 knight.lance_a@13,0 knight.riding@9,2 drone_b@33,6
-    - horse.stand@0,6 knight.lance_a@13,0 knight.riding@9,2 drone_a@35,8
-    - horse.stand@0,6 knight.lance_a@13,0 knight.riding@9,2 drone_b@34,10
-    - horse.stand@0,6 knight.lance_a@13,0 knight.riding@9,2 drone_a@35,11
-    - horse.stand@0,6 knight.lance_a@13,0 knight.riding@9,2 drone_b@33,12
+    - horse.stand@0,6 knight.lance_a@13,0 knight.riding@9,2 portal.spark@31,8
+    - horse.stand@0,6 knight.lance_a@13,0 knight.riding@9,2 portal.open_a@32,9
+    - horse.stand@0,6 knight.lance_a@13,0 knight.riding@9,2 portal.open_b@30,6
+    - horse.stand@0,6 knight.lance_a@13,0 knight.riding@9,2 portal.open_c@29,3
+    - horse.stand@0,6 knight.lance_a@13,0 knight.riding@9,2 portal.swirl_a@27,0
+    - horse.stand@0,6 knight.lance_a@13,0 knight.riding@9,2 portal.swirl_b@27,0 drone_tilt@31,6
+    - horse.stand@0,6 knight.lance_a@13,0 knight.riding@9,2 portal.swirl_c@27,0 drone_flip@30,9
+    - horse.stand@0,6 knight.lance_a@13,0 knight.riding@9,2 portal.swirl_a@27,0 drone_tilt@31,12
+    - horse.stand@0,6 knight.lance_a@13,0 knight.riding@9,2 portal.flicker@27,0 drone_flip@32,14
+    - horse.stand@0,6 knight.lance_a@13,0 knight.riding@9,2 portal.flicker@27,0 drone_tilt@34,15
+    - horse.stand@0,6 knight.lance_a@13,0 knight.riding@9,2 portal.shrink_a@29,3 drone_a@35,13
+    - horse.stand@0,6 knight.lance_a@13,0 knight.riding@9,2 portal.shrink_b@30,6 drone_b@34,12
+    - horse.stand@0,6 knight.lance_a@13,0 knight.riding@9,2 portal.shrink_c@32,9 drone_a@35,11
+    - horse.stand@0,6 knight.lance_a@13,0 knight.riding@9,2 portal.pop@29,7 drone_b@35,12
+    - horse.stand@0,6 knight.lance_a@13,0 knight.riding@9,2 drone_a@35,11 query@36,3
+    - horse.stand@0,6 knight.lance_a@13,0 knight.riding@9,2 drone_b@34,12 query@36,3
     - horse.stand@0,6 knight.lance_level_a@17,10 knight.riding@9,2 drone_a@35,11
     - horse.paw@0,6 knight.lance_level_b@17,10 knight.riding@9,2 drone_b@34,12
-    - horse.stand@0,6 knight.lance_level_a@17,10 knight.riding@9,2 drone_a@35,11
-    - horse.paw@0,6 knight.lance_level_b@17,10 knight.riding@9,2 drone_b@34,12
-    - horse.stand@0,6 knight.lance_level_a@17,10 knight.riding@9,2 drone_a@35,11
 endings:
   big:
     - horse.gallop_a@1,6 knight.lance_level_a@18,10 knight.riding@10,2 drone_b@35,11
@@ -145,20 +168,32 @@ endings:
     - horse.gallop_a@3,6 knight.lance_level_a@20,10 knight.riding@12,2 speed@0,12 drone_b@35,11
     - horse.gallop_b@4,5 knight.lance_level_b@21,9 knight.riding@13,1 speed@1,12 drone_a@35,12
     - horse.gallop_a@5,6 knight.lance_level_a@22,10 knight.riding@14,2 speed@2,12 spark@36,8 drone_a@35,11
-    - horse.stand@5,6 knight.lance_level_a@22,10 knight.riding@14,2 spark@36,8 drone_tilt@35,10
-    - horse.stand@5,6 knight.lance_level_a@22,10 knight.riding@14,2 drone_flip@35,8
-    - horse.stand@5,6 knight.lance_level_a@22,10 knight.riding@14,2 drone_tilt@35,10
-    - horse.stand@5,6 knight.lance_level_a@22,10 knight.riding@14,2 drone_flip@35,13
-    - horse.stand@5,6 knight.lance_level_a@22,10 knight.riding@14,2 drone_tilt@35,16
-    - horse.stand@5,6 knight.lance_a@18,0 knight.riding@14,2 drone_flip@35,20
-    - horse.stand@5,6 knight.lance_b@18,0 knight.riding@14,2 drone_flip@35,20 puff@34,17
-    - horse.rear@5,6 knight.lance_a@18,2 knight.riding@14,4 drone_flip@35,20 puff2@34,17
-    - horse.stand@5,6 knight.lance_b@18,0 knight.riding@14,2 drone_flip@35,20
-    - horse.rear@5,6 knight.lance_b@18,2 knight.riding@14,4 drone_flip@35,20 spark@20,0
-    - horse.rear@5,6 knight.lance_a@18,2 knight.riding@14,4 drone_flip@35,20
-    - horse.stand@5,6 knight.lance_b@18,0 knight.riding@14,2 drone_flip@35,20
-    - horse.rear@5,6 knight.lance_a@18,2 knight.riding@14,4 drone_flip@35,20 spark@16,0
-    - horse.rear@5,6 knight.lance_a@18,2 knight.riding@14,4 drone_flip@35,20
+    - horse.stand@5,6 knight.lance_level_a@22,10 knight.riding@14,2 spark@36,8 drone_tilt@35,9
+    - horse.stand@5,6 knight.lance_level_a@22,10 knight.riding@14,2 drone_flip@35,5
+    - horse.stand@5,6 knight.lance_level_a@22,10 knight.riding@14,2 drone_tilt@32,2
+    - horse.stand@5,6 knight.lance_a@18,0 knight.riding@14,2 drone_flip@29,1
+    - horse.stand@5,6 knight.lance_b@18,0 knight.riding@14,2 drone_tilt@26,0
+    - horse.stand@5,6 knight.lance_a@18,0 knight.riding@14,2 drone_flip@23,1
+    - horse.stand@5,6 knight.lance_b@18,0 knight.riding@14,2 wreck@22,1 puff@25,5 spark@26,0
+    - horse.rear@5,6 knight.lance_a@18,2 knight.riding@14,4 wreck@22,3 puff2@26,5
+    - horse.stand@5,6 knight.lance_b@18,0 knight.riding@14,2 wreck@22,1 smoke@23,0
+    - horse.rear@5,6 knight.lance_b@18,2 knight.riding@14,4 wreck@22,3 smoke2@23,1
+    - horse.stand@5,6 knight.lance_a@18,0 knight.riding@14,2 wreck@22,1 smoke@23,0
+    - horse.rear@5,6 knight.lance_a@18,2 knight.riding@14,4 wreck@22,3 spark@17,0 smoke2@23,1
+    - horse.stand@5,6 knight.lance_b@18,0 knight.riding@14,2 wreck@22,1 smoke@23,0 spark@27,2
+    - horse.rear@5,6 knight.lance_b@18,2 knight.riding@14,4 wreck@22,3 smoke2@23,1
+    - horse.stand@5,6 knight.lance_a@18,0 knight.riding@14,2 wreck@22,1 smoke@23,0
+    - horse.rear@5,6 knight.lance_a@18,2 knight.riding@14,4 wreck@22,3 smoke2@23,1 spark@16,1
+    - horse.rear@5,6 knight.lance_b@18,2 knight.riding@14,4 wreck@22,3 smoke@23,1
+    - horse.rear@5,6 knight.lance_a@18,2 knight.riding@14,4 wreck@22,3 smoke2@23,1 spark@27,1
+    - horse.stand@5,6 knight.lance_b@18,0 knight.riding@14,2 wreck@22,1 smoke@23,0
+    - horse.rear@5,6 knight.lance_a@18,2 knight.riding@14,4 wreck@22,3 smoke2@23,1
+    - horse.rear@5,6 knight.lance_b@18,2 knight.riding@14,4 wreck@22,3 smoke@23,1 spark@16,0
+    - horse.rear@5,6 knight.lance_a@18,2 knight.riding@14,4 wreck@22,3 smoke2@23,1
+    - horse.rear@5,6 knight.lance_b@18,2 knight.riding@14,4 wreck@22,3 smoke@23,1 spark@27,2
+    - horse.rear@5,6 knight.lance_a@18,2 knight.riding@14,4 wreck@22,3 smoke2@23,1
+    - horse.rear@5,6 knight.lance_b@18,2 knight.riding@14,4 wreck@22,3 smoke@23,1
+    - horse.rear@5,6 knight.lance_a@18,2 knight.riding@14,4 wreck@22,3 smoke2@23,1
   moderate:
     - horse.gallop_a@1,6 knight.lance_level_a@18,10 knight.riding@10,2 drone_a@34,3
     - horse.gallop_b@2,5 knight.lance_level_b@19,9 knight.riding@11,1 drone_b@35,2
