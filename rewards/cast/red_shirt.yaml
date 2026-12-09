@@ -9,7 +9,7 @@
 # Added in Chapter 42: crouch (12x12, ducking low, place at y=12) and shrug
 # (12x18, hands out at the shoulders).
 # kicking, as the rest dives head first into something). Chapter 56 adds
-# legs_dangle_a / legs_dangle_b, the same flipped (hem on top, legs below).
+# legs_dangle_a / legs_dangle_b, the same flipped (hem on top, legs below), and sat.
 palette:
   H: "#d9692b"   # hair
   S: "#f6cfae"   # skin
@@ -239,3 +239,19 @@ poses:
     ...PP.PP..
     ...PP.PP..
     ...KK.KK..
+  # Chapter 56: sat (12x14, on his bottom, legs splayed; captain's `sat` in red).
+  sat: |
+    ....HHHHHH..
+    ..HHHHHHHHH.
+    ..HSSSSSSH..
+    ..SSKSSKSS..
+    ..SSSSSSSS..
+    ...SmmmmS...
+    ....YSSY....
+    ..YYYYYYYY..
+    .YYYYYYYYYY.
+    .YDYYYYYYDY.
+    .SDYYYYYYDS.
+    ..PPPPPPPP..
+    .PPPP..PPPP.
+    KKK......KKK
