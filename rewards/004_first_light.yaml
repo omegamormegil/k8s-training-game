@@ -1,13 +1,14 @@
 # Chapter 4, First Light: the Starship's engine warms up, sputters, then catches.
 # 0: full burn: it climbs, zooms off into the distance on a long streak and
-#    vanishes with a twinkle, leaving sparks drifting down.
+#    vanishes with a twinkle, leaving sparks drifting down; then it swoops
+#    back in from the left for a victory pass and flies off again.
 # 1: it climbs and flies off, steadily, into the distance.
 # 2: it lifts off and putters forward, then just hovers, bobbing.
 # 3: it hops up, the engine chokes, and it drops back down with a bump.
 # 4: the engine coughs a smoke ring and the ship lurches; the ring drifts away.
 # The Starship is from the Cast library: rewards/cast/starship.yaml.
 theme: starship
-status: approved
+status: pending
 delay: 0.15
 palette:
   Y: "#ffe066"   # streak, spark
@@ -86,6 +87,15 @@ endings:
     - sparkle@36,0 spark@26,10 spark@18,5
     - twinkle@35,0 spark@20,7
     - sparkle@36,0
+    - twinkle@35,0
+    - starship.farther@0,10 streak_thin@0,11
+    - starship.far@2,9
+    - starship.thrust@5,9 sparkle@3,3
+    - starship.nose_up@9,5 sparkle@3,2
+    - starship.nose_up@13,2 sparkle@4,1 twinkle@30,10
+    - starship.far@27,2 streak_long@10,3 twinkle@30,10
+    - starship.farther@34,1 streak_mid@22,2 sparkle@36,5
+    - sparkle@36,0 twinkle@30,8 spark@24,6
     - twinkle@35,0
   moderate:
     - starship.thrust@7,10

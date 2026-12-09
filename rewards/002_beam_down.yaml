@@ -1,7 +1,8 @@
 # Chapter 2, Beam Down: the Crew step onto the transporter pads and shimmer away.
 # big: all three materialise cleanly, together, and strike a triumphant pose:
 #      the Captain points, the Science Officer waves, the Red Shirt cheers;
-#      they hop while sparkles fly.
+#      they hop while sparkles fly. Then a second beat: all three cheer, a
+#      march in step, and a final hopping cheer.
 # moderate: the Captain and the Science Officer arrive, but the Red Shirt's
 #      beam comes late and he materialises upside down. He flips the right
 #      way up with a bump and scratches his head; the other two shrug it off.
@@ -13,7 +14,7 @@
 # science_officer.yaml and red_shirt.yaml. The pads stay behind on the ship,
 # so a frame with pads is the ship and one without is the planet.
 theme: starship
-status: approved
+status: pending
 delay: 0.15
 palette:
   C: "#66d9e8"   # transporter shimmer, lit pad
@@ -182,6 +183,19 @@ endings:
     - science_officer.wave@0,3 captain.point@13,3 red_shirt.arms_up@27,3 twinkle@12,0 twinkle@37,2
     - science_officer.wave@0,3 captain.point@13,3 red_shirt.arms_up@27,3 captain.blink@17,7 red_shirt.blink@31,7 twinkle@25,1
     - science_officer.wave@0,3 captain.point@13,3 red_shirt.arms_up@27,3
+    - science_officer.arms_up@0,3 captain.arms_up@13,3 red_shirt.arms_up@27,3 sparkle@11,1 twinkle@37,2
+    - science_officer.arms_up@0,3 captain.arms_up@13,3 red_shirt.arms_up@27,1 sparkle@25,0 twinkle@1,1
+    - science_officer.arms_up@0,3 captain.arms_up@13,3 red_shirt.arms_up@27,3 sparkle@37,1 twinkle@12,0
+    - science_officer.step_a@0,3 captain.step_a@13,3 red_shirt.step_a@27,3
+    - science_officer.step_b@0,3 captain.step_b@13,3 red_shirt.step_b@27,3
+    - science_officer.step_a@0,3 captain.step_a@13,3 red_shirt.step_a@27,3 twinkle@12,1
+    - science_officer.step_b@0,3 captain.step_b@13,3 red_shirt.step_b@27,3 twinkle@25,0
+    - science_officer.step_a@0,3 captain.step_a@13,3 red_shirt.step_a@27,3 twinkle@37,1
+    - science_officer.step_b@0,3 captain.step_b@13,3 red_shirt.step_b@27,3
+    - science_officer.arms_up@0,3 captain.arms_up@13,3 red_shirt.arms_up@27,1 sparkle@11,0 sparkle@25,1 sparkle@37,0
+    - science_officer.arms_up@0,3 captain.arms_up@13,3 red_shirt.arms_up@27,3 twinkle@12,1 twinkle@36,0
+    - science_officer.arms_up@0,3 captain.arms_up@13,3 red_shirt.arms_up@27,1 sparkle@0,1 sparkle@25,0
+    - science_officer.arms_up@0,3 captain.arms_up@13,3 red_shirt.arms_up@27,3
   moderate:
     - beam_thin@0,3 beam_thin@13,3
     - ghost_b@0,3 ghost_b@13,3 beam_b@0,3 beam_b@13,3
