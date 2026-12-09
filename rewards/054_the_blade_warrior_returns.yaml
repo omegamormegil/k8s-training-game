@@ -8,7 +8,7 @@
 # Cast: captain, blade_warrior, raider (left-facing poses added for this Chapter;
 # right-facing unarmed and fade poses added for the Big success flight).
 theme: starship
-status: pending
+status: approved
 delay: 0.15
 palette:
   C: "#99e9f2"   # transporter shimmer, flash

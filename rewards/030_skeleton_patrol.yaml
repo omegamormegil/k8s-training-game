@@ -19,7 +19,8 @@
 # The Skeleton soldiers and the Halfling are from the Cast library; the rock,
 # the "?" and "!", wide eyes and tongue are this Scene's own sprites.
 theme: quest
-status: pending
+status: approved
+note: "the poor outcome should result in the hobbit running off screen. The big success should result in the skeletons leaving off screen"
 delay: 0.15
 palette:
   L: "#868e96"   # rock
