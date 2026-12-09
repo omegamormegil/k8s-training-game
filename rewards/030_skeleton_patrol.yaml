@@ -8,19 +8,19 @@
 # tiptoes along in the open on the right, heading for the rock.
 # 0 (Big): a sentry turns; the Halfling ducks behind the rock (just its hood
 #    shows), waits and peeks and blinks; both sentries turn their backs and
-#    march away; only then does the Halfling step out into the open, and it
-#    turns and pokes its tongue out and waves cheekily.
+#    march briskly off the LEFT edge, one after the other (rightmost-column
+#    cuts of the march poses, at x=0); the Halfling stays hidden and unseen.
 # 1 (Moderate): a sentry turns and stares at the rock ("?"); the Halfling
 #    ducks and holds its breath; the sentry turns away and the Halfling
 #    tiptoes out on.
 # 2 (Poor): the Halfling is caught in the open, in front of the rock; both
-#    sentries turn and stare ("!", wide eyes), then clatter after it as it
-#    bolts for the right edge, and close in on the cowering Halfling.
+#    sentries turn and stare ("!", wide eyes), then clatter in place as it
+#    bolts and runs off the RIGHT edge (leftmost-column cuts of step_a/step_b)
+#    until it is gone; the sentries stop, left staring.
 # The Skeleton soldiers and the Halfling are from the Cast library; the rock,
-# the "?" and "!", wide eyes and tongue are this Scene's own sprites.
+# the "?" and "!" and wide eyes are this Scene's own sprites.
 theme: quest
-status: approved
-note: "the poor outcome should result in the hobbit running off screen. The big success should result in the skeletons leaving off screen"
+status: pending
 delay: 0.15
 palette:
   L: "#868e96"   # rock
@@ -31,7 +31,6 @@ palette:
   W: "#ffffff"   # wide eyes
   S: "#f1c27d"   # skin
   K: "#1a1a1a"   # pupils
-  P: "#ff6b81"   # tongue
 sprites:
   rock: |
     ..LLLLLLLL..
@@ -67,8 +66,6 @@ sprites:
   wide_eyes: |
     SWSSWS
     WKSSKW
-  tongue: |
-    PP
 opening:
   - skeleton_soldier.march_a_l@3,3 skeleton_soldier.march_a_l@12,3 rock@24,11 halfling.tiptoe_a@28,7
   - skeleton_soldier.march_b_l@3,3 skeleton_soldier.march_b_l@12,3 rock@24,11 halfling.tiptoe_b@28,7
@@ -95,19 +92,17 @@ endings:
     - skeleton_soldier.about_turn@1,3 skeleton_soldier.about_turn@10,3 halfling.sit@24,8 rock@24,11
     - skeleton_soldier.standing_l@1,3 skeleton_soldier.standing_l@10,3 halfling.sit@24,8 rock@24,11
     - skeleton_soldier.march_b_l@1,3 skeleton_soldier.march_b_l@10,3 halfling.sit@24,5 rock@24,11
-    - skeleton_soldier.march_a_l@1,3 skeleton_soldier.march_a_l@10,3 halfling.standing@24,7 rock@24,11
-    - skeleton_soldier.march_b_l@1,3 skeleton_soldier.march_b_l@10,3 rock@24,11 halfling.step_a@25,7
-    - skeleton_soldier.march_a_l@0,3 skeleton_soldier.march_a_l@9,3 rock@24,11 halfling.step_b@28,7
-    - skeleton_soldier.march_b_l@0,3 skeleton_soldier.march_b_l@9,3 rock@24,11 halfling.standing@28,7 tongue@33,14
-    - skeleton_soldier.march_a_l@0,3 skeleton_soldier.march_a_l@9,3 rock@24,11 halfling.arms_up@28,7 tongue@33,14
-    - skeleton_soldier.march_b_l@0,3 skeleton_soldier.march_b_l@9,3 rock@24,11 halfling.standing@28,7 tongue@33,14
-    - skeleton_soldier.march_a_l@0,3 skeleton_soldier.march_a_l@9,3 rock@24,11 halfling.arms_up@28,7 tongue@33,14
-    - skeleton_soldier.march_b_l@0,3 skeleton_soldier.march_b_l@9,3 rock@24,11 halfling.standing@28,7 tongue@33,14
-    - skeleton_soldier.march_a_l@0,3 skeleton_soldier.march_a_l@9,3 rock@24,11 halfling.arms_up@28,7 tongue@33,14
-    - skeleton_soldier.march_b_l@0,3 skeleton_soldier.march_b_l@9,3 rock@24,11 halfling.standing@28,7 tongue@33,14
-    - skeleton_soldier.march_a_l@0,3 skeleton_soldier.march_a_l@9,3 rock@24,11 halfling.arms_up@28,7 tongue@33,14
-    - skeleton_soldier.march_b_l@0,3 skeleton_soldier.march_b_l@9,3 rock@24,11 halfling.standing@28,7 tongue@33,14
-    - skeleton_soldier.march_a_l@0,3 skeleton_soldier.march_a_l@9,3 rock@24,11 halfling.arms_up@28,7 tongue@33,14
+    - skeleton_soldier.march_a_l_rcut12@0,3 skeleton_soldier.march_a_l@7,3 halfling.sit@24,5 rock@24,11
+    - skeleton_soldier.march_b_l_rcut9@0,3 skeleton_soldier.march_b_l@4,3 halfling.sit@24,8 rock@24,11
+    - skeleton_soldier.march_a_l_rcut6@0,3 skeleton_soldier.march_a_l@1,3 halfling.sit@24,8 rock@24,11
+    - skeleton_soldier.march_b_l_rcut3@0,3 skeleton_soldier.march_b_l_rcut12@0,3 halfling.sit@24,8 rock@24,11
+    - skeleton_soldier.march_a_l_rcut9@0,3 halfling.sit@24,8 rock@24,11
+    - skeleton_soldier.march_b_l_rcut6@0,3 halfling.sit@24,8 rock@24,11
+    - skeleton_soldier.march_a_l_rcut3@0,3 halfling.sit@24,5 rock@24,11
+    - halfling.sit@24,5 rock@24,11
+    - halfling.sit@24,8 rock@24,11
+    - halfling.sit@24,10 rock@24,11
+    - halfling.sit@24,10 rock@24,11
   moderate:
     - skeleton_soldier.march_a_l@1,3 skeleton_soldier.about_turn@10,3 halfling.tiptoe_b@24,7 rock@24,11
     - skeleton_soldier.march_b_l@1,3 skeleton_soldier.standing@10,3 halfling.sit@24,8 rock@24,11
@@ -127,12 +122,12 @@ endings:
     - skeleton_soldier.about_turn@1,3 skeleton_soldier.standing@10,3 rock@24,11 halfling.tiptoe_a@23,7 wide_eyes@26,11 bang@27,0
     - skeleton_soldier.standing@1,3 skeleton_soldier.standing@10,3 rock@24,11 halfling.tiptoe_a@23,7 wide_eyes@26,11 bang@27,0
     - skeleton_soldier.standing@1,3 skeleton_soldier.standing@10,3 rock@24,11 halfling.tiptoe_a@23,7 wide_eyes@26,11 bang@27,0
-    - skeleton_soldier.march_a@2,3 skeleton_soldier.march_a@11,3 rock@24,11 halfling.step_a@24,7 wide_eyes@27,11
-    - skeleton_soldier.march_b@3,3 skeleton_soldier.march_b@12,3 rock@24,11 halfling.step_b@26,7 wide_eyes@29,11
-    - skeleton_soldier.march_a@4,3 skeleton_soldier.march_a@13,3 rock@24,11 halfling.step_a@28,7 wide_eyes@31,11
-    - skeleton_soldier.march_b@5,3 skeleton_soldier.march_b@14,3 rock@24,11 halfling.arms_up@28,7 wide_eyes@31,11
-    - skeleton_soldier.march_a@6,3 skeleton_soldier.march_a@15,3 rock@24,11 halfling.standing@28,7 wide_eyes@31,11
-    - skeleton_soldier.march_b@7,3 skeleton_soldier.march_b@16,3 rock@24,11 halfling.arms_up@28,7 wide_eyes@31,11
-    - skeleton_soldier.march_a@8,3 skeleton_soldier.march_a@17,3 rock@24,11 halfling.standing@28,7 wide_eyes@31,11
-    - skeleton_soldier.standing@8,3 skeleton_soldier.standing@17,3 rock@24,11 halfling.arms_up@28,7 wide_eyes@31,11
-    - skeleton_soldier.standing@8,3 skeleton_soldier.standing@17,3 rock@24,11 halfling.standing@28,7 wide_eyes@31,11
+    - skeleton_soldier.march_a@1,3 skeleton_soldier.march_a@10,3 rock@24,11 halfling.step_a@24,7 wide_eyes@27,11
+    - skeleton_soldier.march_b@1,3 skeleton_soldier.march_b@10,3 rock@24,11 halfling.step_b@27,7 wide_eyes@30,11
+    - skeleton_soldier.march_a@1,3 skeleton_soldier.march_a@10,3 rock@24,11 halfling.step_a_cut10@30,7 wide_eyes@33,11
+    - skeleton_soldier.march_b@1,3 skeleton_soldier.march_b@10,3 rock@24,11 halfling.step_b_cut7@33,7
+    - skeleton_soldier.march_a@1,3 skeleton_soldier.march_a@10,3 rock@24,11 halfling.step_a_cut4@36,7
+    - skeleton_soldier.march_b@1,3 skeleton_soldier.march_b@10,3 rock@24,11
+    - skeleton_soldier.standing@1,3 skeleton_soldier.standing@10,3 rock@24,11
+    - skeleton_soldier.standing@1,3 skeleton_soldier.standing@10,3 rock@24,11
+    - skeleton_soldier.standing@1,3 skeleton_soldier.standing@10,3 rock@24,11
