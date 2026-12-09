@@ -9,9 +9,10 @@
 #   clumps of fur floating in it. (Deviation: the outline says Fuzz is
 #   "covered in fur blobs"; fur on a furry character doesn't read, so the
 #   blobs are goo on Fuzz plus fur clumps in Goo.)
+# Length pass: Big adds a third, highest bounce with a mid-air high point of sparkles.
 # Fuzz and Goo are from the Cast library: rewards/cast/fuzz.yaml, goo.yaml.
 theme: starship
-status: approved
+status: pending
 delay: 0.15
 palette:
   Y: "#ffd43b"   # sparkle
@@ -74,6 +75,10 @@ endings:
     - goo.ball@9,0 fuzz.roll_b@20,0 sparkle@18,6
     - goo.ball@6,6 fuzz.roll_c@24,6
     - goo.squash@2,15 fuzz.squash@22,14 dust@19,21
+    - goo.stretch@6,2 fuzz.stretch@24,5
+    - goo.ball@11,0 fuzz.roll_a@19,0 sparkle@17,3 sparkle@16,0
+    - goo.ball@12,0 fuzz.roll_b@18,0 sparkle@16,3 sparkle@20,3
+    - goo.squash@2,15 fuzz.squash@22,14 dust@19,21 sparkle@17,12
     - goo.idle@4,11 goo.happy_eyes@9,16 fuzz.proud@22,5 goo.wave_up@19,12 sparkle@27,1
     - goo.idle@4,11 goo.happy_eyes@9,16 fuzz.proud@22,5 goo.wave_out@19,12
     - goo.idle@4,11 goo.happy_eyes@9,16 fuzz.proud@22,5 goo.wave_up@19,12 sparkle@16,5

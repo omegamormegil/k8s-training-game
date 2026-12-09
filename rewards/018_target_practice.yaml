@@ -7,10 +7,11 @@
 # Poor outcome: three shots, each flying past a drone that has bobbed out of
 #   the way; the gun is dropped, the Captain shrugs, and a drone wobbles away
 #   poking its tongue out.
+# Length pass: Big adds a bonus fourth drone, popped from behind, and a second cheer.
 # The Captain is from the Cast library: rewards/cast/captain.yaml. The gun and
 # the drones are this Scene's own props.
 theme: starship
-status: approved
+status: pending
 delay: 0.15
 palette:
   g: "#8c96a3"   # drone body, gun barrel
@@ -115,6 +116,12 @@ endings:
     - captain.arms_up@4,6 gun_up@13,4 sparkle@15,0
     - captain.arms_up@4,6 gun_up@13,4 captain.blink@8,10
     - captain.arms_up@4,6 gun_up@13,4
+    - captain.point@4,6 gun@15,14 drone_a@33,3
+    - captain.point@4,6 gun@15,14 drone_b@31,8
+    - captain.point@4,6 gun@15,14 beam7@21,15 drone_a@28,13
+    - captain.point@4,6 gun@15,14 pop@28,13 sparkle@36,1
+    - captain.arms_up@4,6 gun_up@13,4 pop2@28,14 sparkle@12,1
+    - captain.arms_up@4,6 gun_up@13,4 sparkle@15,0 sparkle@22,5
   moderate:
     - captain.point@4,6 gun@15,14 drone_a@23,12 drone_b@32,4 drone_a@28,18
     - captain.point@4,6 gun@15,15 drone_b@23,13 drone_a@32,5 drone_b@28,19
