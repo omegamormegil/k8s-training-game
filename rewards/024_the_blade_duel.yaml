@@ -1,15 +1,18 @@
-# The Blade Warrior and the Captain face off on deck and step toward each other.
-# Big success: a flowing exchange: a high clash, a vertical clash, a low clash,
-#   each with a step and a spark; then both stop, lower their weapons and bow.
-# Moderate success: one plain clash, then they step back and nod.
+# The Blade Warrior and the Captain spar on deck and step toward each other.
+# The Captain wins (maintainer's review).
+# Big success: a clash, then the Captain's energy baton slices the Warrior's
+#   spear in half: the crescent head falls and clatters on the floor, the Warrior
+#   is left holding a stump, and the two bow to each other.
+# Moderate success: one plain clash, then the Captain bears the Warrior's spear
+#   down and aside; both pant, the Captain just ahead.
 # Poor outcome: both lunge, slip, and land on their bottoms, dazed.
 # The Warrior and the Captain are from the Cast library; the Captain's practice
-# weapon, a glowing magenta energy baton with a gold guard, is this Scene's own;
-# his fist (Captain hold_baton poses) closes over the baton grip whenever he holds
-# it (only the thrown and dropped baton in the poor Ending is loose).
+# weapon, a glowing magenta energy baton with a gold guard, is this Scene's own,
+# as are the cut spear's stump and fallen head. His fist (Captain hold_baton
+# poses) closes over the baton grip whenever he holds it (only the thrown and
+# dropped baton in the poor Ending is loose).
 theme: starship
-status: approved
-note: "sci fi guy should win the duel, alien's spear should be cut in half with the blade dropping"
+status: pending
 delay: 0.16
 palette:
   P: "#ff2bd6"   # energy baton glow
@@ -18,6 +21,9 @@ palette:
   Y: "#fcc419"   # clash spark, stars
   w: "#ffffff"   # clash spark
   G: "#b8b8b8"   # dust
+  N: "#7a5230"   # spear staff
+  S: "#e9ecef"   # spearhead
+  C: "#99e9f2"   # spearhead edge
 sprites:
   baton_up: |
     ..W..
@@ -50,6 +56,30 @@ sprites:
     PPPPPY...
     WWWWWYkkk
     PPPPPY...
+  stump: |
+    .N.
+    NN.
+    .N.
+    .N.
+    .N.
+    .N.
+    .N.
+    .N.
+    .N.
+    .N.
+    .N.
+    .N.
+  head_tilt: |
+    N.....
+    .N....
+    ..N.S.
+    ...NSC
+    ....NS
+    .....S
+  head_lying: |
+    .......S.
+    NNNNNNNSC
+    .......S.
   spark: |
     ..w..
     w.Y.w
@@ -78,26 +108,31 @@ endings:
   big:
     - blade_warrior.standing@6,3 blade_warrior.blade_tilt@14,8 baton_lean@15,9 captain.hold_baton@22,6 spark@17,13
     - blade_warrior.walk@5,3 blade_warrior.blade_tilt@13,8 baton_lean@16,9 captain.hold_baton_a@23,6 spark_small@18,13
-    - blade_warrior.standing@4,3 blade_warrior.blade_up@12,2 baton_up@23,6 captain.hold_baton@24,6
-    - blade_warrior.standing@6,3 blade_warrior.blade_up@14,2 baton_lean@15,9 captain.hold_baton_a@22,6 spark@16,12
-    - blade_warrior.walk@7,3 blade_warrior.blade_up@15,2 baton_lean@16,9 captain.hold_baton_b@23,6 spark_small@18,12
-    - blade_warrior.standing@5,3 blade_warrior.blade_low@16,15 baton_flat@17,17 captain.hold_baton_low@22,6 spark@18,16
-    - blade_warrior.walk@5,3 blade_warrior.blade_low@16,15 baton_flat@18,17 captain.hold_baton_low_a@23,6 spark_small@20,16
-    - blade_warrior.walk@4,3 blade_warrior.blade_up@12,2 baton_up@23,6 captain.hold_baton_a@24,6
-    - blade_warrior.standing@4,3 blade_warrior.blade_up@12,2 baton_up@23,6 captain.hold_baton@24,6
-    - blade_warrior.nod@4,3 blade_warrior.blade_up@12,2 baton_up@23,6 captain.hold_baton_bow@24,6
-    - blade_warrior.nod@4,3 blade_warrior.blade_up@12,2 baton_up@23,6 captain.hold_baton_bow@24,6
-    - blade_warrior.nod@4,3 blade_warrior.blade_up@12,2 baton_up@23,6 captain.hold_baton_bow@24,6
-    - blade_warrior.nod@4,3 blade_warrior.blade_up@12,2 baton_up@23,6 captain.hold_baton_bow@24,6
+    - blade_warrior.standing@6,3 blade_warrior.blade_up@14,2 baton_up@23,6 captain.hold_baton@24,6
+    - blade_warrior.walk@6,3 blade_warrior.blade_up@14,2 baton_up@22,6 captain.hold_baton_a@23,6
+    - blade_warrior.standing@6,3 blade_warrior.blade_up@14,2 baton_lean@15,9 captain.hold_baton@22,6 spark@16,10
+    - blade_warrior.standing@6,3 stump@17,11 head_tilt@19,3 baton_lean@15,9 captain.hold_baton@22,6 spark@16,10
+    - blade_warrior.standing@6,3 stump@17,11 baton_up@23,6 captain.hold_baton@24,6 head_tilt@34,8
+    - blade_warrior.standing@6,3 stump@17,11 head_lying@31,21 baton_up@23,6 captain.hold_baton@24,6 dust@30,22
+    - blade_warrior.standing@6,3 stump@17,11 head_lying@31,21 baton_up@23,6 captain.hold_baton@24,6
+    - blade_warrior.standing@6,3 stump@17,11 head_lying@31,21 baton_up@23,6 captain.hold_baton@24,6 captain.blink@28,10
+    - blade_warrior.walk@6,3 stump@17,11 head_lying@31,21 baton_up@22,6 captain.hold_baton_a@23,6
+    - blade_warrior.standing@6,3 stump@17,11 head_lying@31,21 baton_up@22,6 captain.hold_baton@23,6
+    - blade_warrior.nod@6,3 stump@17,11 head_lying@31,21 baton_up@22,6 captain.hold_baton_bow@23,6
+    - blade_warrior.nod@6,3 stump@17,11 head_lying@31,21 baton_up@22,6 captain.hold_baton_bow@23,6
+    - blade_warrior.nod@6,3 stump@17,11 head_lying@31,21 baton_up@22,6 captain.hold_baton_bow@23,6
+    - blade_warrior.nod@6,3 stump@17,11 head_lying@31,21 baton_up@22,6 captain.hold_baton_bow@23,6
+    - blade_warrior.standing@6,3 stump@17,11 head_lying@31,21 baton_up@22,6 captain.hold_baton@23,6
   moderate:
     - blade_warrior.standing@6,3 blade_warrior.blade_tilt@14,8 baton_lean@15,9 captain.hold_baton@22,6 spark@17,13
     - blade_warrior.standing@6,3 blade_warrior.blade_tilt@14,8 baton_lean@15,9 captain.hold_baton@22,6 spark_small@18,13
-    - blade_warrior.walk@5,3 blade_warrior.blade_up@13,2 baton_up@22,6 captain.hold_baton_a@23,6
-    - blade_warrior.walk@3,3 blade_warrior.blade_up@11,2 baton_up@24,6 captain.hold_baton_b@25,6
-    - blade_warrior.standing@3,3 blade_warrior.blade_up@11,2 baton_up@24,6 captain.hold_baton@25,6
-    - blade_warrior.nod@3,3 blade_warrior.blade_up@11,2 baton_up@24,6 captain.hold_baton_nod@25,6
-    - blade_warrior.nod@3,3 blade_warrior.blade_up@11,2 baton_up@24,6 captain.hold_baton_nod@25,6
-    - blade_warrior.nod@3,3 blade_warrior.blade_up@11,2 baton_up@24,6 captain.hold_baton_nod@25,6
+    - blade_warrior.standing@5,3 blade_warrior.blade_low@16,15 baton_flat@17,17 captain.hold_baton_low@22,6 spark@18,16
+    - blade_warrior.walk@5,3 blade_warrior.blade_low@16,15 baton_flat@18,17 captain.hold_baton_low_a@23,6 spark_small@20,16
+    - blade_warrior.nod@5,3 blade_warrior.blade_low@16,15 baton_flat@18,17 captain.hold_baton_low@23,6 captain.mouth_open@28,12
+    - blade_warrior.standing@5,3 blade_warrior.blade_low@16,15 baton_flat@18,17 captain.hold_baton_low@23,6
+    - blade_warrior.nod@5,3 blade_warrior.blade_low@16,15 baton_flat@18,17 captain.hold_baton_low@23,6 captain.mouth_open@28,12
+    - blade_warrior.standing@5,3 blade_warrior.blade_low@16,15 baton_flat@18,17 captain.hold_baton_low@23,6
+    - blade_warrior.nod@5,3 blade_warrior.blade_low@16,15 baton_up@23,6 captain.hold_baton@24,6
   poor:
     - blade_warrior.walk@8,3 blade_warrior.blade_up@16,2 baton_up@23,6 captain.hold_baton_a@24,6
     - blade_warrior.walk@9,3 blade_warrior.blade_tilt@17,8 baton_lean@19,9 captain.hold_baton_b@26,6
