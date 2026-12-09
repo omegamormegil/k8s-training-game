@@ -104,9 +104,14 @@ def length_warning(scene):
     should run 1-2 seconds longer than the longer of the other Endings."""
     if isinstance(scene, PoolScene) or scene.big_success_runs_longer:
         return None
+    lead = scene.big_success_lead
+    if abs(lead) < 0.05:  # rounds to 0.0 s
+        compared = "no longer than"
+    else:
+        compared = f"{abs(lead):.1f} s {'longer' if lead > 0 else 'shorter'} than"
     return (
-        f"Length: the Big success runs {scene.ending_duration(BIG):.1f}s, {scene.big_success_lead:.1f}s longer than "
-        f"the other Endings; it should run {MIN_BIG_SUCCESS_LEAD:g}-{MAX_BIG_SUCCESS_LEAD:g} s longer."
+        f"Length: the Big success runs {scene.ending_duration(BIG):.1f} s, {compared} the other Endings; "
+        f"it should run {MIN_BIG_SUCCESS_LEAD:g}-{MAX_BIG_SUCCESS_LEAD:g} s longer."
     )
 
 

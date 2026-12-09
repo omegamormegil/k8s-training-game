@@ -252,7 +252,7 @@ def test_duration_is_the_opening_plus_the_ending():
     assert s.ending_duration(POOR) == pytest.approx(0.25 * 2)
 
 
-def lengths(big, moderate, poor, delay=0.25):
+def scene_with_ending_lengths(big, moderate, poor, delay=0.25):
     """A Scene whose Endings run this many frames each."""
     dot = (Placement("dot", 0, 0),)
     endings = {BIG: [dot] * big, MODERATE: [dot] * moderate, POOR: [dot] * poor}
@@ -264,10 +264,10 @@ def test_a_reward_runs_at_most_seven_and_a_half_seconds_and_the_big_success_lead
     assert (MIN_BIG_SUCCESS_LEAD, MAX_BIG_SUCCESS_LEAD) == (1.0, 2.0)
 
 
-def test_the_big_successs_lead_is_over_the_longer_of_the_other_two_endings():
-    assert lengths(8, 4, 2).big_success_lead == pytest.approx(1.0)  # 2 s against the Moderate success's 1 s
-    assert lengths(8, 2, 6).big_success_lead == pytest.approx(0.5)  # against the Poor outcome's 1.5 s
-    assert lengths(2, 4, 2).big_success_lead == pytest.approx(-0.5)  # shorter
+def test_the_big_success_lead_is_over_the_longer_of_the_other_two_endings():
+    assert scene_with_ending_lengths(8, 4, 2).big_success_lead == pytest.approx(1.0)  # 2 s against the Moderate success's 1 s
+    assert scene_with_ending_lengths(8, 2, 6).big_success_lead == pytest.approx(0.5)  # against the Poor outcome's 1.5 s
+    assert scene_with_ending_lengths(2, 4, 2).big_success_lead == pytest.approx(-0.5)  # shorter
 
 
 @pytest.mark.parametrize(
@@ -285,7 +285,7 @@ def test_the_big_successs_lead_is_over_the_longer_of_the_other_two_endings():
     ],
 )
 def test_the_big_success_runs_one_to_two_seconds_longer_than_the_other_endings(big, moderate, poor, delay, longer):
-    assert lengths(big, moderate, poor, delay).big_success_runs_longer is longer
+    assert scene_with_ending_lengths(big, moderate, poor, delay).big_success_runs_longer is longer
 
 
 def test_delay_and_status_have_defaults_and_a_note_is_read():
@@ -408,6 +408,11 @@ def test_a_caption_can_be_given_per_ending_and_endings_left_out_show_none():
         ("\n  awful: oops", "awful"),  # an unknown Ending
         ("\n  Big: oops", "Big"),  # Ending names are lower case
         (" [a, b]", "text"),
+        (' ""', "empty"),  # say nothing by leaving the key out
+        (' "   "', "empty"),
+        ("\n  poor: ''", "empty"),
+        (' " Restarts: 3"', "spaces"),  # centring is the game's job
+        (' "Restarts: 3 "', "spaces"),
     ],
 )
 def test_rejects_a_malformed_caption(caption, message):
@@ -762,6 +767,14 @@ def test_the_preview_tool_shows_each_endings_caption():
 def test_the_preview_tool_warns_when_the_big_success_isnt_one_to_two_seconds_longer():
     from scripts import preview_rewards
 
-    assert preview_rewards.length_warning(lengths(8, 4, 2)) is None
-    warning = preview_rewards.length_warning(lengths(4, 4, 2))
-    assert "1-2 s longer" in warning and "1.0s" in warning
+    assert preview_rewards.length_warning(scene_with_ending_lengths(8, 4, 2)) is None
+    too_little = preview_rewards.length_warning(scene_with_ending_lengths(7, 4, 2))
+    assert too_little == (
+        "Length: the Big success runs 1.8 s, 0.8 s longer than the other Endings; it should run 1-2 s longer."
+    )
+    too_much = preview_rewards.length_warning(scene_with_ending_lengths(14, 4, 2))
+    assert "3.5 s, 2.5 s longer than" in too_much
+    shorter = preview_rewards.length_warning(scene_with_ending_lengths(2, 4, 2))
+    assert "0.5 s, 0.5 s shorter than" in shorter
+    same = preview_rewards.length_warning(scene_with_ending_lengths(4, 4, 2))
+    assert "1.0 s, no longer than" in same

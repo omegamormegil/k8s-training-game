@@ -40,7 +40,7 @@ ENDINGS = (BIG, MODERATE, POOR)
 ENDING_NAMES = {BIG: "Big success", MODERATE: "Moderate success", POOR: "Poor outcome"}
 CANVAS_WIDTH, CANVAS_HEIGHT = 40, 24  # pixels; two pixels per terminal line
 MAX_REWARD_SECONDS = 7.5  # opening + Ending; a Reward is cut off after this, whatever its Scene says
-# The Big success (Mastered) runs this many seconds longer than the longer of
+# The Big success runs this many seconds longer than the longer of
 # the other two Endings, Ending frames only (see Scene.big_success_runs_longer).
 MIN_BIG_SUCCESS_LEAD, MAX_BIG_SUCCESS_LEAD = 1.0, 2.0
 MAX_TEASER_SECONDS = 2.5  # a Launch teaser runs about 2 seconds, and is cut off after this
@@ -470,14 +470,21 @@ def _parse_captions(raw) -> Dict[str, str]:
     unknown = [str(e) for e in captions if e not in ENDINGS]
     if unknown:
         raise ValueError(f"caption Endings are big, moderate and poor; got {', '.join(unknown)}")
-    for text in captions.values():
+    lines = {}
+    for ending, text in captions.items():
         if not isinstance(text, str):
             raise ValueError(f"a caption is a line of text, got {text!r}")
-        if "\n" in text.rstrip("\n") or "\r" in text:
+        line = text.rstrip("\n")  # a `|` block ends in one
+        if "\n" in line or "\r" in line:
             raise ValueError(f"a caption is one line, got {text!r}")
-        if len(text.rstrip("\n")) > CANVAS_WIDTH:
+        if not line.strip():
+            raise ValueError("a caption can't be empty: leave out the Ending (or the key) to show none")
+        if line != line.strip():
+            raise ValueError(f"a caption has no leading or trailing spaces (the game centres it), got {text!r}")
+        if len(line) > CANVAS_WIDTH:
             raise ValueError(f"a caption is at most {CANVAS_WIDTH} characters (the canvas's width), got {text!r}")
-    return {ending: text.rstrip("\n") for ending, text in captions.items() if text.strip()}
+        lines[ending] = line
+    return lines
 
 
 def _parse_details(data: dict) -> Tuple[dict, Dict[str, Pixels]]:
