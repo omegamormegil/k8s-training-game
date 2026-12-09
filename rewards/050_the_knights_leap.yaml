@@ -1,57 +1,75 @@
-# The Knight and his horse face a crackling portal storm on the ground. He
-# lowers his visor, lowers his lance and spurs into a gallop.
-# The horse gallops in place and the storm scrolls toward them (a pan), so the
+# The Knight and his horse face a wall of fire on the ground. He lowers his
+# visor, lowers his lance and spurs into a gallop.
+# The horse gallops in place and the fire scrolls toward them (a pan), so the
 # 28-wide horse never leaves the canvas.
-# big: a soaring leap clean over the storm, a smooth landing, the horse rears
-#      proudly and the Knight raises his lance.
-# moderate: they clear it, but a back hoof clips a crackle (spark); they
-#      stumble on landing, recover, and the horse snorts.
+# big: a soaring leap clean over the fire, a smooth landing, then a charge
+#      straight through two Skeleton soldiers beyond (one after the other: only
+#      one 14-wide soldier fits beside the 28-wide horse), scattering their
+#      bones; the horse rears and the Knight raises his lance.
+# moderate: they clear it, but the plume gets singed and smokes; the horse
+#      stumbles on landing, the Knight lurches, then they recover.
 # poor: the horse plants its hooves at the edge; the Knight flies over the
-#      storm alone and lands in a heap while the horse looks smug.
-# The Knight and the horse are from the Cast library; the storm is a ground
-# band in the portal's colours (rewards/cast/portal.yaml).
-theme: crossover
-status: approved
-note: "Not shure what he's jumping over, lets make it fire. The ideal outcome should be more interesting."
+#      fire alone and lands in a heap while the horse looks smug.
+# The Knight, the horse and the Skeleton soldier are from the Cast library; the
+# fire is a ground band of flickering flames, in the Scene's own colours.
+theme: quest
+status: pending
 delay: 0.15
 palette:
-  W: "#f8f9fa"   # storm: bright
-  C: "#22d3ee"   # storm: cyan
-  M: "#f06595"   # storm: magenta
-  G: "#6741d9"   # storm: violet
-  P: "#3b1f8c"   # storm: deep violet
-  Y: "#ffd43b"   # sparkle
-  D: "#b8b8b8"   # dust
-  d: "#8a8f94"   # dust shadow
-  B: "#74c0fc"   # sweat
+  Y: "#ffd43b"   # fire: yellow core, ember
+  O: "#ff922b"   # fire: orange
+  R: "#e03131"   # fire: red
+  r: "#a61e1e"   # fire: deep red
+  D: "#ced4da"   # dust, smoke
+  d: "#868e96"   # dust shadow, smoke shadow
+  W: "#ffffff"   # glint
 sprites:
-  storm_a: |
-    ..W..C.
-    .WCM.W.
-    CGWPCW.
-    WPGWGMC
-    CMGPWGW
-    .WCWCWC
-  storm_b: |
-    C..W...
-    .CW.MC.
-    WGPWPCW
-    CPWGWGC
-    WGMPCWM
-    CWCWCW.
-  storm_c: |
-    .W..W.C
-    ..WCMW.
-    CWGWPCC
-    MGWPWGW
-    WCPGMCG
-    .CWCWCW
-  spark: |
-    ..W..
-    .WCW.
-    WCMCW
-    .WCW.
-    ..W..
+  fire_a: |
+    .O..R..O
+    .OR.OY.R
+    ORYOYYOY
+    RYYYYYYR
+    rRRORRRr
+  fire_b: |
+    O..R..O.
+    OR.OY.OR
+    RYOYYOYY
+    YYYYYYYR
+    rRORRRRr
+  fire_c: |
+    ..O..R.O
+    R.OR.YRO
+    YROYOYYR
+    YYYYYYRR
+    rRRRORRr
+  fire_s: |
+    .O.R.
+    OR.YR
+    RYYYR
+    rRORr
+  fire_t: |
+    .O
+    RY
+    rR
+  fire_u: |
+    O.
+    YR
+    Rr
+  ember_a: |
+    Y.
+    .O
+  ember_b: |
+    .Y
+    O.
+  smoke_a: |
+    .D.
+    DdD
+  smoke_b: |
+    D.D
+    .dD
+  smoke_c: |
+    ..D
+    .D.
   dust: |
     ..D..
     .DdD.
@@ -59,65 +77,73 @@ sprites:
   bump: |
     D.....D
     .d...d.
-  sparkle: |
-    .Y.
-    YWY
-    .Y.
+  glint: |
+    .W.
+    WYW
+    .W.
   twinkle: |
     Y.Y
     .W.
     Y.Y
-  sweat: |
-    .B
-    BB
-    BB
   snort: |
     .D.
     DdD
     .D.
+
 opening:
-  - horse.stand@0,6 knight.lance_a@13,0 knight.riding_open@9,2 storm_a@33,18
-  - horse.stand@0,6 knight.lance_b@13,0 knight.riding_open@9,2 storm_b@33,18 horse.blink@23,9
-  - horse.stand@0,6 knight.lance_a@13,0 knight.riding@9,2 storm_c@33,18 sparkle@10,5
-  - horse.stand@0,6 knight.lance_level_a@17,10 knight.riding@9,2 storm_a@33,18 horse.brow@22,8
-  - horse.gallop_a@0,6 knight.lance_level_b@17,10 knight.riding@9,2 storm_b@32,18 dust@0,21
-  - horse.gallop_b@0,5 knight.lance_level_a@17,9 knight.riding@9,1 storm_c@30,18
-  - horse.gallop_a@0,6 knight.lance_level_b@17,10 knight.riding@9,2 storm_a@28,18 dust@0,21
-  - horse.gallop_b@0,5 knight.lance_level_a@17,9 knight.riding@9,1 storm_b@26,18
+  - horse.stand@0,6 knight.lance_a@13,0 knight.riding_open@9,2 fire_a@32,19
+  - horse.stand@0,6 knight.lance_b@13,0 knight.riding_open@9,2 fire_b@32,19 horse.blink@23,9
+  - horse.stand@0,6 knight.lance_a@13,0 knight.riding@9,2 fire_c@32,19 glint@10,5
+  - horse.stand@0,6 knight.lance_level_a@17,10 knight.riding@9,2 horse.brow@22,8 fire_a@32,19
+  - horse.gallop_b@0,5 knight.lance_level_a@17,9 knight.riding@9,1 fire_b@31,19 ember_a@33,16
+  - horse.gallop_a@0,6 knight.lance_level_b@17,10 knight.riding@9,2 fire_c@29,19 ember_b@33,15 dust@0,21
+  - horse.gallop_b@0,5 knight.lance_level_a@17,9 knight.riding@9,1 fire_a@27,19 ember_a@29,16
+  - horse.gallop_a@0,6 knight.lance_level_b@17,10 knight.riding@9,2 fire_b@25,19 ember_b@29,15 dust@0,21
 endings:
   big:
-    - horse.leap@1,4 knight.lance_level_a@18,8 knight.riding@10,0 storm_c@22,18
-    - horse.leap@2,2 knight.lance_level_b@19,6 knight.riding@11,0 storm_a@17,18
-    - horse.leap@3,2 knight.lance_level_a@20,6 knight.riding@12,0 storm_b@12,18
-    - horse.leap@4,2 knight.lance_level_b@21,6 knight.riding@13,0 storm_c@7,18
-    - horse.leap@5,3 knight.lance_level_a@22,7 knight.riding@14,1 storm_a@3,18
-    - horse.gallop_a@7,6 knight.lance_level_b@24,10 knight.riding@16,2 storm_b@0,18 dust@8,21
-    - horse.stand@7,6 knight.lance_a@20,0 knight.riding@16,2 storm_c@0,18 dust@7,21
-    - horse.rear@7,6 knight.lance_a@20,0 knight.riding@16,2 storm_a@0,18 sparkle@34,3
-    - horse.rear@7,6 knight.lance_b@20,0 knight.riding@16,2 storm_b@0,18 twinkle@34,3 sparkle@12,2
-    - horse.stand@7,6 knight.lance_a@20,0 knight.riding@16,2 storm_c@0,18 dust@7,21
-    - horse.rear@7,6 knight.lance_b@20,0 knight.riding@16,2 storm_a@0,18 sparkle@34,2 twinkle@12,3
-    - horse.rear@7,6 knight.lance_a@20,0 knight.riding@16,2 storm_b@0,18 twinkle@34,3 sparkle@12,2 sparkle@25,13
+  - fire_c@21,19 horse.leap@1,4 knight.lance_level_a@18,8 knight.riding@10,0
+  - fire_a@15,19 horse.leap@2,2 knight.lance_level_b@19,6 knight.riding@11,0
+  - fire_b@9,19 horse.leap@3,2 knight.lance_level_a@20,6 knight.riding@12,0
+  - fire_c@4,19 horse.leap@3,2 knight.lance_level_b@20,6 knight.riding@12,0
+  - fire_s@0,19 horse.leap@3,3 knight.lance_level_a@20,7 knight.riding@12,1
+  - fire_t@0,21 horse.gallop_a@3,6 knight.lance_level_b@20,10 knight.riding@12,2 dust@3,21
+  - fire_u@0,21 skeleton_soldier.march_a_l@26,4 horse.gallop_b@3,5 knight.lance_level_a@20,9 knight.riding@12,1
+  - fire_t@0,21 skeleton_soldier.march_b_l@26,4 horse.gallop_a@4,6 knight.lance_level_b@21,10 knight.riding@13,2 dust@4,21
+  - fire_u@0,21 skeleton_soldier.standing_l@26,4 horse.gallop_b@5,5 knight.lance_level_a@22,9 knight.riding@14,1
+  - fire_t@0,21 skeleton_soldier.headless@26,4 horse.gallop_a@6,6 knight.lance_level_b@23,10 knight.riding@15,2 skeleton_soldier.skull@31,0 skeleton_soldier.loose_rib@35,9 glint@33,10
+  - skeleton_soldier.bone_pile@26,14 horse.gallop_b@7,5 knight.lance_level_a@24,9 knight.riding@16,1 skeleton_soldier.skull@32,2 skeleton_soldier.loose_bone@32,8 skeleton_soldier.loose_rib@35,12
+  - skeleton_soldier.march_a_l@26,4 skeleton_soldier.bone_pile@26,14 horse.gallop_a@8,6 knight.lance_level_b@25,10 knight.riding@17,2 dust@8,21 skeleton_soldier.skull@32,8
+  - skeleton_soldier.standing_l@26,4 skeleton_soldier.bone_pile@26,14 horse.gallop_b@8,5 knight.lance_level_a@25,9 knight.riding@17,1 skeleton_soldier.skull@32,12
+  - skeleton_soldier.bone_pile@26,14 skeleton_soldier.headless@26,4 horse.gallop_a@8,6 knight.lance_level_b@25,10 knight.riding@17,2 skeleton_soldier.skull@30,0 skeleton_soldier.loose_bone@33,6 glint@35,9
+  - skeleton_soldier.bone_pile@26,14 skeleton_soldier.bone_pile@24,14 horse.gallop_b@8,5 knight.lance_level_a@25,9 knight.riding@17,1 skeleton_soldier.skull@32,1 skeleton_soldier.loose_bone@33,5 skeleton_soldier.loose_rib@28,3
+  - skeleton_soldier.bone_pile@26,14 skeleton_soldier.bone_pile@24,14 horse.stand@8,6 knight.lance_a@21,0 knight.riding@17,2 skeleton_soldier.skull@32,9 skeleton_soldier.loose_bone@33,4 dust@8,21
+  - skeleton_soldier.bone_pile@26,14 skeleton_soldier.bone_pile@24,14 horse.rear@8,6 knight.lance_a@21,0 knight.riding@17,2 skeleton_soldier.skull@32,9 skeleton_soldier.loose_bone@33,4 glint@12,1 twinkle@34,1
+  - skeleton_soldier.bone_pile@26,14 skeleton_soldier.bone_pile@24,14 horse.stand@8,6 knight.lance_b@21,0 knight.riding@17,2 skeleton_soldier.skull@32,9 skeleton_soldier.loose_bone@33,4 twinkle@12,2 glint@34,2
+  - skeleton_soldier.bone_pile@26,14 skeleton_soldier.bone_pile@24,14 horse.rear@8,6 knight.lance_a@21,0 knight.riding@17,2 skeleton_soldier.skull@32,9 skeleton_soldier.loose_bone@33,4 glint@12,1 twinkle@34,1
+  - skeleton_soldier.bone_pile@26,14 skeleton_soldier.bone_pile@24,14 horse.stand@8,6 knight.lance_b@21,0 knight.riding@17,2 skeleton_soldier.skull@32,9 skeleton_soldier.loose_bone@33,4 twinkle@12,2 glint@34,2
+  - skeleton_soldier.bone_pile@26,14 skeleton_soldier.bone_pile@24,14 horse.rear@8,6 knight.lance_a@21,0 knight.riding@17,2 skeleton_soldier.skull@32,9 skeleton_soldier.loose_bone@33,4 glint@12,1 twinkle@34,1
+  - skeleton_soldier.bone_pile@26,14 skeleton_soldier.bone_pile@24,14 horse.stand@8,6 knight.lance_b@21,0 knight.riding@17,2 skeleton_soldier.skull@32,9 skeleton_soldier.loose_bone@33,4 twinkle@12,2 glint@34,2
+  - skeleton_soldier.bone_pile@26,14 skeleton_soldier.bone_pile@24,14 horse.rear@8,6 knight.lance_a@21,0 knight.riding@17,2 skeleton_soldier.skull@32,9 skeleton_soldier.loose_bone@33,4 glint@12,1 twinkle@34,1
   moderate:
-    - horse.leap@1,4 knight.lance_level_a@18,8 knight.riding@10,0 storm_c@22,18
-    - horse.leap@2,2 knight.lance_level_b@19,6 knight.riding@11,0 storm_a@17,18
-    - horse.leap@3,3 knight.lance_level_a@20,7 knight.riding@12,1 storm_b@11,18 spark@8,15
-    - horse.sniff@7,6 knight.lance_level_b@24,10 knight.riding@17,3 storm_c@4,18 dust@11,21
-    - horse.sniff@7,6 knight.lance_level_a@24,10 knight.riding@17,4 storm_a@4,18
-    - horse.stand@7,6 knight.lance_limp@20,0 knight.riding@16,3 storm_b@4,18
-    - horse.stand@7,6 knight.lance_limp@20,0 knight.riding@16,2 storm_c@4,18 snort@36,10
-    - horse.stand@7,6 knight.lance_limp@20,0 knight.riding@16,2 storm_a@4,18 snort@36,8 horse.brow@29,8
-    - horse.stand@7,6 knight.lance_limp@20,0 knight.riding@16,2 storm_b@4,18 horse.blink@30,9 sweat@22,1
-    - horse.stand@7,6 knight.lance_limp@20,0 knight.riding@16,2 storm_c@4,18 sweat@22,2
+  - fire_c@21,19 horse.leap@1,4 knight.lance_level_a@18,8 knight.riding@10,0
+  - fire_a@15,19 horse.leap@2,2 knight.lance_level_b@19,6 knight.riding@11,0
+  - fire_b@10,19 ember_a@13,15 horse.leap@3,3 knight.lance_level_a@20,7 knight.riding@12,1
+  - fire_s@2,19 horse.sniff@6,6 knight.lance_level_b@23,10 knight.riding@15,3 smoke_a@15,0 dust@8,21
+  - fire_t@0,21 horse.sniff@6,6 knight.lance_level_a@23,10 knight.riding@15,4 smoke_b@16,0
+  - fire_u@0,21 horse.stand@6,6 knight.lance_limp@19,0 knight.riding@15,3 smoke_a@15,0
+  - fire_t@0,21 horse.stand@6,6 knight.lance_limp@19,0 knight.riding@15,2 smoke_c@17,0 snort@37,10
+  - fire_u@0,21 horse.stand@6,6 knight.lance_limp@19,0 knight.riding@15,2 smoke_b@16,0 horse.brow@28,8 snort@37,8
+  - fire_t@0,21 horse.stand@6,6 knight.lance_limp@19,0 knight.riding@15,2 smoke_c@17,0 horse.blink@29,9
+  - fire_u@0,21 horse.stand@6,6 knight.lance_limp@19,0 knight.riding@15,2 smoke_c@18,0
   poor:
-    - horse.gallop_a@0,6 knight.lance_level_b@17,10 knight.riding@9,2 storm_a@24,18 dust@0,21
-    - horse.stand@0,6 knight.lance_level_a@17,10 knight.riding@11,3 storm_b@23,18 dust@16,21
-    - horse.stand@0,6 horse.brow@22,8 knight.tumble@14,0 storm_c@23,18
-    - horse.stand@0,6 horse.brow@22,8 knight.tumble@19,0 storm_a@23,18
-    - horse.stand@0,6 horse.brow@22,8 knight.tumble@23,3 storm_b@23,18
-    - horse.stand@0,6 horse.brow@22,8 knight.tumble@23,10 storm_c@23,18
-    - horse.stand@0,6 knight.sitting@28,12 storm_a@23,18 bump@30,21
-    - horse.stand@0,6 knight.sitting@28,12 knight.dazed@30,10 storm_b@23,18 horse.brow@22,8
-    - horse.stand@0,6 knight.sitting@28,12 knight.dazed@31,10 storm_c@23,18 horse.blink@23,9
-    - horse.stand@0,6 knight.sitting@28,12 knight.dazed@30,10 storm_a@23,18 horse.brow@22,8 snort@29,9
-    - horse.stand@0,6 knight.sitting@28,12 storm_b@23,18 horse.brow@22,8
+  - fire_a@24,19 horse.gallop_a@0,6 knight.lance_level_b@17,10 knight.riding@9,2 dust@0,21
+  - fire_b@23,19 horse.stand@0,6 knight.lance_level_a@17,10 knight.riding@11,3 dust@16,21
+  - fire_c@23,19 horse.stand@0,6 horse.brow@22,8 knight.tumble@14,0
+  - fire_a@23,19 horse.stand@0,6 horse.brow@22,8 knight.tumble@19,0
+  - fire_b@23,19 horse.stand@0,6 horse.brow@22,8 knight.tumble@23,3
+  - fire_c@23,19 horse.stand@0,6 horse.brow@22,8 knight.tumble@23,10
+  - fire_a@23,19 horse.stand@0,6 knight.sitting@28,12 bump@30,21
+  - fire_b@23,19 horse.stand@0,6 knight.sitting@28,12 knight.dazed@30,10 horse.brow@22,8 smoke_a@30,8
+  - fire_c@23,19 horse.stand@0,6 knight.sitting@28,12 knight.dazed@31,10 horse.blink@23,9
+  - fire_a@23,19 horse.stand@0,6 knight.sitting@28,12 knight.dazed@30,10 horse.brow@22,8 snort@29,9
+  - fire_b@23,19 horse.stand@0,6 knight.sitting@28,12 horse.brow@22,8
