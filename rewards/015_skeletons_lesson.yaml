@@ -1,19 +1,24 @@
-# Chapter 15, The Skeleton's Lesson: the Knight teaches the Skeleton to
-# sword-fight, one lunge at a time.
-# 0: an expert exchange; the Knight's swing knocks the Skeleton's skull off,
-#    and the headless Skeleton still lands the perfect parry and the riposte,
-#    then cheers with its sword raised while the skull grins on the ground.
-# 1: one plain, clean parry, then both lower their swords.
-# 2: the Skeleton swings, and its arm flies off along with the sword.
-# The Knight and Skeleton are from the Cast library; the swords are props.
+# Chapter 15, Steel and Bone: the Knight duels a Skeleton soldier.
+# 0 (Big): a flurry of high and low strikes, the Skeleton's shield block and
+#    counter-slash, the Knight's parry, then a clean strike sends its skull
+#    spinning. The headless body gropes the wrong way, then the right way,
+#    and the skull hops back on; the two salute with swords raised.
+# 1 (Moderate): one exchange; the Knight knocks the Skeleton's sword away and
+#    the Skeleton runs off.
+# 2 (Poor): the Knight's sword sticks in the Skeleton's ribs; it turns and
+#    walks off wearing it while the Knight scratches his helmet.
+# The Knight and the Skeleton soldier are from the Cast library; the swords
+# are props.
 theme: quest
-status: approved
+status: pending
 delay: 0.15
 palette:
   A: "#ced4da"   # blade
   w: "#ffffff"   # tip shine, spark core
   Y: "#ffd43b"   # guard, sparks
   N: "#8b5a2b"   # grip
+  a: "#b4693c"   # rusty blade
+  d: "#5a3a22"   # rusty guard
 sprites:
   sword_r: |
     NYAAAAAw
@@ -28,15 +33,6 @@ sprites:
     .A.
     YYY
     .N.
-  sword_dn: |
-    .N.
-    YYY
-    .A.
-    .A.
-    .A.
-    .A.
-    .A.
-    .w.
   sword_slash: |
     ........Aw
     ......AA..
@@ -44,6 +40,22 @@ sprites:
     ..AA......
     .YA.......
     NY........
+  rsword_up: |
+    .a.
+    .a.
+    .a.
+    .a.
+    ddd
+  rsword_dn: |
+    ddd
+    .a.
+    .a.
+    .a.
+    .a.
+  rsword_l: |
+    aaaaaadd
+  rsword_r: |
+    ddaaaaaa
   clink: |
     .Y.
     YwY
@@ -56,59 +68,63 @@ sprites:
     Y.w.Y
   twinkle: |
     Y
+  dust: |
+    w.w
+    .w.
 opening:
-    - knight.standing@0,4 sword_up@9,8 skeleton.standing@26,3 sword_l@20,14
-    - knight.standing@1,3 sword_up@10,7 skeleton.standing@26,3 sword_l@20,14
-    - knight.standing@2,4 sword_up@11,8 skeleton.standing@26,3 sword_l@20,14
-    - knight.standing@2,4 sword_r@12,14 skeleton.standing@26,3 sword_l@20,17
-    - knight.standing@2,4 sword_up@11,8 skeleton.standing@26,3 sword_up@26,9
-    - knight.standing@2,4 sword_r@12,14 skeleton.standing@26,3 sword_l@20,13 skeleton.eyes_wide@29,6
-    - knight.standing@2,4 sword_r@12,14 skeleton.standing@26,3 sword_l@20,16
-    - knight.standing@2,4 sword_r@12,14 skeleton.standing@26,3 sword_l@20,14 skeleton.grin@29,9
+  - knight.standing@1,4 sword_up@10,8 skeleton_soldier.march_a_l@26,3
+  - knight.standing@1,4 sword_up@10,8 skeleton_soldier.march_b_l@23,3
+  - knight.standing@1,4 sword_up@10,8 skeleton_soldier.march_a_l@21,3
+  - knight.standing@1,4 sword_up@10,8 skeleton_soldier.march_b_l@19,3
+  - knight.standing@1,4 sword_up@10,8 skeleton_soldier.standing_l@18,3
+  - knight.standing@1,4 sword_r@11,14 skeleton_soldier.standing_l@18,3
+  - knight.standing@1,4 sword_r@11,14 skeleton_soldier.standing_l@18,3 skeleton_soldier.eyes_flare@21,6
 endings:
   big:
-    - knight.standing@2,4 sword_r@12,14 skeleton.standing@26,3 sword_l@20,14
-    - knight.standing@4,4 sword_r@14,14 skeleton.standing@26,3 sword_l@20,14
-    - knight.standing@5,4 sword_r@15,14 skeleton.standing@26,3 sword_l@20,14 clink@20,13
-    - knight.standing@3,3 sword_up@12,7 skeleton.standing@26,3 sword_l@20,14
-    - knight.standing@5,4 sword_r@15,13 skeleton.standing@26,3 sword_l@20,13 clink@20,12
-    - knight.standing@4,4 sword_r@14,13 skeleton.standing@26,3 sword_l@20,13
-    - knight.standing@5,4 sword_r@15,17 skeleton.standing@27,3 sword_l@21,17 clink@21,16
-    - knight.standing@4,4 sword_r@14,17 skeleton.standing@26,3 sword_l@20,17
-    - knight.standing@3,3 sword_up@12,7 skeleton.standing@26,3 sword_l@20,14
-    - knight.standing@8,2 sword_slash@18,7 skeleton.standing@26,3 sword_l@20,14 skeleton.eyes_wide@29,6
-    - knight.standing@8,2 sword_slash@18,7 skeleton.headless@27,3 sword_l@21,14 burst@25,4 skeleton.skull@30,1
-    - knight.standing@7,3 sword_r@17,13 skeleton.headless@26,3 sword_l@20,14 skeleton.skull@32,0
-    - knight.standing@7,4 sword_r@17,14 skeleton.headless@26,3 sword_l@20,14 skeleton.skull@32,5
-    - knight.standing@6,4 sword_r@16,14 skeleton.headless@26,3 sword_l@20,14 clink@21,13 skeleton.skull@32,11
-    - knight.standing@7,3 sword_r@17,13 skeleton.headless@26,3 sword_l@20,14 burst@19,12 skeleton.skull@32,16 skeleton.grin@33,22
-    - knight.standing@7,3 sword_r@17,13 skeleton.headless@26,3 sword_l@20,14 burst@19,12 skeleton.skull@32,17 skeleton.grin@33,23
-    - knight.standing@5,3 sword_up@14,7 skeleton.headless@24,3 sword_l@18,14 skeleton.skull@32,17 skeleton.grin@33,23
-    - knight.standing@3,4 sword_up@12,8 skeleton.headless@22,3 sword_l@16,14 clink@16,13 skeleton.skull@32,17 skeleton.grin@33,23
-    - knight.standing@3,4 sword_up@12,8 skeleton.headless@21,3 sword_l@15,14 skeleton.skull@32,17 skeleton.grin@33,23
-    - knight.standing@3,4 sword_up@12,8 skeleton.headless@22,3 sword_l@16,14 skeleton.skull@32,17 skeleton.grin@33,23
-    - knight.standing@3,4 sword_up@12,8 skeleton.headless_cheer@22,3 sword_up@32,0 twinkle@35,6 skeleton.skull@32,17 skeleton.grin@33,23
-    - knight.standing@3,4 sword_up@12,8 skeleton.headless_cheer@22,1 sword_up@32,0 twinkle@19,2 twinkle@34,9 skeleton.skull@32,17 skeleton.grin@33,23
-    - knight.standing@3,4 sword_up@12,8 skeleton.headless_cheer@22,3 sword_up@32,0 skeleton.skull@32,17 skeleton.grin@33,23
-    - knight.standing@3,4 sword_up@12,8 skeleton.headless_cheer@22,3 sword_up@32,0 skeleton.skull@32,17 skeleton.grin@33,23
+    - knight.standing@1,4 sword_r@11,14 skeleton_soldier.standing_l@18,3
+    - knight.standing@2,4 sword_r@12,14 skeleton_soldier.standing_l@18,3
+    - sword_r@14,9 knight.arm_up@2,4 skeleton_soldier.standing_l@18,3 clink@18,8
+    - knight.standing@2,4 sword_r@12,14 skeleton_soldier.block_l@14,3 clink@19,13
+    - sword_r@14,9 knight.arm_up@2,4 skeleton_soldier.standing_l@18,3 clink@18,8
+    - knight.standing@2,4 sword_r@12,14 skeleton_soldier.attack_a_l@15,3
+    - knight.standing@2,4 sword_r@12,14 skeleton_soldier.attack_b_l@14,3 clink@19,13
+    - knight.standing@2,4 sword_r@12,14 skeleton_soldier.attack_b_l@14,3 clink@19,13
+    - knight.standing@3,3 sword_up@12,7 skeleton_soldier.standing_l@19,3
+    - knight.standing@8,2 sword_slash@18,7 skeleton_soldier.standing_l@19,3
+    - knight.standing@8,2 sword_slash@18,7 skeleton_soldier.headless_l@20,3 burst@24,4 skeleton_soldier.skull@28,0
+    - knight.standing@7,3 sword_r@17,13 skeleton_soldier.headless_l@20,3 skeleton_soldier.skull_flip@32,0
+    - knight.standing@6,4 sword_r@16,14 skeleton_soldier.headless_l@20,3 skeleton_soldier.skull@32,6
+    - knight.standing@6,4 sword_r@16,14 skeleton_soldier.headless_reach_l@17,3 skeleton_soldier.skull_flip@32,12
+    - knight.standing@5,4 sword_r@15,14 skeleton_soldier.headless_reach_l@18,3 skeleton_soldier.skull@32,16 dust@33,15
+    - knight.standing@5,4 sword_r@15,14 skeleton_soldier.headless_reach_l@17,3 skeleton_soldier.skull@32,16
+    - knight.standing@5,4 sword_r@15,14 skeleton_soldier.headless_reach@15,3 skeleton_soldier.skull@32,16
+    - knight.standing@5,4 sword_r@15,14 skeleton_soldier.headless_reach@16,3 skeleton_soldier.skull@32,16
+    - knight.standing@5,4 sword_r@15,14 skeleton_soldier.headless@16,3 skeleton_soldier.skull_flip@29,9
+    - knight.standing@5,4 sword_r@15,14 skeleton_soldier.headless@16,3 skeleton_soldier.skull@21,1
+    - knight.standing@4,4 sword_up@13,8 skeleton_soldier.standing@16,3 twinkle@28,1
+    - knight.standing@3,4 sword_up@12,8 skeleton_soldier.about_turn@17,3
+    - knight.standing@3,4 sword_up@12,8 skeleton_soldier.standing_l@18,3 twinkle@14,2 twinkle@32,1
+    - knight.standing@3,4 sword_up@12,8 skeleton_soldier.standing_l@18,3
+    - knight.standing@3,4 sword_up@12,8 skeleton_soldier.standing_l@18,3
   moderate:
-    - knight.standing@2,4 sword_r@12,14 skeleton.standing@26,3 sword_l@20,14
-    - knight.standing@3,3 sword_up@12,7 skeleton.standing@26,3 sword_l@20,14
-    - knight.standing@5,4 sword_r@15,14 skeleton.standing@26,3 sword_l@20,15
-    - knight.standing@5,4 sword_r@15,14 skeleton.standing@26,3 sword_l@20,14 clink@20,10
-    - knight.standing@5,4 sword_r@15,14 skeleton.standing@26,3 sword_l@20,14 clink@20,10
-    - knight.standing@4,4 sword_r@14,14 skeleton.standing@26,3 sword_l@20,14
-    - knight.standing@3,4 sword_r@13,14 skeleton.standing@26,3 sword_l@20,14 skeleton.grin@29,9
-    - knight.standing@3,4 sword_r@13,14 skeleton.standing@26,3 sword_l@20,14 skeleton.grin@29,9
+    - knight.standing@1,4 sword_r@11,14 skeleton_soldier.standing_l@18,3
+    - knight.standing@3,3 sword_up@12,7 skeleton_soldier.standing_l@18,3
+    - knight.standing@6,4 sword_r@16,14 skeleton_soldier.standing_l@18,3 clink@19,13
+    - knight.standing@6,4 sword_r@16,14 skeleton_soldier.unarmed_l@18,3 rsword_up@16,1
+    - knight.standing@5,4 sword_r@15,14 skeleton_soldier.unarmed_l@19,3 rsword_dn@11,0
+    - knight.standing@5,4 sword_r@15,14 skeleton_soldier.unarmed_run_a@22,3 rsword_up@1,6
+    - knight.standing@5,4 sword_r@15,14 skeleton_soldier.unarmed_run_b@25,3 rsword_l@0,22
+    - knight.standing@5,4 sword_r@15,14 skeleton_soldier.unarmed_run_a@26,3 rsword_l@0,22
   poor:
-    - knight.standing@2,4 sword_r@12,14 skeleton.standing@26,3 sword_up@26,9
-    - knight.standing@2,4 sword_r@12,14 skeleton.standing@26,3 sword_up@26,9
-    - knight.standing@2,4 sword_r@12,14 skeleton.standing@27,3 sword_up@26,5
-    - knight.standing@2,4 sword_r@12,14 skeleton.standing@26,3 sword_l@20,13
-    - knight.standing@2,4 sword_r@12,14 skeleton.no_arm@25,3 sword_l@17,12 skeleton.loose_arm@15,12 skeleton.eyes_wide@28,6
-    - knight.standing@2,4 sword_r@12,14 skeleton.no_arm@25,3 skeleton.eyes_wide@28,6 sword_l@12,8 skeleton.loose_arm@18,7
-    - knight.standing@2,4 sword_r@12,14 skeleton.no_arm@25,3 skeleton.eyes_wide@28,6 sword_up@10,1 skeleton.loose_arm@6,4
-    - knight.standing@2,4 skeleton.no_arm@25,3 skeleton.eyes_wide@28,6 sword_dn@8,3 skeleton.loose_arm@4,5
-    - knight.sitting@2,11 knight.dazed@4,9 skeleton.no_arm@25,3 skeleton.eyes_wide@28,6 sword_dn@14,12 skeleton.loose_arm@12,17
-    - knight.sitting@2,11 knight.dazed@4,9 skeleton.no_arm@25,3 sword_dn@14,14 skeleton.loose_arm@12,13
-    - knight.sitting@2,11 knight.dazed@4,9 skeleton.no_arm@25,3 sword_dn@14,14 skeleton.loose_arm@12,13
+    - knight.standing@1,4 sword_r@11,14 skeleton_soldier.standing_l@18,3
+    - knight.standing@3,4 sword_r@13,14 skeleton_soldier.standing_l@18,3
+    - knight.standing@7,4 skeleton_soldier.standing_l@18,3 sword_r@17,14
+    - knight.standing@6,4 skeleton_soldier.standing_l@18,3 sword_r@17,14
+    - knight.standing@7,4 skeleton_soldier.standing_l@18,3 sword_r@17,14
+    - knight.standing@6,4 skeleton_soldier.about_turn@18,3 sword_r@17,14
+    - knight.standing@6,4 skeleton_soldier.march_a@19,3 sword_r@18,14
+    - knight.standing@6,4 skeleton_soldier.march_b@21,3 sword_r@20,14
+    - knight.standing@6,4 skeleton_soldier.march_a@23,3 sword_r@22,14
+    - knight.scratch@6,4 skeleton_soldier.march_b@25,3 sword_r@24,14
+    - knight.scratch@6,4 skeleton_soldier.march_a@26,3 sword_r@25,14
+    - knight.scratch@6,4 skeleton_soldier.march_b@26,3 sword_r@25,14
