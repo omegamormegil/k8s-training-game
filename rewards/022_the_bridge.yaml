@@ -12,7 +12,7 @@
 # three (dive, hold, lunge). She runs, lunges and slides along the floor (the
 # dive pose placed low) to catch the mug: no flying.
 theme: starship
-status: approved
+status: pending
 delay: 0.18
 palette:
   L: "#868e96"   # window frame, table top, steam
@@ -113,6 +113,12 @@ endings:
     - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 science_officer.point@7,5 mug_l@19,13
     - window@0,0 table@12,17 chair@22,6 captain.seated_raise@22,3 mug@18,4 steam_a@19,2 science_officer.arms_up@6,5
     - window@0,0 table@12,17 chair@22,6 captain.seated_raise@22,3 mug@18,4 steam_b@19,2 science_officer.arms_up@6,5
+    - window_streak@0,0 table@13,17 chair@23,6 captain.seated@23,3 mug@19,0 science_officer.step_a@7,5
+    - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 mug@17,6 science_officer.step_b@8,5
+    - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 science_officer.hold@8,5 mug@14,13
+    - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 science_officer.point@8,5 mug_l@20,13
+    - window@0,0 table@12,17 chair@22,6 captain.seated_raise@22,3 mug@18,4 steam_b@19,2 science_officer.thumbs_up@6,5
+    - window@0,0 table@12,17 chair@22,6 captain.seated_raise@22,3 mug@18,4 steam_a@19,2 science_officer.thumbs_up@6,5
   moderate:
     - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 mug@16,4 science_officer.lunge@2,10
     - window@0,0 table@12,17 chair@22,6 captain.seated@22,3 mug@16,12 splash@14,13 science_officer.dive@2,15
