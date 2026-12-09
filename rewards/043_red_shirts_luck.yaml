@@ -1,67 +1,127 @@
-# Chapter 42, Red Shirt's Luck: the Red Shirt strolls through the forest,
-# whistling, under an apple tree. Three hazards come one at a time: a
-# falling apple, a stray arrow, a puff of smoke.
-# 0: a lucky streak. He sidesteps the apple, ducks the arrow and hops over
-#    the smoke, then strikes a proud pose in a shower of sparkles.
-# 1: he dodges the apple and the arrow, but the smoke catches him; he coughs,
-#    sooty, and shrugs.
-# 2: the apple bonks his head, an arrow pins his sleeve to the tree, and a
-#    puff of smoke leaves him sooty and blinking.
-# The Red Shirt is from the Cast library: rewards/cast/red_shirt.yaml
-# (crouch and shrug were added for this Chapter). The Halfling who loosed the
-# arrow is off-screen.
-theme: crossover
-status: approved
+# Chapter 43, Red Shirt's Luck: the Red Shirt strolls down a corridor of the
+# ship, whistling. A console on the right is about to spark, a ceiling panel
+# hangs loose above the middle, and Bolt is somewhere on the rounds. Three
+# hazards come one at a time: a crackle of sparks, the falling panel, a
+# rolling Bolt.
+# 0: a lucky streak. He crouches just as the sparks fly over his head, stands
+#    a pace from the panel as it crashes, and never notices Bolt rolling past
+#    behind him. Then comes the smug beat: a cocky wave, a stroll across the
+#    deck, and he leans on the bulkhead... which holds (it only rattles).
+# 1: he ducks the sparks and misses the panel, but Bolt clips him as it
+#    rolls through; he spins, dazed, and shrugs.
+# 2: sparks singe him, the ceiling panel bonks him on the head, and Bolt, who
+#    never saw him, bowls him over; Bolt salutes in apology.
+# The Red Shirt and Bolt are from the Cast library (rewards/cast/red_shirt.yaml,
+# rewards/cast/bolt.yaml); the console, panel, bulkhead and effects are this
+# Scene's own. No fantasy elements: it is all Starship.
+theme: starship
+status: pending
 delay: 0.15
 palette:
-  G: "#2b8a3e"   # leaves
-  L: "#51cf66"   # light leaves
-  T: "#6b4423"   # trunk, apple stem
-  U: "#8b5a2b"   # trunk highlight
-  A: "#ff5252"   # apple
-  W: "#ffc9c9"   # apple shine
-  S: "#e0b36b"   # arrow shaft
-  g: "#868e96"   # arrow head, smoke shade
-  F: "#ced4da"   # arrow feathers, smoke
-  Z: "#495057"   # soot
-  N: "#ffd43b"   # notes, stars, sparkles
+  S: "#6c757d"   # metal shade
+  A: "#adb5bd"   # metal, dust
+  D: "#343a40"   # dark metal, soot
+  C: "#3bc9db"   # console screen
+  R: "#fa5252"   # console light
+  G: "#69db7c"   # console light
+  Y: "#fcc419"   # console light
+  w: "#ffffff"   # shine
+  N: "#ffd43b"   # sparks, notes, stars
+  O: "#ff922b"   # spark glow
 sprites:
-  canopy: |
-    GGLGGGGLLGGGGLGGGGLLGGGGLGGG
-    GLLGGGLGGGGLLGGGGLGGGGLLGGGL
-    GGGGLGGGGLGGGGGLLGGGGGGGGLGG
-    GG.GGG.GGGG.GGG.GGGG.GGG.GG.
-  trunk: |
-    TTUUT
-    TUTTT
-    UUTTT
-    TUUUT
-    TUUTT
-    TUTTT
-    UUTTT
-    TTUUT
-    TUUTT
-    TUTTT
-    UUTTT
-    TUUUT
-    TUUTT
-    TUTTT
-    TTUUT
-    TUUUT
-    TUUTT
-    TUTTT
-    UUTTT
-    TUUUT
-  apple: |
-    ..T..
-    .AAA.
-    AWAAA
-    AAAAA
-    .AAA.
-  arrow: |
-    .g.......FF
-    gggSSSSSSFF
-    .g.......FF
+  console: |
+    .SSSSSSSSSS.
+    SAAAAAAAAAAS
+    SADDDDDDDDAS
+    SADCCCCCCDAS
+    SADCCCCCCDAS
+    SADCCCCCCDAS
+    SADDDDDDDDAS
+    SAAAAAAAAAAS
+    SAYAAARAAGAS
+    SAAAAAAAAAAS
+    SSSSSSSSSSSS
+    SAADDDDDDAAS
+    SAADDDDDDAAS
+    SAAAAAAAAAAS
+    SDDDDDDDDDDS
+    DD........DD
+  bulk: |
+    SAAAAD
+    SAwAAD
+    SAAAAD
+    SDDDDD
+    SAAAAD
+    SAwAAD
+    SAAAAD
+    SDDDDD
+    SAAAAD
+    SAwAAD
+    SAAAAD
+    SDDDDD
+    SAAAAD
+    SAwAAD
+    SAAAAD
+    SDDDDD
+    SAAAAD
+    SAwAAD
+    SAAAAD
+    SDDDDD
+    SAAAAD
+    SAwAAD
+    SAAAAD
+    SDDDDD
+  panel_hang: |
+    DDDD..........
+    SSSSSSSSSS....
+    SAwAAAAAAASS..
+    SAAAAAAAAAAASS
+    DDDDDDDDDDDDDD
+  panel_fall: |
+    SSSSSSSSSSSS..
+    SAwAAAAAAAASS.
+    SAAAAAAAAAAAAS
+    DDDDDDDDDDDDDD
+    ............DD
+  panel: |
+    SSSSSSSSSSSSSS
+    SAwAAAAAAAAwAS
+    SAAAAAAAAAAAAS
+    DDDDDDDDDDDDDD
+  zap_a: |
+    .....NN.....NN
+    NNNNN..NNNNN..
+    ......NN....OO
+  zap_b: |
+    NN.....NN.....
+    ..NNNNN..NNNNN
+    ....NN.....NN.
+  spark_s: |
+    .N.
+    NwN
+    .N.
+  spark_m: |
+    ..N..
+    N.N.N
+    .NwN.
+    N.N.N
+    ..N..
+  sparkle: |
+    .N.
+    NNN
+    .N.
+  flake: |
+    .A.
+    AA.
+  puff: |
+    ..AAAA.AA.
+    .AAASAAAAA
+    AAAAAAASAA
+    .SSSSSSSS.
+  wisp: |
+    .AA..
+    AASA.
+    .AA..
   note: |
     .NN
     .N.
@@ -71,102 +131,75 @@ sprites:
     .N.....N..
     NNN...NNN.
     .N.....N..
-  sparkle: |
-    .N.
-    NNN
-    .N.
-  puff_s: |
-    ..FFFF.FF..
-    .FFgFFFFFF.
-    FFFFFgFFFgF
-    .FgggggggF.
-  puff_big: |
-    ......FFgF......
-    .....gFFFgF.....
-    ....FFgFFFg.....
-    ...gFFFgFFFg....
-    ..FFgFFFgFFFg...
-    .gFFFgFFFgFFFgF.
-    .FgFFFgFFFgFFFgF
-    .gFgFFFgFFFgFFFg
-    .FgFgFFFgFFFgFgF
-    .gFFFgFFFgFFFgFg
-    .FgFFFgFFFgFFFg.
-    .gFgFFFgFFFgFgF.
-    .FgFgFFFgFFFgF..
-    .gFgFgFgFgFgF...
-    ..gFgF....gF....
-    ................
-  wisp: |
-    .FF..
-    FFgF.
-    .FF..
   soot_face: |
-    ..ZZ....
-    ......Z.
-    Z......Z
-    .Z...Z..
+    ..DD....
+    ......D.
+    D......D
+    .D...D..
   soot_shirt: |
-    Z.....Z.
-    ...Z....
-    ..Z...Z.
+    D.....D.
+    ...D....
+    ..D...D.
 opening:
-    - canopy@0,0 trunk@1,4 apple@18,2 red_shirt.step_a@28,6
-    - canopy@0,0 trunk@1,4 apple@18,2 red_shirt.step_b@25,6 note@24,5
-    - canopy@0,0 trunk@1,4 apple@18,2 red_shirt.step_a@22,6
-    - canopy@0,0 trunk@1,4 apple@18,2 red_shirt.step_b@19,6
-    - canopy@0,0 trunk@1,4 apple@18,2 red_shirt.step_a@16,6
-    - canopy@0,0 trunk@1,4 apple@18,2 red_shirt.standing@16,6 note@14,5
-    - canopy@0,0 trunk@1,4 apple@18,2 red_shirt.standing@16,6 note@13,4 red_shirt.blink@20,10
-    - canopy@0,0 trunk@1,4 apple@18,2 red_shirt.standing@16,6 note@12,3
+    - bulk@34,0 console@22,8 panel_hang@16,0 red_shirt.step_a@0,6
+    - bulk@34,0 console@22,8 panel_hang@16,0 red_shirt.step_b@1,6
+    - bulk@34,0 console@22,8 panel_hang@16,0 red_shirt.step_a@2,6 note@13,5
+    - bulk@34,0 console@22,8 panel_hang@16,0 red_shirt.step_b@3,6
+    - bulk@34,0 console@22,8 panel_hang@16,0 red_shirt.step_a@4,6
+    - bulk@34,0 console@22,8 panel_hang@16,0 red_shirt.standing@4,6 note@13,4
+    - bulk@34,0 console@22,8 panel_hang@16,0 red_shirt.standing@4,6 note@12,2 red_shirt.blink@8,10
+    - bulk@34,0 console@22,8 panel_hang@16,0 red_shirt.standing@4,6 note@13,0 spark_s@21,6
 endings:
   big:
-    - canopy@0,0 trunk@1,4 apple@18,4 red_shirt.step_a@10,6
-    - canopy@0,0 trunk@1,4 apple@18,11 red_shirt.standing@7,6
-    - canopy@0,0 trunk@1,4 apple@18,17 red_shirt.standing@7,6
-    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.wave@7,6
-    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.standing@7,6 arrow@29,8
-    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.crouch@7,12 arrow@18,8
-    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.crouch@7,12 arrow@8,8
-    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.crouch@7,12 arrow@0,8
-    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.standing@7,6 red_shirt.blink@11,10
-    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.standing@7,6 puff_s@28,20
-    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.arms_up@7,4 puff_s@19,20
-    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.arms_up@7,1 puff_s@12,20
-    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.arms_up@7,1 puff_s@4,20
-    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.arms_up@7,3 puff_s@0,20
-    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.arms_up@7,6 sparkle@20,9 sparkle@22,15
-    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.arms_up@7,6 sparkle@21,8 sparkle@23,14 note@20,13
-    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.arms_up@7,6 sparkle@20,9 sparkle@22,15
+      - bulk@34,0 console@22,8 panel_hang@16,0 red_shirt.standing@4,6 spark_m@20,5
+      - bulk@34,0 console@22,8 panel_hang@16,0 red_shirt.crouch@4,12 spark_m@20,5
+      - bulk@34,0 console@22,8 panel_hang@16,0 red_shirt.crouch@4,12 zap_a@7,8 spark_s@21,6
+      - bulk@34,0 console@22,8 panel_hang@16,0 red_shirt.crouch@4,12 zap_b@0,8
+      - bulk@34,0 console@22,8 panel_hang@16,0 red_shirt.standing@4,6 red_shirt.blink@8,10
+      - bulk@34,0 console@22,8 panel_hang@16,1 red_shirt.standing@4,6
+      - bulk@34,0 console@22,8 panel_hang@16,0 red_shirt.standing@4,6 wisp@20,2
+      - bulk@34,0 console@22,8 panel_fall@16,4 red_shirt.standing@4,6
+      - bulk@34,0 console@22,8 panel_fall@16,12 red_shirt.standing@4,6
+      - bulk@34,0 console@22,8 panel@16,20 puff@15,18 red_shirt.scratch_head@4,6
+      - bulk@34,0 console@22,8 panel@16,20 puff@17,16 red_shirt.scratch_head@4,6
+      - bulk@34,0 console@22,8 panel@16,20 bolt.standing@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2 red_shirt.step_a@6,6
+      - bulk@34,0 console@22,8 panel@16,20 bolt.standing@18,1 bolt.face_happy@22,5 bolt.antenna_green@24,1 bolt.wheel_turn@23,20 red_shirt.step_b@8,6
+      - bulk@34,0 console@22,8 panel@16,20 bolt.standing@10,2 bolt.face_happy@14,6 bolt.antenna_green@16,2 red_shirt.step_a@10,6
+      - bulk@34,0 console@22,8 panel@16,20 bolt.standing@2,2 bolt.face_happy@6,6 bolt.antenna_green@8,2 bolt.wheel_turn@7,21 red_shirt.step_b@12,6
+      - bulk@34,0 console@22,8 panel@16,20 red_shirt.standing@12,6 red_shirt.blink@16,10
+      - bulk@34,0 console@22,8 panel@16,20 red_shirt.wave@12,6
+      - bulk@34,0 console@22,8 panel@16,20 red_shirt.wave@12,6 sparkle@26,6
+      - bulk@34,0 console@22,8 panel@16,20 red_shirt.step_a@14,6
+      - bulk@34,0 console@22,8 panel@16,20 red_shirt.step_b@18,6
+      - bulk@34,0 console@22,8 panel@16,20 red_shirt.standing@23,6
+      - bulk@33,0 console@22,8 panel@16,20 red_shirt.standing@23,6 flake@31,2 flake@37,0
+      - bulk@34,0 console@22,8 panel@16,20 red_shirt.standing@23,6 red_shirt.blink@27,10
   moderate:
-    - canopy@0,0 trunk@1,4 apple@18,4 red_shirt.step_a@10,6
-    - canopy@0,0 trunk@1,4 apple@18,11 red_shirt.standing@7,6
-    - canopy@0,0 trunk@1,4 apple@18,17 red_shirt.standing@7,6
-    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.wave@7,6
-    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.standing@7,6 arrow@29,8
-    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.crouch@7,12 arrow@18,8
-    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.crouch@7,12 arrow@8,8
-    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.crouch@7,12 arrow@0,8
-    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.standing@7,6 red_shirt.blink@11,10
-    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.standing@7,6 puff_s@28,20
-    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.standing@7,6 puff_s@18,20
-    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.standing@7,6 red_shirt.mouth_open@12,12 puff_s@10,20
-    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.standing@7,6 puff_big@5,8
-    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.standing@7,6 soot_face@9,9 soot_shirt@10,15 red_shirt.mouth_open@12,12 wisp@18,10
-    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.standing@7,6 soot_face@9,9 soot_shirt@10,15 red_shirt.mouth_open@12,12 wisp@19,7
-    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.shrug@7,6 soot_face@9,9 soot_shirt@10,15
-    - canopy@0,0 trunk@1,4 apple@18,19 red_shirt.shrug@7,6 soot_face@9,9 soot_shirt@10,15 red_shirt.blink@11,10
+      - bulk@34,0 console@22,8 panel_hang@16,0 red_shirt.standing@4,6 spark_m@20,5
+      - bulk@34,0 console@22,8 panel_hang@16,0 red_shirt.crouch@4,12 spark_m@20,5
+      - bulk@34,0 console@22,8 panel_hang@16,0 red_shirt.crouch@4,12 zap_a@7,8 spark_s@21,6
+      - bulk@34,0 console@22,8 panel_hang@16,0 red_shirt.crouch@4,12 zap_b@0,8
+      - bulk@34,0 console@22,8 panel_hang@16,0 red_shirt.standing@4,6 red_shirt.blink@8,10
+      - bulk@34,0 console@22,8 panel_hang@16,1 red_shirt.standing@4,6
+      - bulk@34,0 console@22,8 panel_fall@16,5 red_shirt.standing@4,6
+      - bulk@34,0 console@22,8 panel_fall@16,13 red_shirt.standing@4,6
+      - bulk@34,0 console@22,8 panel@16,20 puff@15,18 red_shirt.standing@4,6
+      - bulk@34,0 console@22,8 panel@16,20 red_shirt.standing@4,6 bolt.standing@26,2 bolt.face_happy@30,6 bolt.antenna_green@32,2
+      - bulk@34,0 console@22,8 panel@16,20 red_shirt.standing@4,6 bolt.standing@15,1 bolt.face_happy@19,5 bolt.antenna_green@21,1 bolt.wheel_turn@20,20
+      - bulk@34,0 console@22,8 panel@16,20 red_shirt.arms_up@3,6 bolt.standing@6,2 bolt.face_happy@10,6 bolt.antenna_green@12,2
+      - bulk@34,0 console@22,8 panel@16,20 red_shirt.scratch_head@4,6 stars@3,3
+      - bulk@34,0 console@22,8 panel@16,20 red_shirt.shrug@4,6
   poor:
-    - canopy@0,0 trunk@1,4 red_shirt.standing@16,6 red_shirt.mouth_open@21,12 apple@18,6 stars@14,3
-    - canopy@0,0 trunk@1,4 red_shirt.standing@16,6 apple@24,3 stars@15,4
-    - canopy@0,0 trunk@1,4 red_shirt.step_b@12,6 apple@27,11 stars@13,4
-    - canopy@0,0 trunk@1,4 red_shirt.step_a@8,6 apple@28,19 stars@9,4
-    - canopy@0,0 trunk@1,4 apple@28,19 red_shirt.standing@5,6 arrow@27,15
-    - canopy@0,0 trunk@1,4 apple@28,19 red_shirt.standing@5,6 arrow@14,15
-    - canopy@0,0 trunk@1,4 apple@28,19 red_shirt.standing@5,6 arrow@2,15
-    - canopy@0,0 trunk@1,4 apple@28,19 red_shirt.standing@5,6 red_shirt.mouth_open@10,12 arrow@2,16
-    - canopy@0,0 trunk@1,4 apple@28,19 red_shirt.standing@5,6 arrow@2,15 puff_s@24,20
-    - canopy@0,0 trunk@1,4 apple@28,19 red_shirt.standing@5,6 arrow@2,15 puff_s@14,20
-    - canopy@0,0 trunk@1,4 apple@28,19 red_shirt.standing@5,6 arrow@2,15 puff_big@3,8
-    - canopy@0,0 trunk@1,4 apple@28,19 red_shirt.standing@5,6 soot_face@7,9 soot_shirt@8,15 arrow@2,15 wisp@16,11
-    - canopy@0,0 trunk@1,4 apple@28,19 red_shirt.standing@5,6 soot_face@7,9 soot_shirt@8,15 red_shirt.blink@9,10 arrow@2,16 wisp@17,8
+      - bulk@34,0 console@22,8 panel_hang@16,0 red_shirt.standing@4,6 spark_m@20,5
+      - bulk@34,0 console@22,8 panel_hang@16,0 red_shirt.standing@4,6 zap_a@7,8 red_shirt.mouth_open@9,12
+      - bulk@34,0 console@22,8 panel_hang@16,0 red_shirt.standing@4,6 soot_face@6,9 soot_shirt@7,15 wisp@8,3 red_shirt.mouth_open@9,12
+      - bulk@34,0 console@22,8 panel_hang@16,0 red_shirt.step_a@6,6 soot_face@8,9 soot_shirt@9,15
+      - bulk@34,0 console@22,8 panel_hang@16,0 red_shirt.step_b@9,6 soot_face@11,9 soot_shirt@12,15
+      - bulk@34,0 console@22,8 panel_hang@16,1 red_shirt.step_a@12,6 soot_face@14,9 soot_shirt@15,15
+      - bulk@34,0 console@22,8 panel_fall@16,4 red_shirt.standing@12,6 soot_face@14,9 soot_shirt@15,15
+      - bulk@34,0 console@22,8 panel_fall@15,9 red_shirt.crouch@12,12 stars@12,6
+      - bulk@34,0 console@22,8 panel@19,20 red_shirt.standing@12,6 soot_face@14,9 soot_shirt@15,15 stars@12,3
+      - bulk@34,0 console@22,8 panel@19,20 red_shirt.standing@12,6 soot_face@14,9 soot_shirt@15,15 bolt.standing@26,2 bolt.face_eyes@30,6 bolt.antenna_green@32,2
+      - bulk@34,0 console@22,8 panel@19,20 red_shirt.standing@12,6 soot_face@14,9 soot_shirt@15,15 bolt.standing@17,1 bolt.face_happy@21,5 bolt.antenna_green@23,1 bolt.wheel_turn@22,20
+      - bulk@34,0 console@22,8 panel@19,20 red_shirt.upside_down@0,6 bolt.standing@9,2 bolt.face_error@13,6
+      - bulk@34,0 console@22,8 panel@19,20 red_shirt.upside_down@0,6 stars@1,2 bolt.salute@10,2 bolt.face_error@14,6
