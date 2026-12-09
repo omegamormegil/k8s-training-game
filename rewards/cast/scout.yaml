@@ -1,0 +1,204 @@
+# The Scout (see rewards/STORY.md): a wiry, hooded orc with sallow olive
+# skin, slit eyes under heavy brows, one tusk and a pointed nose, a quiver on
+# his back and a bow. Sneaky and sniggering, and a sore loser. He replaces
+# the Orc Trio's small_ orc (rewards/cast/orc_trio.yaml, kept until the
+# Scenes that use it are redrawn); he is a lone individual, not one of a
+# family. Faces right.
+#
+# Full figures:
+#   standing  11x18, bow held at his side
+#   sneak_a / sneak_b  12x17, creeping crouched, head forward (feet: one
+#             then the other forward)
+#   draw      16x18, bow drawn, arrow nocked, aimed right along y+8; the
+#             arrow's tip is at x+15, y+8
+#   loose     16x18, the string just let go (a straight string, the rear
+#             hand thrown back); place the flying `arrow` (9x3) at x+10,
+#             y+7 and move it right
+#   run_a / run_b  13x18, bolting, bow clutched to his side
+#   fallen    15x12, sat on his rump, dazed, legs out
+#   broken    13x18, snapping the bow in a rage: a splintered half raised
+#             in each fist, mouth open, shouting
+# Props and overlays:
+#   arrow     9x3, a flying arrow, horizontal, pointing right
+#   snigger   7x2, a sneering grin with fangs, over the mouth at head x+2,
+#             head y+6: standing/draw +2,+6; sneak +3,+8; run +4,+7
+palette:
+  S: "#a39b4e"   # skin, sallow olive
+  K: "#1a1a1a"   # brows, mouth, belt, boots
+  Y: "#ffd43b"   # eye glints
+  W: "#f4f1de"   # tusk, bowstring, fletching
+  H: "#4d5c37"   # hood and cloak
+  C: "#7a6240"   # tunic, quiver, breeches
+  N: "#8b5a2b"   # bow, arrow shaft
+  A: "#adb5bd"   # arrowhead
+poses:
+  standing: |
+    ...HHHH....
+    ..HHHHHH...
+    .HHHHHHHH..
+    .HSKKSKKS..
+    .HSYSSSYS..
+    .HSSSSSSSS.
+    W.SWSKKSS..
+    C..SSSSSWN.
+    C.HHHHHHW.N
+    CHHHCCHHW.N
+    CHHHCCHHW.N
+    CHHHCCHHSSN
+    C.KKKKKKW.N
+    .HHHHHHHW.N
+    ...CC.CCW.N
+    ...CC.CCWN.
+    ...CC.CCN..
+    ..KKK.KKK..
+  sneak_a: |
+    ............
+    ............
+    ....HHHH....
+    ...HHHHHH...
+    ..HHHHHHHH..
+    ..HSKKSKKS..
+    ..HSYSSSYS..
+    W.HSSSSSSSS.
+    C.HSWSKKSSN.
+    CHHHSSSSS.N.
+    CHHHCCHHW.N.
+    CHHHCCHHSSN.
+    C.KKKKKKW.N.
+    CHHHHHHHW.N.
+    ...CC..CW.N.
+    ..KKK..KWN..
+    ........N...
+  sneak_b: |
+    ............
+    ............
+    ....HHHH....
+    ...HHHHHH...
+    ..HHHHHHHH..
+    ..HSKKSKKS..
+    ..HSYSSSYS..
+    W.HSSSSSSSS.
+    C.HSWSKKSSN.
+    CHHHSSSSS.N.
+    CHHHCCHHW.N.
+    CHHHCCHHSSN.
+    C.KKKKKKW.N.
+    CHHHHHHHW.N.
+    ...CC.CCW.N.
+    ..KKK.KKWN..
+    ........N...
+  draw: |
+    ...HHHH.........
+    ..HHHHHH........
+    .HHHHHHHH.......
+    .HSKKSKKS...W...
+    .HSYSSSYS..W.N..
+    .HSSSSSSSSW...N.
+    W.SWSKKSSW....N.
+    C..SSSSSW.....N.
+    C.HHHHHWNNNNNNNA
+    CHHHCCHHWSSSSSS.
+    CHHHCCHHHW....N.
+    CHHHCCHHH.W...N.
+    C.KKKKKK...W.N..
+    .HHHHHHHH...W...
+    ...CC.CC........
+    ..CC...CC.......
+    ..CC...CC.......
+    .KKK...KKK......
+  loose: |
+    ...HHHH.........
+    ..HHHHHH........
+    .HHHHHHHH.......
+    .HSKKSKKS...N...
+    .HSYSSSYS...WN..
+    .HSSSSSSSS..W.N.
+    W.SWSKKSS...W.N.
+    C..SSSSS....W.N.
+    C.HHHHHH....W.N.
+    CHHHCCHHHSSSSSS.
+    CHHHCCSHH...W.N.
+    CHHHCSSHH...W.N.
+    C.KKKKKK....WN..
+    .HHHHHHHH...N...
+    ...CC.CC........
+    ..CC...CC.......
+    ..CC...CC.......
+    .KKK...KKK......
+  arrow: |
+    WW.....A.
+    WNNNNNNAA
+    WW.....A.
+  snigger: |
+    SWKWKWS
+    .SKKKS.
+  run_a: |
+    .............
+    .....HHHH....
+    ....HHHHHH...
+    ...HHHHHHHH..
+    ...HSKKSKKS..
+    ...HSYSSSYS..
+    .W.HSSSSSSSS.
+    .C..SWSKKSSN.
+    .C.HHSSSSSSN.
+    .CHHHCCHHW.N.
+    .CHHHCCHHW.N.
+    .CHHHCCHHW.N.
+    .C.KKKKKKW.N.
+    ..HHHHHHHW.N.
+    ..CC....CWN..
+    .CC......NC..
+    CC.......KK..
+    KK...........
+  run_b: |
+    .............
+    .....HHHH....
+    ....HHHHHH...
+    ...HHHHHHHH..
+    ...HSKKSKKS..
+    ...HSYSSSYS..
+    .W.HSSSSSSSS.
+    .C..SWSKKSSN.
+    .C.HHSSSSSSN.
+    .CHHHCCHHW.N.
+    .CHHHCCHHW.N.
+    .CHHHCCHHW.N.
+    .C.KKKKKKW.N.
+    ..HHHHHHHW.N.
+    ..CCC.CCCWN..
+    ..CC...CCN...
+    .KKK..KKK....
+    .KKK..KKK....
+  fallen: |
+    ...HHHH........
+    ..HHHHHH.......
+    .HHHHHHHH......
+    .HSSSSSSS......
+    .HSKSSSKS......
+    WHSSSSSSSS.....
+    C.SWSKKSS......
+    C..SSSSS.......
+    C.HHHHHH.......
+    .HHHCCHHH....KK
+    .HHHCCCCCCCCCKK
+    .HHCCCCCCCCCCCC
+  broken: |
+    ....HHHH.....
+    NW.HHHHHH..WN
+    NWHHHHHHHH.WN
+    N.HSKKSKKS..N
+    N.HSYSSSYS..N
+    N.HSSSSSSSS.N
+    S..SWKKKKS..S
+    S...SKKKS...S
+    SS.HHHHHH..SS
+    .SHHHCCHHH.S.
+    ..HHHCCHHH...
+    ..HHHCCHHH...
+    ...KKKKKK....
+    ..HHHHHHHH...
+    ....CC.CC....
+    ....CC.CC....
+    ....CC.CC....
+    ...KKK.KKK...
