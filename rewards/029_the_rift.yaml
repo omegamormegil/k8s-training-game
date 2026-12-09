@@ -1,106 +1,164 @@
-# Chapter 29, The Portal Opens: crossover. The Wizard (quest) stands at the
-# left and the Captain (starship) at the right, with a gap between them. The
-# Glitch crackles in (a burst of static), stretches up its arms and tears a
-# glowing portal open in the middle, then crackles out; the portal swirls: a
-# big oval with a bright white-and-cyan rim around a violet-magenta-cyan spiral
-# that winds into a white eye (the Portal joins the Cast library here,
-# rewards/cast/portal.yaml). The Wizard and the Captain look in, brows up.
-# big: both step up to the rim and wave, then reach their arms into the portal
-#      and high-five through it (a spark where the hands meet); the portal
-#      glows steady and bright with a halo of sparkles.
-# moderate: both step up and wave, but the portal flickers, dims and shrinks
-#      before they can reach through; it dwindles to a dot and they shrug.
-# poor: the Red Shirt steps out from behind the Captain, strolls up to the
-#      portal, peers in, tips over head first and tumbles in, legs kicking;
-#      the portal shrinks and pops shut, leaving a puff of smoke; the Wizard
-#      blinks and the Captain covers his eyes.
-# The Red Shirt gains two poses, legs_kick_a and legs_kick_b.
+# Chapter 29, The Rift: crossover, and an ACCIDENT. In the engine room the Glitch,
+# loaded with far too much, swells, swells again and pops (static ring), then
+# crumbles into static (a tally mark appears over where it stood: the first
+# restart). Its pop tears a spark in the air at the right: the Portal opens, a
+# big swirling oval (rewards/cast/portal.yaml), and sucks at the Red Shirt, who
+# slides towards it with his mouth open, wind streaks streaming past. A grey
+# handrail runs along the wall behind him. The Wizard is no longer in this Scene.
+# big: he grabs the handrail with both hands and hauls himself back, hand over
+#      hand, as the portal shrinks and pops shut; the Glitch respawns from static,
+#      its tally now two marks, grins sheepishly, and the Red Shirt glares at it.
+# moderate: no rail: he is pulled halfway in, only his legs kicking out of the
+#      portal; the Captain strides up, grabs his ankle and yanks him out,
+#      sprawled on the floor, as the portal shrinks and shuts; the Captain shrugs.
+# poor: he tumbles through, legs kicking, and the portal swirls empty. A quick
+#      cut: a forest, one tree beside him, him blinking at it. Then the portal
+#      spits him out onto the bridge in a dizzy heap, stars circling his head.
+# Uses the Glitch's crash-loop poses (swell, pop, freeze, crumble, tally, respawn)
+# and the Red Shirt's upside_down, arms_up and legs_kick poses; adds no Cast poses.
 theme: crossover
-status: approved
+status: pending
 delay: 0.15
 palette:
-  B: "#3b5bdb"   # the Wizard's sleeve
-  S: "#f1c27d"   # the Wizard's hand
-  Y: "#f2c12e"   # the Captain's sleeve
-  T: "#e8ad84"   # the Captain's hand
-  W: "#f8f9fa"   # sparkle, smoke
-  C: "#22d3ee"   # sparkle
+  R: "#adb5bd"   # handrail
+  r: "#868e96"   # handrail shadow
+  W: "#f8f9fa"   # wind, sparkle, smoke
+  O: "#f2c12e"   # stars
+  H: "#d9692b"   # Red Shirt hair (his prone body)
+  S: "#f6cfae"   # skin
+  m: "#c47b58"   # mouth
+  K: "#1a1a1a"   # eyes, boots, brows
+  Y: "#e03131"   # red shirt
+  D: "#a51d1d"   # shirt shadow
+  P: "#4a4f5c"   # trousers
+  j: "#f2c12e"   # the Captain's sleeve
+  t: "#e8ad84"   # the Captain's hand
+  N: "#2f9e44"   # tree, dark leaves
+  E: "#69db7c"   # tree, light leaves
+  T: "#a0612b"   # trunk
   G: "#6741d9"   # smoke shadow
 sprites:
-  arm_w: |
-    .....SS
-    BBBBBSS
-    BBBBBS.
-  arm_c: |
-    TT.....
-    TTYYYYY
-    .TYYYYY
-  flash: |
-    .W.
-    WCW
-    .W.
+  rail: |
+    RRRRRRRRRRRRRRRRRRRR
+    rrrrrrrrrrrrrrrrrrrr
+  streak: |
+    WW.
+  streak_b: |
+    .WW
+  glare: |
+    KK..KK
   puff: |
     ..WW...
     .WWGW..
     WWGGGW.
     .GGGGG.
-  zap_a: |
-    C...W
-    .W.W.
-    ..C..
-    .W.C.
-    W...C
-  zap_b: |
-    W..C...W
-    .W..W.C.
-    ..C..W..
-    C..W..C.
-    .W..C..W
-    ..C...W.
+  arm: |
+    jjjjjj.
+    jjjjjtt
+  arm_pull: |
+    jjjjjj.
+    jjjjjtt
+    ......t
+  prone_a: |
+    KK............HHHH.
+    .PP...DYYYYYYHHSSSS
+    ..PPPPDYYYYYYHSSKSS
+    ..PPPPDYYYYYY.SSSSm
+    .PP...DYYYYYY..SSS.
+    KP.................
+  prone_b: |
+    ..............HHHH.
+    K.....DYYYYYYHHSSSS
+    PPPPPPDYYYYYYHSSKSS
+    PPPPPPDYYYYYY.SSSSm
+    K.....DYYYYYY..SSS.
+    ...................
+  tree: |
+    ....EEEE....
+    ..EEEEEEEE..
+    .EEEENNEEEE.
+    EEENNNNNEEEE
+    EEENNNNNNEEE
+    EENNNNNNNEEE
+    EEENNNNNNEEE
+    .EEENNNNEEE.
+    ..EEEEEEEE..
+    ....NNNN....
+    .....TT.....
+    .....TT.....
+    .....TT.....
+    .....TT.....
+    ....TTTT....
+    ...TT..TT...
+  heap_body: |
+    ..DYYYYYY.HHH.
+    .SDYYYYYYHSSSS
+    S.DYYYYYYSSKSK
+    ..PPPP....SSm.
+  stars: |
+    O...W...O
+    .W.O...W.
 opening:
-  - wizard.standing@0,2 captain.standing@28,6 zap_b@20,14
-  - portal.spark@21,10 wizard.standing@0,2 captain.standing@28,6 glitch.crackle_a@19,15
-  - portal.open_a@22,11 wizard.standing@0,2 captain.standing@28,6 glitch.hands_up@20,14
-  - portal.open_b@20,8 wizard.standing@0,2 captain.standing@28,6 glitch.hands_up@20,14
-  - portal.open_c@19,5 wizard.standing@0,2 captain.standing@28,6 glitch.hands_up@20,14
-  - portal.swirl_a@17,2 wizard.standing@0,2 wizard.brows@7,9 captain.standing@28,6 glitch.grin@20,15
-  - portal.swirl_b@17,2 wizard.standing@0,2 wizard.brows@7,9 captain.standing@28,6 captain.mouth_open@33,12 glitch.crackle_b@19,15
-  - portal.swirl_c@17,2 wizard.standing@0,2 wizard.brows@7,9 captain.standing@28,6 captain.mouth_open@33,12 zap_a@22,17
-  - portal.swirl_a@17,2 wizard.standing@0,2 wizard.brows@7,9 captain.standing@28,6 captain.mouth_open@33,12
+  - rail@9,7 glitch.hold_full@3,12 red_shirt.standing@14,4
+  - rail@9,7 glitch.swell_a@3,12 red_shirt.standing@14,4
+  - rail@9,7 glitch.swell_a@4,12 red_shirt.standing@14,4 red_shirt.mouth_open@19,10
+  - rail@9,7 glitch.swell_b@2,10 red_shirt.standing@14,4 red_shirt.mouth_open@19,10
+  - rail@9,7 glitch.swell_b@1,10 red_shirt.standing@14,4 red_shirt.mouth_open@19,10
+  - rail@9,7 glitch.swell_b@3,10 red_shirt.standing@14,4 red_shirt.mouth_open@19,10
+  - rail@9,7 glitch.pop@0,8 red_shirt.standing@14,4 portal.spark@32,10
+  - rail@9,7 glitch.freeze@4,13 red_shirt.standing@15,4 portal.open_a@33,11
+  - rail@9,7 glitch.crumble_a@4,13 red_shirt.standing@15,4 portal.open_b@31,8
+  - rail@9,7 glitch.crumble_b@4,13 glitch.tally_1@7,8 red_shirt.standing@16,4 portal.open_c@30,5 streak@25,2
+  - rail@9,7 glitch.crumble_c@4,13 glitch.tally_1@7,8 red_shirt.standing@16,4 red_shirt.mouth_open@21,10 portal.flicker@28,2 streak_b@22,1
+  - glitch.tally_1@7,8 rail@9,7 red_shirt.step_a@17,4 red_shirt.mouth_open@22,10 portal.swirl_a@28,2 streak@18,2 streak@10,14
+  - glitch.tally_1@7,8 rail@9,7 red_shirt.step_b@17,4 red_shirt.mouth_open@22,10 portal.swirl_b@28,2 streak_b@20,1 streak_b@12,17
+  - glitch.tally_1@7,8 rail@9,7 red_shirt.step_a@17,4 red_shirt.mouth_open@22,10 portal.swirl_c@28,2 streak@18,2 streak@11,12
 endings:
   big:
-    - portal.swirl_b@17,2 wizard.standing@0,2 captain.standing@28,6
-    - portal.swirl_c@17,2 wizard.standing@1,2 captain.standing@27,6
-    - portal.swirl_a@17,2 wizard.standing@1,2 wizard.shrug_right@16,13 captain.wave@27,6
-    - portal.swirl_b@17,2 wizard.standing@1,2 wizard.shrug_left@2,13 captain.standing@27,6
-    - portal.swirl_c@17,2 wizard.standing@1,2 wizard.shrug_right@16,13 captain.wave@27,6
-    - portal.swirl_a@17,2 wizard.standing@1,2 captain.standing@27,6 arm_w@15,13 arm_c@26,13
-    - portal.swirl_b@17,2 wizard.standing@1,2 captain.standing@27,6 arm_w@16,13 arm_c@23,13 flash@21,10
-    - portal.glow@16,1 wizard.standing@1,2 captain.standing@27,6 arm_w@16,13 arm_c@23,13 flash@21,10
-    - portal.glow@16,1 wizard.standing@1,2 captain.standing@27,6 arm_w@16,13 arm_c@23,13
-    - portal.glow@16,1 wizard.standing@1,2 captain.standing@27,6 arm_w@16,13 arm_c@23,13 flash@21,10
-    - portal.glow@16,1 wizard.standing@1,2 captain.standing@27,6 arm_w@16,13 arm_c@23,13
+    - glitch.tally_1@7,8 rail@9,7 red_shirt.arms_up@17,4 portal.swirl_a@28,2 streak@12,3 streak@14,16
+    - glitch.tally_1@7,8 rail@9,7 red_shirt.arms_up@17,4 red_shirt.mouth_open@22,10 portal.swirl_b@28,2 streak_b@10,12
+    - glitch.tally_1@7,8 rail@9,7 red_shirt.arms_up@16,4 red_shirt.mouth_open@21,10 portal.swirl_c@28,2 streak@12,3
+    - glitch.tally_1@7,8 rail@9,7 red_shirt.arms_up@16,4 portal.swirl_a@28,2 streak@10,16
+    - glitch.tally_1@7,8 rail@9,7 red_shirt.arms_up@15,4 red_shirt.mouth_open@20,10 portal.swirl_b@28,2 streak_b@12,3
+    - glitch.tally_1@7,8 rail@9,7 red_shirt.arms_up@14,4 portal.swirl_c@28,2
+    - glitch.tally_1@7,8 rail@9,7 red_shirt.arms_up@14,4 portal.shrink_a@30,5
+    - glitch.tally_1@7,8 rail@9,7 red_shirt.arms_up@14,4 portal.shrink_b@31,8
+    - glitch.tally_1@7,8 rail@9,7 red_shirt.arms_up@14,4 portal.shrink_c@33,11
+    - glitch.tally_1@7,8 rail@9,7 red_shirt.arms_up@14,4 portal.pop@30,9
+    - glitch.tally_1@7,8 rail@9,7 red_shirt.standing@14,4 red_shirt.mouth_open@19,10
+    - glitch.tally_1@7,8 rail@9,7 glitch.respawn_a@4,13 red_shirt.standing@14,4
+    - glitch.tally_1@7,8 rail@9,7 glitch.respawn_b@4,13 red_shirt.standing@14,4
+    - glitch.tally_2@6,8 rail@9,7 glitch.standing@4,13 red_shirt.standing@14,4
+    - glitch.tally_2@6,8 rail@9,7 glitch.grin@4,13 red_shirt.standing@14,4
+    - glitch.tally_2@6,8 rail@9,7 glitch.grin@4,13 red_shirt.standing@14,4 glare@17,7 red_shirt.mouth_open@19,10
+    - glitch.tally_2@6,8 rail@9,7 glitch.grin@4,13 red_shirt.standing@14,4 glare@17,7 red_shirt.mouth_open@19,10
+    - glitch.tally_2@6,8 rail@9,7 glitch.crackle_a@4,13 red_shirt.standing@14,4 glare@17,7 red_shirt.mouth_open@19,10
+    - glitch.tally_2@6,8 rail@9,7 glitch.slump@4,13 red_shirt.standing@14,4 glare@17,7 red_shirt.mouth_open@19,10
+    - glitch.tally_2@6,8 rail@9,7 glitch.slump@4,13 red_shirt.standing@14,4 glare@17,7 red_shirt.mouth_open@19,10
+    - glitch.tally_2@6,8 rail@9,7 glitch.slump@4,13 red_shirt.standing@14,4 glare@17,7 red_shirt.mouth_open@19,10
   moderate:
-    - portal.swirl_b@17,2 wizard.standing@1,2 captain.standing@27,6
-    - portal.swirl_c@17,2 wizard.standing@1,2 wizard.shrug_right@16,13 captain.wave@27,6
-    - portal.swirl_a@17,2 wizard.standing@1,2 wizard.shrug_left@2,13 captain.standing@27,6
-    - portal.swirl_b@17,2 wizard.standing@1,2 wizard.shrug_right@16,13 captain.wave@27,6
-    - portal.flicker@17,2 wizard.standing@1,2 wizard.shrug_left@2,13 captain.standing@27,6
-    - portal.swirl_c@17,2 wizard.standing@1,2 wizard.shrug_right@16,13 captain.wave@27,6
-    - portal.shrink_a@19,5 wizard.standing@1,2 captain.standing@27,6
-    - portal.shrink_b@20,8 wizard.standing@1,2 captain.standing@27,6
-    - portal.shrink_c@22,11 wizard.standing@1,2 wizard.shrug_left@2,13 wizard.shrug_right@16,13 captain.shrug@27,6
-    - portal.shrink_c@22,11 wizard.standing@1,2 wizard.shrug_left@2,13 wizard.shrug_right@16,13 captain.shrug@27,6 wizard.blink@8,10
+    - rail@9,7 glitch.tally_1@7,8 red_shirt.arms_up@19,4 portal.swirl_a@28,2 streak@12,6
+    - rail@9,7 glitch.tally_1@7,8 red_shirt.arms_up@22,3 portal.swirl_b@28,2 streak_b@12,10
+    - rail@9,7 glitch.tally_1@7,8 red_shirt.upside_down@24,3 portal.swirl_c@28,2
+    - glitch.tally_1@7,8 prone_a@21,10 portal.swirl_a@28,2 captain.step_a@1,4
+    - glitch.tally_1@7,8 prone_b@21,10 portal.swirl_b@28,2 captain.step_b@4,4
+    - glitch.tally_1@7,8 prone_a@21,10 portal.swirl_c@28,2 captain.standing@5,4 arm@16,12
+    - glitch.tally_1@7,8 prone_b@21,10 portal.swirl_a@28,2 captain.standing@5,4 arm@16,12
+    - glitch.tally_1@7,8 prone_b@17,10 portal.shrink_a@30,5 captain.standing@2,4 arm@13,12
+    - glitch.tally_1@7,8 prone_a@13,15 portal.shrink_b@31,8 captain.standing@2,4 arm@13,12
+    - glitch.tally_1@7,8 portal.pop@30,9 captain.standing@4,4 prone_b@12,16
+    - glitch.tally_1@7,8 captain.shrug@4,4 prone_b@12,16
+    - glitch.tally_1@7,8 captain.shrug@4,4 prone_b@12,16
   poor:
-    - portal.swirl_a@17,2 red_shirt.step_a@25,6 wizard.standing@0,2 captain.standing@28,6
-    - portal.swirl_b@17,2 red_shirt.step_b@21,6 wizard.standing@0,2 captain.standing@28,6
-    - portal.swirl_c@17,2 red_shirt.step_a@18,6 wizard.standing@0,2 captain.standing@28,6
-    - portal.swirl_a@17,2 red_shirt.standing@17,6 red_shirt.mouth_open@22,12 wizard.standing@0,2 wizard.brows@7,9 captain.standing@28,6 captain.mouth_open@33,12
-    - portal.swirl_b@17,2 red_shirt.upside_down@17,2 wizard.standing@0,2 wizard.brows@7,9 captain.standing@28,6 captain.mouth_open@33,12
-    - portal.swirl_c@17,2 red_shirt.legs_kick_a@19,7 wizard.standing@0,2 wizard.brows@7,9 captain.standing@28,6 captain.mouth_open@33,12
-    - portal.swirl_a@17,2 red_shirt.legs_kick_b@19,9 wizard.standing@0,2 wizard.brows@7,9 captain.standing@28,6 captain.mouth_open@33,12
-    - portal.swirl_b@17,2 red_shirt.legs_kick_a@19,11 wizard.standing@0,2 captain.standing@28,6
-    - portal.shrink_a@19,5 wizard.standing@0,2 captain.standing@28,6
-    - portal.shrink_b@20,8 wizard.standing@0,2 captain.standing@28,6
-    - portal.pop@19,9 wizard.standing@0,2 captain.standing@28,6
-    - puff@21,19 wizard.standing@0,2 wizard.blink@7,10 captain.facepalm@28,6
+    - rail@9,7 glitch.tally_1@7,8 red_shirt.arms_up@19,4 portal.swirl_a@28,2 streak@12,6
+    - rail@9,7 glitch.tally_1@7,8 red_shirt.upside_down@23,3 portal.swirl_b@28,2
+    - glitch.tally_1@7,8 prone_a@19,10 portal.swirl_c@28,2
+    - glitch.tally_1@7,8 prone_b@21,10 portal.swirl_a@28,2
+    - glitch.tally_1@7,8 portal.swirl_b@28,2
+    - red_shirt.standing@8,4 tree@22,2
+    - red_shirt.standing@8,4 red_shirt.blink@10,8 tree@22,2
+    - red_shirt.standing@8,4 tree@22,2
+    - portal.swirl_c@28,2 red_shirt.upside_down@20,3
+    - glitch.tally_1@7,8 portal.pop@30,9 red_shirt.legs_kick_a@14,12 heap_body@14,18
+    - glitch.tally_1@7,8 red_shirt.legs_kick_b@14,12 heap_body@14,18 stars@20,15
+    - glitch.tally_1@7,8 red_shirt.legs_kick_b@14,12 heap_body@14,18 stars@20,15
