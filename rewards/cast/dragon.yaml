@@ -13,7 +13,8 @@
 # - on `head_up`, the eye, at dx+26, dy+7: `up_eye_shut` (two rows);
 #   `up_yawn`, its jaw dropped open in a yawn, at dx+32, dy+3.
 # Chapter 43 adds `sit` and its overlays (see the comment before `sit`).
-# Chapter 53 adds `fly_up_l` and `fly_down_l`, the flying poses facing left.
+# Chapter 53 adds `fly_up_l` and `fly_down_l`, the flying poses facing left,
+# and `loop_dive`, `loop_back`, `loop_climb` for a loop-the-loop.
 palette:
   P: "#8b1e1e"   # scales
   p: "#561010"   # scale shadow, outline
@@ -250,3 +251,63 @@ poses:
     .....pWWpWWppp.ppp....
     .......pWWWp..........
     ........ppp...........
+  # Chapter 53: `fly_up_l` turned for a loop-the-loop: `loop_dive` (11 x 22, head down),
+  # `loop_back` (22 x 11, upside down, heading right) and `loop_climb` (11 x 22, head up).
+  loop_dive: |
+    ........p..
+    .......pPp.
+    .......PPp.
+    ......pPPP.
+    ......pPPPp
+    ......pPPpp
+    WW....pPPpp
+    .WW...PPYp.
+    .pWp.pPPYYp
+    ..pWpWPPYYp
+    ..WWWWPPYYp
+    ..WWWWPPYYp
+    WWWWWpPPYYp
+    .WppppPPYpp
+    .p...pPPPp.
+    ...pppPPPp.
+    ..pPPPPPPPp
+    ..PwPPPPpPp
+    .HPKPYpp.p.
+    .HPPPYp....
+    ..pPpp.....
+    ...pp......
+  loop_back: |
+    ....ppp.pppppp..pp....
+    .ppPPpppYYYYYpppPPp...
+    pPPPPPPYYYYYYYPPPp....
+    .pPPPPPPPPPPPPPPPPp...
+    ...ppppPPPPPPPPPPPpp..
+    ........pWWWppppPPYYp.
+    .........pWWWp.pPPPPpp
+    ........pWWWWp.pPwKPPp
+    .......WWpWWWp..pPPPp.
+    ......WWp...WWp...HH..
+    ......W.....W.........
+  loop_climb: |
+    ......pp...
+    .....ppPp..
+    ....pYPPPH.
+    .p.ppYPKPH.
+    pPpPPPPwP..
+    pPPPPPPPp..
+    .pPPPppp...
+    .pPPPp...p.
+    ppYPPppppW.
+    pYYPPpWWWWW
+    pYYPPWWWW..
+    pYYPPWWWW..
+    pYYPPWpWp..
+    pYYPPp.pWp.
+    .pYPP...WW.
+    ppPPp....WW
+    ppPPp......
+    pPPPp......
+    .PPPp......
+    .pPP.......
+    .pPp.......
+    ..p........

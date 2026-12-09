@@ -1,232 +1,198 @@
-# Chapter 53: the Red Dragon swoops on a siege. Two Skeleton soldiers push a
-# battering ram (a big log on wheels) toward the gate at the left, over the
-# heroes' banner; the Wizard hides behind the wall.
-# big: the Dragon torches the ram, one Skeleton falls apart and the other runs,
-#      the Dragon flies off to circle round, then swoops low over the gate wall
-#      and snatches the Wizard's hat (it pokes above the wall), flies off with
-#      it, and the Wizard's bald head pops up, indignant.
-# moderate: it torches the ram and the Skeletons flee, but it also singes the
-#      gate (scorch marks and a lick of flame).
-# poor: it torches the ram, then the heroes' banner on the wall too, and in
-#      the chaos the Green Dragon slithers past with the treasure chest.
-# Deviation from the outline: the Brute is not in this Scene. The Dragon, the
-# Wizard, the Skeleton and the Green Dragon already use up the 24-colour
-# limit, so two Skeleton soldiers push the ram instead of the Brute and one.
-# The Dragon, Skeletons, Wizard and Green Dragon are from the Cast library;
-# the wall, gate, ram, banner, fire, smoke and chest are the Scene's own.
+# Chapter 53: the Brute rams a gate with a big battering ram (a log with a steel
+# cap); the Red Dragon swoops in from above and sets things right.
+# big: a long jet of fire torches the ram to ash; the Brute flees with his
+#      rump smoking, and the Dragon does a loop-the-loop.
+# moderate: a short burst sets the ram's end alight; the Brute drops it and
+#      backs off.
+# poor: the Dragon sneezes a puff of smoke instead of fire; the Brute shrugs
+#      and keeps ramming.
+# Simplified (redo): no heroes, Skeletons, banner or treasure. The Brute and the
+# Dragon are from the Cast library; the gate, ram, fire and smoke are the Scene's own.
 theme: quest
-status: tossed
-note: "too much happening, unclear"
+status: pending
 delay: 0.18
 palette:
-  s: "#6f7882"
-  t: "#8a8470"
-  b: "#c9c2a6"
+  d: "#6f7882"
+  t: "#9aa0a6"
+  w: "#5c3d1e"
+  r: "#8a5a2b"
   K: "#1a1a1a"
-  w: "#5a3a22"
-  r: "#b4693c"
-  R: "#561010"
-  O: "#ff3030"
+  m: "#8a5a2b"
+  h: "#b9854a"
+  S: "#ced4da"
+  s: "#6c757d"
+  F: "#f76707"
   y: "#ffd43b"
-  B: "#3b5bdb"
-  D: "#24389c"
+  g: "#adb5bd"
+  a: "#495057"
 sprites:
-  wall: |
-    ssss............ssss
-    bbbbbbbbbbbbbbbbbbbb
-    tsssKwwwwKsssssstsss
-    sssKwwKKwwKstsssssss
-    tttKrrKKrrKttttttttt
-    sssKwwKKwwKstsssssss
-    tssKwwKKwwKssssstsss
-    tttKwwKKwwKttttttttt
-    tssKwwKKwwKssssstsss
-    sssKrrKKrrKstsssssss
-    tttKwwKKwwKttttttttt
-    sssKwwKKwwKstsssssss
-    tssKwwKKwwKssssstsss
-    tttKwwKKwwKttttttttt
-    tssKwwKKwwKssssstsss
-  scorch: |
-    .KKKKKKK.
-    KKRKKKKKK
-    .KKKRKKK.
-    ..KK.KK..
-  scorch_flame: |
-    ..O..
-    .OyO.
-    OyyyO
-  banner: |
-    wDDDDD
-    wBBBBB
-    wBByBB
-    wBBBBB
-    wBB.BB
-    w.....
-    w.....
-    w.....
-    w.....
-  banner_burnt: |
-    wK....
-    wKK...
-    w.K...
-    w.....
-    w.....
-    w.....
-    w.....
-    w.....
-    w.....
-  banner_fire_a: |
-    .y.O.O
-    OyOyyO
-    OyyOyO
-    .OyyO.
-  banner_fire_b: |
-    O.O.y.
-    .OyyyO
-    OyyOyy
-    yOyyO.
+  gate: |
+    d.dd.d
+    tttttt
+    twwKwt
+    twwKwt
+    tKKKKt
+    twwKwt
+    twwKwt
+    twwKwt
+    tKKKKt
+    twwKwt
+    twwKwt
+    twwKwt
+    tKKKKt
+    tttttt
+  gate_hit: |
+    .d.dd.
+    .ttttt
+    .twwKw
+    .twwKw
+    .tKKKK
+    .twwKw
+    .twwKw
+    .twwKw
+    .tKKKK
+    .twwKw
+    .twwKw
+    .twwKw
+    .tKKKK
+    .ttttt
   ram: |
-    .bb.rrrrrrrrrr
-    bbswwwwwwwwwww
-    bbsrwwrwwwwrww
-    bbswwwwwwwwwww
-    .bsKKKKKKKKKKK
-    ..KwwwwwwwwwwK
-    ..KKKK...KKKK.
-    .KttttK.KttttK
-    .KttttK.KttttK
-    ..KKKK...KKKK.
-  ram_burnt: |
-    .tt.KRKKKRKKKK
-    ttsKKwKKKKKwKK
-    ttsKwKKwKKRKKw
-    ttsKKKwKKKwKKK
-    .tsKKKKKKKKKKK
-    ..KwKKKwKKKwKK
-    ..KKKK...KKKK.
-    .KttttK.KttttK
-    .KttttK.KttttK
-    ..KKKK...KKKK.
-  ram_embers: |
-    ..O.....O.O.
-  fire_a: |
-    ....y.....O.
-    ...yO..O.OyO
-    .O.OyO.yOyyO
-    .OyOyyOOyyyO
-    OyyyyyyyyyyO
-    .OyyOyyOyOO.
-  fire_b: |
-    .O.....y....
-    OyO.O.OyO...
-    OyOOyOyyyO.O
-    OyyyOyyOyyOO
-    .yyyyyyyyyyO
-    OyOyyOyyOyO.
-  smoke_a: |
-    ..tt.
-    .tbbt
-    tbbbt
-    .ttt.
-  smoke_b: |
-    .tt..
-    tbbt.
-    tbbbt
-    .tbt.
-  jet_a: |
-    ...OOO.
-    ..OyyO.
-    .OyyyOO
-    OyyyyO.
-    .OyyO..
-    ..OO...
-  jet_b: |
-    ..OOO..
-    ..OyyO.
-    OOyyyO.
-    .OyyyyO
-    ..OyyO.
-    ...OO..
-  jet_l_a: |
-    ...OO..
-    .OOyyOO
-    OyyyyyO
-    .OOyyOO
-    ...OO..
-  jet_l_b: |
-    ..O.OO.
-    OOyyyyO
-    OyyyyyO
-    OOyyyOO
-    ..OOO..
-  hat_peek: |
-    .......B.....
-    ......BB.....
-    .....BBB.....
-    ....BByBB....
-    ...BBBBBBB...
-    ..BBBBBBBBB..
-    DDDDDDDDDDDDD
-  hat_small: |
-    ...B...
-    ..BBB..
-    .BByBB.
-    DDDDDDD
-  chest: |
-    .wwww.
-    wrrrrw
-    wwyyww
-    wwwwww
-  huff: |
-    t.t
-    .t.
-    t.t
+    SSSshhhhhhhhhhhhhhhh
+    SSSsmmmwwmmmmmwwmmmm
+    SSSsmmmwwmmmmmwwmmmm
+    sssswwwwwwwwwwwwwwww
+  ram_char: |
+    SSSsaaaaaaaaaaaaaaaa
+    SSSsaaaKKaaaaaKKaaaa
+    SSSsaaaKKaaaaaKKaaaa
+    ssssKKKKKKKKKKKKKKKK
+  ram_bits: |
+    ..Ss...a.a..a....a..
+    ...s.aa..a..aa.a....
+    SSsaKa.aaKa.a..aKa..
+    ss.aaKKaaaKKaaKaaa..
+  flames_a: |
+    .F...F..F...F...F...
+    FyF.FyF.FyF.FyF.FyF.
+    FyyFFyyFFyyFFyyFFyyF
+  flames_b: |
+    ..F...F..F...F...F..
+    ..yF.FyF.FyF.FyF.FyF
+    yFFyyFFyyFFyyFFyyFFy
+  flames_s: |
+    .F.F.
+    FyFyF
+    FyyyF
+  flames_s2: |
+    F...F.
+    FyF.Fy
+    FyyFyy
+  jet_short: |
+    .FF.
+    FyyF
+    .FyF
+    FyyF
+  jet_short2: |
+    ..F.
+    .FyF
+    .FyF
+    FyyF
+  jet: |
+    .FF.
+    FyyF
+    .FyF
+    FyyF
+    .FyF
+    FyyF
+    FyyF
+    FyyF
+  jet2: |
+    .FF.
+    .yyF
+    FyyF
+    FyF.
+    FyyF
+    .FyF
+    FyyF
+    FyyF
+  star: |
+    y.y.y
+    .yyy.
+    yyyyy
+    .yyy.
+    y.y.y
+  puff_s: |
+    .gg.
+    gggg
+    .gg.
+  puff: |
+    .ggg.
+    ggggg
+    ggggg
+    .ggg.
+  puff_l: |
+    ..gg..
+    .gggg.
+    gggggg
+    .gggg.
+  smoke: |
+    .g.
+    ggg
+    .g.
+  rump_fire: |
+    .F.
+    FyF
+  ash: |
+    ...aa.a...aa...
+    ..aaaaaaaaaaaa.
+    aaFaagaaaaFaaag
+  wisp: |
+    .g..
+    ..g.
+    .g..
 opening:
-  - wall@0,9 banner@1,0 ram@9,14 skeleton_soldier.march_b_l@26,4 skeleton_soldier.march_a_l@21,4
-  - wall@0,9 banner@1,0 ram@7,14 skeleton_soldier.march_a_l@26,4 skeleton_soldier.march_b_l@19,4
-  - wall@0,9 banner@1,0 ram@5,14 skeleton_soldier.march_b_l@26,4 skeleton_soldier.march_a_l@17,4
-  - wall@0,9 banner@1,0 ram@3,14 skeleton_soldier.march_a_l@26,4 skeleton_soldier.march_b_l@15,4
-  - wall@0,9 banner@1,0 dragon.fly_up_l@17,0 ram@3,14 skeleton_soldier.standing_l@26,4 skeleton_soldier.standing_l@15,4
-  - wall@0,9 banner@1,0 dragon.fly_down_l@12,1 ram@3,14 skeleton_soldier.standing_l@26,4 skeleton_soldier.standing_l@15,4
-  - wall@0,9 banner@1,0 dragon.fly_up_l@8,0 ram@3,14 skeleton_soldier.standing_l@26,4 skeleton_soldier.standing_l@15,4
+  - gate@0,10 ram@8,13 brute.empty_l@22,4
+  - gate_hit@0,10 ram@6,13 brute.empty_l@20,4 star@4,11
+  - gate@0,10 ram@8,13 brute.empty_l@22,4
+  - gate_hit@0,10 dragon.fly_down_l@18,0 ram@6,13 brute.empty_l@20,4 star@4,11
+  - gate@0,10 dragon.fly_up_l@13,0 ram@8,13 brute.empty_l@22,4
+  - gate@0,10 dragon.fly_down_l@8,0 ram@6,13 brute.empty_l@20,4
 endings:
   big:
-    - wall@0,9 banner@1,0 dragon.fly_up_l@8,0 jet_a@3,6 ram@3,14 fire_a@5,8 skeleton_soldier.standing_l@26,4 skeleton_soldier.block_l@15,4
-    - wall@0,9 banner@1,0 dragon.fly_up_l@8,0 jet_b@3,6 ram@3,14 fire_b@5,8 skeleton_soldier.unarmed_run_a@26,4 skeleton_soldier.headless_l@15,4 skeleton_soldier.skull@20,1
-    - wall@0,9 banner@1,0 dragon.fly_up_l@8,0 jet_a@3,6 ram@3,14 fire_a@5,8 skeleton_soldier.unarmed_run_b@26,4 skeleton_soldier.headless_l@15,4 skeleton_soldier.skull@27,8
-    - wall@0,9 banner@1,0 dragon.fly_up_l@8,0 ram_burnt@3,14 ram_embers@5,13 smoke_a@8,8 skeleton_soldier.bone_pile@15,14 skeleton_soldier.skull@31,16 skeleton_soldier.loose_bone@28,21
-    - wall@0,9 banner@1,0 ram_burnt@3,14 ram_embers@5,13 smoke_b@8,7 skeleton_soldier.bone_pile@15,14 skeleton_soldier.loose_bone@28,21 skeleton_soldier.skull@31,16
-    - hat_peek@3,3 wall@0,9 banner@1,0 dragon.fly_up_l@17,0 ram_burnt@3,14 ram_embers@5,13 skeleton_soldier.bone_pile@15,14 skeleton_soldier.loose_bone@28,21 skeleton_soldier.skull@31,16
-    - hat_peek@3,3 wall@0,9 banner@1,0 dragon.fly_down_l@12,0 ram_burnt@3,14 ram_embers@5,13 skeleton_soldier.bone_pile@15,14 skeleton_soldier.loose_bone@28,21 skeleton_soldier.skull@31,16
-    - hat_peek@3,3 wall@0,9 banner@1,0 dragon.fly_down_l@7,1 ram_burnt@3,14 ram_embers@5,13 skeleton_soldier.bone_pile@15,14 skeleton_soldier.loose_bone@28,21 skeleton_soldier.skull@31,16
-    - wall@0,9 banner@1,0 hat_small@2,3 dragon.fly_up_l@7,1 ram_burnt@3,14 ram_embers@5,13 skeleton_soldier.bone_pile@15,14 skeleton_soldier.loose_bone@28,21 skeleton_soldier.skull@31,16
-    - wall@0,9 banner@1,0 hat_small@1,2 dragon.fly_up_l@6,0 ram_burnt@3,14 ram_embers@5,13 skeleton_soldier.bone_pile@15,14 skeleton_soldier.loose_bone@28,21 skeleton_soldier.skull@31,16
-    - wall@0,9 banner@1,0 hat_small@0,2 dragon.fly_up_l@5,0 ram_burnt@3,14 ram_embers@5,13 skeleton_soldier.bone_pile@15,14 skeleton_soldier.loose_bone@28,21 skeleton_soldier.skull@31,16
-    - wall@0,9 banner@1,0 ram_burnt@3,14 ram_embers@5,13 skeleton_soldier.bone_pile@15,14 skeleton_soldier.loose_bone@28,21 skeleton_soldier.skull@31,16
-    - wizard.standing_hatless@0,2 wall@0,9 banner@1,0 ram_burnt@3,14 ram_embers@5,13 skeleton_soldier.bone_pile@15,14 skeleton_soldier.loose_bone@28,21 skeleton_soldier.skull@31,16
-    - wizard.standing_hatless@0,1 wall@0,9 banner@1,0 ram_burnt@3,14 ram_embers@5,13 skeleton_soldier.bone_pile@15,14 skeleton_soldier.loose_bone@28,21 skeleton_soldier.skull@31,16
-    - wizard.standing_hatless@0,0 wizard.brows@7,7 wall@0,9 banner@1,0 ram_burnt@3,14 ram_embers@5,13 skeleton_soldier.bone_pile@15,14 skeleton_soldier.loose_bone@28,21 skeleton_soldier.skull@31,16
-    - wizard.standing_hatless@0,0 wizard.brows@7,7 huff@16,5 wall@0,9 banner@1,0 ram_burnt@3,14 ram_embers@5,13 skeleton_soldier.bone_pile@15,14 skeleton_soldier.loose_bone@28,21 skeleton_soldier.skull@31,16
-    - wizard.standing_hatless@0,0 wizard.brows@7,7 huff@16,4 huff@13,0 wall@0,9 banner@1,0 ram_burnt@3,14 ram_embers@5,13 skeleton_soldier.bone_pile@15,14 skeleton_soldier.loose_bone@28,21 skeleton_soldier.skull@31,16
+    - gate@0,10 dragon.fly_up_l@8,0 ram@6,13 brute.empty_l@20,4 jet_short@6,5
+    - gate@0,10 dragon.fly_down_l@8,0 ram@6,13 brute.empty_l@20,4 jet@6,5 flames_s@6,11
+    - gate@0,10 dragon.fly_up_l@8,0 ram@6,13 brute.empty_l@20,4 jet2@6,5 flames_a@6,10
+    - gate@0,10 dragon.fly_down_l@8,0 ram@6,13 brute.empty_l@20,4 jet@6,5 flames_b@6,10
+    - gate@0,10 dragon.fly_up_l@8,0 ram_char@6,13 brute.empty_l@20,4 jet2@6,5 flames_a@6,10
+    - gate@0,10 dragon.fly_down_l@8,0 ram_char@6,13 brute.empty_l@20,3 flames_b@6,10 smoke@12,7
+    - gate@0,10 dragon.fly_up_l@8,0 ram_bits@6,13 brute.empty_l@20,4 flames_s@9,11 ash@10,21
+    - gate@0,10 dragon.fly_down_l@8,0 ash@10,21 brute.run_a@22,4 rump_fire@24,18 smoke@19,17 puff_s@10,12
+    - gate@0,10 dragon.fly_up_l@8,0 ash@10,21 brute.run_b_cut11@29,4 rump_fire@31,18 smoke@26,16 smoke@22,18
+    - gate@0,10 dragon.fly_down_l@8,0 ash@10,21 brute.run_a_cut5@35,4 rump_fire@37,18 smoke@32,16 puff_s@27,14
+    - gate@0,10 dragon.fly_up_l@8,0 ash@10,21 wisp@12,17 puff_l@30,13
+    - gate@0,10 ash@10,21 dragon.fly_down_l@6,0
+    - gate@0,10 ash@10,21 dragon.loop_dive@7,1
+    - gate@0,10 ash@10,21 dragon.loop_back@14,12
+    - gate@0,10 ash@10,21 dragon.loop_climb@27,1
+    - gate@0,10 ash@10,21 dragon.fly_up_l@14,0
+    - gate@0,10 ash@10,21 dragon.fly_down_l@8,0 wisp@12,17 puff_s@3,5
+    - gate@0,10 ash@10,21 dragon.fly_up_l@8,0 wisp@12,16
   moderate:
-    - wall@0,9 banner@1,0 dragon.fly_up_l@8,0 jet_a@3,6 ram@3,14 fire_a@5,8 skeleton_soldier.unarmed_run_a@26,4 skeleton_soldier.block_l@15,4
-    - wall@0,9 banner@1,0 dragon.fly_up_l@8,0 jet_b@3,6 ram@3,14 fire_b@5,8 skeleton_soldier.unarmed_run_a@17,4
-    - wall@0,9 banner@1,0 dragon.fly_up_l@8,0 jet_a@3,6 ram@3,14 fire_a@5,8 skeleton_soldier.unarmed_run_b@22,4
-    - wall@0,9 banner@1,0 dragon.fly_up_l@8,0 ram_burnt@3,14 ram_embers@5,13 smoke_a@8,8 skeleton_soldier.unarmed_run_a@26,4
-    - wall@0,9 banner@1,0 dragon.fly_up_l@8,0 jet_a@2,6 ram_burnt@3,14 ram_embers@5,13
-    - wall@0,9 scorch@2,10 banner@1,0 dragon.fly_up_l@8,0 jet_b@2,6 ram_burnt@3,14 ram_embers@5,13
-    - wall@0,9 scorch@2,10 scorch_flame@4,7 banner@1,0 dragon.fly_up_l@8,0 ram_burnt@3,14 ram_embers@5,13 smoke_a@8,6
-    - wall@0,9 scorch@2,10 scorch_flame@5,8 banner@1,0 dragon.fly_up_l@8,0 ram_burnt@3,14 ram_embers@5,13 smoke_b@8,5
-    - wall@0,9 scorch@2,10 scorch_flame@4,8 banner@1,0 dragon.fly_up_l@8,0 ram_burnt@3,14 ram_embers@5,13 smoke_a@9,6
+    - gate@0,10 dragon.fly_up_l@8,0 ram@6,13 brute.empty_l@20,4 jet_short@6,5
+    - gate@0,10 dragon.fly_down_l@8,0 ram@6,13 brute.empty_l@20,4 jet_short@6,5 flames_s@6,11
+    - gate@0,10 dragon.fly_up_l@8,0 ram@6,13 brute.empty_l@20,3 flames_s2@6,11
+    - gate@0,10 dragon.fly_down_l@8,0 ram@6,17 brute.empty_l@20,4 flames_s2@6,14
+    - gate@0,10 dragon.fly_up_l@8,0 ram@6,20 brute.walk_a_l@21,4 flames_s2@6,17
+    - gate@0,10 dragon.fly_down_l@8,0 ram@6,20 brute.walk_b_l@22,4 flames_s@6,18
+    - gate@0,10 dragon.fly_up_l@8,0 ram@6,20 brute.empty_l@22,4 flames_s2@6,17
+    - gate@0,10 dragon.fly_down_l@8,0 ram@6,20 brute.empty_l@22,4 wisp@7,14 flames_s@6,18
   poor:
-    - wall@0,9 banner@1,0 dragon.fly_up_l@8,0 jet_a@3,6 ram@3,14 fire_a@5,8 skeleton_soldier.unarmed_run_a@26,4 skeleton_soldier.block_l@15,4
-    - wall@0,9 banner@1,0 dragon.fly_up_l@8,0 jet_b@3,6 ram@3,14 fire_b@5,8 skeleton_soldier.unarmed_run_b@18,4
-    - wall@0,9 banner@1,0 dragon.fly_up_l@8,0 jet_l_a@1,3 banner_fire_a@1,0 ram_burnt@3,14 ram_embers@5,13 skeleton_soldier.unarmed_run_a@24,4
-    - wall@0,9 banner@1,0 dragon.fly_up_l@8,0 jet_l_b@1,3 banner_fire_b@1,0 ram_burnt@3,14 ram_embers@5,13
-    - wall@0,9 banner_burnt@1,0 ram_burnt@3,14 ram_embers@5,13 dragon.fly_up_l@8,0 smoke_a@8,8
-    - wall@0,9 banner_burnt@1,0 ram_burnt@3,14 ram_embers@5,13 dragon.fly_up_l@8,0 chest@31,15 green_dragon.carry_a@0,8
-    - wall@0,9 banner_burnt@1,0 ram_burnt@3,14 ram_embers@5,13 dragon.fly_up_l@8,0 chest@32,15 green_dragon.carry_b@1,8
-    - wall@0,9 banner_burnt@1,0 ram_burnt@3,14 ram_embers@5,13 dragon.fly_up_l@8,0 chest@33,15 green_dragon.carry_a@2,8
-    - wall@0,9 banner_burnt@1,0 ram_burnt@3,14 ram_embers@5,13 dragon.fly_up_l@8,0 chest@34,15 green_dragon.carry_b@3,8
-    - wall@0,9 banner_burnt@1,0 ram_burnt@3,14 ram_embers@5,13 dragon.fly_up_l@8,0 chest@34,15 green_dragon.carry_a@3,8
+    - gate@0,10 dragon.fly_down_l@8,0 ram@6,13 brute.empty_l@20,4
+    - gate@0,10 dragon.fly_up_l@8,0 ram@6,13 brute.empty_l@20,4 dragon.fly_sneeze@11,3 puff_s@5,5
+    - gate@0,10 dragon.fly_up_l@8,0 ram@6,13 brute.empty_l@20,4 dragon.fly_eyes_shut@11,3 puff@3,5
+    - gate@0,10 dragon.fly_down_l@8,0 ram@6,13 brute.empty_l@20,3 dragon.fly_eyes_shut@11,2 puff_l@2,7
+    - gate@0,10 dragon.fly_up_l@8,0 ram@6,13 brute.empty_l@20,4 puff_l@5,9
+    - gate@0,10 dragon.fly_down_l@8,0 ram@8,13 brute.empty_l@22,4 puff_s@6,10
+    - gate_hit@0,10 dragon.fly_up_l@8,0 ram@6,13 brute.empty_l@20,4 star@4,11
+    - gate@0,10 dragon.fly_down_l@8,0 ram@8,13 brute.empty_l@22,4
+    - gate_hit@0,10 dragon.fly_up_l@8,0 ram@6,13 brute.empty_l@20,4 star@4,11
