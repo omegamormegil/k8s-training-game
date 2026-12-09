@@ -17,19 +17,19 @@
 # backpack it can't overfill (backpack, backpack_run_a/b, glow_green).
 # Offsets are from the top-left (x,y) of a `standing` Glitch:
 #   freeze, grey, crumble_a/b/c, respawn_a/b: 7x9, place at x,y.
-#   tally_1..tally_6: orange tally marks, 3 tall, 1 gap row above the spikes.
+#   tally_1..tally_6: orange tally marks, 4 tall, 1 gap row above the spikes.
 #     Widths 1,3,5,7,7,9 (tally_5 is four strokes with a cross-stroke, tally_6 a
-#     fifth group plus one stroke). Place at y-4 and x+3, x+2, x+1, x, x, x-1.
+#     fifth group plus one stroke). Place at y-5 and x+3, x+2, x+1, x, x, x-1.
 #   swell_a: 9x10 (rounder, strained), place at x-1,y-1.
 #   swell_b: 11x12 (bloated, brows and gritted teeth), place at x-2,y-3.
-#   hold_full: 9x10, arms full of a mug (cyan), a snack (orange) and a wrench
-#     (grey), place at x-1,y-1.
+#   hold_full: 9x10, pile held low (mug cyan, snack orange, wrench grey at its
+#     side), head and strained grimace visible, place at x-1,y-1.
 #   pop: 15x16 ring of static for the crash, centred on swell_b: place at x-4,y-5.
 #   backpack, backpack_run_a/b, glow_green: 9x9, the 2 left columns are the
 #     brown backpack on its back, so place at x-2,y (the body stays at x..x+6).
 #     glow_green is the green, fixed Glitch with a calm smile (static is light
 #     green).
-# Extra letters: A (grey body), B (dark grey, also the wrench), L (light grey
+# Extra letters: A (grey body), B (light grey static, also the wrench), L (light grey
 # eyes), N (green body), E (light green static), O (tally orange, snack),
 # T (backpack brown).
 palette:
@@ -39,7 +39,7 @@ palette:
   M: "#f06595"   # static
   C: "#22d3ee"   # static, feet
   A: "#868e96"   # grey body (frozen)
-  B: "#495057"   # dark grey static and feet (frozen), wrench
+  B: "#adb5bd"   # light grey static and feet (frozen), wrench
   L: "#dee2e6"   # light grey eyes (frozen)
   N: "#2f9e44"   # green body (fixed)
   E: "#69db7c"   # light green static and feet (fixed)
@@ -173,25 +173,25 @@ poses:
     G.M..G.
     C..G..C
   crumble_c: |
-    .......
-    .......
     ...M...
     .......
-    ..G....
-    .....C.
-    .......
-    .C...G.
-    ..M....
-  respawn_a: |
-    .......
-    ...C...
-    .......
-    .G...G.
-    ...W...
     ..G.G..
+    .G.W.G.
+    ...K...
+    .G.....
+    ..G..G.
     .......
-    .C...M.
-    ...G...
+    C....C.
+  respawn_a: |
+    .M...C.
+    .G...G.
+    ..GGG..
+    .GW.WG.
+    .G.K.G.
+    ..GGG..
+    .G.W.G.
+    ..G.G..
+    C..M..C
   respawn_b: |
     .M...M.
     .G.C.G.
@@ -206,7 +206,9 @@ poses:
     O
     O
     O
+    O
   tally_2: |
+    O.O
     O.O
     O.O
     O.O
@@ -214,7 +216,9 @@ poses:
     O.O.O
     O.O.O
     O.O.O
+    O.O.O
   tally_4: |
+    O.O.O.O
     O.O.O.O
     O.O.O.O
     O.O.O.O
@@ -222,9 +226,11 @@ poses:
     O.O.O.O
     OOOOOOO
     O.O.O.O
+    O.O.O.O
   tally_6: |
     O.O.O.O.O
     OOOOOOO.O
+    O.O.O.O.O
     O.O.O.O.O
   swell_a: |
     ..M.C.M..
@@ -255,11 +261,11 @@ poses:
     ..G.G.G.B
     .GGGGGGGB
     .GWWGWWGB
-    .GWKGWKG.
-    CCGGGGGGB
+    .GWKGWKGB
+    .GGGGGGGB
+    .GKWKWKGB
     CCGOOOOGB
-    GGGOOOOGG
-    .GGGGGGG.
+    CCGOOOOGB
     .CC...CC.
   pop: |
     ......C.G......
