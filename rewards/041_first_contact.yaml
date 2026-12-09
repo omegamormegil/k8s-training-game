@@ -1,0 +1,280 @@
+# Chapter 41, First Contact: a huge, gentle alien (soft sky-blue, big kind eyes,
+# whiskers and little pink feelers) fills the bridge's viewport. It is drawn as
+# the Scene's own sprites (it appears once). The Captain offers his big red mug.
+# big: the alien takes the mug, blinks, and gives back a glowing gem that floats
+#      across to the Captain's cupped hands; he holds it up while the crew lights twinkle.
+# moderate: it accepts the mug and returns the same mug, polished; the Captain shrugs.
+# poor: the alien sneezes and the bridge and the Captain are coated in goo.
+theme: starship
+status: pending
+delay: 0.18
+palette:
+  L: "#868e96"
+  N: "#2b2f3a"
+  w: "#ffffff"
+  B: "#74c0fc"
+  b: "#4dabf7"
+  d: "#1864ab"
+  P: "#ffa8a8"
+  K: "#1a1a1a"
+  R: "#e03131"
+  r: "#a61e1e"
+  C: "#22d3ee"
+  g: "#a5f3fc"
+  G: "#c5e84a"
+  Y: "#f2c12e"
+  s: "#8fb521"
+sprites:
+  alien: |
+    ......PBBBBBBBBP......
+    ....BBBBBBBBBBBBBB....
+    ...BBBBBBBBBBBBBBBB...
+    .BBBBwwwBBBBBBwwwBBBB.
+    .BBBwKKwwBBBBwKKwwBBB.
+    BBBBKKKwwBBBBKKKwwBBBB
+    BBBBKKKwwBBBBKKKwwBBBB
+    wwBBBwwwBBBBBBwwwBBBww
+    bbBPPBBBBBBBBBBBBPPBbb
+    .bbPPBBdBBBBBBdBBPPbb.
+    wwwBBBBBddddddBBBBBwww
+    ...bbBBBBBBBBBBBBbb...
+    ....bbbBBBBBBBBbbb....
+    .......bbbbbbbb.......
+  alien_o: |
+    ......PBBBBBBBBP......
+    ....BBBBBBBBBBBBBB....
+    ...BBBBBBBBBBBBBBBB...
+    .BBBBwwwBBBBBBwwwBBBB.
+    .BBBwKKwwBBBBwKKwwBBB.
+    BBBBKKKwwBBBBKKKwwBBBB
+    BBBBKKKwwBBBBKKKwwBBBB
+    wwBBBwwwBBBBBBwwwBBBww
+    bbBPPBBBBBBBBBBBBPPBbb
+    .bbPPBBBBddddBBBBPPbb.
+    wwwBBBBBddddddBBBBBwww
+    ...bbBBBddddddBBBbb...
+    ....bbbBBddddBBbbb....
+    .......bbbbbbbb.......
+  alien_blink: |
+    ......PBBBBBBBBP......
+    ....BBBBBBBBBBBBBB....
+    ...BBBBBBBBBBBBBBBB...
+    .BBBBBBBBBBBBBBBBBBBB.
+    .BBBKBBBKBBBBKBBBKBBB.
+    BBBBKKKKKBBBBKKKKKBBBB
+    BBBBBBBBBBBBBBBBBBBBBB
+    wwBBBBBBBBBBBBBBBBBBww
+    bbBPPBBBBBBBBBBBBPPBbb
+    .bbPPBBdBBBBBBdBBPPbb.
+    wwwBBBBBddddddBBBBBwww
+    ...bbBBBBBBBBBBBBbb...
+    ....bbbBBBBBBBBbbb....
+    .......bbbbbbbb.......
+  alien_squeeze: |
+    ......PBBBBBBBBP......
+    ....BBBBBBBBBBBBBB....
+    ...BBBBBBBBBBBBBBBB...
+    .BBBBBBBBBBBBBBBBBBBB.
+    .BBBKBBBKBBBBKBBBKBBB.
+    BBBBBKBKBBBBBBKBKBBBBB
+    BBBBBBKBBBBBBBBKBBBBBB
+    wwBBBBBBBBBBBBBBBBBBww
+    bbBPPBBBBBBBBBBBBPPBbb
+    .bbPPBBBBBBBBBBBBPPbb.
+    wwwBBBBBBddddBBBBBBwww
+    ...bbBBBBBBBBBBBBbb...
+    ....bbbBBBBBBBBbbb....
+    .......bbbbbbbb.......
+  alien_sneeze: |
+    ......PBBBBBBBBP......
+    ....BBBBBBBBBBBBBB....
+    ...BBBBBBBBBBBBBBBB...
+    .BBBBBBBBBBBBBBBBBBBB.
+    .BBBKBBBKBBBBKBBBKBBB.
+    BBBBKKKKKBBBBKKKKKBBBB
+    BBBBBBBBBBBBBBBBBBBBBB
+    wwBBBBBBBBBBBBBBBBBBww
+    bbBPPBddddddddddBPPBbb
+    .bbPPBddddddddddBPPbb.
+    wwwBBBddddddddddBBBwww
+    ...bbBdddPPPPdddBbb...
+    ....bbddPPPPPPddbb....
+    .......bbbbbbbb.......
+  alien_oops: |
+    ......PBBBBBBBBP......
+    ....BBBBBBBBBBBBBB....
+    ...BBBBBBBBBBBBBBBB...
+    .BBBBwwwBBBBBBwwwBBBB.
+    .BBBwwwKKBBBBwwwKKBBB.
+    BBBBwwKKKBBBBwwKKKBBBB
+    BBBBwwKKKBBBBwwKKKBBBB
+    wwBBBwwwBBBBBBwwwBBBww
+    bbBPPBBBBBBBBBBBBPPBbb
+    .bbPPBBBBBBBBBBBBPPbb.
+    wwwBBBBBBddddBBBBBBwww
+    ...bbBBBBBBBBBBBBbb...
+    ....bbbBBBBBBBBbbb....
+    .......bbbbbbbb.......
+  alien_eyes: |
+    ......................
+    ......................
+    ......................
+    .....www......www.....
+    ....wKKww....wKKww....
+    ....KKKww....KKKww....
+    ....KKKww....KKKww....
+    ww...www......www...ww
+    ......................
+    ......................
+    ......................
+    ......................
+    ......................
+    ......................
+  window: |
+    LLLLLLLLLLLLLLLLLLLLLLLL
+    LNNNNNNNNNNNNNNNNNNNNNNL
+    LNwNNNNNNNNNNNNNNNNNNNNL
+    LNNNNNNNNNNNNNNNNNNNwNNL
+    LNNNNNNNNNNNNNNNNNNNNNNL
+    LNNNNNNNNNNNNNNNNNNNNNNL
+    LNNNNNNNNNNNNNNNNNNNNNNL
+    LNNNNNNNNNNNNNNNNNNNNNNL
+    LNNNNNNNNNNNNNNNNNNNNNNL
+    LNNNNNNNNNNNNNNNNNNNNNNL
+    LNNNNNNNNNNNNNNNNNNNNNNL
+    LNNNNNNNNNNNNNNNNNNNNNNL
+    LwNNNNNNNNNNNNNNNNNNNwNL
+    LNNNNNNNNNNNNNNNNNNwNNNL
+    LNNwNNNNNNNNNNNNNNNNNNNL
+    LLLLLLLLLLLLLLLLLLLLLLLL
+  mug: |
+    ..RrrrR
+    RRrRRRR
+    R.rRRRR
+    RRrRRRR
+    ..rRRR.
+  mug_shine: |
+    ..RrrrR
+    RRrRwRR
+    R.rRwRR
+    RRrRRRR
+    ..rRRR.
+  mug_goo: |
+    ..RrrrR
+    RRGRRRR
+    R.rGGGR
+    RRrRGRR
+    ..rRGR.
+  gem3: |
+    .C.
+    CwC
+    .C.
+  gem5: |
+    ..g..
+    .gCg.
+    gCwCg
+    .gCg.
+    ..g..
+  spark: |
+    .w.
+    wYw
+    .w.
+  dot: |
+    w
+  spray: |
+    ....GGG.........GG..
+    ..GGGGGGG...GG.GGGG.
+    .GGsGGGGGGGGGGGGGGG.
+    GGGGGGsGGGGGsGGGGG..
+    .GGGGGGGGGGGGGGG.G..
+    ..GGGGG.GGG..GG.....
+    ....G...G.....G.....
+  spray2: |
+    GGG...GG....G.......
+    GGGGGGGGGGGGGGGGG.GG
+    GGsGGGGGGsGGGGGGGGGG
+    GGGGGGGGGGGGGGsGGGG.
+    .GGGGGsGGGGGGGGGGG..
+    ..GGG.GGGG.GGG.G....
+    ..G...G....G.....G..
+  glass_goo: |
+    ..GGG.......GG.
+    .GGsGGG.GGGGGG.
+    GGGGGGGGGsGGG..
+    .G.GGG.GG.GG...
+    .....G..G......
+  coat: |
+    ....GGGGGG..
+    ..GGsGGGGGG.
+    ..GGGGsGGG..
+    ..G......G..
+    ..G.....GG..
+    ............
+    ............
+    ..GGGGGGGG..
+    .GGsGGGGGsG.
+    .G.GGGsGG.G.
+    ...G..G..G..
+    ...G.....G..
+  coat2: |
+    ....GGGGGG..
+    ..GGsGGGGGG.
+    ..GGGGsGGG..
+    ..G......G..
+    ..G.....GG..
+    ..G......G..
+    ............
+    ..GGGGGGGG..
+    .GGsGGGGGsG.
+    .G.GGGsGG.G.
+    ...G..G..G..
+    ...G..G..G..
+    ...G.....G..
+  puddle: |
+    ..GGGGGGGGGG..
+    GGsGGGGGGGGGGG
+opening:
+  - window@16,0 captain.standing@2,4
+  - window@16,0 alien_eyes@17,1 captain.standing@2,4
+  - window@16,0 alien@17,1 captain.nod@2,4
+  - window@16,0 alien@17,1 captain.standing@2,4
+  - window@16,0 alien@17,1 captain.hold@2,4 mug@14,12
+  - window@16,0 alien_blink@17,1 captain.hold@2,4 mug@14,12
+  - window@16,0 alien@17,1 captain.hold@2,4 mug@14,12
+endings:
+  big:
+    - window@16,0 alien_o@17,1 captain.hold@2,4 mug@14,12
+    - window@16,0 alien_o@17,1 captain.hold@2,4 mug@17,10 dot@16,9
+    - window@16,0 alien_o@17,1 captain.hold@2,4 mug@20,9 spark@18,7
+    - window@16,0 alien_o@17,1 captain.hold@2,4 mug@23,9 dot@22,7 dot@30,9
+    - window@16,0 alien_blink@17,1 captain.standing@2,4 spark@25,9
+    - window@16,0 alien_blink@17,1 captain.standing@2,4
+    - window@16,0 alien_o@17,1 captain.standing@2,4 gem3@27,10
+    - window@16,0 alien@17,1 captain.hold_out@2,4 gem5@23,7
+    - window@16,0 alien@17,1 captain.hold_out@2,4 gem5@20,6
+    - window@16,0 alien@17,1 captain.hold_out@2,4 gem5@17,8
+    - window@16,0 alien@17,1 captain.hold_out@2,4 gem3@15,10
+    - window@16,0 alien_blink@17,1 captain.wave@2,4 gem5@11,2 spark@1,1
+    - window@16,0 alien@17,1 captain.wave@2,4 gem5@11,2 spark@7,0 dot@0,5
+    - window@16,0 alien_blink@17,1 captain.wave@2,4 gem5@11,2 spark@0,3 dot@8,1
+    - window@16,0 alien@17,1 captain.wave@2,4 gem5@11,2 spark@6,1 dot@1,2 spark@0,8
+    - window@16,0 alien@17,1 captain.wave@2,4 gem5@11,2 spark@0,1 dot@5,0 dot@1,7
+  moderate:
+    - window@16,0 alien_o@17,1 captain.hold@2,4 mug@14,12
+    - window@16,0 alien_o@17,1 captain.hold@2,4 mug@17,10
+    - window@16,0 alien_o@17,1 captain.hold@2,4 mug@20,9
+    - window@16,0 alien_o@17,1 captain.hold@2,4 mug@23,9
+    - window@16,0 alien_blink@17,1 captain.standing@2,4
+    - window@16,0 alien@17,1 captain.standing@2,4 mug_shine@20,10 dot@19,9
+    - window@16,0 alien@17,1 captain.hold@2,4 mug_shine@14,12 dot@19,12
+    - window@16,0 alien_blink@17,1 captain.shrug@2,4 mug_shine@14,10 dot@19,10
+  poor:
+    - window@16,0 alien@17,1 captain.hold@2,4 mug@14,12
+    - window@16,0 alien_squeeze@17,1 captain.hold@2,4 mug@14,12
+    - window@16,0 alien_squeeze@17,1 captain.hold@2,4 mug@14,12 dot@24,0
+    - window@16,0 alien_sneeze@17,1 captain.hold@2,4 mug@14,12 spray@17,8
+    - window@16,0 alien_sneeze@17,1 captain.hold@2,4 mug_goo@14,12 spray2@5,5 glass_goo@17,1 coat@2,5
+    - window@16,0 alien_oops@17,1 captain.hold@2,4 mug_goo@14,12 glass_goo@17,1 coat@2,5 puddle@1,22
+    - window@16,0 alien_oops@17,1 captain.shrug@2,4 mug_goo@14,10 glass_goo@17,1 coat2@2,5 puddle@1,22
+    - window@16,0 alien_oops@17,1 captain.shrug@2,4 mug_goo@14,10 glass_goo@17,1 coat2@2,5 puddle@1,22
+    - window@16,0 alien_oops@17,1 captain.shrug@2,4 mug_goo@14,10 glass_goo@17,1 coat2@2,5 puddle@1,22
