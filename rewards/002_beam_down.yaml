@@ -15,8 +15,7 @@
 # science_officer.yaml and red_shirt.yaml. The pads stay behind on the ship,
 # so a frame with pads is the ship and one without is the planet.
 theme: starship
-status: approved
-note: "there is a yellow artifact coming out of the captain that should be fixed"
+status: pending
 delay: 0.15
 palette:
   C: "#66d9e8"   # transporter shimmer, lit pad
@@ -220,19 +219,19 @@ endings:
     - science_officer.wave@0,3 captain.point@13,3 red_shirt.arms_up@27,3 twinkle@12,0 twinkle@37,2
     - science_officer.wave@0,3 captain.point@13,3 red_shirt.arms_up@27,3 captain.blink@17,7 red_shirt.blink@31,7 twinkle@25,1
     - science_officer.wave@0,3 captain.point@13,3 red_shirt.arms_up@27,3
-    - science_officer.wave@0,3 captain.point@13,3 red_shirt.arms_up@27,3 peek_tips@16,21
-    - science_officer.wave@0,3 captain.point@13,3 red_shirt.arms_up@27,3 peek_mid@16,20 twinkle@12,1
-    - science_officer.wave@0,3 captain.point@13,3 red_shirt.arms_up@27,3 peek_full@16,18
-    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.standing@27,3 peek_full@16,18 captain.mouth_open@18,9 red_shirt.mouth_open@32,9
-    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.standing@27,3 peek_blink@16,18 captain.mouth_open@18,9 red_shirt.mouth_open@32,9
-    - science_officer.wave@0,3 captain.wave@13,3 red_shirt.wave@27,3 peek_full@16,18 twinkle@12,0
-    - science_officer.wave@0,3 captain.wave@13,3 red_shirt.wave@27,3 peek_full@16,18 sparkle@11,1 twinkle@37,2
-    - science_officer.wave@0,3 captain.wave@13,3 red_shirt.wave@27,3 peek_full@16,18 hand_a@25,21 twinkle@25,0
-    - science_officer.wave@0,3 captain.wave@13,3 red_shirt.wave@27,3 peek_full@16,18 hand_b@25,21 sparkle@36,0
-    - science_officer.wave@0,3 captain.wave@13,3 red_shirt.wave@27,3 peek_blink@16,18 hand_a@25,21 twinkle@12,1
-    - science_officer.wave@0,3 captain.wave@13,3 red_shirt.wave@27,3 peek_mid@16,20
-    - science_officer.wave@0,3 captain.wave@13,3 red_shirt.wave@27,3 peek_tips@16,21
-    - science_officer.wave@0,3 captain.point@13,3 red_shirt.arms_up@27,3 twinkle@18,21 twinkle@12,1
+    - science_officer.wave@0,3 captain.point@13,3 red_shirt.arms_up@27,3 peek_tips@22,21
+    - science_officer.wave@0,3 captain.point@13,3 red_shirt.arms_up@27,3 peek_mid@22,20 twinkle@12,1
+    - science_officer.wave@0,3 captain.point@13,3 red_shirt.arms_up@27,3 peek_full@22,18
+    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.standing@27,3 peek_full@22,18 captain.mouth_open@18,9 red_shirt.mouth_open@32,9
+    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.standing@27,3 peek_blink@22,18 captain.mouth_open@18,9 red_shirt.mouth_open@32,9
+    - science_officer.wave@0,3 captain.wave@13,3 red_shirt.wave@27,3 peek_full@22,18 twinkle@12,0
+    - science_officer.wave@0,3 captain.wave@13,3 red_shirt.wave@27,3 peek_full@22,18 sparkle@11,1 twinkle@37,2
+    - science_officer.wave@0,3 captain.wave@13,3 red_shirt.wave@27,3 peek_full@22,18 hand_a@31,21 twinkle@25,0
+    - science_officer.wave@0,3 captain.wave@13,3 red_shirt.wave@27,3 peek_full@22,18 hand_b@31,21 sparkle@36,0
+    - science_officer.wave@0,3 captain.wave@13,3 red_shirt.wave@27,3 peek_blink@22,18 hand_a@31,21 twinkle@12,1
+    - science_officer.wave@0,3 captain.wave@13,3 red_shirt.wave@27,3 peek_mid@22,20
+    - science_officer.wave@0,3 captain.wave@13,3 red_shirt.wave@27,3 peek_tips@22,21
+    - science_officer.wave@0,3 captain.point@13,3 red_shirt.arms_up@27,3 twinkle@24,21 twinkle@12,1
     - science_officer.wave@0,3 captain.point@13,3 red_shirt.arms_up@27,3
   moderate:
     - beam_thin@0,3 beam_thin@13,3
