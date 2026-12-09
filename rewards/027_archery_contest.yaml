@@ -1,20 +1,26 @@
-# Chapter 27, Archery Contest: the Halfling steps up to the line and shoots at
-# a big round target while two of the Orc Trio (the big and the small one) watch.
-# Big success: the arrow flies across and hits dead centre; the Halfling punches
-#   the air (arms up, hopping) and the orcs' jaws drop.
-# Moderate success: the arrow hits the outer ring; the Halfling nods.
-# Poor outcome: the arrow wobbles and lands short in the grass; the orcs laugh,
-#   bouncing about.
-# The Halfling and the Orc Trio are from the Cast library; the bow, arrow,
-# target and grass are this Scene's own props.
+# Chapter 27, Archery Contest: the Halfling and the Scout take turns at a round
+# target on a post. The Scout stands back (x 15, high on the canvas); the
+# Halfling stands in front on the left (lower, nearer the viewer), so his
+# arrows fly past the Scout's legs. Both draw and shoot in every Ending; the
+# Scout always shoots first.
+# Opening: the Scout sneaks in and draws his bow (the Halfling waits, then blinks).
+# Big success: the Scout hits the bullseye and sniggers; then the Halfling's
+#   arrow arcs across and splits the Scout's arrow in the bullseye. The Scout
+#   snaps his bow in a rage (bits fly) while the Halfling cheers and hops.
+# Moderate success: both arrows hit the target, the Halfling's a ring closer to
+#   the bullseye; the Scout scowls.
+# Poor outcome: the Scout hits the bullseye, the Halfling's arrow drops short in
+#   the grass, and the Scout sneers, shaking with scorn.
+# The Halfling and the Scout are from the Cast library; the bow, arrows, target,
+# post and grass are this Scene's own props.
 theme: quest
-status: approved
+status: pending
 delay: 0.15
 palette:
   R: "#a8322d"   # target red
   W: "#f4f1de"   # target white, string, fletching
   Y: "#ffd43b"   # bullseye, sparkle
-  N: "#8b5a2b"   # bow, stand
+  N: "#8b5a2b"   # bow, post
   M: "#98a2ad"   # arrow shaft
   K: "#1a1a1a"   # arrow head
   G: "#2f9e44"   # grass
@@ -27,7 +33,14 @@ sprites:
     RWRRRWR
     RWWWWWR
     .RRRRR.
-  stand: |
+  post: |
+    .N.
+    .N.
+    .N.
+    .N.
+    .N.
+    .N.
+    .N.
     .N.
     .N.
     .N.
@@ -66,11 +79,15 @@ sprites:
     M
     M
     K
+  split: |
+    W.W......
+    WWMMMMMMK
+    W.W......
   grass: |
     G.G.G.G
     GGGGGGG
   line: |
-    W.W.W.W.W.W.W
+    W.W.W.W.W.W.W.W
   sparkle: |
     .Y.
     YWY
@@ -79,51 +96,70 @@ sprites:
     Y.W.Y
   spark_b: |
     W.Y.W
-  laugh: |
-    Y.Y.Y
-    .Y.Y.
+  bits_a: |
+    N..W
+    .W.N
+  bits_b: |
+    W..N
+    .N.W
   gasp: |
     Y.Y
     .Y.
 opening:
-    - target@33,13 stand@35,20 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 halfling.step_a@5,6 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 halfling.step_b@7,6 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 halfling.step_a@9,6 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 orc_trio.blink@4,10 halfling.standing@11,6 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 halfling.standing@11,6 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 halfling.aim@11,6 bow@24,12 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 halfling.aim@11,6 bow_drawn@22,12 arrow@22,16 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 halfling.aim@11,6 bow_drawn@22,12 arrow@22,16 line@10,23
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 scout.sneak_a@9,1
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 scout.sneak_b@11,1
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 scout.sneak_a@13,1
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 halfling.blink@4,11 scout.sneak_b@14,1
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 scout.standing@15,0 scout.snigger@17,6
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 scout.draw@15,0
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 scout.draw@15,0
 endings:
   big:
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 halfling.aim@11,6 bow@24,12 arrow@23,16 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 halfling.aim@11,6 bow@24,12 arrow@27,16 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 halfling.aim@11,6 bow@24,12 arrow@31,16 sparkle@37,12 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 orc_trio.big_jaw_drop@4,13 orc_trio.small_jaw_drop@4,17 halfling.aim@11,6 bow@24,12 arrow@31,16 spark_a@33,11 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 orc_trio.big_jaw_drop@4,13 orc_trio.small_jaw_drop@4,17 halfling.arms_up@11,6 arrow@31,16 spark_b@33,11 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 orc_trio.big_jaw_drop@4,13 orc_trio.small_jaw_drop@4,17 halfling.hop@11,5 arrow@31,16 sparkle@37,10 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 orc_trio.big_jaw_drop@4,13 orc_trio.small_jaw_drop@4,17 halfling.arms_up@11,6 arrow@31,16 spark_a@33,11 gasp@13,2 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 orc_trio.big_jaw_drop@4,13 orc_trio.small_jaw_drop@4,17 halfling.hop@11,5 arrow@31,16 sparkle@36,10 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 orc_trio.big_jaw_drop@4,13 orc_trio.small_jaw_drop@4,17 halfling.arms_up@11,6 arrow@31,16 spark_b@33,11 gasp@13,2 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 orc_trio.big_jaw_drop@4,13 orc_trio.small_jaw_drop@4,17 halfling.hop@11,5 arrow@31,16 sparkle@37,10 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 orc_trio.big_jaw_drop@4,13 orc_trio.small_jaw_drop@4,17 halfling.hop@11,5 arrow@31,16 sparkle@36,10 line@10,23
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 scout.loose@15,0 scout.arrow@24,7
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 scout.standing@15,0 scout.arrow@27,7
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 scout.standing@15,0 scout.arrow@28,8 sparkle@37,6
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 scout.standing@15,0 scout.snigger@17,6 scout.arrow@28,8
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 halfling.blink@4,11 scout.standing@15,0 scout.snigger@17,6 scout.arrow@28,8
+    - target@33,6 post@35,13 line@0,23 halfling.aim@0,6 bow@13,12 scout.standing@15,0 scout.snigger@17,6 scout.arrow@28,8
+    - target@33,6 post@35,13 line@0,23 halfling.aim@0,6 bow_drawn@11,12 arrow@11,16 scout.standing@15,0 scout.arrow@28,8
+    - target@33,6 post@35,13 line@0,23 halfling.aim@0,6 bow_drawn@11,12 arrow@11,16 scout.standing@15,0 scout.arrow@28,8
+    - target@33,6 post@35,13 line@0,23 halfling.aim@0,6 bow@13,12 arrow@17,16 scout.standing@15,0 scout.arrow@28,8
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 arrow_up@21,14 scout.standing@15,0 scout.arrow@28,8
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 arrow_up@25,11 scout.standing@15,0 scout.arrow@28,8
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 arrow_up@28,9 scout.standing@15,0 scout.arrow@28,8
+    - target@33,6 post@35,13 line@0,23 halfling.arms_up@0,6 scout.standing@15,0 split@28,8 spark_a@33,4 spark_b@33,12
+    - target@33,6 post@35,13 line@0,23 halfling.arms_up@0,6 scout.broken@15,0 split@28,8 sparkle@37,4 bits_a@15,1 bits_b@26,1
+    - target@33,6 post@35,13 line@0,23 halfling.hop@0,5 scout.broken@16,0 split@28,8 spark_a@33,4 bits_b@14,0 bits_a@27,0
+    - target@33,6 post@35,13 line@0,23 halfling.arms_up@0,6 scout.broken@15,0 split@28,8 sparkle@37,4 bits_a@13,3 bits_b@28,3
+    - target@33,6 post@35,13 line@0,23 halfling.hop@0,5 scout.broken@16,0 split@28,8 spark_b@33,4 gasp@4,2
+    - target@33,6 post@35,13 line@0,23 halfling.arms_up@0,6 scout.broken@15,0 split@28,8 sparkle@37,4
+    - target@33,6 post@35,13 line@0,23 halfling.hop@0,5 scout.broken@16,0 split@28,8 spark_a@33,4 gasp@4,2
+    - target@33,6 post@35,13 line@0,23 halfling.arms_up@0,6 scout.broken@15,0 split@28,8 sparkle@37,5
+    - target@33,6 post@35,13 line@0,23 halfling.hop@0,5 scout.broken@16,0 split@28,8 spark_b@33,4
+    - target@33,6 post@35,13 line@0,23 halfling.arms_up@0,6 scout.broken@15,0 split@28,8 sparkle@37,4
   moderate:
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 halfling.aim@11,6 bow@24,12 arrow@23,16 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 halfling.aim@11,6 bow@24,12 arrow_dn@27,16 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 halfling.aim@11,6 bow@24,12 arrow_dn@30,17 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 halfling.aim@11,6 bow@24,12 arrow@28,18 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 halfling.aim@11,7 bow@24,12 arrow@28,18 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 orc_trio.blink@4,10 halfling.aim@11,6 bow@24,12 arrow@28,18 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 halfling.aim@11,7 bow@24,12 arrow@28,18 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 halfling.aim@11,6 bow@24,12 arrow@28,18 line@10,23
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 scout.loose@15,0 scout.arrow@24,7
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 scout.standing@15,0 scout.arrow@27,5
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 scout.standing@15,0 scout.snigger@17,6 scout.arrow@28,5
+    - target@33,6 post@35,13 line@0,23 halfling.aim@0,6 bow@13,12 scout.standing@15,0 scout.snigger@17,6 scout.arrow@28,5
+    - target@33,6 post@35,13 line@0,23 halfling.aim@0,6 bow_drawn@11,12 arrow@11,16 scout.standing@15,0 scout.arrow@28,5
+    - target@33,6 post@35,13 line@0,23 halfling.aim@0,6 bow@13,12 arrow@19,15 scout.standing@15,0 scout.arrow@28,5
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 arrow_up@26,11 scout.standing@15,0 scout.arrow@28,5
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 arrow@31,8 scout.standing@15,0 scout.arrow@28,5
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 halfling.blink@4,11 arrow@31,8 scout.standing@15,0 scout.scowl@17,6 scout.arrow@28,5
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 arrow@31,8 scout.standing@15,0 scout.scowl@17,6 scout.arrow@28,5
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 halfling.blink@4,11 arrow@31,8 scout.standing@15,0 scout.scowl@17,6 scout.arrow@28,5
   poor:
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 halfling.aim@11,6 bow@24,12 arrow@23,16 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 halfling.aim@11,6 bow@24,12 arrow_up@26,15 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 halfling.aim@11,6 bow@24,12 arrow_dn@28,17 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 halfling.aim@11,6 bow@24,12 arrow_dn@28,20 grass@28,22 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,4 orc_trio.small_standing@1,11 orc_trio.big_jaw_drop@4,12 orc_trio.small_jaw_drop@4,16 halfling.standing@11,6 arrow_vert@30,18 grass@28,22 laugh@4,1 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 halfling.standing@11,6 arrow_vert@30,18 grass@28,22 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,4 orc_trio.small_standing@1,11 orc_trio.big_jaw_drop@4,12 orc_trio.small_jaw_drop@4,16 halfling.standing@11,6 arrow_vert@30,18 grass@28,22 laugh@5,1 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 halfling.standing@11,6 arrow_vert@30,18 grass@28,22 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,4 orc_trio.small_standing@1,11 orc_trio.big_jaw_drop@4,12 orc_trio.small_jaw_drop@4,16 halfling.standing@11,6 arrow_vert@30,18 grass@28,22 laugh@4,1 line@10,23
-    - stand@35,20 target@33,13 orc_trio.big_standing@0,5 orc_trio.small_standing@1,12 orc_trio.big_jaw_drop@4,13 orc_trio.small_jaw_drop@4,17 halfling.standing@11,6 arrow_vert@30,18 grass@28,22 laugh@5,1 line@10,23
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 scout.loose@15,0 scout.arrow@24,7
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 scout.standing@15,0 scout.arrow@27,7
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 scout.standing@15,0 scout.snigger@17,6 scout.arrow@28,8
+    - target@33,6 post@35,13 line@0,23 halfling.aim@0,6 bow@13,12 scout.standing@15,0 scout.snigger@17,6 scout.arrow@28,8
+    - target@33,6 post@35,13 line@0,23 halfling.aim@0,6 bow_drawn@11,12 arrow@11,16 scout.standing@15,0 scout.arrow@28,8
+    - target@33,6 post@35,13 line@0,23 halfling.aim@0,6 bow@13,12 arrow@17,16 scout.standing@15,0 scout.arrow@28,8
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 arrow_up@20,15 scout.standing@15,0 scout.arrow@28,8
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 arrow_dn@23,17 scout.standing@15,0 scout.arrow@28,8
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 arrow_dn@25,20 grass@22,22 scout.standing@15,0 scout.arrow@28,8
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 arrow_vert@25,18 grass@22,22 scout.standing@15,1 scout.snigger@17,7 scout.arrow@28,8
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 halfling.blink@4,11 arrow_vert@25,18 grass@22,22 scout.standing@15,0 scout.snigger@17,6 scout.arrow@28,8
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 arrow_vert@25,18 grass@22,22 scout.standing@15,1 scout.snigger@17,7 scout.arrow@28,8
+    - target@33,6 post@35,13 line@0,23 halfling.standing@0,6 halfling.blink@4,11 arrow_vert@25,18 grass@22,22 scout.standing@15,0 scout.snigger@17,6 scout.arrow@28,8
