@@ -13,10 +13,11 @@
 # The Crew and Bolt are from the Cast library (captain, red_shirt and bolt;
 # the Science Officer is left out to stay within the 24-colour limit). The
 # rock and crystal reuse Bolt's greys and cyan so they cost no new colours.
+# Length pass: Big now ends with a second crystal drilled out and tossed to the Red Shirt.
 # Revised after review (issue #46): the crystal is now big (9 x 13 pixels)
 # and faceted, and sits clear of the Crew.
 theme: starship
-status: approved
+status: pending
 delay: 0.15
 palette:
   A: "#adb5bd"   # rock, dust
@@ -364,6 +365,12 @@ endings:
     - rock_empty@8,16 captain.wave@28,6 red_shirt.arms_up@18,6 bolt.profile_cheer@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 crystal_free@35,1 sparkle@36,2
     - rock_empty@8,16 captain.wave@28,6 red_shirt.standing@18,6 bolt.profile_cheer@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 crystal_free@35,1 sparkle@31,4
     - rock_empty@8,16 captain.wave@28,6 red_shirt.arms_up@18,6 bolt.profile_cheer@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 crystal_free@35,1
+    - rock_empty@8,16 captain.wave@28,6 red_shirt.standing@18,6 bolt.profile_drill_a@0,2 bolt.profile_face_squint@3,6 crystal_free@35,1 spark@10,12
+    - rock_empty@8,16 captain.wave@28,6 red_shirt.standing@18,6 bolt.profile_drill_b@0,2 bolt.profile_face_squint@3,6 crystal_free@35,1 spark@10,17
+    - rock_empty@8,16 captain.wave@28,6 red_shirt.standing@18,6 bolt.profile@0,2 bolt.profile_face_happy@3,6 crystal_free@35,1 crystal_free@10,9 puff@10,14
+    - rock_empty@8,16 captain.wave@28,6 red_shirt.standing@18,6 bolt.profile@0,2 bolt.profile_face_happy@3,6 crystal_free@35,1 crystal_free@13,3
+    - rock_empty@8,16 captain.wave@28,6 red_shirt.arms_up@18,6 bolt.profile_cheer@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 crystal_free@35,1 crystal_free@17,0 sparkle@22,2
+    - rock_empty@8,16 captain.wave@28,6 red_shirt.arms_up@18,6 bolt.profile_cheer@0,2 bolt.profile_face_happy@3,6 bolt.antenna_green@2,2 crystal_free@35,1 crystal_free@20,0 sparkle@14,2
   moderate:
     - crystal@8,6 rock@8,16 captain.standing@28,6 red_shirt.standing@18,6 bolt.profile_drill_a@0,2 bolt.profile_face_eyes@3,6 spark@10,12
     - crystal@8,6 rock@8,16 captain.standing@28,6 red_shirt.standing@18,6 bolt.profile_drill_b@0,2 bolt.profile_face_eyes@3,6 spark@10,17
