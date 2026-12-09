@@ -1,8 +1,9 @@
 # Chapter 2, Beam Down: the Crew step onto the transporter pads and shimmer away.
 # big: all three materialise cleanly, together, and strike a triumphant pose:
 #      the Captain points, the Science Officer waves, the Red Shirt cheers;
-#      they hop while sparkles fly. Then a second beat: all three cheer, a
-#      march in step, and a final hopping cheer.
+#      they hop while sparkles fly. Then a small round-eyed alien on antennae
+#      peeks up from the bottom edge; the Crew notice, say "oh", and wave,
+#      and it waves back shyly before ducking out of sight.
 # moderate: the Captain and the Science Officer arrive, but the Red Shirt's
 #      beam comes late and he materialises upside down. He flips the right
 #      way up with a bump and scratches his head; the other two shrug it off.
@@ -14,12 +15,15 @@
 # science_officer.yaml and red_shirt.yaml. The pads stay behind on the ship,
 # so a frame with pads is the ship and one without is the planet.
 theme: starship
-status: approved
-note: "big success should use the extra time to have an alien peek in."
+status: pending
 delay: 0.15
 palette:
   C: "#66d9e8"   # transporter shimmer, lit pad
-  w: "#ffffff"   # shimmer sparks, question mark
+  w: "#ffffff"   # shimmer sparks, question mark, alien eyes
+  A: "#8ce06a"   # peeking alien
+  a: "#4a9a3a"   # alien shadow, antenna stalks, shut eyes
+  Y: "#ffd43b"   # alien antenna bulbs
+  K: "#1a1a1a"   # alien pupils
   G: "#4a4f5c"   # pad base
   L: "#868e96"   # unlit pad, dust, smoke
 sprites:
@@ -130,6 +134,37 @@ sprites:
     .w.
   twinkle: |
     w
+  peek_tips: |
+    .Y.....Y.
+    .a.....a.
+    .a.....a.
+  peek_mid: |
+    .Y.....Y.
+    .a.....a.
+    .AAAAAAA.
+    AAAAAAAAA
+  peek_full: |
+    .Y.....Y.
+    .a.....a.
+    .AAAAAAA.
+    AAwwAwwAA
+    AAwKAwKAA
+    .AAaaaAA.
+  peek_blink: |
+    .Y.....Y.
+    .a.....a.
+    .AAAAAAA.
+    AAAAAAAAA
+    AAaaAaaAA
+    .AAaaaAA.
+  hand_a: |
+    A.
+    AA
+    .A
+  hand_b: |
+    .A
+    AA
+    A.
   question: |
     www
     ..w
@@ -184,19 +219,20 @@ endings:
     - science_officer.wave@0,3 captain.point@13,3 red_shirt.arms_up@27,3 twinkle@12,0 twinkle@37,2
     - science_officer.wave@0,3 captain.point@13,3 red_shirt.arms_up@27,3 captain.blink@17,7 red_shirt.blink@31,7 twinkle@25,1
     - science_officer.wave@0,3 captain.point@13,3 red_shirt.arms_up@27,3
-    - science_officer.arms_up@0,3 captain.arms_up@13,3 red_shirt.arms_up@27,3 sparkle@11,1 twinkle@37,2
-    - science_officer.arms_up@0,3 captain.arms_up@13,3 red_shirt.arms_up@27,1 sparkle@25,0 twinkle@1,1
-    - science_officer.arms_up@0,3 captain.arms_up@13,3 red_shirt.arms_up@27,3 sparkle@37,1 twinkle@12,0
-    - science_officer.step_a@0,3 captain.step_a@13,3 red_shirt.step_a@27,3
-    - science_officer.step_b@0,3 captain.step_b@13,3 red_shirt.step_b@27,3
-    - science_officer.step_a@0,3 captain.step_a@13,3 red_shirt.step_a@27,3 twinkle@12,1
-    - science_officer.step_b@0,3 captain.step_b@13,3 red_shirt.step_b@27,3 twinkle@25,0
-    - science_officer.step_a@0,3 captain.step_a@13,3 red_shirt.step_a@27,3 twinkle@37,1
-    - science_officer.step_b@0,3 captain.step_b@13,3 red_shirt.step_b@27,3
-    - science_officer.arms_up@0,3 captain.arms_up@13,3 red_shirt.arms_up@27,1 sparkle@11,0 sparkle@25,1 sparkle@37,0
-    - science_officer.arms_up@0,3 captain.arms_up@13,3 red_shirt.arms_up@27,3 twinkle@12,1 twinkle@36,0
-    - science_officer.arms_up@0,3 captain.arms_up@13,3 red_shirt.arms_up@27,1 sparkle@0,1 sparkle@25,0
-    - science_officer.arms_up@0,3 captain.arms_up@13,3 red_shirt.arms_up@27,3
+    - science_officer.wave@0,3 captain.point@13,3 red_shirt.arms_up@27,3 peek_tips@16,21
+    - science_officer.wave@0,3 captain.point@13,3 red_shirt.arms_up@27,3 peek_mid@16,20 twinkle@12,1
+    - science_officer.wave@0,3 captain.point@13,3 red_shirt.arms_up@27,3 peek_full@16,18
+    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.standing@27,3 peek_full@16,18 captain.mouth_open@18,9 red_shirt.mouth_open@32,9
+    - science_officer.standing@0,3 captain.standing@13,3 red_shirt.standing@27,3 peek_blink@16,18 captain.mouth_open@18,9 red_shirt.mouth_open@32,9
+    - science_officer.wave@0,3 captain.wave@13,3 red_shirt.wave@27,3 peek_full@16,18 twinkle@12,0
+    - science_officer.wave@0,3 captain.wave@13,3 red_shirt.wave@27,3 peek_full@16,18 sparkle@11,1 twinkle@37,2
+    - science_officer.wave@0,3 captain.wave@13,3 red_shirt.wave@27,3 peek_full@16,18 hand_a@25,21 twinkle@25,0
+    - science_officer.wave@0,3 captain.wave@13,3 red_shirt.wave@27,3 peek_full@16,18 hand_b@25,21 sparkle@36,0
+    - science_officer.wave@0,3 captain.wave@13,3 red_shirt.wave@27,3 peek_blink@16,18 hand_a@25,21 twinkle@12,1
+    - science_officer.wave@0,3 captain.wave@13,3 red_shirt.wave@27,3 peek_mid@16,20
+    - science_officer.wave@0,3 captain.wave@13,3 red_shirt.wave@27,3 peek_tips@16,21
+    - science_officer.wave@0,3 captain.point@13,3 red_shirt.arms_up@27,3 twinkle@18,21 twinkle@12,1
+    - science_officer.wave@0,3 captain.point@13,3 red_shirt.arms_up@27,3
   moderate:
     - beam_thin@0,3 beam_thin@13,3
     - ghost_b@0,3 ghost_b@13,3 beam_b@0,3 beam_b@13,3
