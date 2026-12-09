@@ -22,6 +22,7 @@
 # `left_shoot` (at stand_x-1, stand_y+10), plus `left_unarmed`, `left_unarmed_walk_a/_b`
 # (the same without the blaster).
 # Chapter 54 also adds right_unarmed, right_unarmed_walk_a/_b (facing right, no blaster) and right_unarmed_fade_a/_b (dithered, for beaming out).
+# Added in Chapter 33: ship_dead_l (19x10, the damaged ship with its engine out and a spike gone).
 # Added in Chapter 35: standing_l, walk_a_l, walk_b_l, clack_l (left-facing mirrors; clack_l at +0,+6).
 palette:
   K: "#2a2010"   # outline, joints, mandibles
@@ -543,3 +544,15 @@ poses:
     .......K.K.....
     ...............
     ..K............
+  # Chapter 33, Raiders!: the damaged ship with its engine out and a spike gone
+  ship_dead_l: |
+    ........M..M...M..
+    ......M.......M...
+    M.....SSK....K....
+    ..K.KKSsSK..KSK...
+    KKSSSKKHSSKKSSK.B.
+    KKSSMMKKKSSSSSKBMB
+    .KKSSSsKsSSsSKBMMM
+    ..KKKSSSsSKKSSKBMB
+    ...K..KSSK..KSK.B.
+    .......KK.....K...
