@@ -3,6 +3,7 @@
 #
 # Same body and poses as rewards/cast/captain.yaml (see the notes there),
 # shrug and facepalm included. Chapter 46 adds thumbs_up and arms_crossed.
+# Added in Chapter 57: salute (right hand up to the brow).
 palette:
   H: "#4d3560"   # hair
   S: "#a86b3c"   # skin
@@ -331,6 +332,26 @@ poses:
     .YYYYYYYYYY.
     .SDDDDDDDDS.
     ..YYYYYYYY..
+    ...PPPPPP...
+    ...PPPPPP...
+    ...PP..PP...
+    ...PP..PP...
+    ..KKK..KKK..
+  # Chapter 57: salute (right hand to the brow).
+  salute: |
+    ............
+    ...HHHHHH...
+    ..HHHHHHHSS.
+    .HHSSSSSSHYY
+    .HSSKSSKSSYY
+    .HSSSSSSSSYY
+    .HHSSmmSSHYY
+    ....YSSY..YY
+    ..YYYYYYYYY.
+    .YYYYYYYYY..
+    .YDYYYYYYD..
+    .YDYYYYYYD..
+    .SDYYYYYYD..
     ...PPPPPP...
     ...PPPPPP...
     ...PP..PP...
