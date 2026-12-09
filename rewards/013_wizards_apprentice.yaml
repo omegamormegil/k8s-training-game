@@ -9,7 +9,7 @@
 # The Wizard and Halfling are from the Cast library; the hat, wand and frog
 # are this Scene's own.
 theme: quest
-status: approved
+status: pending
 delay: 0.15
 palette:
   P: "#9c36b5"   # hat
@@ -99,6 +99,14 @@ endings:
     - wizard.standing@1,1 wizard.staff_high@16,1 halfling.arms_up@23,7 hat@26,6 wand@34,10 spark_c@25,1 spark_m@33,1
     - wizard.standing@1,2 wizard.staff_high@16,2 halfling.arms_up@23,7 hat@26,6 wand@34,10 spark_c@26,1 spark_m@31,0 tw@36,5 tw@23,3
     - wizard.standing@1,2 wizard.staff_high@16,2 halfling.arms_up@23,7 hat@26,6 wand@34,10 spark_m@26,0 spark_c@32,1 tw@37,4 tw@22,2 wizard.blink@8,10
+    - wizard.standing@1,2 wizard.staff_high@16,2 halfling.arms_up@23,7 hat@26,6 wand@34,10 spark_c@30,5 spark_m@33,3
+    - wizard.standing@1,2 wizard.staff_high@16,2 halfling.juggle_b@23,7 hat@26,6 wand@34,11 spark_c@26,2 spark_m@30,3 tw@33,5
+    - wizard.standing@1,2 wizard.staff_high@16,2 halfling.arms_up@23,7 hat@26,6 wand@34,10 spark_c@20,0 spark_m@24,1 tw@29,2
+    - wizard.standing@1,2 wizard.staff_high@16,2 halfling.arms_up@23,7 hat@26,6 wand@34,10 burst@17,0 tw@28,2 tw@33,4
+    - wizard.standing@1,1 wizard.staff_high@16,1 halfling.hop@23,6 hat@26,5 wand@34,9 burst_s@15,0 spark_m@25,0 spark_c@31,1 spark_c@5,0
+    - wizard.standing@1,0 wizard.staff_high@16,0 halfling.hop@23,5 hat@26,4 wand@34,8 spark_m@23,0 spark_c@30,0 spark_m@36,2 tw@12,0
+    - wizard.standing@1,1 wizard.staff_high@16,1 halfling.arms_up@23,7 hat@26,6 wand@34,10 spark_c@24,0 spark_m@32,1 tw@6,0 tw@36,4 tw@13,1
+    - wizard.standing@1,2 wizard.staff_high@16,2 halfling.arms_up@23,7 hat@26,6 wand@34,10 spark_m@27,0 spark_c@8,0 tw@37,5 tw@22,3
   moderate:
     - wizard.standing@1,2 wizard.staff_low@18,5 halfling.arms_up@23,7 hat@26,6 wand@34,10
     - wizard.standing@1,2 wizard.staff_low@18,5 halfling.arms_up@23,7 hat@26,6 wand@34,10 spark_c@36,8
