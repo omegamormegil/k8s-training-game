@@ -33,6 +33,8 @@
 # groping for its skull, one arm stretched out and down); `skull_flip` (the
 # skull upside down, for spinning).
 # Mirrors `stomp_a_l`, `stomp_b_l` and `block_l` (Chapter 23) face left.
+# Added in Chapter 52: march_a_l_cut7 (the leftmost 7 columns of march_a_l, to walk on at the
+# right edge: place at x=33).
 palette:
   W: "#c9c2a6"   # bone
   G: "#8a8470"   # bone shadow, teeth gaps
@@ -758,3 +760,26 @@ poses:
     ....W......W..
     ....W.....WW..
     ...WW.........
+  # Chapter 52: march_a_l_cut7 is the leftmost 7 columns of march_a_l, for walking on at the
+  # canvas's right edge (place at x=33).
+  march_a_l_cut7: |
+    .......
+    ....HHH
+    .T.HHHH
+    .T.HHHH
+    .T.WKKW
+    .T.WRRW
+    .T.WWWG
+    .T..WWW
+    .T..GWG
+    .T...WW
+    .T....G
+    DDDWWWW
+    .WWWWWG
+    .D...WG
+    ....WWG
+    .....WG
+    .....WW
+    .....W.
+    ....W..
+    ...WW..
