@@ -15,7 +15,7 @@
 # science_officer.yaml and red_shirt.yaml. The pads stay behind on the ship,
 # so a frame with pads is the ship and one without is the planet.
 theme: starship
-status: pending
+status: approved
 delay: 0.15
 palette:
   C: "#66d9e8"   # transporter shimmer, lit pad

@@ -20,7 +20,7 @@
 # The Skeleton soldiers and the Halfling are from the Cast library; the rock,
 # the "?" and "!" and wide eyes are this Scene's own sprites.
 theme: quest
-status: pending
+status: approved
 delay: 0.15
 palette:
   L: "#868e96"   # rock
