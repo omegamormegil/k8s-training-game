@@ -13,7 +13,7 @@
 # touches his hands. The Brute and the Dragon are from the Cast library; the
 # gate, ram, fists, fire and smoke are the Scene's own.
 theme: quest
-status: pending
+status: approved
 delay: 0.18
 palette:
   d: "#6f7882"

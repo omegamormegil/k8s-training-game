@@ -9,7 +9,7 @@
 # poor: the engine coughs, the ship lurches a short hop and puffs smoke; the galaxy is a
 #   tiny speck far away.
 theme: starship
-status: pending
+status: approved
 delay: 0.15
 palette:
   w: "#f1f8ff"   # star, galaxy core
