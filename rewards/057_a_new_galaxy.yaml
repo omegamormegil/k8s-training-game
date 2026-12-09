@@ -1,0 +1,149 @@
+# Chapter 57, A New Galaxy (the Story's finale): the Starship, in space, powers up and jumps.
+# Exterior only: no crew, no Glitch. The ship is the full-size Starship from rewards/cast/starship.yaml.
+# opening: a starfield; the engine glow brightens and grows as it powers up.
+# big: the jump: the stars stretch into long streaks rushing past (a tunnel), snap back to
+#   points, and a bright spiral galaxy (the colour budget, the Scene's own sprite) is ahead;
+#   then the ship shrinks into the distance and does a victory loop in front of it.
+# moderate: the jump works but stutters (streaks flicker on and off); it arrives with a
+#   small galaxy at the right-hand edge of view.
+# poor: the engine coughs, the ship lurches a short hop and puffs smoke; the galaxy is a
+#   tiny speck far away.
+theme: starship
+status: pending
+delay: 0.15
+palette:
+  w: "#f1f8ff"   # star, galaxy core
+  d: "#868e96"   # dim star, streak tail
+  Y: "#ffe066"   # galaxy core glow
+  M: "#e64980"   # galaxy magenta
+  P: "#faa2c1"   # galaxy pink
+  V: "#9775fa"   # galaxy violet
+  U: "#5f3dc4"   # galaxy deep purple
+  B: "#339af0"   # galaxy blue
+  C: "#66d9e8"   # galaxy cyan
+  L: "#ced4da"   # smoke
+  R: "#868e96"   # smoke shadow
+sprites:
+  star: |
+    w
+  dim: |
+    d
+  str_s: |
+    wwwd
+  str_m: |
+    wwwwwdddd
+  str_l: |
+    ddddwwwwwddddwww
+  puff: |
+    .LL.
+    LRLL
+    .LL.
+  ring_s: |
+    .R.
+    R.R
+    .R.
+  ring_m: |
+    .RR.
+    R..R
+    R..R
+    .RR.
+  speck: |
+    VP
+  twinkle: |
+    .w.
+    wVw
+    .w.
+
+  galaxy: |
+    ..........U.......
+    ......UUUUUUUU....
+    ....UUVVUU.UUUU...
+    ...UVVU.......UU..
+    ...UVU..........U.
+    ...VV...UVVVU.....
+    ..UVU..UPPVVVU....
+    ..UVU..PPPPUVVU...
+    ..UVU.PPwwMPUVB...
+    ...VMUMPwwMM.UBU..
+    ...UMMUMMMM..UBU..
+    ....UMMMMMU..UBU..
+    .....UMMMU...BB...
+    .C..........UBU...
+    ..CU.......UBBU...
+    ...CUUU.UUBBCU....
+    ....CCCCCCCU......
+    .......C..........
+  galaxy_small: |
+    ....UUU..
+    ..UU...U.
+    .UU.UU..U
+    .VU.PUV..
+    .UUPwMUU.
+    ..MUM.UB.
+    C..UU.UU.
+    .C...UC..
+    ..CCC....
+
+opening:
+  - star@2,1 dim@9,3 star@17,1 star@25,4 dim@33,2 star@38,6 star@1,6 dim@35,10 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 starship.idle@5,8
+  - star@2,1 dim@9,3 star@17,1 star@25,4 dim@33,2 star@38,6 star@1,6 dim@35,10 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 starship.idle@5,8 starship.window_blink@20,10
+  - star@2,1 dim@9,3 star@17,1 star@25,4 dim@33,2 star@38,6 star@1,6 dim@35,10 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 starship.glow@5,8
+  - star@2,1 dim@9,3 star@17,1 star@25,4 dim@33,2 star@38,6 star@1,6 dim@35,10 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 starship.idle@5,8
+  - star@2,1 dim@9,3 star@17,1 star@25,4 dim@33,2 star@38,6 star@1,6 dim@35,10 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 starship.glow@5,8
+  - star@2,1 dim@9,3 star@17,1 star@25,4 dim@33,2 star@38,6 star@1,6 dim@35,10 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 starship.thrust@5,8
+  - star@2,1 dim@9,3 star@17,1 star@25,4 dim@33,2 star@38,6 star@1,6 dim@35,10 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 starship.thrust@4,8
+  - star@2,1 dim@9,3 star@17,1 star@25,4 dim@33,2 star@38,6 star@1,6 dim@35,10 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 starship.thrust@5,8
+endings:
+  big:
+    - str_l@24,1 str_m@26,3 str_m@29,5 str_m@24,19 str_m@30,21 str_l@24,23 str_s@20,7 str_s@22,17 str_s@29,9 str_s@32,15 str_s@27,12 starship.thrust@5,8
+    - str_l@24,1 str_m@21,3 str_m@24,5 str_m@19,19 str_m@25,21 str_l@24,23 str_s@15,7 str_s@17,17 str_s@24,9 str_s@27,15 str_s@22,12 starship.thrust@5,9
+    - str_l@21,1 str_m@15,3 str_m@18,5 str_m@13,19 str_m@19,21 str_l@23,23 str_s@9,7 str_s@11,17 str_s@18,9 str_s@21,15 str_s@16,12 starship.thrust@5,8
+    - str_l@14,1 str_m@8,3 str_m@11,5 str_m@6,19 str_m@12,21 str_l@16,23 str_s@2,7 str_s@4,17 str_s@11,9 str_s@14,15 str_s@9,12 starship.thrust@5,9
+    - str_l@6,1 str_m@0,3 str_m@3,5 str_m@0,19 str_m@4,21 str_l@8,23 str_s@36,7 str_s@36,17 str_s@3,9 str_s@6,15 str_s@1,12 starship.thrust@5,8
+    - str_l@24,1 str_m@31,3 str_m@31,5 str_m@31,19 str_m@31,21 str_l@0,23 str_s@29,7 str_s@31,17 str_s@36,9 str_s@36,15 str_s@36,12 starship.thrust@5,9
+    - str_l@24,1 str_m@25,3 str_m@28,5 str_m@23,19 str_m@29,21 str_l@24,23 str_s@19,7 str_s@21,17 str_s@28,9 str_s@31,15 str_s@26,12 starship.thrust@5,8
+    - str_l@20,1 str_m@14,3 str_m@17,5 str_m@12,19 str_m@18,21 str_l@22,23 str_s@8,7 str_s@10,17 str_s@17,9 str_s@20,15 str_s@15,12 starship.thrust@5,9
+    - star@2,1 dim@9,3 star@17,1 star@25,4 dim@33,2 star@38,6 star@1,6 dim@35,10 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 starship.thrust@5,8
+    - star@2,1 dim@9,3 star@17,1 dim@33,2 star@1,6 dim@3,19 star@12,21 star@20,18 dim@27,22 star@7,14 dim@14,22 star@37,22 galaxy@22,3 starship.thrust@3,8
+    - star@2,1 dim@9,3 star@17,1 dim@33,2 star@1,6 dim@3,19 star@12,21 star@20,18 dim@27,22 star@7,14 dim@14,22 star@37,22 galaxy@22,3 starship.glow@2,8
+    - star@2,1 dim@9,3 star@17,1 dim@33,2 star@1,6 dim@3,19 star@12,21 star@20,18 dim@27,22 star@7,14 dim@14,22 star@37,22 galaxy@22,3 starship.glow@0,8
+    - star@2,1 dim@9,3 star@17,1 dim@33,2 star@1,6 dim@3,19 star@12,21 star@20,18 dim@27,22 star@7,14 dim@14,22 star@37,22 galaxy@22,3 starship.idle@0,8
+    - star@2,1 dim@9,3 star@17,1 dim@33,2 star@1,6 dim@3,19 star@12,21 star@20,18 dim@27,22 star@7,14 dim@14,22 star@37,22 galaxy@22,3 starship.far@6,12
+    - star@2,1 dim@9,3 star@17,1 dim@33,2 star@1,6 dim@3,19 star@12,21 star@20,18 dim@27,22 star@7,14 dim@14,22 star@37,22 galaxy@22,3 starship.far@10,14
+    - star@2,1 dim@9,3 star@17,1 dim@33,2 star@1,6 dim@3,19 star@12,21 star@20,18 dim@27,22 star@7,14 dim@14,22 star@37,22 galaxy@22,3 starship.far@17,15
+    - star@2,1 dim@9,3 star@17,1 dim@33,2 star@1,6 dim@3,19 star@12,21 star@20,18 dim@27,22 star@7,14 dim@14,22 star@37,22 galaxy@22,3 starship.far@23,14
+    - star@2,1 dim@9,3 star@17,1 dim@33,2 star@1,6 dim@3,19 star@12,21 star@20,18 dim@27,22 star@7,14 dim@14,22 star@37,22 galaxy@22,3 starship.far_up@27,6
+    - star@2,1 dim@9,3 star@17,1 dim@33,2 star@1,6 dim@3,19 star@12,21 star@20,18 dim@27,22 star@7,14 dim@14,22 star@37,22 galaxy@22,3 starship.far_inv@22,1
+    - star@2,1 dim@9,3 star@17,1 dim@33,2 star@1,6 dim@3,19 star@12,21 star@20,18 dim@27,22 star@7,14 dim@14,22 star@37,22 galaxy@22,3 starship.far_inv@16,1
+    - star@2,1 dim@9,3 star@17,1 dim@33,2 star@1,6 dim@3,19 star@12,21 star@20,18 dim@27,22 star@7,14 dim@14,22 star@37,22 galaxy@22,3 starship.far_down@14,4
+    - star@2,1 dim@9,3 star@17,1 dim@33,2 star@1,6 dim@3,19 star@12,21 star@20,18 dim@27,22 star@7,14 dim@14,22 star@37,22 galaxy@22,3 starship.far_down@15,9
+    - star@2,1 dim@9,3 star@17,1 dim@33,2 star@1,6 dim@3,19 star@12,21 star@20,18 dim@27,22 star@7,14 dim@14,22 star@37,22 galaxy@22,3 starship.far@15,16
+    - star@2,1 dim@9,3 star@17,1 dim@33,2 star@1,6 dim@3,19 star@12,21 star@20,18 dim@27,22 star@7,14 dim@14,22 star@37,22 galaxy@22,3 starship.far@12,12
+    - star@2,1 dim@9,3 star@17,1 dim@33,2 star@1,6 dim@3,19 star@12,21 star@20,18 dim@27,22 star@7,14 dim@14,22 star@37,22 galaxy@22,3 starship.far@12,11
+  moderate:
+    - str_l@24,1 str_m@26,3 str_m@29,5 str_m@24,19 str_m@30,21 str_l@24,23 str_s@20,7 str_s@22,17 str_s@29,9 str_s@32,15 str_s@27,12 starship.thrust@5,8
+    - str_l@24,1 str_m@20,3 str_m@23,5 str_m@18,19 str_m@24,21 str_l@24,23 str_s@14,7 str_s@16,17 str_s@23,9 str_s@26,15 str_s@21,12 starship.thrust@5,9
+    - star@2,1 dim@9,3 star@17,1 star@25,4 dim@33,2 star@38,6 star@1,6 dim@35,10 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 starship.glow@5,8
+    - str_l@16,1 str_m@10,3 str_m@13,5 str_m@8,19 str_m@14,21 str_l@18,23 str_s@4,7 str_s@6,17 str_s@13,9 str_s@16,15 str_s@11,12 starship.thrust@5,8
+    - star@2,1 dim@9,3 star@17,1 star@25,4 dim@33,2 star@38,6 star@1,6 dim@35,10 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 starship.glow@5,8
+    - str_l@4,1 str_m@0,3 str_m@1,5 str_m@31,19 str_m@2,21 str_l@6,23 str_s@36,7 str_s@36,17 str_s@1,9 str_s@4,15 str_s@0,12 starship.thrust@5,9
+    - star@2,1 dim@9,3 star@17,1 star@25,4 dim@33,2 star@38,6 star@1,6 dim@35,10 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 starship.glow@5,8
+    - str_l@24,1 str_m@28,3 str_m@31,5 str_m@26,19 str_m@31,21 str_l@24,23 starship.thrust@5,8
+    - star@2,1 dim@9,3 star@17,1 star@25,4 dim@33,2 star@38,6 star@1,6 dim@35,10 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 starship.thrust@5,8
+    - star@2,1 dim@9,3 star@17,1 star@25,4 star@1,6 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 galaxy_small@31,2 starship.glow@5,8
+    - star@2,1 dim@9,3 star@17,1 star@25,4 star@1,6 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 galaxy_small@31,2 starship.idle@5,8
+    - star@2,1 dim@9,3 star@17,1 star@25,4 star@1,6 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 galaxy_small@31,2 starship.idle@5,8 starship.window_blink@20,10
+    - star@2,1 dim@9,3 star@17,1 star@25,4 star@1,6 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 galaxy_small@31,2 starship.idle@5,8
+  poor:
+    - star@2,1 dim@9,3 star@17,1 star@25,4 dim@33,2 star@38,6 star@1,6 dim@35,10 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 starship.sputter@5,8
+    - star@2,1 dim@9,3 star@17,1 star@25,4 dim@33,2 star@38,6 star@1,6 dim@35,10 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 starship.sputter@5,8 puff@2,10
+    - star@2,1 dim@9,3 star@17,1 star@25,4 dim@33,2 star@38,6 star@1,6 dim@35,10 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 starship.glow@6,7 puff@0,9
+    - star@2,1 dim@9,3 star@17,1 star@25,4 dim@33,2 star@38,6 star@1,6 dim@35,10 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 starship.glow@8,5 puff@0,7
+    - star@2,1 dim@9,3 star@17,1 star@25,4 dim@33,2 star@38,6 star@1,6 dim@35,10 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 starship.sputter@10,4 puff@0,5
+    - star@2,1 dim@9,3 star@17,1 star@25,4 dim@33,2 star@38,6 star@1,6 dim@35,10 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 starship.nose_down@11,4 ring_s@3,5
+    - star@2,1 dim@9,3 star@17,1 star@25,4 dim@33,2 star@38,6 star@1,6 dim@35,10 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 starship.nose_down@12,7 ring_m@1,4
+    - star@2,1 dim@9,3 star@17,1 star@25,4 dim@33,2 star@38,6 star@1,6 dim@35,10 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 starship.sputter@12,8 ring_m@0,2
+    - star@2,1 dim@9,3 star@17,1 star@25,4 dim@33,2 star@38,6 star@1,6 dim@35,10 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 starship.sputter@12,8 speck@37,3 puff@1,10
+    - star@2,1 dim@9,3 star@17,1 star@25,4 dim@33,2 star@38,6 star@1,6 dim@35,10 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 starship.sputter@12,8 twinkle@36,2 puff@2,9
+    - star@2,1 dim@9,3 star@17,1 star@25,4 dim@33,2 star@38,6 star@1,6 dim@35,10 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 starship.idle@12,8 speck@37,3
+    - star@2,1 dim@9,3 star@17,1 star@25,4 dim@33,2 star@38,6 star@1,6 dim@35,10 star@31,13 star@38,15 dim@3,19 star@12,21 star@20,18 dim@27,22 star@34,19 star@7,14 dim@14,22 star@37,22 starship.idle@12,8 speck@37,3
