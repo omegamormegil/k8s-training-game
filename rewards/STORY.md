@@ -53,6 +53,7 @@ bewildered. Nobody crosses on purpose, and the worlds never team up.
 - **The Starship:** small and rounded, with one glowing engine (no saucer-and-nacelles shape).
 - **The Shuttle:** the Starship's little runabout, in matching hull colours, with the pilot's face in its window.
 - **Bolt:** a boxy helper robot on one wheel, with a blinking antenna.
+- **Pip:** a tiny green alien with two antennae tipped with yellow bulbs (first seen peeking up in Chapter 2). Cute and hungry.
 - **Fuzz:** a friendly alien, a round pink-purple ball of fur with eyes on stalks. Cute; sheds when nervous.
 - **Goo:** a friendly gooey alien, a wobbly green blob that leaves a trail and can stretch.
 - **The Blade Warrior:** a proud alien with antennae and a crescent blade, a rival who becomes a friend.
@@ -64,7 +65,8 @@ bewildered. Nobody crosses on purpose, and the worlds never team up.
   - **It counts.** A row of tally marks over its head, its restart count, grows by one with every crash.
   - **It backs off.** Each comeback waits longer than the last: one beat, then two, then four.
   - **Root cause: it carries too much.** It grabs things (mugs, tools, snacks) until it swells and pops: it runs out of memory.
-  - **The fix:** a backpack it can't overfill, a limit. Then it stops crashing, the tally stops growing and it glows a steady green.
+  - **The fix:** a limit. In Chapter 44 Bolt takes its extra load away before it pops (a backpack it can't overfill is the same idea); then it stays up and the tally stops growing.
+  The Glitch appears only in Chapters 28, 29 and 44; the starship world's other Chapters are the crew and the aliens.
   A Glitch Scene may carry a caption such as `Restarts: 3`.
 
 **The doorway between worlds**
@@ -115,8 +117,9 @@ Glitch appears on the bridge at the end.
 
 ## Act III — The Portal (Chapters 29–44)
 
-The Glitch keeps crashing, and each bad crash flickers the Portal open. The
-villains of the quest world grow bolder and the Raiders find the Starship.
+The Glitch keeps crashing, and each bad crash flickers the Portal open, until
+Bolt finds the cause (Chapter 44). The villains of the quest world grow bolder
+and the Raiders find the Starship.
 
 | # | Chapter | World | Big success | Poor outcome |
 |---|---|---|---|---|
@@ -127,7 +130,7 @@ villains of the quest world grow bolder and the Raiders find the Starship.
 | 33 | Raiders! | starship | A spiky Raider ship attacks; the Starship rolls, dodges every shot and fires back, and the Raider ship limps off smoking | A shot singes the Starship's tail, and it spins away trailing smoke |
 | 34 | The Dragon's Mood | quest | The Red Dragon swoops on the orc camp and scatters the Brute and the Scout, then turns on the Knight, who raises his shield just in time | It roasts the Knight's plume to a stub and flies off laughing smoke |
 | 35 | Boarding Party | starship | A Raider bursts through a hatch; the Captain ducks its swipe and the Red Shirt slams the hatch on it | The Raider chases the Red Shirt round the bridge, mandibles clacking |
-| 36 | Restart Count | starship | The Glitch crashes again and again, the tally growing and the waits getting longer; the Science Officer counts on her pad and spots the pattern (a lightbulb) | The Science Officer loses count, and the Glitch pops back on top of her pad |
+| 36 | Stowaway | starship | The Red Shirt opens his lunchbox and Pip, the little green alien, pops out holding his sandwich; he offers it half, and Pip hops onto his shoulder, munching | Pip gulps the whole sandwich and burps; the Red Shirt stares into the empty box |
 | 37 | The Ladder | quest | Skeletons climb a ladder up the Wizard's tower; he pushes it away with his staff and they topple in a clatter of bones | He pushes, it swings back, and a Skeleton grabs his hat |
 | 38 | The Sample | starship | The Science Officer studies a dab of Goo in a jar; it oozes out, and she catches it neatly in a second jar | It escapes, climbs her arm and sits on her head |
 | 39 | Knight vs Brute | quest | The Knight parries the Brute's cleaver twice, then knocks it out of his hand; the Brute runs | The Brute's swing chops the Knight's sword in half; the Knight backs away |
@@ -140,20 +143,20 @@ villains of the quest world grow bolder and the Raiders find the Starship.
 ## Act IV — Siege and Repair (Chapters 45–57)
 
 In the quest world the villains lay siege to the keep; on the Starship the
-crew work out the Glitch and fix it, and the Portal is shut for good.
+crew meet more aliens, and the Portal is shut for good.
 
 | # | Chapter | World | Big success | Poor outcome |
 |---|---|---|---|---|
 | 45 | Skeleton Overboard | crossover | A Skeleton soldier is sucked through the torn Portal onto the Starship; it floats helplessly in zero gravity and Bolt herds it back through | Its bones drift apart around the bridge, and Bolt gathers them up one by one |
-| 46 | The Green Dragon | quest | The Green Dragon slithers into the orc camp, coils round the Brute and steals his cleaver; then it eyes the Knight's shiny shield | It swallows the Halfling's satchel whole and slithers off, the Halfling chasing it |
-| 47 | Bolt's Scanner | starship | Bolt tracks the Glitch's trail of static through the ship and finds it hiding in a vent | Bolt follows the trail round in a circle, and the Glitch gets away |
+| 46 | The Green Dragon | quest | The Green Dragon slithers up and snatches the Knight's shiny shield; a tug of war, and the Knight yanks it back and the Dragon slithers off sulking | The Dragon slithers off with the shield, the Knight chasing after it |
+| 47 | The Space Squid | starship | A huge friendly space squid wraps its tentacles round the Starship; the ship barrel-rolls free, and the squid waves it off with a tentacle | The squid gives the ship a big hug and lets go; it wobbles away bent and dizzy |
 | 48 | The Wizard's Ward | quest | The Wizard raises a glowing wall; a Skeleton charge bounces off it, bones flying | The wall flickers and a single Skeleton strolls through and bonks him |
 | 49 | Shields Up | starship | The Raiders return; Goo stretches across a hull breach like a shield and blocks every shot, then pops back into shape | Goo wobbles, shots fly through, and the Red Shirt is left smoking |
 | 50 | The Knight's Leap | quest | The Knight and his horse leap a wall of fire, land, and charge straight through the Skeletons beyond | The horse refuses; the Knight sails over alone and lands in a heap |
-| 51 | Diagnosis | starship | The Science Officer and Bolt watch the Glitch grab things, swell and crash, and realise it carries too much; they fist-bump | They argue over the cause while it crashes behind them |
+| 51 | Lost in Translation | starship | Fuzz squeaks at the Captain; Bolt's screen shows the meaning (a picture of a snack), the Captain hands Fuzz a snack and Fuzz bounces happily | Bolt's screen shows the wrong picture (a mug); the Captain hands Fuzz hot coffee and its fur stands on end |
 | 52 | Siege of the Keep | quest | The Brute and the Skeletons storm the keep; the Knight, the Wizard and the Halfling hold the gate and drive them back | The gate gives way and the heroes retreat up the tower |
-| 53 | The Dragon Turns the Tide | quest | The Red Dragon swoops on the siege, torches the battering ram and scatters the attackers, then flies off with the Wizard's hat | It torches the heroes' banner too, and the Green Dragon steals the treasure in the chaos |
+| 53 | The Dragon Turns the Tide | quest | The Red Dragon swoops over the siege and torches the Brute's battering ram to ash; the Brute flees with his rump smoking | The Dragon sneezes a puff of smoke instead of fire; the Brute shrugs and keeps ramming |
 | 54 | The Blade Warrior Returns | starship | The Blade Warrior beams aboard mid-Raider attack and slices the boarders' guns in half; the Captain salutes her | She beams aboard facing the wrong way and the Raiders tie her up |
-| 55 | The Fix | starship | The crew give the Glitch a little backpack; it fills it, stops, and glows steady green; the tally stops, and it happily fixes the engine | The backpack is too big, so it crashes again, two more tally marks |
+| 55 | Alien Chess | starship | The Captain and the Blade Warrior play chess on a big board; the Captain's last move topples her king, and she bows | She sweeps the Captain's pieces off the board in one move, and he slumps |
 | 56 | Closing the Portal | crossover | The Wizard and the Captain, each on their own side, push the Portal shut together; it shrinks to a dot, and they wave goodbye through the last gap | It closes on the Red Shirt's shirt tail; he tugs it free and falls backwards |
-| 57 | The Party | starship | The bridge crew celebrate with Fuzz, Goo, Bolt and the steady-green Glitch, everyone doing a signature move as the lights flash | The Glitch gets excited, crashes once more and takes the party lights with it |
+| 57 | Medal Ceremony | starship | The Captain pins medals on the Red Shirt and the Science Officer; they salute, and Fuzz bounces in for a medal of its own | The Captain's pin pricks the Red Shirt, who yelps and drops the medal |
