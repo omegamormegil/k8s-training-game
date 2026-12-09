@@ -11,11 +11,11 @@
 # `shoot` (3x3, muzzle flash) at +13,+10. For the other poses, place by the
 # same features. `blaster_cut` (12x5) is the blaster sliced in two, both
 # pieces with a gap: place it at stand_x+10, stand_y+10 (the held blaster).
-# The ship (17x9, side view, engine glow at the left, spiky and lopsided, a
+# The ship (19x10, side view, engine glow at the left, spiky and lopsided, a
 # red-orange glow where the Starship's is orange-yellow): `ship` flies right,
-# `ship_l` (a mirror) flies left, `ship_damaged` (17x9) is dented and smoking
-# a trail of grey puffs. Overlay `ship_fire` (3x3, muzzle flash) at +16,+4
-# for `ship`; for `ship_l` at -2,+4. `shot` (5x1) is a red-orange bolt, tail
+# `ship_l` (a mirror) flies left, `ship_damaged` (19x10, plus `ship_damaged_l`, its mirror) is dented and smoking
+# a trail of grey puffs. Overlay `ship_fire` (3x3, muzzle flash) at +19,+4
+# for `ship`; for `ship_l` at -3,+4. `shot` (5x1) is a red-orange bolt, tail
 # on the left, flying right: flip it by placing at the target.
 palette:
   K: "#2a2010"   # outline, joints, mandibles
@@ -172,38 +172,52 @@ poses:
     BB.......BBB
     B.B.......B.
   ship: |
-    ........K........
-    .......KSK...K...
-    ..B.K.KSSSKKKSK..
-    .BEBKSSSHHSSSSSKK
-    BEFBSSSSSSEESSSKK
-    .BEBKSsSSSSSSSSKK
-    ..B.KKSsSSSKKKSK.
-    .....K.KsSK...K..
-    ..........K......
+    ...........K.......
+    ..........KSK......
+    ....K....KSSSK..K..
+    ...KSK..KSSSSKKKSK.
+    .B.KSSKKSSHHSSSSSKK
+    BEBKSSSSSSSSEESSSKK
+    EFEBKSsSSSSSSSSKKK.
+    BEBKSSKKSsSSSKKK...
+    .B.KSK..KSSK..KSK..
+    ...K.....KK....K...
   ship_fire: |
     .Y.
     YFY
     .Y.
   ship_damaged: |
-    ..M...M...........
-    ...M.......K......
-    ..B.K.KSSSKKKSK.M.
-    .BEBKSSSHKsSSSSKK.
-    BEFBSSSSSKKEESSKK.
-    .BEBKSsSSsKsSSSKK.
-    ..B.KKSsSSSKKKSK..
-    .....K.KsSK...K...
-    ..........K.......
+    ..M...M..M........
+    ...M.......M.K....
+    ....K....KSSK....M
+    ...KSK..KSsSKK.K..
+    .B.KSSKKSSHKKSSSKK
+    BEBKSSSSSKKKEESSKK
+    EFEBKSsSSsKsSSSKK.
+    BEBKSSKKSsSSSKKK..
+    .B.KSK..KSSK..K...
+    ...K.....KK.......
   shot: |
     .rRRY
   ship_l: |
-    ........K........
-    ...K...KSK.......
-    ..KSKKKSSSK.K.B..
-    KKSSSSSHHSSSKBEB.
-    KKSSSEESSSSSSBFEB
-    KKSSSSSSSSsSKBEB.
-    .KSKKKSSSsSKK.B..
-    ..K...KSsK.K.....
-    ......K..........
+    .......K...........
+    ......KSK..........
+    ..K..KSSSK....K....
+    .KSKKKSSSSK..KSK...
+    KKSSSSSHHSSKKSSK.B.
+    KKSSSEESSSSSSSSKBEB
+    .KKKSSSSSSSSsSKBEFE
+    ...KKKSSSsSKKSSKBEB
+    ..KSK..KSSK..KSK.B.
+    ...K....KK.....K...
+  ship_damaged_l: |
+    ........M..M...M..
+    ....K.M.......M...
+    M....KSSK....K....
+    ..K.KKSsSK..KSK...
+    KKSSSKKHSSKKSSK.B.
+    KKSSEEKKKSSSSSKBEB
+    .KKSSSsKsSSsSKBEFE
+    ..KKKSSSsSKKSSKBEB
+    ...K..KSSK..KSK.B.
+    .......KK.....K...
