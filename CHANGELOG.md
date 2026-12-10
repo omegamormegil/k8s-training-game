@@ -1,5 +1,52 @@
 # Changelog
 
+## 1.1 (beta)
+
+The first release for playtesting. It stays in beta until the public release.
+
+**Story Rewards**
+- Every Exercise passed for the first time plays the next Chapter of a
+  57-Chapter pixel-art Story (one Chapter per Exercise), replacing the ASCII
+  Rewards. Each Scene has three Endings, chosen by how the Exercise was
+  passed: Big success (Mastered, no hints), Moderate success and Poor outcome.
+  Reattempts replay the same Chapter with the new Ending.
+- The Story is set in two worlds, a quest world and a starship world, with
+  five accidental crossovers. Big success Endings run 1 to 2 seconds longer.
+- Scenes may carry a one-line caption.
+- A Launch teaser plays at startup, and celebrations play when a Competency
+  or a Track is mastered.
+- `scripts/preview_rewards.py` previews and reviews Scenes and the Cast
+  library (Endings shown worst first).
+
+**Progress and play**
+- Completion levels per Attempt: Not completed, Assisted (with the highest
+  Hint level used) or Mastered.
+- Reattempt a completed Exercise for a better Completion level.
+- Track reset from the Track menu (type `yes` in full; refuses when the
+  cluster is unreachable).
+- Leave feedback on an Exercise: a one-line note with an optional 1–5
+  rating, saved to a local file to share by hand.
+- Setup warnings are shown in the game, and long setups show that they are
+  running.
+- Multi-line hints keep their line breaks.
+
+**Exercises and grading**
+- Tracks load from content folders (`content/cka`, `content/ckad`).
+- Every Exercise is self-contained: setup runs only from its starting state,
+  and cleanup is complete.
+- Stricter grading: etcd backup and restore are checked against a real
+  practice etcd; node Exercises are graded from real node state; the
+  top-memory Exercise checks which Pod really uses the most memory;
+  `container_image` matches the full image reference.
+- Removed `cka-02-static-t1` (no static Pods to grade on k0s) and the manual
+  check type. The game now has 57 Exercises (34 CKA, 23 CKAD).
+- Game shell commands run against the resolved kubeconfig, including the
+  `k0s.config` fallback.
+
+**Project**
+- Renamed to k8s-quest, with a domain glossary (`GLOSSARY.md`) and ADRs.
+- Tests that run without a cluster.
+
 ## 0.3
 
 - After a check passes, the game now offers a direct "next task" prompt

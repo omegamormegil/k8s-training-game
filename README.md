@@ -1,6 +1,6 @@
 # k8s-quest
 
-**Version:** 0.3
+**Version:** 1.1 (beta)
 
 A terminal-based learning game that teaches Kubernetes command-line skills by
 walking you through the CKA and CKAD exam curricula, exercise by exercise — against a
@@ -51,44 +51,159 @@ each Competency of a handful of concrete, checkable Exercises. See
 `content/` is a Track, and the main menu lists whichever Tracks it finds (see
 [Adding a Track](#adding-a-track)).
 
-## 1. Set up a k0s cluster
+## Installation
 
-If you don't already have one:
+k8s-quest runs in your terminal and plays against a real single-node k0s
+cluster on your own machine. Use a cluster made for practice: the Exercises
+create and delete resources, label and cordon the node, and take etcd
+snapshots, so don't point the game at a cluster you care about.
+
+### What you need
+
+- **macOS** (Apple silicon or Intel), or **Linux** from the Ubuntu/Debian
+  family (where the k0s script is tested).
+- **Python 3.9 or newer**, **git** and, on Linux, **curl**, **sudo** and
+  **kubectl**. On macOS the setup script installs Lima and kubectl for you
+  with Homebrew.
+- A terminal with true colour shows the pixel art best.
+
+### 1. Install the prerequisites
+
+**macOS:**
 
 ```bash
-chmod +x scripts/install_k0s.sh
-./scripts/install_k0s.sh
-export KUBECONFIG=$HOME/.kube/k0s.config     # add to your shell profile too
-kubectl get nodes                             # sanity check
+# Homebrew, if `brew --version` doesn't print a version (https://brew.sh)
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
+# git and Python 3
+brew install git python
+
+# Check: Python must be 3.9 or newer
+python3 --version
+git --version
 ```
 
-`install_k0s.sh` auto-detects your OS:
-
-- **Linux**: installs and runs k0s directly on the host, single-node
-  (controller + worker combined).
-- **macOS**: k0s has no native macOS build, so it delegates to
-  `scripts/install_k0s_macos.sh`, which uses [Lima](https://lima-vm.io) (a
-  lightweight Linux VM manager, installed via Homebrew if missing) and its
-  built-in `template:k0s` preset to run a real k0s cluster inside a small
-  Linux VM. The script copies the VM's kubeconfig to `~/.kube/k0s.config`
-  automatically — from there, `kubectl` on your Mac talks to it exactly like
-  any other cluster. First run downloads a Linux image, so it takes a few
-  minutes; after that, `limactl start k0s` / `limactl stop k0s` bring the VM
-  up and down quickly.
-
-Already running k0s (on Linux, in a VM, in Lima, etc.)? Just make sure
-`KUBECONFIG` points at it (or pass `--kubeconfig` when launching the game) —
-everything past this point is identical regardless of how the cluster is
-hosted.
-
-## 2. Install the game's Python dependencies
+**Linux (Ubuntu/Debian):**
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate   # optional but recommended
+# git, curl and Python 3 with venv
+sudo apt update
+sudo apt install -y git curl python3 python3-venv python3-pip
+
+# kubectl (x86-64; on ARM replace amd64 with arm64 in the URL)
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
+rm kubectl
+
+# Check: Python must be 3.9 or newer
+python3 --version
+kubectl version --client
+```
+
+### 2. Get the game
+
+```bash
+git clone https://github.com/omegamormegil/k8s-training-game.git k8s-quest
+cd k8s-quest
+```
+
+### 3. Set up a k0s cluster
+
+Skip this if you already run a practice k0s cluster; just point
+`KUBECONFIG` at it (or pass `--kubeconfig` when you start the game).
+
+```bash
+./scripts/install_k0s.sh
+```
+
+- **macOS:** k0s has no native macOS build, so the script installs
+  [Lima](https://lima-vm.io) and kubectl with Homebrew and runs k0s inside a
+  small Linux VM named `k0s`. The first run downloads a Linux image and takes
+  a few minutes.
+- **Linux:** the script installs k0s on the host as a single node
+  (controller and worker combined) and asks for your `sudo` password.
+
+Either way it writes the cluster's kubeconfig to `~/.kube/k0s.config`. Point
+`kubectl` at it now and in every new terminal:
+
+```bash
+# macOS (zsh)
+echo 'export KUBECONFIG=$HOME/.kube/k0s.config' >> ~/.zshrc
+source ~/.zshrc
+
+# Linux (bash)
+echo 'export KUBECONFIG=$HOME/.kube/k0s.config' >> ~/.bashrc
+source ~/.bashrc
+```
+
+Check the cluster: you should see one node with STATUS `Ready`.
+
+```bash
+kubectl get nodes
+```
+
+### 4. Install the game's Python dependencies
+
+From the `k8s-quest` folder:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## 3. Play
+### 5. Start the game
+
+```bash
+python main.py --version         # prints: k8s-quest 1.1-beta
+python main.py
+```
+
+On startup the game checks that `kubectl` is installed, that `KUBECONFIG`
+points at a kubeconfig file, that the cluster answers and that the node is
+Ready. If anything is wrong it says what and how to fix it.
+
+### Each time you play
+
+```bash
+limactl start k0s                # macOS only: start the VM if it isn't running (e.g. after a reboot)
+cd k8s-quest
+source .venv/bin/activate
+python main.py
+```
+
+When you're done on macOS, `limactl stop k0s` frees the VM's memory.
+
+### Updating
+
+```bash
+cd k8s-quest
+git pull
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Your progress is kept in `~/.k8s_learning_game/` and survives updates.
+
+### Uninstalling
+
+```bash
+# The cluster, macOS
+limactl stop k0s
+limactl delete k0s
+
+# The cluster, Linux (then reboot, as k0s recommends)
+sudo k0s stop
+sudo k0s reset
+
+# Your progress and feedback
+rm -rf ~/.k8s_learning_game
+
+# The game
+rm -rf k8s-quest
+```
+
+## Playing
 
 ```bash
 python main.py
@@ -181,7 +296,7 @@ to `progress.json`, as a Markdown entry like this:
 - **Exercise:** cka-01-etcd-t2
 - **Attempt:** passed, Assisted
 - **Hint level:** 2 (Discovery nudge)
-- **Version:** 0.3
+- **Version:** 1.1-beta
 - **Rating:** 2/5
 
 > The check failed even though my restore worked.
