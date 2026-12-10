@@ -63,6 +63,11 @@ fi
 mkdir -p "$HOME/.kube"
 cp "$GUEST_KUBECONFIG" "$HOME/.kube/k0s.config"
 
+# ./setup.sh points kubectl at the cluster itself, so it skips this summary.
+if [ -n "${K0S_INSTALL_NO_SUMMARY:-}" ]; then
+    exit 0
+fi
+
 echo ""
 echo "============================================================"
 echo " k0s is running inside a Lima VM named '$INSTANCE_NAME'."

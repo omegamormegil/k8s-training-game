@@ -1,4 +1,5 @@
 .venv/
+.setup-created-vm
 __pycache__/
 *.py[cod]
 .DS_Store

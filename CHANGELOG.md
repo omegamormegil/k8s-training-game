@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- `./setup.sh` sets up a Mac in one command: it installs the missing
+  prerequisites (asking first), starts or reuses the `k0s` Lima VM, points
+  `KUBECONFIG` at it in your shell profile once, creates the virtual
+  environment and checks the game and the cluster. Safe to re-run;
+  `./setup.sh --uninstall` reverses it.
+
 ## 1.1 (beta)
 
 The first release for playtesting. It stays in beta until the public release.
