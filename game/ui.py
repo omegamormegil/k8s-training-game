@@ -57,13 +57,20 @@ def connection_status(connected: bool, context: str, kubeconfig_path: str = None
         if kubeconfig_path:
             console.print(f"  Tried kubeconfig: [bold]{kubeconfig_path}[/bold]")
         else:
-            console.print(
-                "  No kubeconfig was found (KUBECONFIG is unset and ~/.kube/k0s.config doesn't exist)."
-            )
+            console.print("  No kubeconfig was found.")
         console.print(
-            "  Make sure k0s is running and either export KUBECONFIG or pass "
-            "--kubeconfig (see scripts/install_k0s.sh)."
+            "  Make sure k0s is running (./setup.sh sets it up), or pass "
+            "--kubeconfig to play against another cluster."
         )
+
+
+def diagnostics_warnings(results) -> None:
+    """Shows the checks that failed without stopping play, such as the
+    learner's own kubectl pointing at another cluster, when the game is
+    otherwise connected."""
+    for r in results:
+        if not r.ok:
+            console.print(Panel(f"{r.detail}\n\n{r.fix or ''}".rstrip(), title=f"Warning: {r.label}", border_style="yellow"))
 
 
 def diagnostics_report(results) -> None:

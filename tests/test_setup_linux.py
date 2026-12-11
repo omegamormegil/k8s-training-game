@@ -11,7 +11,7 @@ import sys
 
 import pytest
 
-from tests.fake_machine import COMMON_STUBS, EXPORT_LINE, FakeMachine
+from tests.fake_machine import COMMON_STUBS, EXPORT_LINE, OLD_EXPORT_LINE, PROFILE_MARKER, FakeMachine
 
 pytestmark = pytest.mark.skipif(sys.platform == "win32", reason="the Linux installer is a bash script")
 
@@ -103,7 +103,7 @@ def test_one_command_sets_up_a_linux_machine(linux):
     calls = linux.calls()
     assert "sudo k0s install controller --single" in calls
     assert "sudo k0s start" in calls
-    assert (linux.home / ".kube" / "k0s.config").read_text() == "fake: kubeconfig\n"
+    assert (linux.home / ".kube" / "k8s-quest.config").read_text() == "fake: kubeconfig\n"
     assert linux.profile().count(EXPORT_LINE) == 1
     assert "python3 -m venv .venv" in calls
     assert "venv-pip install -r requirements.txt" in calls
@@ -271,7 +271,7 @@ def test_uninstall_reverses_what_setup_did(linux):
     calls = linux.calls()
     assert "sudo k0s stop" in calls
     assert "sudo k0s reset" in calls
-    assert not (linux.home / ".kube" / "k0s.config").exists()
+    assert not (linux.home / ".kube" / "k8s-quest.config").exists()
     assert not (linux.repo / ".venv").exists()
     assert not (linux.repo / ".setup-created-cluster").exists()
     assert linux.profile().strip() == "alias k=kubectl"
@@ -285,7 +285,7 @@ def test_declining_uninstall_changes_nothing(linux):
 
     assert result.returncode == 0, result.stdout + result.stderr
     assert "sudo k0s reset" not in linux.calls()
-    assert (linux.home / ".kube" / "k0s.config").exists()
+    assert (linux.home / ".kube" / "k8s-quest.config").exists()
     assert (linux.repo / ".venv").exists()
     assert EXPORT_LINE in linux.profile()
 
@@ -316,3 +316,24 @@ def test_a_python3_the_packages_cannot_fix_is_named_with_a_next_step(linux):
     assert str(linux.bin / "python3") in result.stdout
     assert "pyenv or conda" in result.stdout
     assert "./setup.sh" in result.stdout
+
+
+def test_rerunning_replaces_the_kubeconfig_line_an_older_setup_added(linux):
+    (linux.home / ".bashrc").write_text(f"alias k=kubectl\n\n{PROFILE_MARKER}\n{OLD_EXPORT_LINE}\n")
+
+    assert linux.run("--yes").returncode == 0
+
+    profile = linux.profile()
+    assert OLD_EXPORT_LINE not in profile
+    assert profile.count(EXPORT_LINE) == 1
+    assert profile.startswith("alias k=kubectl\n")
+
+
+def test_uninstall_also_removes_the_kubeconfig_line_an_older_setup_added(linux):
+    assert linux.run("--yes").returncode == 0
+    with open(linux.home / ".bashrc", "a") as f:
+        f.write(f"\n{PROFILE_MARKER}\n{OLD_EXPORT_LINE}\n")
+
+    assert linux.run("--uninstall", answers="y\n").returncode == 0
+
+    assert "KUBECONFIG" not in linux.profile()

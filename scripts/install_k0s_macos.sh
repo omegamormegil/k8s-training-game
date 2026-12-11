@@ -61,7 +61,7 @@ if [ ! -f "$GUEST_KUBECONFIG" ]; then
 fi
 
 mkdir -p "$HOME/.kube"
-cp "$GUEST_KUBECONFIG" "$HOME/.kube/k0s.config"
+cp "$GUEST_KUBECONFIG" "$HOME/.kube/k8s-quest.config"
 
 # ./setup.sh points kubectl at the cluster itself, so it skips this summary.
 if [ -n "${K0S_INSTALL_NO_SUMMARY:-}" ]; then
@@ -74,7 +74,7 @@ echo " k0s is running inside a Lima VM named '$INSTANCE_NAME'."
 echo ""
 echo " To use kubectl (and the learning game) against it, export:"
 echo ""
-echo "     export KUBECONFIG=\$HOME/.kube/k0s.config"
+echo "     export KUBECONFIG=\$HOME/.kube/k8s-quest.config"
 echo ""
 echo " Add that line to your ~/.zshrc to make it permanent (zsh is the"
 echo " default shell on modern macOS)."

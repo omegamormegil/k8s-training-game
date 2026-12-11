@@ -8,7 +8,7 @@ import sys
 
 import pytest
 
-from tests.fake_machine import COMMON_STUBS, EXPORT_LINE, FakeMachine
+from tests.fake_machine import COMMON_STUBS, EXPORT_LINE, OLD_EXPORT_LINE, PROFILE_MARKER, FakeMachine
 
 pytestmark = pytest.mark.skipif(sys.platform == "win32", reason="the macOS installer is a bash script")
 
@@ -84,7 +84,7 @@ def test_one_command_sets_up_a_mac_that_has_every_tool(mac):
     assert result.returncode == 0, result.stdout + result.stderr
     calls = mac.calls()
     assert "limactl start --name=k0s template:k0s" in calls
-    assert (mac.home / ".kube" / "k0s.config").read_text() == "fake: kubeconfig\n"
+    assert (mac.home / ".kube" / "k8s-quest.config").read_text() == "fake: kubeconfig\n"
     assert mac.profile().count(EXPORT_LINE) == 1
     assert "python3 -m venv .venv" in calls
     assert "venv-pip install -r requirements.txt" in calls
@@ -182,7 +182,7 @@ def test_uninstall_reverses_what_setup_did(mac):
 
     assert result.returncode == 0, result.stdout + result.stderr
     assert "limactl delete k0s" in mac.calls()
-    assert not (mac.home / ".kube" / "k0s.config").exists()
+    assert not (mac.home / ".kube" / "k8s-quest.config").exists()
     assert not (mac.repo / ".venv").exists()
     assert mac.profile().strip() == "alias k=kubectl"
 
@@ -194,7 +194,7 @@ def test_declining_uninstall_changes_nothing(mac):
 
     assert result.returncode == 0, result.stdout + result.stderr
     assert "limactl delete k0s" not in mac.calls()
-    assert (mac.home / ".kube" / "k0s.config").exists()
+    assert (mac.home / ".kube" / "k8s-quest.config").exists()
     assert (mac.repo / ".venv").exists()
     assert EXPORT_LINE in mac.profile()
 
@@ -268,3 +268,13 @@ def test_a_kubeconfig_line_already_in_zprofile_is_not_added_to_zshrc(mac):
 
     assert EXPORT_LINE not in mac.profile(".zshrc")
     assert mac.profile(".zprofile") == EXPORT_LINE + "\n"
+
+
+def test_rerunning_replaces_the_kubeconfig_line_an_older_setup_added(mac):
+    (mac.home / ".zshrc").write_text(f"{PROFILE_MARKER}\n{OLD_EXPORT_LINE}\n")
+
+    assert mac.run("--yes").returncode == 0
+
+    profile = mac.profile()
+    assert OLD_EXPORT_LINE not in profile
+    assert profile.count(EXPORT_LINE) == 1

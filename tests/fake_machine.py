@@ -13,7 +13,10 @@ import textwrap
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-EXPORT_LINE = "export KUBECONFIG=$HOME/.kube/k0s.config"
+EXPORT_LINE = "export KUBECONFIG=$HOME/.kube/k8s-quest.config"
+# The line setup wrote before the kubeconfig was renamed, under its marker.
+OLD_EXPORT_LINE = "export KUBECONFIG=$HOME/.kube/k0s.config"
+PROFILE_MARKER = "# Added by k8s-quest setup"
 
 # The only real commands on the fake machine's PATH, so a test never finds the
 # real git, python3, brew or kubectl of the machine running it.

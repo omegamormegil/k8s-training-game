@@ -2,8 +2,10 @@
 # this after setting `set -eEuo pipefail` and REPO_DIR, then set STARTUP_FILES
 # (the shell's startup files) before calling add_to_profile.
 
-KUBECONFIG_FILE="$HOME/.kube/k0s.config"
-EXPORT_LINE='export KUBECONFIG=$HOME/.kube/k0s.config'
+KUBECONFIG_FILE="$HOME/.kube/k8s-quest.config"
+EXPORT_LINE='export KUBECONFIG=$HOME/.kube/k8s-quest.config'
+# What setup wrote before 1.3, when the game's kubeconfig was k0s.config.
+OLD_EXPORT_LINE='export KUBECONFIG=$HOME/.kube/k0s.config'
 PROFILE_MARKER="# Added by k8s-quest setup"
 PYTHON=python3
 

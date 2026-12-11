@@ -5,7 +5,7 @@ k0s cluster and checks your work by inspecting live cluster state.
 Usage:
     python main.py                 # normal play
     python main.py --reset-progress
-    python main.py --kubeconfig ~/.kube/k0s.config
+    python main.py --kubeconfig ~/.kube/other.config
     python main.py --no-animations # no Launch teaser, Reward Scenes or Milestone celebrations
     python main.py status [--track cka] [--not-mastered]
                                    # print the Review table and exit
@@ -16,7 +16,7 @@ import sys
 from typing import Callable, List, Optional, TypeVar
 
 from game import ui, __version__
-from game.cluster import ClusterClient
+from game.cluster import ClusterClient, find_kubeconfig
 from game.content_loader import load_all_tracks
 from game.diagnostics import is_connected, run_diagnostics
 from game.feedback import FeedbackLog
@@ -50,15 +50,7 @@ feedback = None
 def parse_args():
     p = argparse.ArgumentParser(description="k8s-quest: CKA/CKAD trainer on k0s")
     p.add_argument("--version", action="version", version=f"k8s-quest {__version__}")
-    default_kubeconfig = os.environ.get("KUBECONFIG")
-    if not default_kubeconfig:
-        # Fall back to the path scripts/install_k0s.sh and install_k0s_macos.sh
-        # both write to, so the game works even if KUBECONFIG isn't exported
-        # in the current shell.
-        candidate = os.path.expanduser("~/.kube/k0s.config")
-        if os.path.exists(candidate):
-            default_kubeconfig = candidate
-    p.add_argument("--kubeconfig", default=default_kubeconfig, help="path to kubeconfig for the k0s cluster")
+    p.add_argument("--kubeconfig", help="play against this kubeconfig's cluster instead of the game's own (~/.kube/k8s-quest.config)")
     p.add_argument("--reset-progress", action="store_true", help="wipe all saved progress and exit")
     p.add_argument("--content-dir", default=CONTENT_DIR, help="override content directory")
     p.add_argument("--no-animations", action="store_true", help="don't play the Launch teaser, Reward Scenes after a pass, or Milestone celebrations")
@@ -435,7 +427,7 @@ def main():
     global feedback
     feedback = FeedbackLog(tracks=tracks)
 
-    cluster = ClusterClient(kubeconfig=args.kubeconfig)
+    cluster = ClusterClient(kubeconfig=find_kubeconfig(args.kubeconfig))
     validator = Validator(cluster)
 
     start_animations(args.no_animations)
@@ -447,6 +439,7 @@ def main():
         connected = is_connected(diag)
         if connected:
             ui.connection_status(True, cluster.current_context(), cluster.kubeconfig)
+            ui.diagnostics_warnings(diag)
             cluster.ensure_namespace(GAME_NAMESPACE)
         else:
             ui.diagnostics_report(diag)

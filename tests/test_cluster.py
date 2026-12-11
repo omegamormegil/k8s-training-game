@@ -1,7 +1,10 @@
-"""Shell commands the game runs target the same cluster as the rest of the game."""
+"""Shell commands the game runs target the same cluster as the rest of the game,
+and the game finds its own kubeconfig."""
 import os
 
-from game.cluster import ClusterClient
+import pytest
+
+from game.cluster import ClusterClient, find_kubeconfig
 
 ECHO_KUBECONFIG = 'echo "$KUBECONFIG"'
 
@@ -32,17 +35,17 @@ def test_setup_and_cleanup_commands_use_the_resolved_kubeconfig(monkeypatch, tmp
 
 
 def test_the_k0s_config_fallback_reaches_shell_commands(monkeypatch, tmp_path):
-    # No KUBECONFIG exported: the game falls back to ~/.kube/k0s.config, and
-    # its shell commands must use that file too.
+    # An install from before the rename: the game finds ~/.kube/k0s.config,
+    # and its shell commands must use that file too, not the exported one.
     import main
 
     (tmp_path / ".kube").mkdir()
     (tmp_path / ".kube" / "k0s.config").write_text("")
     monkeypatch.setenv("HOME", str(tmp_path))
-    monkeypatch.delenv("KUBECONFIG", raising=False)
+    monkeypatch.setenv("KUBECONFIG", "/work/cluster.config")
     monkeypatch.setattr("sys.argv", ["main.py"])
     args = main.parse_args()
-    out = ClusterClient(kubeconfig=args.kubeconfig).run_raw(ECHO_KUBECONFIG)
+    out = ClusterClient(kubeconfig=find_kubeconfig(args.kubeconfig)).run_raw(ECHO_KUBECONFIG)
     assert out.strip() == str(tmp_path / ".kube" / "k0s.config")
 
 
@@ -90,3 +93,46 @@ def test_a_command_that_times_out_is_reported():
 
 def test_a_blank_command_reports_nothing():
     assert ClusterClient().run_commands(["", "   \n  "]) == []
+
+
+# ---- which kubeconfig the game uses ----------------------------------------
+
+@pytest.fixture
+def home(tmp_path, monkeypatch):
+    monkeypatch.setenv("HOME", str(tmp_path))
+    (tmp_path / ".kube").mkdir()
+    return tmp_path
+
+
+def test_the_game_uses_its_own_kubeconfig_even_when_kubeconfig_is_exported(home, monkeypatch):
+    (home / ".kube" / "k8s-quest.config").write_text("game\n")
+    monkeypatch.setenv("KUBECONFIG", "/work/cluster.config")
+
+    assert find_kubeconfig() == str(home / ".kube" / "k8s-quest.config")
+
+
+def test_a_kubeconfig_from_before_the_rename_is_still_found(home):
+    (home / ".kube" / "k0s.config").write_text("old\n")
+
+    assert find_kubeconfig() == str(home / ".kube" / "k0s.config")
+
+
+def test_the_new_kubeconfig_wins_over_the_old_one(home):
+    (home / ".kube" / "k0s.config").write_text("old\n")
+    (home / ".kube" / "k8s-quest.config").write_text("game\n")
+
+    assert find_kubeconfig() == str(home / ".kube" / "k8s-quest.config")
+
+
+def test_kubeconfig_given_on_the_command_line_wins(home):
+    (home / ".kube" / "k8s-quest.config").write_text("game\n")
+
+    assert find_kubeconfig("~/elsewhere.config") == str(home / "elsewhere.config")
+
+
+def test_before_setup_the_game_still_names_its_own_kubeconfig_not_the_exported_one(home, monkeypatch):
+    # So the game reports the file missing, rather than kubectl quietly
+    # falling back to whatever KUBECONFIG points at.
+    monkeypatch.setenv("KUBECONFIG", "/work/cluster.config")
+
+    assert find_kubeconfig() == str(home / ".kube" / "k8s-quest.config")

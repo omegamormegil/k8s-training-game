@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- The game always plays against its own kubeconfig, now
+  `~/.kube/k8s-quest.config` (it still finds `~/.kube/k0s.config` from older
+  installs), or the one given with `--kubeconfig`. An exported `KUBECONFIG`
+  no longer points the game at another cluster.
+- At startup the game warns when `kubectl` in your terminal points at a
+  different cluster from the game's, or at none, and gives the
+  `export KUBECONFIG=...` line to fix it.
+- Setup writes `~/.kube/k8s-quest.config`, and re-running it replaces the
+  `KUBECONFIG` line an older setup added to your shell profile.
+
 ## 1.2 (beta)
 
 One-step setup on macOS, Linux and Windows. Still in beta until the public

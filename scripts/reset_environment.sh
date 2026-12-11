@@ -5,7 +5,7 @@
 # manually if an exercise's own cleanup command didn't cover them.
 set -euo pipefail
 
-: "${KUBECONFIG:=$HOME/.kube/k0s.config}"
+: "${KUBECONFIG:=$HOME/.kube/k8s-quest.config}"
 export KUBECONFIG
 
 echo "Using KUBECONFIG=$KUBECONFIG"

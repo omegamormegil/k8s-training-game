@@ -9,6 +9,26 @@ import os
 import subprocess
 from typing import Any, List, Optional
 
+# The kubeconfig setup writes for the game's practice cluster, and the name
+# it had before 1.3, which older installs still use.
+GAME_KUBECONFIG = "~/.kube/k8s-quest.config"
+OLD_GAME_KUBECONFIG = "~/.kube/k0s.config"
+
+
+def find_kubeconfig(given: Optional[str] = None) -> str:
+    """The kubeconfig the game plays against: the one given with --kubeconfig,
+    else the game's own. An exported KUBECONFIG is deliberately ignored, so
+    pointing kubectl at another cluster never points the game at it too.
+    Before setup has written one, that's the game's path all the same, so the
+    game says it's missing instead of kubectl falling back to KUBECONFIG."""
+    if given:
+        return os.path.expanduser(given)
+    for path in (GAME_KUBECONFIG, OLD_GAME_KUBECONFIG):
+        path = os.path.expanduser(path)
+        if os.path.exists(path):
+            return path
+    return os.path.expanduser(GAME_KUBECONFIG)
+
 
 class ClusterClient:
     def __init__(self, kubeconfig: Optional[str] = None, kubectl_bin: str = "kubectl", timeout: int = 20,
@@ -151,6 +171,18 @@ class ClusterClient:
             return result.returncode == 0
         except Exception:  # noqa: BLE001
             return False
+
+    def server(self) -> str:
+        """The address of the API server this client's kubeconfig points at,
+        or "" if there isn't one."""
+        cmd = self._base_cmd() + ["config", "view", "--minify", "-o", "jsonpath={.clusters[0].cluster.server}"]
+        try:
+            result = subprocess.run(cmd, capture_output=True, text=True, timeout=10)
+            if result.returncode == 0:
+                return result.stdout.strip()
+        except Exception:  # noqa: BLE001
+            pass
+        return ""
 
     def current_context(self) -> str:
         cmd = self._base_cmd() + ["config", "current-context"]

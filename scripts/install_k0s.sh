@@ -53,10 +53,10 @@ for i in $(seq 1 30); do
     sleep 2
 done
 
-echo "==> Writing kubeconfig to ~/.kube/k0s.config..."
+echo "==> Writing kubeconfig to ~/.kube/k8s-quest.config..."
 mkdir -p "$HOME/.kube"
-$SUDO "$K0S" kubeconfig admin > "$HOME/.kube/k0s.config"
-chmod 600 "$HOME/.kube/k0s.config"
+$SUDO "$K0S" kubeconfig admin > "$HOME/.kube/k8s-quest.config"
+chmod 600 "$HOME/.kube/k8s-quest.config"
 
 # ./setup.sh points kubectl at the cluster itself, so it skips this summary.
 if [ -n "${K0S_INSTALL_NO_SUMMARY:-}" ]; then
@@ -69,7 +69,7 @@ echo " k0s is installed and running."
 echo ""
 echo " To use kubectl (and the learning game) against it, export:"
 echo ""
-echo "     export KUBECONFIG=\$HOME/.kube/k0s.config"
+echo "     export KUBECONFIG=\$HOME/.kube/k8s-quest.config"
 echo ""
 echo " Add that line to your ~/.bashrc or ~/.zshrc to make it permanent."
 echo ""

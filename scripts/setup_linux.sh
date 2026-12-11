@@ -131,8 +131,10 @@ uninstall() {
         fi
     fi
     rm -f "$CLUSTER_CREATED_MARKER" "$KUBECONFIG_FILE"
-    remove_from_profile "$HOME/.bashrc" "$EXPORT_LINE"
-    remove_from_profile "$HOME/.zshrc" "$EXPORT_LINE"
+    for line in "$EXPORT_LINE" "$OLD_EXPORT_LINE"; do
+        remove_from_profile "$HOME/.bashrc" "$line"
+        remove_from_profile "$HOME/.zshrc" "$line"
+    done
     rm -rf "$REPO_DIR/.venv"
     echo ""
     echo "Done. The k0s and kubectl programs and the packages setup installed are"
@@ -181,6 +183,7 @@ fi
 K0S_INSTALL_NO_SUMMARY=1 bash "$REPO_DIR/scripts/install_k0s.sh"
 
 step "Pointing kubectl at the cluster"
+remove_from_profile "$RC_FILE" "$OLD_EXPORT_LINE"
 add_to_profile "$RC_FILE" "$EXPORT_LINE"
 export KUBECONFIG="$KUBECONFIG_FILE"
 

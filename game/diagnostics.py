@@ -12,7 +12,7 @@ import subprocess
 from dataclasses import dataclass
 from typing import List, Optional
 
-from .cluster import ClusterClient
+from .cluster import GAME_KUBECONFIG, ClusterClient
 
 
 @dataclass
@@ -62,7 +62,7 @@ def run_diagnostics(cluster: ClusterClient) -> List[DiagnosticResult]:
         results.append(DiagnosticResult(False, "kubectl installed", "kubectl was not found on PATH.", fix))
         return results
 
-    # 2. a kubeconfig path was resolved (env var or fallback file)
+    # 2. a kubeconfig path was resolved (--kubeconfig or the game's own)
     kubeconfig_path = cluster.kubeconfig
     if kubeconfig_path:
         results.append(DiagnosticResult(True, "KUBECONFIG resolved", kubeconfig_path))
@@ -71,9 +71,8 @@ def run_diagnostics(cluster: ClusterClient) -> List[DiagnosticResult]:
             DiagnosticResult(
                 False,
                 "KUBECONFIG resolved",
-                "KUBECONFIG is unset and ~/.kube/k0s.config doesn't exist.",
-                "export KUBECONFIG=$HOME/.kube/k0s.config\n"
-                "(if you haven't set up a cluster yet: ./scripts/install_k0s.sh)",
+                "No kubeconfig was given.",
+                "./setup.sh   # sets up the practice cluster and writes ~/.kube/k8s-quest.config",
             )
         )
         return results
@@ -87,7 +86,7 @@ def run_diagnostics(cluster: ClusterClient) -> List[DiagnosticResult]:
                 False,
                 "kubeconfig file exists",
                 f"{kubeconfig_path} does not exist on disk.",
-                "./scripts/install_k0s.sh   # (re)creates the cluster and its kubeconfig",
+                "./setup.sh   # sets up the practice cluster and writes its kubeconfig",
             )
         )
         return results
@@ -131,8 +130,37 @@ def run_diagnostics(cluster: ClusterClient) -> List[DiagnosticResult]:
                 "Give the cluster a little longer to finish starting, then check:\n    kubectl get nodes",
             )
         )
+        return results
 
+    # 6. kubectl as the learner types it, in the terminal the game started
+    # from, reaches the same cluster. Only a warning: the game itself plays
+    # against its own kubeconfig either way.
+    results.append(_shell_kubectl_check(cluster))
     return results
+
+
+def _shell_kubectl_check(cluster: ClusterClient) -> DiagnosticResult:
+    label = "your kubectl uses the game's cluster"
+    game_server = cluster.server()
+    shell = ClusterClient(kubeconfig=None, kubectl_bin=cluster.kubectl_bin)
+    shell_server = shell.server()
+    if shell_server and shell_server == game_server:
+        return DiagnosticResult(True, label, shell_server)
+    if shell_server:
+        detail = (
+            f"kubectl in this terminal talks to '{shell.current_context()}' ({shell_server}), "
+            f"not the game's cluster ({game_server}). Commands you type there won't reach it."
+        )
+    else:
+        detail = "kubectl in this terminal has no cluster set up, so commands you type won't reach the game's cluster."
+    home = os.path.expanduser("~")
+    path = cluster.kubeconfig or os.path.expanduser(GAME_KUBECONFIG)
+    if path.startswith(home + os.sep):
+        path = "$HOME" + path[len(home):]
+    return DiagnosticResult(
+        False, label, detail,
+        f"Point kubectl at the game's cluster in every terminal you play in:\n    export KUBECONFIG={path}",
+    )
 
 
 def is_connected(results: List[DiagnosticResult]) -> bool:

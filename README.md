@@ -80,8 +80,8 @@ It asks before installing anything, then:
   dl.k8s.io, and installs k0s as a single-node cluster on the machine, or
   reuses the k0s that's already there. Anything that needs `sudo` asks
   first;
-- writes the kubeconfig to `~/.kube/k0s.config` and adds
-  `export KUBECONFIG=$HOME/.kube/k0s.config` to your shell profile once
+- writes the kubeconfig to `~/.kube/k8s-quest.config` and adds
+  `export KUBECONFIG=$HOME/.kube/k8s-quest.config` to your shell profile once
   (`~/.zshrc` for zsh; for bash, `~/.bash_profile` on macOS and `~/.bashrc`
   on Linux);
 - creates `.venv`, installs the Python dependencies, and finishes by running
@@ -185,8 +185,8 @@ cd k8s-quest
 
 ### 3. Set up a k0s cluster
 
-Skip this if you already run a practice k0s cluster; just point
-`KUBECONFIG` at it (or pass `--kubeconfig` when you start the game).
+Skip this if you already run a practice k0s cluster: copy its kubeconfig to
+`~/.kube/k8s-quest.config`, or pass `--kubeconfig` when you start the game.
 
 ```bash
 ./scripts/install_k0s.sh
@@ -199,16 +199,16 @@ Skip this if you already run a practice k0s cluster; just point
 - **Linux:** the script installs k0s on the host as a single node
   (controller and worker combined) and asks for your `sudo` password.
 
-Either way it writes the cluster's kubeconfig to `~/.kube/k0s.config`. Point
+Either way it writes the cluster's kubeconfig to `~/.kube/k8s-quest.config`. Point
 `kubectl` at it now and in every new terminal:
 
 ```bash
 # macOS (zsh)
-echo 'export KUBECONFIG=$HOME/.kube/k0s.config' >> ~/.zshrc
+echo 'export KUBECONFIG=$HOME/.kube/k8s-quest.config' >> ~/.zshrc
 source ~/.zshrc
 
 # Linux (bash)
-echo 'export KUBECONFIG=$HOME/.kube/k0s.config' >> ~/.bashrc
+echo 'export KUBECONFIG=$HOME/.kube/k8s-quest.config' >> ~/.bashrc
 source ~/.bashrc
 ```
 
@@ -235,9 +235,14 @@ python main.py --version         # prints: k8s-quest 1.2-beta
 python main.py
 ```
 
-On startup the game checks that `kubectl` is installed, that `KUBECONFIG`
-points at a kubeconfig file, that the cluster answers and that the node is
-Ready. If anything is wrong it says what and how to fix it.
+The game always plays against its own kubeconfig, `~/.kube/k8s-quest.config`
+(or the one you pass with `--kubeconfig`), never whatever `KUBECONFIG` points
+at, so pointing kubectl at another cluster can't point the game at it too.
+On startup it checks that `kubectl` is installed, that its kubeconfig exists,
+that the cluster answers and that the node is Ready. If anything is wrong it
+says what and how to fix it. It also checks that `kubectl` in the terminal
+you started it from reaches the same cluster, and warns you if it doesn't,
+since the commands you type there would go somewhere else.
 
 ### Each time you play
 
@@ -271,7 +276,7 @@ If you used `./setup.sh`:
 
 It asks first, then deletes the cluster (the `k0s` VM on macOS; on Linux it
 runs `k0s reset`, after which you should reboot), asking again if the cluster
-was there before setup. It also deletes `~/.kube/k0s.config`, the
+was there before setup. It also deletes `~/.kube/k8s-quest.config`, the
 `KUBECONFIG` line setup added to your shell profile and `.venv`. The tools it
 installed (Homebrew's on macOS; the packages, kubectl and k0s on Linux) stay.
 
@@ -318,7 +323,7 @@ intentionally step outside it).
 Useful flags:
 
 ```bash
-python main.py --kubeconfig /path/to/config   # point at a specific cluster
+python main.py --kubeconfig /path/to/config   # play against another practice cluster
 python main.py --reset-progress               # wipe saved progress (and the Story) and exit
 python main.py --no-animations                # no Launch teaser, Reward Scenes or Milestone celebrations
 python main.py status                         # print every exercise's Completion level and Hint level, then exit
