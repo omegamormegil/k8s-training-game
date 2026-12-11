@@ -18,7 +18,7 @@ EXPORT_LINE = "export KUBECONFIG=$HOME/.kube/k0s.config"
 # The only real commands on the fake machine's PATH, so a test never finds the
 # real git, python3, brew or kubectl of the machine running it.
 CORE_UTILS = (
-    "bash", "basename", "cat", "chmod", "cmp", "cp", "cut", "dirname", "env", "grep", "id",
+    "awk", "bash", "basename", "cat", "chmod", "cmp", "cp", "cut", "dirname", "env", "grep", "id",
     "mkdir", "mktemp", "mv", "rm", "seq", "sh", "sha256sum", "touch", "tr",
 )
 
@@ -126,7 +126,7 @@ class FakeMachine:
         for name in ("uname", "sleep") + tuple(self.TOOLS if tools is None else tools):
             shutil.copy(self.stubs / name, self.bin / name)
 
-    def run(self, *args, answers="", shell=None, **env):
+    def run(self, *args, answers="", shell=None, script="setup.sh", **env):
         full_env = {
             "PATH": f"{self.local_bin}:{self.bin}:{self.core}",
             "HOME": str(self.home),
@@ -139,7 +139,7 @@ class FakeMachine:
             **env,
         }
         return subprocess.run(
-            ["bash", str(self.repo / "setup.sh"), *args],
+            ["bash", str(self.repo / script), *args],
             cwd=self.repo, env=full_env, input=answers, capture_output=True, text=True, timeout=60,
         )
 

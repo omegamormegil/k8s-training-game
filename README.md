@@ -91,12 +91,53 @@ It is safe to re-run: it skips what is already done, and if a step fails it
 says which one and what to do next. `./setup.sh --yes` answers yes to every
 question. Then open a new terminal and [start the game](#5-start-the-game).
 
+#### Windows
+
+k0s doesn't run on Windows itself, so the game runs in Ubuntu under
+[WSL2](https://learn.microsoft.com/windows/wsl/), the Windows Subsystem for
+Linux. Download the game (`git clone` as above, or **Code > Download ZIP** on
+GitHub and unzip it), then in PowerShell, in the game's folder:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup.ps1
+```
+
+It asks before installing anything, then:
+
+- installs WSL2 if it's missing. Windows asks for administrator permission,
+  and you usually need to **restart Windows** afterwards; run `setup.ps1`
+  again after the restart and it carries on;
+- installs the `Ubuntu` distro if it's missing. Ubuntu asks you to pick a
+  Linux user name and password (they don't need to match your Windows
+  ones); if you then see a Linux prompt, type `exit` to let setup carry on;
+- turns on systemd in Ubuntu's `/etc/wsl.conf` if it's off (k0s runs as a
+  systemd service) and restarts Ubuntu;
+- copies the game into `~/k8s-quest` inside Ubuntu (it's faster there than on
+  `C:`) as a git clone of the version you downloaded, so `git pull` there
+  updates it, then runs `./setup.sh` there, which sets up Linux as above and asks
+  for your Linux password when it uses `sudo`.
+
+Then open **Ubuntu** in [Windows Terminal](https://aka.ms/terminal), which
+shows the game's colours and pixel art best (the old console window may not),
+and start the game:
+
+```bash
+cd ~/k8s-quest
+source .venv/bin/activate
+python main.py
+```
+
+k0s starts by itself each time Ubuntu starts. `setup.ps1` is safe to re-run
+the same way, and `setup.ps1 -Yes` answers yes to every question.
+
 To do it by hand, follow the steps below.
 
 ### What you need
 
-- **macOS** (Apple silicon or Intel), or **Linux** from the Ubuntu/Debian
-  family (where the k0s script is tested).
+- **macOS** (Apple silicon or Intel), **Linux** from the Ubuntu/Debian
+  family (where the k0s script is tested), or **Windows 10** (version 2004 or
+  newer) or **Windows 11** with WSL2, where you follow the Linux steps inside
+  Ubuntu (the [Windows quick setup](#windows) does that for you).
 - **Python 3.9 or newer**, **git** and, on Linux, **curl**, **sudo** and
   **kubectl**. On macOS the setup script installs Lima and kubectl for you
   with Homebrew.
@@ -232,8 +273,20 @@ It asks first, then deletes the cluster (the `k0s` VM on macOS; on Linux it
 runs `k0s reset`, after which you should reboot), asking again if the cluster
 was there before setup. It also deletes `~/.kube/k0s.config`, the
 `KUBECONFIG` line setup added to your shell profile and `.venv`. The tools it
-installed (Homebrew's on macOS; the packages, kubectl and k0s on Linux) stay. To remove everything else, or if you set up by
-hand:
+installed (Homebrew's on macOS; the packages, kubectl and k0s on Linux) stay.
+
+On Windows, from PowerShell in the folder you ran setup from:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup.ps1 -Uninstall
+```
+
+It runs `./setup.sh --uninstall` inside Ubuntu (then restart Ubuntu with
+`wsl --terminate Ubuntu` rather than rebooting). If setup installed the
+Ubuntu distro, it then offers to delete it, which deletes everything in
+it, so it asks even with `-Yes`. `~/k8s-quest` and WSL itself stay.
+
+To remove everything else, or if you set up by hand:
 
 ```bash
 # The cluster, macOS

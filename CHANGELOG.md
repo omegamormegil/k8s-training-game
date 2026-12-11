@@ -11,6 +11,11 @@
   dnf): it installs git, curl and Python, downloads kubectl for x86-64 or
   ARM64 and checks its checksum, installs or reuses k0s on the machine
   (asking before each use of sudo), then finishes like on macOS.
+- `setup.ps1` sets up Windows: it installs WSL2 and the Ubuntu distro if
+  they're missing (saying when Windows needs a restart), turns on systemd in
+  Ubuntu, copies the game into `~/k8s-quest` there and runs `./setup.sh`
+  inside it. Safe to re-run; `setup.ps1 -Uninstall` reverses it and offers to
+  delete the distro only if setup installed it.
 - `scripts/install_k0s.sh` is safe to re-run on Linux: it reuses an
   existing k0s install and starts it if it's stopped.
 

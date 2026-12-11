@@ -16,6 +16,11 @@ case "$(uname -s)" in
     Linux)
         exec bash "$SCRIPTS_DIR/setup_linux.sh" "$@"
         ;;
+    MINGW*|MSYS*|CYGWIN*)
+        echo "On Windows the game runs in Ubuntu under WSL. Set it up from PowerShell with:"
+        echo '    powershell -ExecutionPolicy Bypass -File .\setup.ps1'
+        exit 1
+        ;;
     *)
         echo "This installer doesn't support $(uname -s) yet."
         echo "Follow the manual steps under Installation in README.md instead."
