@@ -254,4 +254,6 @@ def _check_problems(exercise_id: str, check: dict, check_types: Set[str]) -> Lis
     declared = {"type", *required, *optional}
     problems += [f"{exercise_id}: {ctype} check has unknown field {field!r}"
                  for field in check if field not in declared]
+    if ctype == "answer" and ("expected" in check) == ("command" in check):
+        problems.append(f"{exercise_id}: answer check needs exactly one of 'expected' and 'command'")
     return problems

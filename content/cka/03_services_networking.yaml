@@ -285,18 +285,22 @@ competencies:
     exercises:
       - id: cka-03-dns-t1
         prompt: |
-          Confirm CoreDNS Pods are Running in the `kube-system` namespace.
+          CoreDNS runs in the `kube-system` namespace. Look at its Pods, then
+          answer when you press `c`: how many CoreDNS Pods are Running right
+          now?
         docs:
           - title: "Check if the DNS pod is running"
             url: https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/#check-if-the-dns-pod-is-running
         hints:
-          - "CoreDNS Pods carry a well-known label — filter kube-system Pods by it instead of scanning the whole list."
+          - "CoreDNS Pods carry a well-known label, so filter kube-system Pods by it instead of scanning the whole list; the STATUS column shows which are Running."
           - "Run `kubectl get pods --help` and look at the -l/--selector flag."
           - "kubectl get pods -n kube-system -l <label-key>=<label-value>"
           - "kubectl get pods -n kube-system -l k8s-app=kube-dns"
         cleanup: none
         checks:
-          - type: command_output_contains
-            command: "kubectl get pods -n kube-system -l k8s-app=kube-dns --no-headers"
-            expected: "Running"
+          - type: answer
+            question: "How many CoreDNS Pods are Running in kube-system?"
+            command: |
+              out=$(kubectl get pods -n kube-system -l k8s-app=kube-dns --field-selector=status.phase=Running -o name 2>/dev/null) || { echo "ERROR: kubectl failed"; exit 1; }
+              echo "$out" | grep -c .
         exam_tip: "If DNS resolution mysteriously fails cluster-wide, check CoreDNS Pod health and its ConfigMap before anything else."

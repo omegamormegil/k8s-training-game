@@ -174,20 +174,26 @@ competencies:
     exercises:
       - id: ckad-02-api-t1
         prompt: |
-          Use `kubectl explain` to inspect the schema of `Deployment.spec.strategy`
-          and confirm you understand its fields (no cluster changes needed —
-          this exercise auto-passes once you run the command).
+          A rolling update replaces a Deployment's Pods gradually, and
+          `spec.strategy.rollingUpdate` tunes how. Use `kubectl explain` to
+          read its fields. When you press `c`, you'll be asked: which field
+          limits how many Pods can be created above the desired count?
         docs:
           - title: "kubectl explain examples"
             url: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_explain/#examples
         hints:
-          - "kubectl explain reads a resource's schema straight from the API server's OpenAPI docs — no manifest needed, just a dotted field path."
-          - "Run `kubectl explain --help` and look at the --recursive flag for expanding nested fields."
-          - "kubectl explain <kind>.<field path> --recursive"
-          - "kubectl explain deployment.spec.strategy --recursive"
+          - "kubectl explain reads a resource's schema straight from the API server's OpenAPI docs: no manifest needed, just a dotted field path, and each field comes with a description."
+          - "Run `kubectl explain --help` for the dotted field path syntax, then explain the rollingUpdate field under the Deployment's strategy."
+          - "kubectl explain deployment.spec.<field>.<field>"
+          - "kubectl explain deployment.spec.strategy.rollingUpdate"
         cleanup: none
         checks:
-          - type: command_output_contains
-            command: "kubectl explain deployment.spec.strategy"
-            expected: "rollingUpdate"
+          - type: answer
+            question: "Which field of spec.strategy.rollingUpdate limits how many Pods can be created above the desired count?"
+            expected: maxSurge
+            accept:
+              - max surge
+              - rollingUpdate.maxSurge
+              - strategy.rollingUpdate.maxSurge
+              - spec.strategy.rollingUpdate.maxSurge
         exam_tip: "kubectl explain is available offline in the exam and is the fastest way to recall exact field names without leaving the terminal."

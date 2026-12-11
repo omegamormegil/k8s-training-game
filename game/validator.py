@@ -9,14 +9,16 @@ Each check is a small dict, e.g.:
       namespace: game-lab
 
 Every check grades real cluster state; none asks the learner whether they
-did the work.
+did the work. The one check that asks the learner something, `answer`, asks
+a question only running a command can answer, and grades the reply against
+the cluster (or a fixed answer in the content).
 
 Add a new check type by adding a `_check_<type>` method below, declaring the
 fields it reads with `@declares_fields(...)`, and using it in content YAML —
 no other code changes needed.
 """
 from dataclasses import dataclass
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Callable, Dict, List, Optional, Set, Tuple
 
 from .cluster import ClusterClient
 
@@ -56,12 +58,44 @@ def check_fields(check_type: str) -> Tuple[Tuple[str, ...], Tuple[str, ...]]:
     return getattr(method, FIELDS_ATTRIBUTE)
 
 
+ANSWER_CHECK = "answer"
+
+
+def normalize_answer(text: str) -> str:
+    """An answer as compared: trimmed, lower-cased, runs of whitespace collapsed."""
+    return " ".join(str(text).lower().split())
+
+
+def _unreadable(output: str) -> bool:
+    """Whether a command's output means the cluster couldn't be read (nothing
+    printed, or an error) rather than being an answer."""
+    text = output.strip()
+    return not text or text.upper().startswith("ERROR")
+
+
 class Validator:
-    def __init__(self, cluster: ClusterClient):
+    def __init__(self, cluster: ClusterClient, ask: Optional[Callable[[str], str]] = None):
+        """`ask` poses a question to the learner and returns their reply; the
+        `answer` check fails, with a clear message, when it isn't given."""
         self.cluster = cluster
+        self.ask = ask
 
     def run_checks(self, checks: List[Dict[str, Any]]) -> List[CheckResult]:
-        return [self._run_check(c) for c in checks]
+        """Runs the checks, `answer` checks last (so the learner isn't quizzed
+        about a cluster whose other checks already fail), each asking its
+        question once. An `answer` check is skipped, and fails, while any
+        other check fails. Results come back in the order the checks ran."""
+        others = [c for c in checks if c.get("type") != ANSWER_CHECK]
+        answers = [c for c in checks if c.get("type") == ANSWER_CHECK]
+        results = [self._run_check(c) for c in others]
+        everything_else_passed = all(r.passed for r in results)
+        for check in answers:
+            if everything_else_passed:
+                results.append(self._run_check(check))
+            else:
+                results.append(CheckResult(
+                    False, "Not asking yet: get the other checks passing first, then you'll be asked.", ANSWER_CHECK))
+        return results
 
     def all_passed(self, results: List[CheckResult]) -> bool:
         return len(results) > 0 and all(r.passed for r in results)
@@ -262,3 +296,28 @@ class Validator:
         if value is None:
             return CheckResult(True, f"{check['jsonpath']} is absent as expected.", "field_absent")
         return CheckResult(False, f"{check['jsonpath']} unexpectedly set to {value!r}.", "field_absent")
+
+    @declares_fields(required=("question",), optional=("expected", "command", "accept"))
+    def _check_answer(self, check) -> CheckResult:
+        """Ask the learner `question` and grade the reply. The right answer is
+        either `expected` (fixed in the content) or the trimmed output of
+        `command` (computed from live state); `accept` lists other accepted
+        answers. A wrong reply never reveals the answer."""
+        question = check["question"]
+        has_expected, has_command = "expected" in check, "command" in check
+        if has_expected == has_command:
+            return CheckResult(False, "This answer check needs exactly one of 'expected' and 'command' in the content file.", "answer")
+        if self.ask is None:
+            return CheckResult(False, "This exercise needs to ask you a question, but this game has no way to ask it.", "answer")
+        if has_command:
+            output = self.cluster.run_raw(check["command"])
+            if _unreadable(output):
+                return CheckResult(False, "Couldn't read the cluster to work out the right answer, so your reply wasn't graded. Check the cluster is reachable and try again.", "answer")
+            right = [output.strip()]
+        else:
+            right = [check["expected"]]
+        right += check.get("accept") or []
+        reply = self.ask(question)
+        if normalize_answer(reply) in {normalize_answer(r) for r in right}:
+            return CheckResult(True, "Correct answer.", "answer")
+        return CheckResult(False, "That's not it. Run the command and read the answer from the cluster's own output.", "answer")

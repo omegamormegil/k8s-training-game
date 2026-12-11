@@ -509,3 +509,17 @@ def test_reports_a_stray_go_template_word_as_an_undefined_placeholder(tmp_path):
         "pod: Variant 1 has no value for {{end}}",
         "pod: Variant 2 has no value for {{end}}",
     ]
+
+
+@pytest.mark.parametrize("fields", [{}, {"expected": "x", "command": "c"}])
+def test_reports_an_answer_check_without_exactly_one_of_expected_and_command(tmp_path, fields):
+    check = dict({"type": "answer", "question": "Which?"}, **fields)
+    tracks = load_fixture(tmp_path, exercise("ask", checks=[check]))
+    assert find_content_problems(tracks) == ["ask: answer check needs exactly one of 'expected' and 'command'"]
+
+
+def test_accepts_an_answer_check_with_expected_or_command_and_accept(tmp_path):
+    checks = [{"type": "answer", "question": "Which?", "expected": "a", "accept": ["b"]},
+              {"type": "answer", "question": "How many?", "command": "echo 1"}]
+    tracks = load_fixture(tmp_path, exercise("ask", checks=checks))
+    assert find_content_problems(tracks) == []

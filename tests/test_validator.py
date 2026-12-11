@@ -167,6 +167,120 @@ def test_command_output_not_contains():
     assert not grade(check, command_output={"kubectl get pods": "web   0/1   CrashLoopBackOff"}).passed
 
 
+# ---- answer -----------------------------------------------------------------
+
+class Asker:
+    """Stands in for the game's prompt: replies with canned answers, and
+    remembers the questions it was asked."""
+
+    def __init__(self, *replies):
+        self.replies = list(replies)
+        self.questions = []
+
+    def __call__(self, question):
+        self.questions.append(question)
+        return self.replies.pop(0)
+
+
+def grade_answer(check, reply=None, command_output=None, ask="asker"):
+    asker = Asker(reply) if ask == "asker" else None
+    validator = Validator(FakeCluster(command_output=command_output), ask=asker)
+    [result] = validator.run_checks([dict({"type": "answer", "question": "Which field?"}, **check)])
+    return result
+
+
+def test_answer():
+    assert grade_answer({"expected": "maxSurge"}, "maxSurge").passed
+    assert not grade_answer({"expected": "maxSurge"}, "maxUnavailable").passed
+
+
+def test_answer_ignores_case_and_whitespace():
+    assert grade_answer({"expected": "max surge"}, "  MAX \t  Surge  ").passed
+    assert grade_answer({"expected": "  Max   Surge "}, "max surge").passed
+
+
+def test_answer_accepts_the_listed_alternatives():
+    check = {"expected": "maxSurge", "accept": ["max surge", "surge"]}
+    assert grade_answer(check, "Surge").passed
+    assert grade_answer(check, "max surge").passed
+    assert not grade_answer(check, "unavailable").passed
+
+
+def test_a_wrong_answer_does_not_reveal_the_right_one():
+    result = grade_answer({"expected": "maxSurge", "accept": ["surge-field"]}, "nope")
+    assert not result.passed
+    assert result.message.startswith("That's not it.")
+    assert "maxSurge" not in result.message and "surge-field" not in result.message
+
+
+def test_a_wrong_answer_does_not_reveal_a_command_computed_answer():
+    result = grade_answer({"command": "get-count"}, "7", {"get-count": "2\n"})
+    assert not result.passed
+    assert "2" not in result.message
+
+
+def test_answer_computed_from_a_command():
+    output = {"get-count": "  2\n"}
+    assert grade_answer({"command": "get-count"}, "2", output).passed
+    assert not grade_answer({"command": "get-count"}, "3", output).passed
+
+
+def test_answer_whose_command_prints_nothing_blames_the_cluster_not_the_learner():
+    result = grade_answer({"command": "get-count"}, "2", {"get-count": "  \n"})
+    assert not result.passed
+    assert "cluster" in result.message and "not it" not in result.message
+
+
+def test_answer_whose_command_fails_blames_the_cluster_not_the_learner():
+    class Failing(FakeCluster):
+        def run_raw(self, command, timeout=None):
+            return "ERROR: command timed out"
+
+    asker = Asker("2")
+    [result] = Validator(Failing(), ask=asker).run_checks(
+        [{"type": "answer", "question": "How many?", "command": "get-count"}])
+    assert not result.passed
+    assert "cluster" in result.message and "not it" not in result.message
+
+
+def test_answer_without_a_way_to_ask_fails_with_a_clear_message():
+    result = grade_answer({"expected": "x"}, ask=None)
+    assert not result.passed
+    assert "Error while checking" not in result.message
+    assert "ask" in result.message.lower()
+
+
+def test_answer_needs_exactly_one_of_expected_and_command():
+    assert not grade_answer({}, "x").passed
+    assert not grade_answer({"expected": "x", "command": "c"}, "x", {"c": "x"}).passed
+
+
+def test_answer_asks_the_question_once_per_run_and_after_the_other_checks():
+    asker = Asker("2", "2")
+    validator = Validator(FakeCluster({POD: {"kind": "Pod"}}), ask=asker)
+    checks = [
+        {"type": "answer", "question": "How many?", "expected": "2"},
+        {"type": "resource_exists", "kind": "pod", "name": "web", "namespace": "game-lab"},
+    ]
+    results = validator.run_checks(checks)
+    assert asker.questions == ["How many?"]
+    assert [r.check_type for r in results] == ["resource_exists", "answer"]
+    validator.run_checks(checks)
+    assert asker.questions == ["How many?", "How many?"]
+
+
+def test_answer_is_not_asked_while_another_check_fails():
+    asker = Asker("2")
+    validator = Validator(FakeCluster(), ask=asker)
+    results = validator.run_checks([
+        {"type": "resource_exists", "kind": "pod", "name": "web", "namespace": "game-lab"},
+        {"type": "answer", "question": "How many?", "expected": "2"},
+    ])
+    assert asker.questions == []
+    assert not any(r.passed for r in results)
+    assert "other checks" in results[1].message
+
+
 def test_there_is_no_self_attested_manual_check():
     # every check inspects the cluster; none asks the learner whether they did the work
     assert "manual" not in known_check_types()

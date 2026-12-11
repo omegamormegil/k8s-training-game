@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Four look-up Exercises (`cka-03-dns-t1`, `cka-05-comp-t1`, `ckad-02-api-t1`,
+  `ckad-03-exec-t1`) no longer pass on their own: the game asks a question
+  only running the command can answer, and grades the reply. This needs a new
+  `answer` check type; see "Available check types" in the README (#62).
 - Reattempting an Exercise plays a different Variant of it (another name,
   image, replica count, label, schedule, ...), so a command recalled from
   your shell history no longer passes as it is. 16 Exercises have Variants so

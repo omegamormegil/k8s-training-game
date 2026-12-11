@@ -97,24 +97,27 @@ competencies:
     exercises:
       - id: cka-05-comp-t1
         prompt: |
-          Check the health of core control-plane components: run
-          `kubectl get componentstatuses` (or, on newer clusters,
-          `kubectl get --raw='/readyz?verbose'`) and confirm the API server
-          reports itself healthy.
+          The API server reports its own readiness, check by check, at the
+          `/readyz` endpoint (`componentstatuses` is deprecated). Query it
+          with `?verbose` and read the report. Each check is a line starting
+          `[+]` (passing) or `[-]` (failing). When you press `c`, you'll be
+          asked: how many checks does it report as passing?
         docs:
           - title: "API endpoints for health"
             url: https://kubernetes.io/docs/reference/using-api/health-checks/#api-endpoints-for-health
         hints:
           - "The API server exposes its own health over a raw HTTP endpoint you can query directly through kubectl, without going through a normal resource type."
           - "Run `kubectl get --help` and look at the --raw flag."
-          - "kubectl get --raw='/<health-endpoint>'"
+          - "kubectl get --raw='/<health-endpoint>?verbose'"
           - "kubectl get --raw='/readyz?verbose'"
         cleanup: none
         checks:
-          - type: command_output_contains
-            command: "kubectl get --raw='/readyz?verbose'"
-            expected: "ok"
-        exam_tip: "componentstatuses is deprecated on modern clusters — /readyz and /livez raw endpoints are the current way to check control plane health."
+          - type: answer
+            question: "How many checks does /readyz?verbose report as passing ([+] lines)?"
+            command: |
+              out=$(kubectl get --raw='/readyz?verbose' 2>/dev/null) || { echo "ERROR: kubectl failed"; exit 1; }
+              echo "$out" | grep -c '^\[+\]'
+        exam_tip: "componentstatuses is deprecated on modern clusters; /readyz and /livez raw endpoints are the current way to check control plane health. Add ?verbose to see each check, and /readyz/<name> to query just one."
 
       - id: cka-05-comp-t2
         prompt: |
