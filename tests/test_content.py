@@ -480,10 +480,10 @@ REVIEWED_COMMAND_CHECKS = {
 }
 
 # Known to pass from the starting state with no work done: a look-up the check
-# runs itself, or a state that's true on any healthy cluster. #62 tracks
-# reworking each; remove an Exercise from here when it's fixed (the test below
+# runs itself, or a state that's true on any healthy cluster. #62 reworked the
+# last of them; remove an Exercise from here when it's fixed (the test below
 # fails if one is left behind). Never add to it: that is the test above failing.
-SELF_PASSING_UNTIL_62 = {"cka-03-dns-t1", "cka-05-comp-t1", "ckad-02-api-t1", "ckad-03-exec-t1"}
+KNOWN_SELF_PASSING: set = set()
 
 
 def exercises_graded_only_by_command_output():
@@ -496,7 +496,7 @@ def exercises_graded_only_by_command_output():
 
 
 def test_no_new_exercise_is_graded_only_by_a_command_that_may_already_pass():
-    unreviewed = exercises_graded_only_by_command_output() - set(REVIEWED_COMMAND_CHECKS) - SELF_PASSING_UNTIL_62
+    unreviewed = exercises_graded_only_by_command_output() - set(REVIEWED_COMMAND_CHECKS) - KNOWN_SELF_PASSING
     assert sorted(unreviewed) == [], (
         "These Exercises are graded only by command output, which can pass before the learner "
         "does anything (#62). Give them a check of real state, or, if the command reads state "
@@ -506,14 +506,14 @@ def test_no_new_exercise_is_graded_only_by_a_command_that_may_already_pass():
 
 def test_the_self_passing_list_only_shrinks():
     graded_by_command = exercises_graded_only_by_command_output()
-    assert sorted(SELF_PASSING_UNTIL_62 - graded_by_command) == [], (
+    assert sorted(KNOWN_SELF_PASSING - graded_by_command) == [], (
         "These Exercises are no longer graded only by command output (reworked?): "
-        "remove them from SELF_PASSING_UNTIL_62."
+        "remove them from KNOWN_SELF_PASSING."
     )
     assert sorted(set(REVIEWED_COMMAND_CHECKS) - graded_by_command) == [], (
         "remove Exercises that gained a check of real state from REVIEWED_COMMAND_CHECKS"
     )
-    assert sorted(SELF_PASSING_UNTIL_62 & set(REVIEWED_COMMAND_CHECKS)) == []
+    assert sorted(KNOWN_SELF_PASSING & set(REVIEWED_COMMAND_CHECKS)) == []
 
 
 # ---- Variants (docs/adr/0003) ------------------------------------------------
