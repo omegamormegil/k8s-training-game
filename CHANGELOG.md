@@ -7,6 +7,12 @@
   `KUBECONFIG` at it in your shell profile once, creates the virtual
   environment and checks the game and the cluster. Safe to re-run;
   `./setup.sh --uninstall` reverses it.
+- `./setup.sh` also sets up Linux (Debian/Ubuntu with apt, Fedora/RHEL with
+  dnf): it installs git, curl and Python, downloads kubectl for x86-64 or
+  ARM64 and checks its checksum, installs or reuses k0s on the machine
+  (asking before each use of sudo), then finishes like on macOS.
+- `scripts/install_k0s.sh` is safe to re-run on Linux: it reuses an
+  existing k0s install and starts it if it's stopped.
 
 ## 1.1 (beta)
 

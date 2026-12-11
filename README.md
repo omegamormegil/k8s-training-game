@@ -58,9 +58,10 @@ cluster on your own machine. Use a cluster made for practice: the Exercises
 create and delete resources, label and cordon the node, and take etcd
 snapshots, so don't point the game at a cluster you care about.
 
-### Quick setup (macOS)
+### Quick setup
 
-On a Mac, one command installs whatever is missing and gets the game ready:
+On a Mac, or on Linux from the Debian/Ubuntu or Fedora/RHEL families, one
+command installs whatever is missing and gets the game ready:
 
 ```bash
 git clone https://github.com/omegamormegil/k8s-training-game.git k8s-quest
@@ -70,22 +71,27 @@ cd k8s-quest
 
 It asks before installing anything, then:
 
-- installs Homebrew, git, Python 3, Lima and kubectl if they're missing;
-- creates the `k0s` Lima VM with a single-node k0s cluster, or reuses one
-  that already exists (the first run downloads a Linux image and takes a few
-  minutes);
+- **macOS:** installs Homebrew, git, Python 3, Lima and kubectl if they're
+  missing, and creates the `k0s` Lima VM with a single-node k0s cluster, or
+  reuses one that already exists (the first run downloads a Linux image and
+  takes a few minutes);
+- **Linux:** installs git, curl and Python 3 with `apt` or `dnf` if they're
+  missing, downloads kubectl for your machine (x86-64 or ARM64) from
+  dl.k8s.io, and installs k0s as a single-node cluster on the machine, or
+  reuses the k0s that's already there. Anything that needs `sudo` asks
+  first;
 - writes the kubeconfig to `~/.kube/k0s.config` and adds
-  `export KUBECONFIG=$HOME/.kube/k0s.config` to `~/.zshrc` (`~/.bash_profile`
-  if your shell is bash), once;
+  `export KUBECONFIG=$HOME/.kube/k0s.config` to your shell profile once
+  (`~/.zshrc` for zsh; for bash, `~/.bash_profile` on macOS and `~/.bashrc`
+  on Linux);
 - creates `.venv`, installs the Python dependencies, and finishes by running
   `python main.py --version` and `kubectl get nodes`.
 
-It works on Apple silicon and Intel Macs and is safe to re-run: it skips what
-is already done, and if a step fails it says which one and what to do next.
-`./setup.sh --yes` answers yes to every question. Then open a new terminal
-and [start the game](#5-start-the-game).
+It is safe to re-run: it skips what is already done, and if a step fails it
+says which one and what to do next. `./setup.sh --yes` answers yes to every
+question. Then open a new terminal and [start the game](#5-start-the-game).
 
-On Linux, or to do it by hand, follow the steps below.
+To do it by hand, follow the steps below.
 
 ### What you need
 
@@ -216,15 +222,17 @@ Your progress is kept in `~/.k8s_learning_game/` and survives updates.
 
 ### Uninstalling
 
-On macOS, if you used `./setup.sh`:
+If you used `./setup.sh`:
 
 ```bash
 ./setup.sh --uninstall
 ```
 
-It asks first, then deletes the `k0s` VM (asking again if the VM was there
-before setup), `~/.kube/k0s.config`, the `KUBECONFIG` line setup added to
-your shell profile and `.venv`. Homebrew and the tools it installed stay. To remove everything else, or if you set up by
+It asks first, then deletes the cluster (the `k0s` VM on macOS; on Linux it
+runs `k0s reset`, after which you should reboot), asking again if the cluster
+was there before setup. It also deletes `~/.kube/k0s.config`, the
+`KUBECONFIG` line setup added to your shell profile and `.venv`. The tools it
+installed (Homebrew's on macOS; the packages, kubectl and k0s on Linux) stay. To remove everything else, or if you set up by
 hand:
 
 ```bash

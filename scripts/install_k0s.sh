@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Installs and starts a single-node k0s cluster (controller+worker combined),
-# suitable for running the k8s-quest learning game against.
+# suitable for running the k8s-quest learning game against. Safe to re-run:
+# it reuses an existing k0s install and starts it if it's stopped.
 #
-# Tested on Ubuntu/Debian-family Linux. Requires sudo. Run as a regular user.
+# Tested on Ubuntu/Debian-family Linux, and used by ./setup.sh on Fedora/RHEL
+# too. Run as a regular user with sudo, or as root.
 #
 # k0s has no native macOS build, so on Darwin this delegates to
 # install_k0s_macos.sh, which runs k0s inside a lightweight Lima Linux VM.
@@ -15,18 +17,36 @@ if [ "$(uname -s)" = "Darwin" ]; then
     exec "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/install_k0s_macos.sh"
 fi
 
-echo "==> Downloading and installing k0s..."
-curl -sSLf https://get.k0s.sh | sudo sh
+SUDO=sudo
+[ "$(id -u)" = 0 ] && SUDO=""
 
-echo "==> Installing k0s as a single-node controller+worker..."
-sudo k0s install controller --single
+if command -v k0s >/dev/null 2>&1; then
+    echo "==> k0s is already installed."
+else
+    echo "==> Downloading and installing k0s..."
+    curl -sSLf https://get.k0s.sh | $SUDO sh
+fi
+# sudo's secure_path on Fedora and RHEL leaves out /usr/local/bin, where k0s
+# lives, so sudo gets its full path.
+K0S="$(command -v k0s || echo /usr/local/bin/k0s)"
 
-echo "==> Starting k0s..."
-sudo k0s start
+if systemctl cat k0scontroller.service >/dev/null 2>&1; then
+    echo "==> k0s is already installed as a single-node controller+worker."
+else
+    echo "==> Installing k0s as a single-node controller+worker..."
+    $SUDO "$K0S" install controller --single
+fi
+
+if $SUDO "$K0S" status >/dev/null 2>&1; then
+    echo "==> k0s is running."
+else
+    echo "==> Starting k0s..."
+    $SUDO "$K0S" start
+fi
 
 echo "==> Waiting for the API server to become ready..."
 for i in $(seq 1 30); do
-    if sudo k0s kubectl get --raw='/readyz' >/dev/null 2>&1; then
+    if $SUDO "$K0S" kubectl get --raw='/readyz' >/dev/null 2>&1; then
         echo "    API server is ready."
         break
     fi
@@ -35,8 +55,13 @@ done
 
 echo "==> Writing kubeconfig to ~/.kube/k0s.config..."
 mkdir -p "$HOME/.kube"
-sudo k0s kubeconfig admin > "$HOME/.kube/k0s.config"
-sudo chown "$(id -u):$(id -g)" "$HOME/.kube/k0s.config"
+$SUDO "$K0S" kubeconfig admin > "$HOME/.kube/k0s.config"
+chmod 600 "$HOME/.kube/k0s.config"
+
+# ./setup.sh points kubectl at the cluster itself, so it skips this summary.
+if [ -n "${K0S_INSTALL_NO_SUMMARY:-}" ]; then
+    exit 0
+fi
 
 echo ""
 echo "============================================================"

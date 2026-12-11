@@ -13,6 +13,9 @@ case "$(uname -s)" in
     Darwin)
         exec bash "$SCRIPTS_DIR/setup_macos.sh" "$@"
         ;;
+    Linux)
+        exec bash "$SCRIPTS_DIR/setup_linux.sh" "$@"
+        ;;
     *)
         echo "This installer doesn't support $(uname -s) yet."
         echo "Follow the manual steps under Installation in README.md instead."

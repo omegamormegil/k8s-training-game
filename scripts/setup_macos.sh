@@ -7,47 +7,8 @@ INSTANCE_NAME="k0s"
 # Present when setup created the VM, so uninstall never deletes a VM the
 # learner made themselves.
 VM_CREATED_MARKER="$REPO_DIR/.setup-created-vm"
-KUBECONFIG_FILE="$HOME/.kube/k0s.config"
-EXPORT_LINE='export KUBECONFIG=$HOME/.kube/k0s.config'
-PYTHON=python3
 
-ASSUME_YES=0
-UNINSTALL=0
-for arg in "$@"; do
-    case "$arg" in
-        -y|--yes) ASSUME_YES=1 ;;
-        --uninstall) UNINSTALL=1 ;;
-        *) echo "Unknown option: $arg (see the top of setup.sh)"; exit 2 ;;
-    esac
-done
-
-CURRENT_STEP="starting"
-RETRY_COMMAND="./setup.sh"
-step() {
-    CURRENT_STEP="$(echo "${1:0:1}" | tr '[:upper:]' '[:lower:]')${1:1}"
-    echo ""
-    echo "==> $1"
-}
-retry_hint() { echo "Then run $RETRY_COMMAND again; it skips whatever is already done."; }
-trap 'echo ""; echo "Setup stopped while $CURRENT_STEP (see the error above). Fix that."; retry_hint' ERR
-
-ask() {
-    if [ "$ASSUME_YES" = 1 ]; then
-        echo "$1 [y/N] y"
-        return 0
-    fi
-    local answer=""
-    printf '%s [y/N] ' "$1"
-    read -r answer || true
-    [[ "$answer" =~ ^[Yy] ]]
-}
-
-stop() {
-    echo ""
-    echo "Setup stopped. $1"
-    retry_hint
-    exit 1
-}
+source "$REPO_DIR/scripts/setup_common.sh"
 
 # zsh is the default shell on macOS; bash users get ~/.bash_profile. A line
 # already in any of the shell's startup files isn't added again.
@@ -61,47 +22,6 @@ case "$(basename "${SHELL:-zsh}")" in
         STARTUP_FILES=("$HOME/.zshenv" "$HOME/.zprofile" "$HOME/.zshrc")
         ;;
 esac
-
-PROFILE_MARKER="# Added by k8s-quest setup"
-
-add_to_profile() {
-    local profile="$1" line="$2" file
-    for file in "${STARTUP_FILES[@]}"; do
-        if [ -f "$file" ] && grep -qxF "$line" "$file"; then
-            echo "    Already in $file: $line"
-            return 0
-        fi
-    done
-    printf '\n%s\n%s\n' "$PROFILE_MARKER" "$line" >> "$profile"
-    echo "    Added to $profile: $line"
-}
-
-# Removes the line only where setup wrote it, under its marker comment, so a
-# line the learner added by hand stays. Writes back in place, which keeps a
-# symlinked profile a symlink.
-remove_from_profile() {
-    local profile="$1" line="$2" current held=0
-    [ -f "$profile" ] && grep -qxF "$PROFILE_MARKER" "$profile" || return 0
-    local tmp="$profile.k8s-quest-tmp"
-    while IFS= read -r current || [ -n "$current" ]; do
-        if [ "$held" = 1 ]; then
-            held=0
-            [ "$current" = "$line" ] && continue
-            printf '%s\n' "$PROFILE_MARKER"
-        fi
-        if [ "$current" = "$PROFILE_MARKER" ]; then
-            held=1
-        else
-            printf '%s\n' "$current"
-        fi
-    done < "$profile" > "$tmp"
-    [ "$held" = 1 ] && printf '%s\n' "$PROFILE_MARKER" >> "$tmp"
-    if ! cmp -s "$tmp" "$profile"; then
-        cat "$tmp" > "$profile"
-        echo "    Removed from $profile: $line"
-    fi
-    rm -f "$tmp"
-}
 
 vm_exists() {
     command -v limactl >/dev/null 2>&1 &&
@@ -167,20 +87,6 @@ install_with_brew() {
     fi
 }
 
-# A new VM's API server and node take a minute or two to come up.
-wait_for_ready_node() {
-    local attempt
-    for attempt in $(seq 1 60); do
-        kubectl get nodes 2>/dev/null | grep -qw Ready && return 0
-        sleep 3
-    done
-    return 1
-}
-
-python_is_new_enough() {
-    "$PYTHON" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' >/dev/null 2>&1
-}
-
 if [ "$UNINSTALL" = 1 ]; then
     uninstall
     exit 0
@@ -228,27 +134,4 @@ step "Waiting for the cluster's node to be Ready"
 wait_for_ready_node || stop "The cluster isn't Ready after 3 minutes. Check it with:  limactl shell $INSTANCE_NAME -- sudo k0s status"
 echo "    The node is Ready."
 
-step "Installing the game's Python dependencies"
-cd "$REPO_DIR"
-if [ -x .venv/bin/python ]; then
-    echo "    Reusing the virtual environment in .venv"
-else
-    "$PYTHON" -m venv .venv
-fi
-.venv/bin/pip install -r requirements.txt
-
-step "Checking the game and the cluster"
-.venv/bin/python main.py --version
-kubectl get nodes
-
-echo ""
-echo "============================================================"
-echo " k8s-quest is ready. Open a new terminal (so KUBECONFIG is"
-echo " set), then start the game:"
-echo ""
-echo "     cd $REPO_DIR"
-echo "     source .venv/bin/activate"
-echo "     python main.py"
-echo ""
-echo " After a reboot, start the cluster first: limactl start $INSTANCE_NAME"
-echo "============================================================"
+finish_setup "After a reboot, start the cluster first: limactl start $INSTANCE_NAME"
