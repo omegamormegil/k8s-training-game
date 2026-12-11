@@ -1,37 +1,23 @@
 """The Linux setup installer, as a new learner runs it.
 
-Each test copies the installer into a temporary repo, points HOME at a temporary
-folder and puts stub apt-get, dnf, sudo, curl, k0s, systemctl, kubectl, python3
-and uname commands first on PATH. The stubs record every call, so a test can
-check what the installer did without touching the real machine. The stub sudo
-runs its command as the same user, with a PATH that leaves out the folder k0s
-is installed into, like sudo's secure_path on Fedora and RHEL.
+Each test runs ./setup.sh on a FakeMachine (see fake_machine.py) with stub
+apt-get, dnf, sudo, curl, k0s, systemctl, kubectl, python3 and uname
+commands. The stub sudo runs its command as the same user, with a PATH that
+leaves out the folder k0s is installed into, like sudo's secure_path on
+Fedora and RHEL.
 """
-import os
 import shutil
-import stat
-import subprocess
 import sys
-import textwrap
 
 import pytest
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from tests.fake_machine import COMMON_STUBS, EXPORT_LINE, FakeMachine
 
 pytestmark = pytest.mark.skipif(sys.platform == "win32", reason="the Linux installer is a bash script")
 
-EXPORT_LINE = "export KUBECONFIG=$HOME/.kube/k0s.config"
-
-# The only real commands on the fake machine's PATH, so a test never finds the
-# real git, python3 or kubectl of the machine running it.
-CORE_UTILS = (
-    "bash", "basename", "cat", "chmod", "cmp", "cp", "cut", "dirname", "env", "grep", "id",
-    "mkdir", "mktemp", "mv", "rm", "seq", "sh", "sha256sum", "touch", "tr",
-)
-
 KUBECTL_BINARY = "fake kubectl binary"
 
-STUBS = {
+LINUX_STUBS = {
     "uname": """
         case "$1" in
             -m) echo "${FAKE_ARCH:-x86_64}" ;;
@@ -51,10 +37,6 @@ STUBS = {
         log dnf "$@"
         [ "$1" = install ] && install_packages "$@"
         exit 0
-    """,
-    "git": """
-        log git "$@"
-        echo "git version 2.43.0"
     """,
     "curl": """
         log curl "$@"
@@ -97,109 +79,16 @@ STUBS = {
             kubeconfig) echo "fake: kubeconfig" ;;
         esac
     """,
-    "sleep": """
-        log sleep "$@"
-    """,
-    "kubectl": """
-        log kubectl "KUBECONFIG=$KUBECONFIG" "$@"
-        if [ -n "$FAKE_KUBECTL_FAIL" ]; then
-            echo "The connection to the server was refused" >&2
-            exit 1
-        fi
-        echo "NAME   STATUS   ROLES           AGE   VERSION"
-        echo "box    Ready    control-plane   1m    v1.33.1+k0s"
-    """,
-    "python3": """
-        log python3 "$@"
-        if [ "$1" = -c ]; then
-            case "$2" in
-                *ensurepip*) [ -f "$FAKE_STATE/python-no-venv" ] && exit 1 ;;
-                *) [ -f "$FAKE_STATE/python-old" ] && exit 1 ;;
-            esac
-            exit 0
-        fi
-        if [ "$1" = -m ] && [ "$2" = venv ]; then
-            mkdir -p "$3/bin"
-            write_venv_stub "$3/bin/python" venv-python
-            write_venv_stub "$3/bin/pip" venv-pip
-        fi
-    """,
 }
-
-PRELUDE = """#!/bin/bash
-log() { echo "$*" >> "$FAKE_STATE/calls"; }
-install_stub() { cp "$FAKE_STUBS/$1" "$FAKE_BIN/$1"; }
-install_packages() {
-    local package
-    for package in "$@"; do
-        case "$package" in
-            git|curl|python3) install_stub "$package" ;;
-            python3-venv) rm -f "$FAKE_STATE/python-no-venv" ;;
-        esac
-    done
-}
-write_venv_stub() {
-    cat > "$1" <<EOF
-#!/bin/bash
-echo "$2 \\$*" >> "$FAKE_STATE/calls"
-if [ "\\$1 \\$2" = "main.py --version" ]; then echo "k8s-quest 1.1-beta"; fi
-EOF
-    chmod +x "$1"
-}
-"""
 
 EVERY_TOOL = ("apt-get", "sudo", "systemctl", "install", "git", "curl", "kubectl", "python3")
 
 
-class FakeLinux:
-    """A temporary repo, HOME and PATH that stand in for a learner's Linux machine."""
+class FakeLinux(FakeMachine):
+    """A learner's Linux machine."""
 
-    def __init__(self, tmp_path, tools=EVERY_TOOL):
-        self.repo = tmp_path / "k8s-quest"
-        self.home = tmp_path / "home"
-        self.bin = tmp_path / "bin"
-        self.stubs = tmp_path / "stubs"
-        self.state = tmp_path / "state"
-        self.core = tmp_path / "core"
-        self.local_bin = tmp_path / "local-bin"
-        for d in (self.repo, self.home, self.bin, self.stubs, self.state, self.core, self.local_bin):
-            d.mkdir()
-        for util in CORE_UTILS:
-            os.symlink(shutil.which(util), self.core / util)
-        shutil.copy(os.path.join(ROOT, "setup.sh"), self.repo / "setup.sh")
-        shutil.copytree(os.path.join(ROOT, "scripts"), self.repo / "scripts")
-        shutil.copy(os.path.join(ROOT, "requirements.txt"), self.repo / "requirements.txt")
-        for name, body in STUBS.items():
-            path = self.stubs / name
-            path.write_text(PRELUDE + textwrap.dedent(body))
-            path.chmod(path.stat().st_mode | stat.S_IEXEC)
-        for name in ("uname", "sleep") + tuple(tools):
-            shutil.copy(self.stubs / name, self.bin / name)
-
-    def run(self, *args, answers="", shell="/bin/bash", **env):
-        full_env = {
-            "PATH": f"{self.local_bin}:{self.bin}:{self.core}",
-            "HOME": str(self.home),
-            "SHELL": shell,
-            "FAKE_STATE": str(self.state),
-            "FAKE_STUBS": str(self.stubs),
-            "FAKE_BIN": str(self.bin),
-            "FAKE_LOCAL_BIN": str(self.local_bin),
-            "FAKE_CORE": str(self.core),
-            **env,
-        }
-        return subprocess.run(
-            ["bash", str(self.repo / "setup.sh"), *args],
-            cwd=self.repo, env=full_env, input=answers, capture_output=True, text=True, timeout=60,
-        )
-
-    def calls(self):
-        path = self.state / "calls"
-        return path.read_text().splitlines() if path.exists() else []
-
-    def profile(self, name=".bashrc"):
-        path = self.home / name
-        return path.read_text() if path.exists() else ""
+    STUBS = {**COMMON_STUBS, **LINUX_STUBS}
+    TOOLS = EVERY_TOOL
 
 
 @pytest.fixture
@@ -412,3 +301,18 @@ def test_uninstall_asks_separately_before_resetting_a_cluster_setup_did_not_crea
     assert result.returncode == 0, result.stdout + result.stderr
     assert "sudo k0s reset" not in linux.calls()
     assert not (linux.repo / ".venv").exists()
+
+
+def test_a_python3_the_packages_cannot_fix_is_named_with_a_next_step(linux):
+    # A pyenv or conda python3 without venv: installing python3-venv fixes
+    # the system Python, not the one on PATH.
+    (linux.state / "python-no-venv").touch()
+    (linux.state / "python-not-system").touch()
+
+    result = linux.run("--yes")
+
+    assert result.returncode != 0
+    assert "sudo apt-get install -y python3 python3-venv python3-pip" in linux.calls()
+    assert str(linux.bin / "python3") in result.stdout
+    assert "pyenv or conda" in result.stdout
+    assert "./setup.sh" in result.stdout

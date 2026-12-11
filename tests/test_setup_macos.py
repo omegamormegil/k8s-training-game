@@ -1,30 +1,18 @@
 """The macOS setup installer, as a new learner runs it.
 
-Each test copies the installer into a temporary repo, points HOME at a temporary
-folder and puts stub brew, limactl, kubectl, python3 and uname commands first on
-PATH. The stubs record every call, so a test can check what the installer did
-without touching the real machine.
+Each test runs ./setup.sh on a FakeMachine (see fake_machine.py) with stub
+brew, limactl, kubectl, python3 and uname commands.
 """
 import os
-import shutil
-import stat
-import subprocess
 import sys
-import textwrap
 
 import pytest
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from tests.fake_machine import COMMON_STUBS, EXPORT_LINE, FakeMachine
 
 pytestmark = pytest.mark.skipif(sys.platform == "win32", reason="the macOS installer is a bash script")
 
-EXPORT_LINE = "export KUBECONFIG=$HOME/.kube/k0s.config"
-
-# The only real commands on the fake Mac's PATH, so a test never finds the real
-# git, python3 or brew of the machine running it.
-CORE_UTILS = ("bash", "basename", "cat", "chmod", "cmp", "cp", "dirname", "env", "grep", "mkdir", "mv", "rm", "seq", "touch", "tr")
-
-STUBS = {
+MAC_STUBS = {
     "uname": """
         case "$1" in
             -m) echo "${FAKE_ARCH:-arm64}" ;;
@@ -41,10 +29,6 @@ STUBS = {
                 git) install_stub git ;;
             esac
         fi
-    """,
-    "git": """
-        log git "$@"
-        echo "git version 2.50.0"
     """,
     "limactl": """
         log limactl "$@"
@@ -77,100 +61,16 @@ STUBS = {
                 ;;
         esac
     """,
-    "sleep": """
-        log sleep "$@"
-    """,
-    "kubectl": """
-        log kubectl "KUBECONFIG=$KUBECONFIG" "$@"
-        if [ -f "$FAKE_STATE/kubectl-fails-left" ]; then
-            left=$(cat "$FAKE_STATE/kubectl-fails-left")
-            if [ "$left" -gt 0 ]; then
-                echo $((left - 1)) > "$FAKE_STATE/kubectl-fails-left"
-                echo "The connection to the server localhost:6443 was refused" >&2
-                exit 1
-            fi
-        fi
-        if [ -n "$FAKE_KUBECTL_FAIL" ]; then
-            echo "The connection to the server was refused" >&2
-            exit 1
-        fi
-        echo "NAME   STATUS   ROLES           AGE   VERSION"
-        echo "k0s    Ready    control-plane   1m    v1.33.1+k0s"
-    """,
-    "python3": """
-        log python3 "$@"
-        if [ "$1" = -c ]; then
-            [ -f "$FAKE_STATE/python-old" ] && exit 1
-            exit 0
-        fi
-        if [ "$1" = -m ] && [ "$2" = venv ]; then
-            mkdir -p "$3/bin"
-            write_venv_stub "$3/bin/python" venv-python
-            write_venv_stub "$3/bin/pip" venv-pip
-        fi
-    """,
 }
 
-PRELUDE = """#!/bin/bash
-log() { echo "$*" >> "$FAKE_STATE/calls"; }
-install_stub() { cp "$FAKE_STUBS/$1" "$FAKE_BIN/$1"; }
-write_venv_stub() {
-    cat > "$1" <<EOF
-#!/bin/bash
-echo "$2 \\$*" >> "$FAKE_STATE/calls"
-if [ "\\$1 \\$2" = "main.py --version" ]; then echo "k8s-quest 1.1-beta"; fi
-EOF
-    chmod +x "$1"
-}
-"""
 
+class FakeMac(FakeMachine):
+    """A learner's Mac."""
 
-class FakeMac:
-    """A temporary repo, HOME and PATH that stand in for a learner's Mac."""
-
-    def __init__(self, tmp_path, tools=("brew", "git", "limactl", "kubectl", "python3")):
-        self.repo = tmp_path / "k8s-quest"
-        self.home = tmp_path / "home"
-        self.bin = tmp_path / "bin"
-        self.stubs = tmp_path / "stubs"
-        self.state = tmp_path / "state"
-        self.core = tmp_path / "core"
-        for d in (self.repo, self.home, self.bin, self.stubs, self.state, self.core):
-            d.mkdir()
-        for util in CORE_UTILS:
-            os.symlink(shutil.which(util), self.core / util)
-        shutil.copy(os.path.join(ROOT, "setup.sh"), self.repo / "setup.sh")
-        shutil.copytree(os.path.join(ROOT, "scripts"), self.repo / "scripts")
-        shutil.copy(os.path.join(ROOT, "requirements.txt"), self.repo / "requirements.txt")
-        for name, body in STUBS.items():
-            path = self.stubs / name
-            path.write_text(PRELUDE + textwrap.dedent(body))
-            path.chmod(path.stat().st_mode | stat.S_IEXEC)
-        for name in ("uname", "sleep") + tuple(tools):
-            shutil.copy(self.stubs / name, self.bin / name)
-
-    def run(self, *args, answers="", shell="/bin/zsh", **env):
-        full_env = {
-            "PATH": f"{self.bin}:{self.core}",
-            "HOME": str(self.home),
-            "SHELL": shell,
-            "FAKE_STATE": str(self.state),
-            "FAKE_STUBS": str(self.stubs),
-            "FAKE_BIN": str(self.bin),
-            **env,
-        }
-        return subprocess.run(
-            ["bash", str(self.repo / "setup.sh"), *args],
-            cwd=self.repo, env=full_env, input=answers, capture_output=True, text=True, timeout=60,
-        )
-
-    def calls(self):
-        path = self.state / "calls"
-        return path.read_text().splitlines() if path.exists() else []
-
-    def profile(self, name=".zshrc"):
-        path = self.home / name
-        return path.read_text() if path.exists() else ""
+    STUBS = {**COMMON_STUBS, **MAC_STUBS}
+    TOOLS = ("brew", "git", "limactl", "kubectl", "python3")
+    SHELL = "/bin/zsh"
+    PROFILE = ".zshrc"
 
 
 @pytest.fixture

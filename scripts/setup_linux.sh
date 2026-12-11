@@ -154,6 +154,11 @@ if ! command -v "$PYTHON" >/dev/null 2>&1 || ! python_has_venv; then
     missing+=("${PYTHON_PACKAGES[@]}")
 fi
 [ ${#missing[@]} = 0 ] || install_packages "${missing[@]}"
+# The packages go into the system Python, which isn't the python3 on PATH when
+# pyenv or conda put theirs first.
+python_has_venv || stop "The python3 on your PATH, $(command -v "$PYTHON"), can't create a virtual
+environment even after installing the system packages. If it comes from pyenv or conda,
+install a Python 3.9+ there that includes venv, or put /usr/bin first on PATH while you run setup."
 echo "    git: found"
 echo "    curl: found"
 python_is_new_enough ||
