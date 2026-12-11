@@ -160,12 +160,21 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
         # Let the learner read the setup problems before the exercise screen clears them.
         ui.prompt("\n(press enter to continue)")
 
+    # After a failed check the screen isn't cleared and redrawn once, so the
+    # results stay on screen, under the exercise and its hints, until the
+    # learner's next action.
+    keep_screen = False
     while True:
-        ui.clear()
-        already_passed = progress.attempt_passed(exercise.id)
-        ui.exercise_screen(exercise, namespace_hint=GAME_NAMESPACE, passed=already_passed)
-        if already_passed:
-            ui.show_passed_attempt(progress.completion_level(exercise.id), progress.best_hint_level(exercise.id))
+        if not keep_screen:
+            ui.clear()
+            already_passed = progress.attempt_passed(exercise.id)
+            ui.exercise_screen(
+                exercise, namespace_hint=GAME_NAMESPACE, passed=already_passed,
+                hints_revealed=progress.attempt_hints(exercise.id),
+            )
+            if already_passed:
+                ui.show_passed_attempt(progress.completion_level(exercise.id), progress.best_hint_level(exercise.id))
+        keep_screen = False
         choice = ui.prompt(">").strip().lower()
 
         if choice in ("b", "back"):
@@ -173,17 +182,11 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
         if choice in ("q", "quit"):
             sys.exit(0)
         if choice in ("h", "hint"):
-            revealed = progress.attempt_hints(exercise.id)
             if exercise.hints:
-                if revealed == 0 and not progress.attempt_passed(exercise.id) and not ui.confirm_first_hint():
-                    continue
-                # Reveal the next rung of the Hint ladder (or repeat the last).
-                hint_index = min(revealed, len(exercise.hints) - 1)
-                progress.record_hint(exercise.id, hint_index + 1)
-            else:
-                hint_index = 0
-            ui.show_hint(exercise, hint_index)
-            ui.prompt("\n(press enter to continue)")
+                # Reveal the next rung of the Hint ladder; the redraw shows it
+                # (and, past the last rung, just shows the same hints again).
+                revealed = progress.attempt_hints(exercise.id)
+                progress.record_hint(exercise.id, min(revealed, len(exercise.hints) - 1) + 1)
             continue
         if choice in ("f", "feedback"):
             leave_feedback(exercise, progress)
@@ -198,7 +201,7 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
                 confirm_and_reattempt(exercise, cluster, progress)
             else:
                 ui.warn("Nothing to reattempt yet — this attempt hasn't passed. (r resets the exercise.)")
-                ui.prompt("\n(press enter to continue)")
+                keep_screen = True  # the warning stays visible; no Enter needed
             continue
         if choice in ("c", "check", ""):
             if not cluster.check_connection():
@@ -232,11 +235,11 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
                 if nxt == "n" and has_next:
                     return "next"
                 return None
-            ui.prompt("\n(press enter to continue)")
+            keep_screen = True
             continue
 
         ui.warn(f"Unrecognized command: {choice}")
-        ui.prompt("(press enter to continue)")
+        keep_screen = True
 
 
 def celebrate(reached: Milestones) -> None:

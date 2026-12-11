@@ -267,19 +267,31 @@ def show_docs_link(link: DocLink) -> None:
     console.print(line, soft_wrap=True)
 
 
-def exercise_screen(exercise: Exercise, namespace_hint: Optional[str] = None, passed: bool = False) -> None:
-    """The Exercise and its key legend. A passed Attempt adds the Reattempt
-    key (a)."""
+def exercise_screen(
+    exercise: Exercise, namespace_hint: Optional[str] = None, passed: bool = False, hints_revealed: int = 0
+) -> None:
+    """The Exercise, the hints revealed so far in this Attempt (in order,
+    below the docs links) and the key legend, which offers the next hint. A
+    passed Attempt adds the Reattempt key (a)."""
     body = exercise.prompt.strip()
     if namespace_hint:
         body += f"\n\n[dim]Target namespace (unless stated otherwise): {namespace_hint}[/dim]"
     console.print(Panel(body, title=f"Exercise {exercise.id}", border_style="blue"))
     for link in exercise.docs:
         show_docs_link(link)
+    total = len(exercise.hints)
+    for index in range(min(hints_revealed, total)):
+        show_hint(exercise, index)
+    if not total:
+        hint_key = "[bold]h[/bold] hints: none"
+    elif hints_revealed >= total:
+        hint_key = f"[bold]h[/bold] hints: all {total} shown"
+    else:
+        hint_key = f"[bold]h[/bold] next hint ({hints_revealed + 1}/{total})"
     reattempt = "[bold]a[/bold]ttempt again   " if passed else ""
     console.print(
         "[dim]Work in your own terminal against the cluster, then come back here.[/dim]\n"
-        "[bold]c[/bold]heck   [bold]h[/bold]int   [bold]r[/bold]eset exercise   "
+        f"[bold]c[/bold]heck   {hint_key}   [bold]r[/bold]eset exercise   "
         f"{reattempt}[bold]f[/bold]eedback   [bold]b[/bold]ack   [bold]q[/bold]uit"
     )
 
@@ -304,19 +316,9 @@ def show_setup_problems(problems: List[str]) -> None:
 
 
 def show_hint(exercise: Exercise, hint_index: int) -> None:
-    if not exercise.hints:
-        console.print("[yellow]No hints available for this exercise.[/yellow]")
-        return
-    idx = min(hint_index, len(exercise.hints) - 1)
-    console.print(f"[yellow]Hint {idx + 1}/{len(exercise.hints)}:[/yellow] {exercise.hints[idx]}")
-
-
-def confirm_first_hint() -> bool:
-    """Asked before the first hint of an Attempt. Declining reveals nothing."""
-    answer = console.input(
-        "[yellow]Using a hint means this attempt can't be Mastered. Show it? (y/n)[/yellow] "
-    )
-    return answer.strip().lower() in ("y", "yes")
+    """One hint, labelled with its place on the Hint ladder. The hint is
+    shown as written: its line breaks kept and no markup read."""
+    console.print(Text.assemble((f"Hint {hint_index + 1}/{len(exercise.hints)}:", "yellow"), " ", exercise.hints[hint_index]))
 
 
 def confirm_reattempt() -> bool:
