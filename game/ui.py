@@ -311,14 +311,6 @@ def show_hint(exercise: Exercise, hint_index: int) -> None:
     console.print(f"[yellow]Hint {idx + 1}/{len(exercise.hints)}:[/yellow] {exercise.hints[idx]}")
 
 
-def confirm_first_hint() -> bool:
-    """Asked before the first hint of an Attempt. Declining reveals nothing."""
-    answer = console.input(
-        "[yellow]Using a hint means this attempt can't be Mastered. Show it? (y/n)[/yellow] "
-    )
-    return answer.strip().lower() in ("y", "yes")
-
-
 def confirm_reattempt() -> bool:
     """Asked before a Reattempt, since it removes the learner's resources.
     Declining changes nothing."""

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `h` shows the first hint of an attempt straight away; it no longer asks you
+  to confirm first.
 - An Exercise can link the section of the official docs it practises (the
   `docs:` field). The Exercise screen shows the link, clickable where the
   terminal supports it, with the URL alongside. The content tests check each

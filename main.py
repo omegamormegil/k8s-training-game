@@ -175,8 +175,6 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
         if choice in ("h", "hint"):
             revealed = progress.attempt_hints(exercise.id)
             if exercise.hints:
-                if revealed == 0 and not progress.attempt_passed(exercise.id) and not ui.confirm_first_hint():
-                    continue
                 # Reveal the next rung of the Hint ladder (or repeat the last).
                 hint_index = min(revealed, len(exercise.hints) - 1)
                 progress.record_hint(exercise.id, hint_index + 1)

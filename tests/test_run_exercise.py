@@ -133,7 +133,6 @@ def test_a_reattempts_pass_replays_the_exercises_chapter_with_its_new_ending(tmp
     monkeypatch.setattr(ui, "play_reward", lambda reward: played.append((reward.scene.chapter, reward.ending)))
     monkeypatch.setattr(ui, "show_check_results", lambda results: True)
     monkeypatch.setattr(ui, "confirm_reattempt", lambda: True)
-    monkeypatch.setattr(ui, "confirm_first_hint", lambda: True)
     progress = ProgressTracker(str(tmp_path / "progress.json"))
     first = Exercise(id="ex-1", prompt="Fix it.", hints=["a", "b", "c", "d"])
     second = Exercise(id="ex-2", prompt="Fix that.")
@@ -214,3 +213,33 @@ def test_nothing_is_shown_for_an_exercise_without_setup(tmp_path, monkeypatch):
     monkeypatch.setattr(ui, "info", shown.append)
     open_exercise(monkeypatch, exercise, FakeCluster(), ProgressTracker(str(tmp_path / "progress.json")), "b")
     assert shown == []
+
+
+def play_with_checks(monkeypatch, exercise, progress, *keys):
+    """Plays the Exercise with a reachable cluster and checks that pass;
+    returns the typed keys left unused."""
+    cluster = FakeCluster()
+    cluster.check_connection = lambda: True
+    answers = iter(keys)
+    monkeypatch.setattr(ui, "prompt", lambda *_args, **_kwargs: next(answers))
+    monkeypatch.setattr(ui, "prompt_next_exercise", lambda has_next: next(answers))
+    monkeypatch.setattr(ui, "clear", lambda: None)
+    monkeypatch.setattr(main, "rewards", None)
+    main.run_exercise(exercise, cluster, validator=PassingValidator(), progress=progress)
+    return list(answers)
+
+
+def test_the_first_hint_of_an_attempt_is_revealed_without_asking(tmp_path, monkeypatch):
+    def refuse(*_args, **_kwargs):
+        raise AssertionError("nothing should be asked before a hint")
+
+    monkeypatch.setattr(ui.console, "input", refuse)
+    monkeypatch.setattr(ui, "show_check_results", lambda results: True)
+    exercise = Exercise(id="ex-1", prompt="Fix it.", hints=["a", "b", "c", "d"])
+    progress = ProgressTracker(str(tmp_path / "progress.json"))
+
+    play_with_checks(monkeypatch, exercise, progress, "h", "", "c", "b")
+
+    assert progress.attempt_hints("ex-1") == 1
+    # Passed with a hint: no longer eligible for Mastered.
+    assert progress.completion_level("ex-1") == "assisted"

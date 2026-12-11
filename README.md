@@ -335,7 +335,7 @@ In-game, at an exercise screen:
 | Key | Action |
 |-----|--------|
 | `c` | Run the checks for this exercise against your live cluster |
-| `h` | Show the next hint (the first hint of an attempt asks for confirmation, since it means the attempt can't be Mastered) |
+| `h` | Show the next hint straight away (an attempt that reveals any hint can't be Mastered) |
 | `r` | Reset this exercise (runs its cleanup commands, then its setup commands, and starts a new attempt with no hints revealed; your Completion level is kept) |
 | `a` | Reattempt a completed exercise (only once the current attempt has passed): after you confirm, it resets the exercise the same way as `r` so you start from scratch with no hints revealed, to try for a better Completion level; your best level is kept |
 | `f` | Leave feedback on this exercise (see [Feedback](#feedback)) |
