@@ -7,85 +7,97 @@ competencies:
     exercises:
       - id: cka-02-deploy-t1
         prompt: |
-          Create a Deployment named `web` in `game-lab` running image
-          `nginx:1.25` with 3 replicas.
+          Create a Deployment named `{{name}}` in `game-lab` running image
+          `{{image}}` with {{replicas}} replicas.
         docs:
           - title: "Creating a Deployment"
             url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#creating-a-deployment
+        variants:
+          - {name: web, image: "nginx:1.25", replicas: 3}
+          - {name: shop, image: "nginx:1.27", replicas: 4}
+          - {name: blog, image: "nginx:1.26", replicas: 2}
         hints:
           - "kubectl has a one-line imperative way to create a Deployment — give it a name, an image, and a replica count."
           - "Run `kubectl create deployment --help` to see the --image and --replicas flags."
           - "kubectl create deployment <name> --image=<image> --replicas=<n> -n <namespace>"
-          - "kubectl create deployment web --image=nginx:1.25 --replicas=3 -n game-lab"
+          - "kubectl create deployment {{name}} --image={{image}} --replicas={{replicas}} -n game-lab"
         cleanup:
-          - "kubectl delete deployment web -n game-lab --ignore-not-found"
+          - "kubectl delete deployment {{name}} -n game-lab --ignore-not-found"
         checks:
           - type: resource_exists
             kind: deployment
-            name: web
+            name: "{{name}}"
             namespace: game-lab
           - type: replica_count
             kind: deployment
-            name: web
+            name: "{{name}}"
             namespace: game-lab
-            expected: 3
+            expected: "{{replicas}}"
           - type: container_image
             kind: deployment
-            name: web
+            name: "{{name}}"
             namespace: game-lab
-            expected: "nginx:1.25"
+            expected: "{{image}}"
         exam_tip: "kubectl create deployment with --replicas is faster than editing YAML for simple cases."
 
       - id: cka-02-deploy-t2
         prompt: |
-          The `web` Deployment in `game-lab` runs `nginx:1.25` (it has been
+          The `{{name}}` Deployment in `game-lab` runs `{{from_image}}` (it has been
           created for you if it didn't already exist). Update its image to
-          `nginx:1.26` to trigger a rolling update.
+          `{{to_image}}` to trigger a rolling update.
         docs:
           - title: "Updating a Deployment"
             url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#updating-a-deployment
+        variants:
+          - {name: web, from_image: "nginx:1.25", to_image: "nginx:1.26", replicas: 3}
+          - {name: shop, from_image: "nginx:1.26", to_image: "nginx:1.27", replicas: 2}
+          - {name: blog, from_image: "nginx:1.24", to_image: "nginx:1.25", replicas: 4}
         setup:
-          - "kubectl create deployment web --image=nginx:1.25 --replicas=3 -n game-lab 2>/dev/null || true"
+          - "kubectl create deployment {{name}} --image={{from_image}} --replicas={{replicas}} -n game-lab 2>/dev/null || true"
         hints:
           - "Rolling updates happen by changing the container image inside the Deployment's pod template — there's a one-liner for that instead of editing YAML by hand."
           - "Run `kubectl set image --help` to see the <container>=<image> syntax."
           - "kubectl set image deployment/<name> <container-name>=<new-image> -n <namespace>"
-          - "kubectl set image deployment/web nginx=nginx:1.26 -n game-lab   # container name defaults to the image's base name; confirm with: kubectl get deploy web -n game-lab -o jsonpath='{.spec.template.spec.containers[0].name}'"
+          - "kubectl set image deployment/{{name}} nginx={{to_image}} -n game-lab   # container name defaults to the image's base name; confirm with: kubectl get deploy {{name}} -n game-lab -o jsonpath='{.spec.template.spec.containers[0].name}'"
         cleanup:
-          - "kubectl delete deployment web -n game-lab --ignore-not-found"
+          - "kubectl delete deployment {{name}} -n game-lab --ignore-not-found"
         checks:
           - type: container_image
             kind: deployment
-            name: web
+            name: "{{name}}"
             namespace: game-lab
-            expected: "nginx:1.26"
-        exam_tip: "kubectl rollout status deployment/web -n game-lab lets you watch the rollout live."
+            expected: "{{to_image}}"
+        exam_tip: "kubectl rollout status deployment/{{name}} -n game-lab lets you watch the rollout live."
 
       - id: cka-02-deploy-t3
         prompt: |
-          The `web` Deployment in `game-lab` has just been updated from
-          `nginx:1.25` to `nginx:1.26`. Roll it back to its previous revision
+          The `{{name}}` Deployment in `game-lab` has just been updated from
+          `{{from_image}}` to `{{to_image}}`. Roll it back to its previous revision
           (undo that image update).
         docs:
           - title: "Rolling back a Deployment"
             url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-back-a-deployment
+        variants:
+          - {name: web, from_image: "nginx:1.25", to_image: "nginx:1.26", replicas: 3}
+          - {name: shop, from_image: "nginx:1.26", to_image: "nginx:1.27", replicas: 2}
+          - {name: blog, from_image: "nginx:1.24", to_image: "nginx:1.25", replicas: 4}
         setup:
-          - "kubectl create deployment web --image=nginx:1.25 --replicas=3 -n game-lab 2>/dev/null || true"
-          - "kubectl set image deployment/web nginx=nginx:1.26 -n game-lab"
+          - "kubectl create deployment {{name}} --image={{from_image}} --replicas={{replicas}} -n game-lab 2>/dev/null || true"
+          - "kubectl set image deployment/{{name}} nginx={{to_image}} -n game-lab"
         hints:
           - "Kubernetes keeps rollout history for Deployments — undoing a rollout reverts to the previous ReplicaSet's pod template."
           - "Run `kubectl rollout undo --help` to see how to target a specific revision (or the immediately previous one by default)."
           - "kubectl rollout undo deployment/<name> -n <namespace>"
-          - "kubectl rollout undo deployment/web -n game-lab"
+          - "kubectl rollout undo deployment/{{name}} -n game-lab"
         cleanup:
-          - "kubectl delete deployment web -n game-lab --ignore-not-found"
+          - "kubectl delete deployment {{name}} -n game-lab --ignore-not-found"
         checks:
           - type: container_image
             kind: deployment
-            name: web
+            name: "{{name}}"
             namespace: game-lab
-            expected: "nginx:1.25"
-        exam_tip: "kubectl rollout history deployment/web -n game-lab --revision=N shows exactly what changed at each revision."
+            expected: "{{from_image}}"
+        exam_tip: "kubectl rollout history deployment/{{name}} -n game-lab --revision=N shows exactly what changed at each revision."
 
   - id: cka-02-scheduling
     title: "Configure scheduling: node selectors, affinity, taints/tolerations"
@@ -183,33 +195,37 @@ competencies:
     exercises:
       - id: cka-02-res-t1
         prompt: |
-          Create a Pod named `constrained` in `game-lab` (image `nginx:1.25`)
-          with a memory request of `128Mi` and a memory limit of `256Mi`.
+          Create a Pod named `{{name}}` in `game-lab` (image `{{image}}`)
+          with a memory request of `{{request}}` and a memory limit of `{{limit}}`.
         docs:
           - title: "Specify a memory request and a memory limit"
             url: https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/#specify-a-memory-request-and-a-memory-limit
+        variants:
+          - {name: constrained, image: "nginx:1.25", request: 128Mi, limit: 256Mi}
+          - {name: budgeted, image: "nginx:1.26", request: 64Mi, limit: 128Mi}
+          - {name: capped, image: "nginx:1.27", request: 256Mi, limit: 512Mi}
         hints:
           - "Requests and limits are set per-container — kubectl run has direct flags for them so you don't need a full manifest for a quick single-container Pod."
           - "Run `kubectl run --help` and look for the --requests and --limits flags."
           - "kubectl run <name> --image=<image> -n <namespace> --requests=memory=<amount> --limits=memory=<amount>"
-          - "kubectl run constrained --image=nginx:1.25 -n game-lab --requests=memory=128Mi --limits=memory=256Mi"
+          - "kubectl run {{name}} --image={{image}} -n game-lab --requests=memory={{request}} --limits=memory={{limit}}"
         cleanup:
-          - "kubectl delete pod constrained -n game-lab --ignore-not-found"
+          - "kubectl delete pod {{name}} -n game-lab --ignore-not-found"
         checks:
           - type: container_resources
             kind: pod
-            name: constrained
+            name: "{{name}}"
             namespace: game-lab
             resource_type: requests
             resource_name: memory
-            expected: "128Mi"
+            expected: "{{request}}"
           - type: container_resources
             kind: pod
-            name: constrained
+            name: "{{name}}"
             namespace: game-lab
             resource_type: limits
             resource_name: memory
-            expected: "256Mi"
+            expected: "{{limit}}"
         exam_tip: "'kubectl run --requests / --limits' avoids hand-writing the resources: block for quick single-container Pods."
 
   - id: cka-02-daemonsets

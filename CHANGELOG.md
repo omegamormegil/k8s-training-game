@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Reattempting an Exercise plays a different Variant of it (another name,
+  image, replica count, label, schedule, ...), so a command recalled from
+  your shell history no longer passes as it is. 16 Exercises have Variants so
+  far; see "Variants" in the README to give an Exercise some.
 - Hints stay on the Exercise screen: `h` no longer stops on "press enter", and
   every hint revealed in the Attempt is shown under the prompt (and docs
   links) until you move to another Exercise or reset or Reattempt. The key

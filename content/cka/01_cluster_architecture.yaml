@@ -7,84 +7,113 @@ competencies:
     exercises:
       - id: cka-01-rbac-t1
         prompt: |
-          Create a ServiceAccount named `ci-bot` in the `game-lab` namespace.
+          Create a ServiceAccount named `{{name}}` in the `game-lab` namespace.
         docs:
           - title: "Use multiple ServiceAccounts"
             url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/#use-multiple-service-accounts
+        variants:
+          - {name: ci-bot}
+          - {name: deploy-bot}
+          - {name: build-agent}
         hints:
-          - "A ServiceAccount is just a named identity object living inside a namespace — you need to create one called `ci-bot`, scoped to `game-lab`."
+          - "A ServiceAccount is just a named identity object living inside a namespace — you need to create one called `{{name}}`, scoped to `game-lab`."
           - "Run `kubectl create serviceaccount --help` to see the exact syntax."
           - "kubectl create serviceaccount <name> -n <namespace>"
-          - "kubectl create serviceaccount ci-bot -n game-lab"
+          - "kubectl create serviceaccount {{name}} -n game-lab"
         cleanup:
-          - "kubectl delete serviceaccount ci-bot -n game-lab --ignore-not-found"
+          - "kubectl delete serviceaccount {{name}} -n game-lab --ignore-not-found"
         checks:
           - type: resource_exists
             kind: serviceaccount
-            name: ci-bot
+            name: "{{name}}"
             namespace: game-lab
         exam_tip: "'kubectl create sa' is a shorthand alias for serviceaccount you'll see in real terminals."
 
       - id: cka-01-rbac-t2
         prompt: |
-          Create a Role named `pod-reader` in `game-lab` that allows `get`,
-          `list`, and `watch` on `pods`.
+          Create a Role named `{{role}}` in `game-lab` that allows {{verbs_text}} on `{{resource}}`.
         docs:
           - title: "kubectl create role"
             url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/#kubectl-create-role
+        variants:
+          - {role: pod-reader, verbs: "get,list,watch", verbs_text: "`get`, `list`, and `watch`", first_verb: get, last_verb: watch, resource: pods}
+          - {role: config-viewer, verbs: "get,list", verbs_text: "`get` and `list`", first_verb: get, last_verb: list, resource: configmaps}
+          - {role: service-editor, verbs: "create,delete", verbs_text: "`create` and `delete`", first_verb: create, last_verb: delete, resource: services}
         hints:
-          - "A Role bundles a set of verbs (actions) against a resource type, scoped to one namespace — here you need get/list/watch on pods."
+          - "A Role bundles a set of verbs (actions) against a resource type, scoped to one namespace — here you need {{verbs}} on {{resource}}."
           - "Run `kubectl create role --help` to see how verbs and resources are specified."
-          - "kubectl create role <name> --verb=<verb1>,<verb2>,<verb3> --resource=<resource> -n <namespace>"
-          - "kubectl create role pod-reader --verb=get,list,watch --resource=pods -n game-lab"
+          - "kubectl create role <name> --verb=<verb1>,<verb2>,... --resource=<resource> -n <namespace>"
+          - "kubectl create role {{role}} --verb={{verbs}} --resource={{resource}} -n game-lab"
         cleanup:
-          - "kubectl delete role pod-reader -n game-lab --ignore-not-found"
+          - "kubectl delete role {{role}} -n game-lab --ignore-not-found"
         checks:
           - type: resource_exists
             kind: role
-            name: pod-reader
+            name: "{{role}}"
             namespace: game-lab
           - type: jsonpath_contains
             kind: role
-            name: pod-reader
+            name: "{{role}}"
             namespace: game-lab
             jsonpath: "{.rules[0].verbs}"
-            expected: "get"
+            expected: "{{first_verb}}"
+          - type: jsonpath_contains
+            kind: role
+            name: "{{role}}"
+            namespace: game-lab
+            jsonpath: "{.rules[0].verbs}"
+            expected: "{{last_verb}}"
+          - type: jsonpath_contains
+            kind: role
+            name: "{{role}}"
+            namespace: game-lab
+            jsonpath: "{.rules[0].resources}"
+            expected: "{{resource}}"
         exam_tip: "'kubectl create role' with --verb and --resource is much faster than hand-writing YAML under time pressure."
 
       - id: cka-01-rbac-t3
         prompt: |
-          Bind the `pod-reader` Role to the `ci-bot` ServiceAccount using a
-          RoleBinding named `ci-bot-pod-reader`, all in `game-lab`. (The
+          Bind the `{{role}}` Role to the `{{sa}}` ServiceAccount using a
+          RoleBinding named `{{binding}}`, all in `game-lab`. (The
           ServiceAccount and Role have been created for you if they didn't
           already exist.)
         docs:
           - title: "kubectl create rolebinding"
             url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/#kubectl-create-rolebinding
+        variants:
+          - {sa: ci-bot, role: pod-reader, binding: ci-bot-pod-reader, verbs: "get,list,watch", first_verb: get, resource: pods}
+          - {sa: deploy-bot, role: config-viewer, binding: deploy-bot-config-viewer, verbs: "get,list", first_verb: get, resource: configmaps}
+          - {sa: build-agent, role: service-editor, binding: build-agent-service-editor, verbs: "create,delete", first_verb: create, resource: services}
         setup:
-          - "kubectl create serviceaccount ci-bot -n game-lab 2>/dev/null || true"
-          - "kubectl create role pod-reader --verb=get,list,watch --resource=pods -n game-lab 2>/dev/null || true"
+          - "kubectl create serviceaccount {{sa}} -n game-lab 2>/dev/null || true"
+          - "kubectl create role {{role}} --verb={{verbs}} --resource={{resource}} -n game-lab 2>/dev/null || true"
         hints:
           - "A RoleBinding connects a Role to a subject (here, a ServiceAccount) so the permissions actually take effect for someone."
           - "Run `kubectl create rolebinding --help` to see how to reference a role and a serviceaccount subject."
           - "kubectl create rolebinding <name> --role=<role-name> --serviceaccount=<namespace>:<sa-name> -n <namespace>"
-          - "kubectl create rolebinding ci-bot-pod-reader --role=pod-reader --serviceaccount=game-lab:ci-bot -n game-lab"
+          - "kubectl create rolebinding {{binding}} --role={{role}} --serviceaccount=game-lab:{{sa}} -n game-lab"
         cleanup:
-          - "kubectl delete rolebinding ci-bot-pod-reader -n game-lab --ignore-not-found"
-          - "kubectl delete role pod-reader -n game-lab --ignore-not-found"
-          - "kubectl delete serviceaccount ci-bot -n game-lab --ignore-not-found"
+          - "kubectl delete rolebinding {{binding}} -n game-lab --ignore-not-found"
+          - "kubectl delete role {{role}} -n game-lab --ignore-not-found"
+          - "kubectl delete serviceaccount {{sa}} -n game-lab --ignore-not-found"
         checks:
           - type: resource_exists
             kind: rolebinding
-            name: ci-bot-pod-reader
+            name: "{{binding}}"
             namespace: game-lab
           - type: jsonpath_equals
             kind: rolebinding
-            name: ci-bot-pod-reader
+            name: "{{binding}}"
             namespace: game-lab
             jsonpath: "{.roleRef.name}"
-            expected: "pod-reader"
-        exam_tip: "Verify RBAC with 'kubectl auth can-i get pods --as=system:serviceaccount:game-lab:ci-bot -n game-lab'."
+            expected: "{{role}}"
+          - type: jsonpath_equals
+            kind: rolebinding
+            name: "{{binding}}"
+            namespace: game-lab
+            jsonpath: "{.subjects[0].name}"
+            expected: "{{sa}}"
+        exam_tip: "Verify RBAC with 'kubectl auth can-i {{first_verb}} {{resource}} --as=system:serviceaccount:game-lab:{{sa}} -n game-lab'."
 
       - id: cka-01-rbac-t4
         prompt: |
@@ -122,24 +151,28 @@ competencies:
         prompt: |
           Before maintenance, mark the node it's planned for. List your
           cluster's nodes, find a node's name, and label that node
-          `k8s-quest/maintenance=planned`.
+          `{{label_key}}={{label_value}}`.
         docs:
           - title: "Add a label to a node"
             url: https://kubernetes.io/docs/tasks/configure-pod-container/assign-pods-nodes/#add-a-label-to-a-node
+        variants:
+          - {label_key: k8s-quest/maintenance, label_value: planned}
+          - {label_key: k8s-quest/window, label_value: tonight}
+          - {label_key: k8s-quest/upgrade, label_value: pending}
         setup:
           # start with no node carrying the label, so the learner's label is the one checked
-          - "kubectl label nodes --all k8s-quest/maintenance- 2>/dev/null; true"
+          - "kubectl label nodes --all {{label_key}}- 2>/dev/null; true"
         hints:
           - "Labels are key=value tags on any object, nodes included. Tooling and people select nodes by them (e.g. to find the ones due for maintenance), and they don't affect what runs there. First find the node's name, then tag it."
           - "Run `kubectl get nodes` to find a name, then `kubectl label --help` for the syntax."
           - "kubectl label nodes <node-name> <key>=<value>"
-          - "kubectl label nodes lima-k0s k8s-quest/maintenance=planned   # substitute the actual node name from 'kubectl get nodes'"
+          - "kubectl label nodes lima-k0s {{label_key}}={{label_value}}   # substitute the actual node name from 'kubectl get nodes'"
         cleanup:
-          - "kubectl label nodes --all k8s-quest/maintenance- 2>/dev/null; true"
+          - "kubectl label nodes --all {{label_key}}- 2>/dev/null; true"
         checks:
           # selecting by the label finds the node whatever it is called
           - type: command_output_contains
-            command: "kubectl get nodes -l k8s-quest/maintenance=planned -o name"
+            command: "kubectl get nodes -l {{label_key}}={{label_value}} -o name"
             expected: "node/"
         exam_tip: "Remove a label with a trailing '-' (kubectl label nodes <node> key-), and change an existing one with --overwrite. 'kubectl get nodes -l key=value' and '--show-labels' find labelled nodes fast."
 
@@ -174,23 +207,27 @@ competencies:
 
       - id: cka-01-node-t3
         prompt: |
-          Apply a taint to a node: key `dedicated`, value `game`, effect
-          `NoSchedule`.
+          Apply a taint to a node: key `{{taint_key}}`, value `{{taint_value}}`, effect
+          `{{effect}}`.
         docs:
           - title: "Taints and tolerations"
             url: https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/#concepts
+        variants:
+          - {taint_key: dedicated, taint_value: game, effect: NoSchedule}
+          - {taint_key: team, taint_value: payments, effect: PreferNoSchedule}
+          - {taint_key: tier, taint_value: gpu, effect: NoSchedule}
         hints:
           - "A taint marks a node so pods are repelled from it unless they carry a matching toleration — you're setting key=value:effect."
           - "Run `kubectl taint --help` to see the key=value:effect syntax."
           - "kubectl taint nodes <node-name> <key>=<value>:<effect>"
-          - "kubectl taint nodes lima-k0s dedicated=game:NoSchedule   # substitute the actual node name"
+          - "kubectl taint nodes lima-k0s {{taint_key}}={{taint_value}}:{{effect}}   # substitute the actual node name"
         cleanup:
-          - "for n in $(kubectl get nodes -o jsonpath='{.items[*].metadata.name}'); do kubectl taint nodes \"$n\" dedicated- 2>/dev/null; done; true"
+          - "for n in $(kubectl get nodes -o jsonpath='{.items[*].metadata.name}'); do kubectl taint nodes \"$n\" {{taint_key}}- 2>/dev/null; done; true"
         checks:
           - type: command_output_contains
-            command: "kubectl get nodes -o jsonpath='{range .items[*]}{.spec.taints}{\"\\n\"}{end}'"
-            expected: "dedicated"
-        exam_tip: "Remove a taint by repeating the same taint expression with a trailing '-'."
+            command: "kubectl get nodes -o jsonpath='{range .items[*].spec.taints[*]}{.key}={.value}:{.effect}{\"\\n\"}{end}'"
+            expected: "{{taint_key}}={{taint_value}}:{{effect}}"
+        exam_tip: "Remove a taint by repeating the same taint expression with a trailing '-' (for this one: {{taint_key}}={{taint_value}}:{{effect}}-), or just the key with '{{taint_key}}-'."
 
   - id: cka-01-etcd
     title: "Perform etcd backup and restore"

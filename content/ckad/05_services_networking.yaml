@@ -78,30 +78,52 @@ competencies:
     exercises:
       - id: ckad-05-ing-t1
         prompt: |
-          Create an Ingress named `api-ingress` in `game-lab` routing host
-          `api.local` path `/` to the `api` Service on port 8080.
+          Create an Ingress named `{{name}}` in `game-lab` routing host
+          `{{host}}` path `{{path}}` to the `{{service}}` Service on port {{port}}.
         docs:
           - title: "The Ingress resource"
             url: https://kubernetes.io/docs/concepts/services-networking/ingress/#the-ingress-resource
+        variants:
+          - {name: api-ingress, host: api.local, path: "/", service: api, port: 8080}
+          - {name: shop-ingress, host: shop.local, path: "/store", service: shop, port: 9090}
+          - {name: blog-ingress, host: blog.local, path: "/posts", service: blog, port: 3000}
         hints:
-          - "An Ingress rule maps a host+path to a backend Service+port — here the `api` Service on its client-facing port. (The Service doesn't need to exist for the Ingress to be created.)"
+          - "An Ingress rule maps a host+path to a backend Service+port — here the `{{service}}` Service on its client-facing port. (The Service doesn't need to exist for the Ingress to be created.)"
           - "Run `kubectl create ingress --help` — it can generate this whole thing from a single --rule flag."
-          - "kubectl create ingress <name> --rule='<host>/<path>=<service>:<port>' -n <namespace>"
-          - "kubectl create ingress api-ingress --rule='api.local/=api:8080' -n game-lab"
+          - "kubectl create ingress <name> --rule='<host><path>=<service>:<port>' -n <namespace>"
+          - "kubectl create ingress {{name}} --rule='{{host}}{{path}}={{service}}:{{port}}' -n game-lab"
         cleanup:
-          - "kubectl delete ingress api-ingress -n game-lab --ignore-not-found"
+          - "kubectl delete ingress {{name}} -n game-lab --ignore-not-found"
         checks:
           - type: resource_exists
             kind: ingress
-            name: api-ingress
+            name: "{{name}}"
             namespace: game-lab
           - type: jsonpath_equals
             kind: ingress
-            name: api-ingress
+            name: "{{name}}"
+            namespace: game-lab
+            jsonpath: "{.spec.rules[0].host}"
+            expected: "{{host}}"
+          - type: jsonpath_equals
+            kind: ingress
+            name: "{{name}}"
+            namespace: game-lab
+            jsonpath: "{.spec.rules[0].http.paths[0].path}"
+            expected: "{{path}}"
+          - type: jsonpath_equals
+            kind: ingress
+            name: "{{name}}"
+            namespace: game-lab
+            jsonpath: "{.spec.rules[0].http.paths[0].backend.service.name}"
+            expected: "{{service}}"
+          - type: jsonpath_equals
+            kind: ingress
+            name: "{{name}}"
             namespace: game-lab
             jsonpath: "{.spec.rules[0].http.paths[0].backend.service.port.number}"
-            expected: 8080
-        exam_tip: "kubectl create ingress api-ingress --rule='api.local/=api:8080' -n game-lab can generate this in one line — faster than YAML under time pressure."
+            expected: "{{port}}"
+        exam_tip: "kubectl create ingress {{name}} --rule='{{host}}{{path}}={{service}}:{{port}}' -n game-lab can generate this in one line — faster than YAML under time pressure."
 
   - id: ckad-05-multi-port
     title: "Define and expose multi-port containers and Services"

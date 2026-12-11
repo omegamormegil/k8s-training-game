@@ -506,6 +506,58 @@ single quoted line instead. Setup and cleanup commands may fold one long
 command for readability, so for those the test reports only what looks like
 a folded manifest, heredoc or command sequence.
 
+### Variants
+
+A Reattempt starts an Exercise over, but the command that passed last time is
+still in the learner's shell history, so `Ctrl-R` and Enter would pass it
+again without any recall. An Exercise can list `variants`: complete sets of
+values. The first Attempt plays the first Variant and each Reattempt plays
+the next, wrapping round, so the old command no longer passes as it is and
+the learner has to reread the prompt.
+
+```yaml
+- id: cka-02-deploy-t1
+  prompt: |
+    Create a Deployment named `{{name}}` in `game-lab` running image
+    `{{image}}` with {{replicas}} replicas.
+  variants:                    # at least two; the first is the Exercise as first played
+    - {name: web, image: "nginx:1.25", replicas: 3}
+    - {name: shop, image: "nginx:1.27", replicas: 4}
+    - {name: blog, image: "nginx:1.26", replicas: 2}
+  hints:
+    - "..."
+    - "..."
+    - "kubectl create deployment <name> --image=<image> --replicas=<n> -n <namespace>"
+    - "kubectl create deployment {{name}} --image={{image}} --replicas={{replicas}} -n game-lab"
+  cleanup:
+    - "kubectl delete deployment {{name}} -n game-lab --ignore-not-found"
+  checks:
+    - type: replica_count
+      kind: deployment
+      name: "{{name}}"
+      namespace: game-lab
+      expected: "{{replicas}}"   # exactly one placeholder keeps its type: a number here
+```
+
+- Write the values as `{{name}}` placeholders in the prompt, all four hints,
+  `setup`, `cleanup`, every check field and the `exam_tip`. Keep the `<blank>`
+  style in a Partial-answer hint for the parts the learner fills in, and use
+  placeholders for anything the hint states outright. The Full answer is the
+  exact command for the Variant.
+- Variant 1 is the content as it was first played, so the Exercise reads the
+  same on a first Attempt.
+- Vary what the learner must get right, not only the name: the image tag, a
+  replica count, verbs, a label or taint, a ConfigMap key and value, a schedule,
+  a host or port. A rename alone is a one-word edit of the old command. Keep
+  related values together in one Variant (the image a rolling update starts
+  from and the one it moves to).
+- `cleanup` runs with the previous Variant's values before the next one's
+  `setup`, so it must remove this Variant's objects, including cluster-scoped
+  changes such as a node label or taint, by their Variant key.
+- The content tests report a placeholder no Variant defines, a value no part
+  of the Exercise uses, a single Variant, a check `name` or `namespace` that
+  isn't a valid Kubernetes name, and a stray go-template `{{word}}`.
+
 ### Self-contained Exercises and cleanup
 
 Any Exercise must be passable on its own, in any order, so that Reattempt

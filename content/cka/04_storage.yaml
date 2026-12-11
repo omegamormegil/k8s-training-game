@@ -217,50 +217,61 @@ competencies:
     exercises:
       - id: cka-04-cm-t1
         prompt: |
-          Create a ConfigMap named `app-config` in `game-lab` with key
-          `LOG_LEVEL=debug`.
+          Create a ConfigMap named `{{name}}` in `game-lab` with key
+          `{{key}}={{value}}`.
         docs:
           - title: "Create ConfigMaps from literal values"
             url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/#create-configmaps-from-literal-values
+        variants:
+          - {name: app-config, key: LOG_LEVEL, value: debug}
+          - {name: web-settings, key: CACHE_TTL, value: "300"}
+          - {name: db-config, key: MAX_CONNECTIONS, value: "100"}
         hints:
           - "A ConfigMap is just a namespaced bag of key/value pairs (or whole files) — for one literal pair there's a direct imperative flag."
           - "Run `kubectl create configmap --help` and look at --from-literal."
           - "kubectl create configmap <name> --from-literal=<KEY>=<value> -n <namespace>"
-          - "kubectl create configmap app-config --from-literal=LOG_LEVEL=debug -n game-lab"
+          - "kubectl create configmap {{name}} --from-literal={{key}}={{value}} -n game-lab"
         cleanup:
-          - "kubectl delete configmap app-config -n game-lab --ignore-not-found"
+          - "kubectl delete configmap {{name}} -n game-lab --ignore-not-found"
         checks:
           - type: resource_exists
             kind: configmap
-            name: app-config
+            name: "{{name}}"
             namespace: game-lab
           - type: jsonpath_equals
             kind: configmap
-            name: app-config
+            name: "{{name}}"
             namespace: game-lab
-            jsonpath: "{.data.LOG_LEVEL}"
-            expected: "debug"
+            jsonpath: "{.data.{{key}}}"
+            expected: "{{value}}"
         exam_tip: "--from-literal is fastest for single key/value pairs; use --from-file when you need whole config files inside a ConfigMap."
 
       - id: cka-04-secret-t1
         prompt: |
-          Create a Secret named `app-secret` in `game-lab` (generic type)
-          with key `API_KEY=supersecret123`.
+          Create a Secret named `{{name}}` in `game-lab` (generic type)
+          with key `{{key}}={{value}}`.
         docs:
           - title: "Create a Secret"
             url: https://kubernetes.io/docs/tasks/configmap-secret/managing-secret-using-kubectl/#create-a-secret
+        variants:
+          - {name: app-secret, key: API_KEY, value: supersecret123}
+          - {name: db-secret, key: DB_PASSWORD, value: hunter2pass}
+          - {name: api-creds, key: AUTH_TOKEN, value: s3cr3tt0ken}
         hints:
           - "A generic Secret behaves just like a ConfigMap syntactically, but the values get base64-encoded at rest."
           - "Run `kubectl create secret generic --help` and look at --from-literal."
           - "kubectl create secret generic <name> --from-literal=<KEY>=<value> -n <namespace>"
-          - "kubectl create secret generic app-secret --from-literal=API_KEY=supersecret123 -n game-lab"
+          - "kubectl create secret generic {{name}} --from-literal={{key}}={{value}} -n game-lab"
         cleanup:
-          - "kubectl delete secret app-secret -n game-lab --ignore-not-found"
+          - "kubectl delete secret {{name}} -n game-lab --ignore-not-found"
         checks:
           - type: resource_exists
             kind: secret
-            name: app-secret
+            name: "{{name}}"
             namespace: game-lab
+          - type: command_output_contains
+            command: "kubectl get secret {{name}} -n game-lab -o jsonpath='{.data.{{key}}}' | base64 -d"
+            expected: "{{value}}"
         exam_tip: "Secret values are only base64-encoded, not encrypted at rest by default — enable encryption-at-rest config for real security."
 
       - id: cka-04-cm-vol-t1

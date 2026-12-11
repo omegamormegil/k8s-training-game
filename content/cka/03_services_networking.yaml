@@ -42,32 +42,36 @@ competencies:
 
       - id: cka-03-svc-t2
         prompt: |
-          The `backend` Deployment and its ClusterIP Service `backend` (port
-          80) are running in `game-lab` (they have been created for you if
-          they didn't already exist). Change the `backend` Service's type to
+          The `{{name}}` Deployment and its ClusterIP Service `{{name}}` (port
+          {{port}}) are running in `game-lab` (they have been created for you if
+          they didn't already exist). Change the `{{name}}` Service's type to
           `NodePort`.
         docs:
           - title: "Type NodePort"
             url: https://kubernetes.io/docs/concepts/services-networking/service/#type-nodeport
+        variants:
+          - {name: backend, image: "nginx:1.25", replicas: 2, port: 80}
+          - {name: api, image: "nginx:1.26", replicas: 3, port: 8080}
+          - {name: store, image: "nginx:1.27", replicas: 1, port: 9090}
         setup:
-          - "kubectl create deployment backend --image=nginx:1.25 --replicas=2 -n game-lab 2>/dev/null || true"
-          - "kubectl create service clusterip backend --tcp=80:80 -n game-lab 2>/dev/null || true"
+          - "kubectl create deployment {{name}} --image={{image}} --replicas={{replicas}} -n game-lab 2>/dev/null || true"
+          - "kubectl create service clusterip {{name}} --tcp={{port}}:80 -n game-lab 2>/dev/null || true"
         hints:
           - "You're changing one field on an existing object — a full replace isn't needed, just a targeted patch."
           - "Run `kubectl patch --help` to see how to merge in a partial spec."
           - "kubectl patch service <name> -n <namespace> -p '{\"spec\":{\"type\":\"<type>\"}}'"
-          - "kubectl patch service backend -n game-lab -p '{\"spec\":{\"type\":\"NodePort\"}}'"
+          - "kubectl patch service {{name}} -n game-lab -p '{\"spec\":{\"type\":\"NodePort\"}}'"
         cleanup:
-          - "kubectl delete service backend -n game-lab --ignore-not-found"
-          - "kubectl delete deployment backend -n game-lab --ignore-not-found"
+          - "kubectl delete service {{name}} -n game-lab --ignore-not-found"
+          - "kubectl delete deployment {{name}} -n game-lab --ignore-not-found"
         checks:
           - type: jsonpath_equals
             kind: service
-            name: backend
+            name: "{{name}}"
             namespace: game-lab
             jsonpath: "{.spec.type}"
             expected: "NodePort"
-        exam_tip: "kubectl get svc backend -n game-lab shows the auto-assigned NodePort in the 80:XXXXX/TCP column."
+        exam_tip: "kubectl get svc {{name}} -n game-lab shows the auto-assigned NodePort in the {{port}}:XXXXX/TCP column."
 
       - id: cka-03-svc-t3
         prompt: |
