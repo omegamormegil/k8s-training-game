@@ -41,6 +41,7 @@ def load_domain(path: str) -> Domain:
                     exam_tip=(e.get("exam_tip") or "").strip(),
                     needs_no_cleanup=needs_no_cleanup,
                     folded_hints=folded.get(e["id"], []),
+                    variants=e.get("variants") or [],
                     docs=[DocLink(url=d.get("url", ""), title=(d.get("title") or "").strip()) for d in e.get("docs") or []],
                 )
             )
@@ -150,6 +151,36 @@ def find_content_problems(tracks: List[Track]) -> List[str]:
                 for check in exercise.checks:
                     problems.extend(_check_problems(exercise.id, check, check_types))
                 problems.extend(_folded_text_problems(exercise))
+                problems.extend(_variant_problems(exercise))
+    return problems
+
+
+# What Kubernetes accepts as an object's name (a DNS subdomain).
+K8S_NAME = re.compile(r"[a-z0-9]([-a-z0-9.]*[a-z0-9])?")
+
+
+def _variant_problems(exercise: Exercise) -> List[str]:
+    """Each Variant fills in every {{placeholder}} the Exercise uses, sets
+    nothing else, and names objects as Kubernetes allows (docs/adr/0003)."""
+    used = exercise.placeholders()
+    if not exercise.variants:
+        return [f"{exercise.id}: uses {{{{{name}}}}}, but has no Variants to fill it in" for name in sorted(used)]
+    problems = []
+    if len(exercise.variants) == 1:
+        problems.append(f"{exercise.id}: has only one Variant; a Reattempt needs at least two")
+    for number, values in enumerate(exercise.variants, start=1):
+        for name in sorted(used - set(values)):
+            problems.append(f"{exercise.id}: Variant {number} has no value for {{{{{name}}}}}")
+        for name in sorted(set(values) - used):
+            problems.append(f"{exercise.id}: Variant {number} sets '{name}', which the Exercise never uses")
+        for check in exercise.for_variant(number - 1).checks:
+            for field_name in ("name", "namespace"):
+                value = check.get(field_name)
+                if isinstance(value, str) and "{{" not in value and not K8S_NAME.fullmatch(value):
+                    problems.append(
+                        f"{exercise.id}: Variant {number}'s check {field_name} '{value}' isn't a valid Kubernetes name "
+                        "(lowercase letters, digits, '-' and '.')"
+                    )
     return problems
 
 

@@ -398,3 +398,124 @@ def test_a_warning_for_a_mistyped_key_does_not_wait_for_enter(tmp_path, monkeypa
     assert leftover == []
     assert screens.prompts == 2
     assert "Unrecognized command: zzz" in screens.at_prompt[1]
+
+
+# ---- Variants (docs/adr/0003) ------------------------------------------------
+
+class RecordingValidator:
+    """Passes every check, remembering which checks it was asked to run."""
+
+    def __init__(self):
+        self.graded = []
+
+    def run_checks(self, checks):
+        self.graded.append([check["name"] for check in checks])
+        return []
+
+
+def varied_exercise():
+    return Exercise(
+        id="ex-v", prompt="Create a Pod named `{{name}}`.",
+        setup=["setup {{name}}"], cleanup=["delete {{name}}"],
+        checks=[{"type": "resource_exists", "kind": "pod", "name": "{{name}}"}],
+        variants=[{"name": "web"}, {"name": "shop"}, {"name": "blog"}],
+    )
+
+
+def play_variant(monkeypatch, exercise, cluster, progress, validator, *keys):
+    """Plays the Exercise, typing the given keys; a check passes and returns
+    to the exercise list."""
+    cluster.check_connection = lambda: True
+    answers = iter(keys)
+    monkeypatch.setattr(ui, "prompt", lambda *_args, **_kwargs: next(answers))
+    monkeypatch.setattr(ui, "prompt_next_exercise", lambda has_next: next(answers))
+    monkeypatch.setattr(ui, "clear", lambda: None)
+    monkeypatch.setattr(ui, "confirm_reattempt", lambda: True)
+    monkeypatch.setattr(ui, "show_check_results", lambda results: True)
+    monkeypatch.setattr(main, "rewards", None)
+    main.run_exercise(exercise, cluster, validator=validator, progress=progress)
+
+
+def test_the_first_attempt_plays_the_first_variant(tmp_path, monkeypatch):
+    cluster, validator = FakeCluster(), RecordingValidator()
+    progress = ProgressTracker(str(tmp_path / "progress.json"))
+
+    play_variant(monkeypatch, varied_exercise(), cluster, progress, validator, "c", "b")
+
+    assert cluster.ran == ["setup web"]
+    assert validator.graded == [["web"]]
+
+
+def test_a_reattempt_cleans_up_the_old_variant_and_plays_the_next(tmp_path, monkeypatch):
+    cluster, validator = FakeCluster(), RecordingValidator()
+    progress = ProgressTracker(str(tmp_path / "progress.json"))
+    play_variant(monkeypatch, varied_exercise(), cluster, progress, validator, "c", "b")
+
+    play_variant(monkeypatch, varied_exercise(), cluster, progress, validator, "a", "", "c", "b")
+
+    assert cluster.ran == ["setup web", "delete web", "setup shop"]
+    assert validator.graded[-1] == ["shop"]
+
+
+def test_reattempts_go_through_the_variants_in_order_and_wrap_round(tmp_path, monkeypatch):
+    cluster, validator = FakeCluster(), RecordingValidator()
+    progress = ProgressTracker(str(tmp_path / "progress.json"))
+    play_variant(monkeypatch, varied_exercise(), cluster, progress, validator, "c", "b")
+
+    for _ in range(3):
+        play_variant(monkeypatch, varied_exercise(), cluster, progress, validator, "a", "", "c", "b")
+
+    assert [names[0] for names in validator.graded] == ["web", "shop", "blog", "web"]
+
+
+def test_an_exercise_reset_keeps_the_variant(tmp_path, monkeypatch):
+    cluster, validator = FakeCluster(), RecordingValidator()
+    progress = ProgressTracker(str(tmp_path / "progress.json"))
+    play_variant(monkeypatch, varied_exercise(), cluster, progress, validator, "c", "b")
+    play_variant(monkeypatch, varied_exercise(), cluster, progress, validator, "a", "", "b")  # now on shop
+
+    play_variant(monkeypatch, varied_exercise(), cluster, progress, validator, "r", "", "c", "b")
+
+    assert cluster.ran[-2:] == ["delete shop", "setup shop"]
+    assert validator.graded[-1] == ["shop"]
+
+
+def test_the_variant_is_kept_across_leaving_and_reopening(tmp_path, monkeypatch):
+    cluster, validator = FakeCluster(), RecordingValidator()
+    path = str(tmp_path / "progress.json")
+    play_variant(monkeypatch, varied_exercise(), cluster, ProgressTracker(path), validator, "c", "b")
+    play_variant(monkeypatch, varied_exercise(), cluster, ProgressTracker(path), validator, "a", "", "b")
+
+    play_variant(monkeypatch, varied_exercise(), cluster, ProgressTracker(path), validator, "c", "b")
+
+    assert validator.graded[-1] == ["shop"]
+
+
+def test_the_screen_shows_the_current_variant(tmp_path, monkeypatch):
+    cluster, validator = FakeCluster(), RecordingValidator()
+    progress = ProgressTracker(str(tmp_path / "progress.json"))
+    shown = []
+    monkeypatch.setattr(ui, "exercise_screen", lambda exercise, **_kwargs: shown.append(exercise.prompt))
+    play_variant(monkeypatch, varied_exercise(), cluster, progress, validator, "c", "b")
+
+    play_variant(monkeypatch, varied_exercise(), cluster, progress, validator, "a", "", "b")
+
+    assert shown[-1] == "Create a Pod named `shop`."
+
+
+def test_a_track_reset_cleans_up_each_exercises_current_variant_and_starts_over(tmp_path, monkeypatch):
+    from game.models import Competency, Domain, Track
+
+    cluster, validator = FakeCluster(), RecordingValidator()
+    progress = ProgressTracker(str(tmp_path / "progress.json"))
+    exercise = varied_exercise()
+    track = Track(id="t", name="T", domains=[Domain(id="d", title="D", competencies=[
+        Competency(id="c", title="C", exercises=[exercise])])])
+    play_variant(monkeypatch, exercise, cluster, progress, validator, "c", "b")
+    play_variant(monkeypatch, exercise, cluster, progress, validator, "a", "", "b")  # now on shop
+
+    assert main.reset_track(track, cluster, progress)
+
+    assert cluster.ran[-1] == "delete shop"
+    play_variant(monkeypatch, exercise, cluster, progress, validator, "c", "b")
+    assert cluster.ran[-1] == "setup web"

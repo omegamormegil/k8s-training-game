@@ -61,6 +61,10 @@ An Exercise is mastered when the learner has passed it without revealing any hin
 Doing a completed Exercise again from its starting state, to try for a better Completion level. The best Completion level so far is kept.
 _Avoid_: Retry, redo
 
+**Variant**:
+One complete set of the values an Exercise can vary, such as the name, image and replica count of the Deployment it asks for. The first Attempt plays the Exercise's first Variant and each Reattempt plays the next, so a command remembered from the last Attempt no longer passes as it is.
+_Avoid_: version, scenario
+
 **Exercise reset**:
 Returning one Exercise's cluster resources to their starting state. The Exercise's Completion level is kept.
 

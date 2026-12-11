@@ -187,10 +187,18 @@ class ProgressTracker:
         best = entry.get("hint_level")
         return level == ASSISTED and (best is None or hints < best)
 
-    def reset_exercise(self, exercise_id: str) -> None:
-        """Exercise reset: starts a new Attempt with no hints revealed. The
-        Completion level is kept."""
-        self._entry(exercise_id)["attempt"] = {"hints_revealed": 0, "passed": False}
+    def attempt_variant(self, exercise_id: str) -> int:
+        """Which of the Exercise's Variants the current Attempt plays, counting
+        from 0. Progress saved before Variants existed plays the first."""
+        return self.data.get(exercise_id, {}).get("attempt", {}).get("variant", 0)
+
+    def reset_exercise(self, exercise_id: str, variant: Optional[int] = None) -> None:
+        """Exercise reset: starts a new Attempt with no hints revealed, playing
+        the given Variant (the current one if None). The Completion level is
+        kept."""
+        if variant is None:
+            variant = self.attempt_variant(exercise_id)
+        self._entry(exercise_id)["attempt"] = {"hints_revealed": 0, "passed": False, "variant": variant}
         self.save()
 
     def clear_exercises(self, exercise_ids: Iterable[str]) -> None:

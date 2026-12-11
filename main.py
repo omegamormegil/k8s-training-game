@@ -78,20 +78,31 @@ def set_up(exercise: Exercise, cluster: ClusterClient) -> bool:
     return bool(problems)
 
 
-def start_reattempt(exercise: Exercise, cluster: ClusterClient, progress: ProgressTracker) -> None:
+def current_variant(exercise: Exercise, progress: ProgressTracker) -> Exercise:
+    """The Exercise as its current Attempt plays it: its Variant's values
+    filled in (docs/adr/0003)."""
+    return exercise.for_variant(progress.attempt_variant(exercise.id))
+
+
+def start_reattempt(exercise: Exercise, cluster: ClusterClient, progress: ProgressTracker,
+                    next_variant: bool = False) -> None:
     """Runs an Exercise reset and sets the Exercise up again, so the work
     starts from scratch in a new Attempt with no hints revealed. The best
     Completion level so far is kept. Both reset (r) and Reattempt (a) use
-    this; a Reattempt is just this on an Exercise whose Attempt has passed."""
-    if exercise.cleanup:
-        cluster.run_commands(exercise.cleanup)
+    this. A Reattempt also moves on to the next Variant, so a command replayed
+    from the last Attempt doesn't pass as it is; cleanup runs with the old
+    Variant, to remove the objects it named."""
+    variant = progress.attempt_variant(exercise.id)
+    old = exercise.for_variant(variant)
+    if old.cleanup:
+        cluster.run_commands(old.cleanup)
         ui.warn("Exercise resources reset.")
     elif exercise.needs_no_cleanup:
         ui.warn("Exercise reset (it doesn't change the cluster, so there was nothing to clean up).")
     else:
         ui.warn("This exercise has no cleanup commands defined.")
-    progress.reset_exercise(exercise.id)
-    set_up(exercise, cluster)
+    progress.reset_exercise(exercise.id, variant + 1 if next_variant and exercise.variants else variant)
+    set_up(current_variant(exercise, progress), cluster)
 
 
 def reset_track(track: Track, cluster: ClusterClient, progress: ProgressTracker) -> bool:
@@ -108,7 +119,7 @@ def reset_track(track: Track, cluster: ClusterClient, progress: ProgressTracker)
     exercises = track.all_exercises()
     for exercise in exercises:
         if exercise.cleanup:
-            cluster.run_commands(exercise.cleanup)
+            cluster.run_commands(current_variant(exercise, progress).cleanup)
         elif not exercise.needs_no_cleanup:
             ui.warn(f"{exercise.id} has no cleanup commands defined; its resources may remain.")
     progress.clear_exercises(e.id for e in exercises)
@@ -121,7 +132,7 @@ def confirm_and_reattempt(exercise: Exercise, cluster: ClusterClient, progress: 
     decline."""
     if not ui.confirm_reattempt():
         return False
-    start_reattempt(exercise, cluster, progress)
+    start_reattempt(exercise, cluster, progress, next_variant=True)
     ui.info("Reattempt started — the exercise is back at its starting state, with no hints revealed.")
     ui.prompt("\n(press enter to continue)")
     return True
@@ -156,7 +167,7 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
     # leaving and re-opening the exercise doesn't wipe them. Setup runs only
     # when a new Attempt starts from the starting state, so re-opening
     # doesn't undo the learner's work.
-    if progress.start_attempt(exercise.id) and set_up(exercise, cluster):
+    if progress.start_attempt(exercise.id) and set_up(current_variant(exercise, progress), cluster):
         # Let the learner read the setup problems before the exercise screen clears them.
         ui.prompt("\n(press enter to continue)")
 
@@ -169,7 +180,7 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
             ui.clear()
             already_passed = progress.attempt_passed(exercise.id)
             ui.exercise_screen(
-                exercise, namespace_hint=GAME_NAMESPACE, passed=already_passed,
+                current_variant(exercise, progress), namespace_hint=GAME_NAMESPACE, passed=already_passed,
                 hints_revealed=progress.attempt_hints(exercise.id),
             )
             if already_passed:
@@ -209,7 +220,7 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
                 ui.diagnostics_report(run_diagnostics(cluster))
                 ui.prompt("\n(press enter to continue)")
                 continue
-            results = validator.run_checks(exercise.checks)
+            results = validator.run_checks(current_variant(exercise, progress).checks)
             passed = ui.show_check_results(results)
             if passed:
                 new_pass = not progress.attempt_passed(exercise.id)
@@ -224,7 +235,7 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
                 )
                 if not was_mastered:
                     celebrate(milestones_reached(exercise.id, all_tracks, progress))
-                ui.show_exam_tip(exercise.exam_tip)
+                ui.show_exam_tip(current_variant(exercise, progress).exam_tip)
                 nxt = ui.prompt_next_exercise(has_next).strip().lower()
                 while nxt in ("f", "feedback"):
                     # Feedback never takes the place of the choice: the same prompt comes back.

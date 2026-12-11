@@ -26,10 +26,13 @@ GOOD_CLEANUP = ["kubectl delete pod web -n game-lab --ignore-not-found"]
 EXAM_TRACK = {"name": "Fixture", "description": "A fixture Track", "follows_exam": True}
 
 
-def exercise(exercise_id, prompt="Do the thing.", hints=tuple(GOOD_HINTS), checks=(GOOD_CHECK,), cleanup=tuple(GOOD_CLEANUP)):
+def exercise(exercise_id, prompt="Do the thing.", hints=tuple(GOOD_HINTS), checks=(GOOD_CHECK,), cleanup=tuple(GOOD_CLEANUP),
+             variants=None):
     data = {"id": exercise_id, "prompt": prompt, "hints": list(hints), "checks": list(checks)}
     if cleanup is not None:
         data["cleanup"] = cleanup if isinstance(cleanup, str) else list(cleanup)
+    if variants is not None:
+        data["variants"] = list(variants)
     return data
 
 
@@ -449,3 +452,60 @@ def test_docs_links_in_content_point_at_allowed_sections():
 def test_every_exercise_links_to_the_docs():
     missing = [e.id for track in load_all_tracks(CONTENT_DIR) for e in track.all_exercises() if not e.docs]
     assert missing == []
+
+
+# ---- Variants (docs/adr/0003) ------------------------------------------------
+
+VARIED_CHECK = {"type": "resource_exists", "kind": "pod", "name": "{{name}}", "namespace": "game-lab"}
+VARIED_CLEANUP = ["kubectl delete pod {{name}} -n game-lab --ignore-not-found"]
+
+
+def varied(exercise_id, variants, prompt="Create a Pod named `{{name}}`."):
+    return exercise(exercise_id, prompt=prompt, checks=[VARIED_CHECK], cleanup=VARIED_CLEANUP, variants=variants)
+
+
+def test_loads_an_exercises_variants(tmp_path):
+    tracks = load_fixture(tmp_path, varied("pod", [{"name": "web"}, {"name": "shop"}]))
+
+    loaded = tracks[0].all_exercises()[0]
+    assert loaded.variants == [{"name": "web"}, {"name": "shop"}]
+    assert loaded.for_variant(1).checks[0]["name"] == "shop"
+
+
+def test_accepts_exercises_with_well_formed_variants(tmp_path):
+    tracks = load_fixture(tmp_path, varied("pod", [{"name": "web"}, {"name": "shop"}]))
+    assert find_content_problems(tracks) == []
+
+
+def test_reports_a_placeholder_in_an_exercise_without_variants(tmp_path):
+    tracks = load_fixture(tmp_path, varied("pod", None))
+    assert find_content_problems(tracks) == ["pod: uses {{name}}, but has no Variants to fill it in"]
+
+
+def test_reports_a_variant_missing_a_value_the_exercise_uses(tmp_path):
+    tracks = load_fixture(tmp_path, varied("pod", [{"name": "web"}, {"nmae": "shop"}]))
+    assert find_content_problems(tracks) == [
+        "pod: Variant 2 has no value for {{name}}",
+        "pod: Variant 2 sets 'nmae', which the Exercise never uses",
+    ]
+
+
+def test_reports_a_single_variant(tmp_path):
+    tracks = load_fixture(tmp_path, varied("pod", [{"name": "web"}]))
+    assert find_content_problems(tracks) == ["pod: has only one Variant; a Reattempt needs at least two"]
+
+
+def test_reports_a_variant_whose_name_kubernetes_would_reject(tmp_path):
+    tracks = load_fixture(tmp_path, varied("pod", [{"name": "web"}, {"name": "Shop_1"}]))
+    assert find_content_problems(tracks) == [
+        "pod: Variant 2's check name 'Shop_1' isn't a valid Kubernetes name (lowercase letters, digits, '-' and '.')"
+    ]
+
+
+def test_reports_a_stray_go_template_word_as_an_undefined_placeholder(tmp_path):
+    prompt = "Create a Pod named `{{name}}`. Then: kubectl get pods -o go-template='{{range .items}}{{end}}'"
+    tracks = load_fixture(tmp_path, varied("pod", [{"name": "web"}, {"name": "shop"}], prompt=prompt))
+    assert find_content_problems(tracks) == [
+        "pod: Variant 1 has no value for {{end}}",
+        "pod: Variant 2 has no value for {{end}}",
+    ]
