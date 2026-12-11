@@ -454,6 +454,68 @@ def test_every_exercise_links_to_the_docs():
     assert missing == []
 
 
+# ---- Exercises that pass without the learner acting (#62) --------------------
+#
+# The game can't reach a cluster in tests, so it can't run each Exercise's checks
+# right after setup and expect a fail. And no rule over the content alone tells
+# a look-up that's already true from a command that reads state the learner is
+# meant to change (both are `kubectl get ...`). So the test narrows to the shape
+# that can hide the problem, an Exercise whose every check is a
+# command_output_contains/_not_contains, and makes each one a decision on
+# record. A new such Exercise fails here until someone reads its checks and
+# lists it, with the reason, in REVIEWED_COMMAND_CHECKS, or gives it a check of
+# real state (resource_exists, jsonpath_equals, ...) the learner has to change.
+
+# Reviewed: setup breaks the state, or the learner creates or changes what the
+# command reads, so the checks fail from the starting state.
+REVIEWED_COMMAND_CHECKS = {
+    "cka-01-node-t1": "the learner labels the node the command lists",
+    "cka-01-node-t2": "setup cordons the node; the learner uncordons it",
+    "cka-01-node-t3": "the learner taints the node the command lists",
+    "cka-01-etcd-t1": "the learner takes the snapshot the command inspects",
+    "cka-01-etcd-t2": "the learner restores the snapshot the command inspects",
+    "cka-05-comp-t2": "setup starts a crash-looping Pod the learner must delete",
+    "ckad-03-logs-t1": "the learner creates the Pod whose logs the command reads",
+    "ckad-03-top-t1": "the learner labels the highest-usage Pod the command lists",
+}
+
+# Known to pass from the starting state with no work done: a look-up the check
+# runs itself, or a state that's true on any healthy cluster. #62 tracks
+# reworking each; remove an Exercise from here when it's fixed (the test below
+# fails if one is left behind). Never add to it: that is the test above failing.
+SELF_PASSING_UNTIL_62 = {"cka-03-dns-t1", "cka-05-comp-t1", "ckad-02-api-t1", "ckad-03-exec-t1"}
+
+
+def exercises_graded_only_by_command_output():
+    return {
+        e.id
+        for track in load_all_tracks(CONTENT_DIR)
+        for e in track.all_exercises()
+        if all(c.get("type") in ("command_output_contains", "command_output_not_contains") for c in e.checks)
+    }
+
+
+def test_no_new_exercise_is_graded_only_by_a_command_that_may_already_pass():
+    unreviewed = exercises_graded_only_by_command_output() - set(REVIEWED_COMMAND_CHECKS) - SELF_PASSING_UNTIL_62
+    assert sorted(unreviewed) == [], (
+        "These Exercises are graded only by command output, which can pass before the learner "
+        "does anything (#62). Give them a check of real state, or, if the command reads state "
+        "that setup breaks or the learner changes, list them in REVIEWED_COMMAND_CHECKS."
+    )
+
+
+def test_the_self_passing_list_only_shrinks():
+    graded_by_command = exercises_graded_only_by_command_output()
+    assert sorted(SELF_PASSING_UNTIL_62 - graded_by_command) == [], (
+        "These Exercises are no longer graded only by command output (reworked?): "
+        "remove them from SELF_PASSING_UNTIL_62."
+    )
+    assert sorted(set(REVIEWED_COMMAND_CHECKS) - graded_by_command) == [], (
+        "remove Exercises that gained a check of real state from REVIEWED_COMMAND_CHECKS"
+    )
+    assert sorted(SELF_PASSING_UNTIL_62 & set(REVIEWED_COMMAND_CHECKS)) == []
+
+
 # ---- Variants (docs/adr/0003) ------------------------------------------------
 
 VARIED_CHECK = {"type": "resource_exists", "kind": "pod", "name": "{{name}}", "namespace": "game-lab"}

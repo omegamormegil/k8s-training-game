@@ -75,32 +75,49 @@ competencies:
 
       - id: cka-03-svc-t3
         prompt: |
-          The `backend` Deployment (nginx) and its Service `backend` are
-          running in `game-lab` (they have been created for you if they
-          didn't already exist). Verify the Service resolves and routes
-          traffic: from a temporary debug Pod in `game-lab`, curl
-          `http://backend.game-lab.svc.cluster.local` and confirm you get an
-          HTTP response (nginx welcome page).
+          The `backend` Deployment (nginx, two Pods) and its Service `backend`
+          have been created for you in `game-lab`, but the Service doesn't
+          answer. From a temporary debug Pod in `game-lab`, request
+          `http://backend.game-lab.svc.cluster.local` and see that it fails,
+          find out why, and fix the Service so the request returns the nginx
+          welcome page.
         docs:
           - title: "Does the Service work by DNS name?"
             url: https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/#does-the-service-work-by-dns-name
         setup:
           - "kubectl create deployment backend --image=nginx:1.25 --replicas=2 -n game-lab 2>/dev/null || true"
-          - "kubectl create service clusterip backend --tcp=80:80 -n game-lab 2>/dev/null || true"
+          # always start from the faulty Service (targetPort 8080, but nginx listens on 80), even if an earlier Attempt fixed it
+          - "kubectl delete service backend -n game-lab --ignore-not-found"
+          - "kubectl create service clusterip backend --tcp=80:8080 -n game-lab"
+          - "kubectl rollout status deployment/backend -n game-lab --timeout=120s || true"
         hints:
-          - "You need a throwaway Pod that can make an HTTP request and then disappear — kubectl run has flags for exactly that one-shot pattern."
-          - "Run `kubectl run --help` and look at --rm, --restart, and --command."
-          - "kubectl run <tmp-name> --image=busybox:1.36 -n <namespace> --rm -it --restart=Never -- wget -qO- http://<service>.<namespace>.svc.cluster.local"
-          - "kubectl run tmp-curl --image=busybox:1.36 -n game-lab --rm -it --restart=Never -- wget -qO- http://backend.game-lab.svc.cluster.local"
+          - "A Service sends traffic arriving on its `port` to its Pods' `targetPort`. If a request fails even though the Service has endpoints, check that the targetPort is the port the container really listens on."
+          - "Run `kubectl run --help` for a throwaway Pod (--rm, --restart, --command) to test from. Then compare `kubectl describe svc backend -n game-lab` (TargetPort, Endpoints) with the port nginx listens on, and see `kubectl patch --help`."
+          - |
+            kubectl run <tmp-name> --image=busybox:1.36 -n <namespace> --rm -it --restart=Never -- wget -qO- http://<service>.<namespace>.svc.cluster.local
+            kubectl describe svc <service> -n <namespace>
+            kubectl patch service <service> -n <namespace> -p '{"spec":{"ports":[{"port":80,"targetPort":<port>}]}}'
+          - |
+            kubectl run tmp-curl --image=busybox:1.36 -n game-lab --rm -it --restart=Never -- wget -qO- http://backend.game-lab.svc.cluster.local
+            kubectl describe svc backend -n game-lab
+            kubectl patch service backend -n game-lab -p '{"spec":{"ports":[{"port":80,"targetPort":80}]}}'
+            kubectl run tmp-curl --image=busybox:1.36 -n game-lab --rm -it --restart=Never -- wget -qO- http://backend.game-lab.svc.cluster.local
         cleanup:
           - "kubectl delete pod tmp-curl tmp-curl-check -n game-lab --ignore-not-found"
           - "kubectl delete service backend -n game-lab --ignore-not-found"
           - "kubectl delete deployment backend -n game-lab --ignore-not-found"
         checks:
+          # fails ("Connection refused") until the Service's targetPort reaches nginx
           - type: command_output_contains
             command: "kubectl run tmp-curl-check --image=busybox:1.36 -n game-lab --rm --restart=Never --command --timeout=30s -- wget -qO- http://backend.game-lab.svc.cluster.local"
             expected: "nginx"
-        exam_tip: "Cluster DNS names follow <service>.<namespace>.svc.cluster.local — memorize that pattern cold."
+          - type: jsonpath_equals
+            kind: service
+            name: backend
+            namespace: game-lab
+            jsonpath: "{.spec.ports[0].targetPort}"
+            expected: "80"
+        exam_tip: "A Service with endpoints that still refuses connections usually has the wrong targetPort; one with no endpoints has a selector that matches no Pods. 'kubectl get endpoints' tells the two apart."
 
   - id: cka-03-ingress
     title: "Configure and use Ingress resources"

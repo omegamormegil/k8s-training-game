@@ -118,22 +118,42 @@ competencies:
 
       - id: cka-05-comp-t2
         prompt: |
-          List all Pods across all namespaces and confirm none are stuck in
-          `CrashLoopBackOff` or `Error` state on your cluster right now.
+          A Pod somewhere in the cluster is stuck in `CrashLoopBackOff` (it
+          has been started for you, but not told which namespace it's in).
+          List the Pods across all namespaces to find it, then delete it, so
+          that no Pod in the cluster is in `CrashLoopBackOff`.
         docs:
           - title: "My Pod is crashing or otherwise unhealthy"
             url: https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/#my-pod-is-crashing-or-otherwise-unhealthy
+        setup:
+          - "kubectl delete pod crash-demo -n game-lab --ignore-not-found"
+          - "kubectl run crash-demo --image=busybox:1.36 -n game-lab --restart=Always --command -- sh -c 'exit 1'"
+          # the crash-looping Pod shows Error, then CrashLoopBackOff, so wait for the latter before the Attempt starts
+          - "for i in $(seq 1 50); do kubectl get pod crash-demo -n game-lab --no-headers 2>/dev/null | grep -q CrashLoopBackOff && break; sleep 3; done; true"
         hints:
-          - "A full-cluster Pod sweep across every namespace is the fastest first triage step before diving into any single workload."
-          - "Run `kubectl get pods --help` and look at the -A/--all-namespaces flag."
-          - "kubectl get pods <all-namespaces-flag>"
-          - "kubectl get pods --all-namespaces"
-        cleanup: none
+          - "A Pod in CrashLoopBackOff starts, crashes and is restarted again and again with a growing delay. The STATUS column of a Pod list shows it, and listing every namespace at once is the fastest way to find which Pod it is."
+          - "Run `kubectl get pods --help` and look at the -A/--all-namespaces flag. Then `kubectl delete pod --help` for deleting it."
+          - |
+            kubectl get pods <all-namespaces-flag>
+            kubectl delete pod <pod-name> -n <namespace>
+          - |
+            kubectl get pods --all-namespaces
+            kubectl delete pod crash-demo -n game-lab
+        cleanup:
+          - "kubectl delete pod crash-demo -n game-lab --ignore-not-found"
         checks:
           - type: command_output_not_contains
             command: "kubectl get pods --all-namespaces --no-headers"
             expected: "CrashLoopBackOff"
-        exam_tip: "A clean 'kubectl get pods -A' sweep is a fast first triage step before diving into any one workload."
+          # catches the moment between two crashes when the Pod shows Error instead
+          - type: command_output_not_contains
+            command: "kubectl get pod crash-demo -n game-lab --no-headers"
+            expected: " Error "
+          # guards the checks above against passing on an error with no Pod list:
+          - type: command_output_contains
+            command: "kubectl get pods --all-namespaces --no-headers"
+            expected: "kube-system"
+        exam_tip: "'kubectl get pods -A' shows every namespace's Pods at once; the NAMESPACE column tells you where to point 'kubectl delete pod -n'. A bare Pod can't be edited back to health, so delete and recreate it, or fix the controller that owns it."
 
   - id: cka-05-networking-troubleshoot
     title: "Troubleshoot networking issues"
