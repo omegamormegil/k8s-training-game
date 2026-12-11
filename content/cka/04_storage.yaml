@@ -270,7 +270,7 @@ competencies:
             name: "{{name}}"
             namespace: game-lab
           - type: command_output_contains
-            command: "kubectl get secret {{name}} -n game-lab -o jsonpath='{.data.{{key}}}' | base64 -d"
+            command: "kubectl get secret {{name}} -n game-lab -o go-template='{{index .data \"{{key}}\" | base64decode}}'"
             expected: "{{value}}"
         exam_tip: "Secret values are only base64-encoded, not encrypted at rest by default — enable encryption-at-rest config for real security."
 
