@@ -21,7 +21,7 @@ case "$*" in
     "config view --minify -o jsonpath={.clusters[0].cluster.server}") cat "$config" ;;
     "config current-context") basename "$config" .config ;;
     "get --raw /healthz") echo ok ;;
-    "get nodes --no-headers") echo "k0s   Ready   control-plane   1m   v1.33.1+k0s" ;;
+    "get nodes --no-headers") echo "${STUB_NODES-k0s   Ready   control-plane   1m   v1.33.1+k0s}" ;;
     *) exit 1 ;;
 esac
 """
@@ -87,3 +87,42 @@ def test_a_terminal_with_no_kubeconfig_is_warned_about(tmp_path, monkeypatch, ga
 
     assert not check.ok
     assert "export KUBECONFIG=" in check.fix
+
+
+def node_check(results):
+    return next(r for r in results if r.label == "node Ready")
+
+
+def test_a_not_ready_node_fails_the_node_ready_check(monkeypatch, game_cluster):
+    monkeypatch.setenv("STUB_NODES", "k0s   NotReady   control-plane   1m   v1.33.1+k0s")
+
+    results = run_diagnostics(game_cluster)
+
+    check = node_check(results)
+    assert not check.ok
+    assert "NotReady" in check.detail
+    assert "Give the cluster a little longer" in check.fix
+    assert is_connected(results)  # the API server answers; the node just is not up yet
+
+
+@pytest.mark.parametrize("status", ["Ready", "Ready,SchedulingDisabled"])
+def test_a_ready_node_passes_the_node_ready_check(monkeypatch, game_cluster, status):
+    monkeypatch.setenv("STUB_NODES", f"k0s   {status}   control-plane   1m   v1.33.1+k0s")
+
+    assert node_check(run_diagnostics(game_cluster)).ok
+
+
+@pytest.mark.parametrize("status", ["NotReady", "NotReady,SchedulingDisabled"])
+def test_a_not_ready_node_fails_whatever_else_it_reports(monkeypatch, game_cluster, status):
+    monkeypatch.setenv("STUB_NODES", f"k0s   {status}   control-plane   1m   v1.33.1+k0s")
+
+    assert not node_check(run_diagnostics(game_cluster)).ok
+
+
+def test_one_ready_node_among_not_ready_ones_is_enough(monkeypatch, game_cluster):
+    monkeypatch.setenv(
+        "STUB_NODES",
+        "worker   NotReady   <none>   1m   v1.33.1+k0s\ncontroller   Ready   control-plane   2m   v1.33.1+k0s",
+    )
+
+    assert node_check(run_diagnostics(game_cluster)).ok

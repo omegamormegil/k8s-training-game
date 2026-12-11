@@ -118,9 +118,9 @@ def run_diagnostics(cluster: ClusterClient) -> List[DiagnosticResult]:
 
     # 5. at least one node is Ready
     nodes_output = cluster.get_nodes_summary()
-    if "Ready" in nodes_output:
-        first_line = nodes_output.strip().splitlines()[0] if nodes_output.strip() else ""
-        results.append(DiagnosticResult(True, "node Ready", first_line))
+    ready_lines = [line for line in nodes_output.strip().splitlines() if _node_is_ready(line)]
+    if ready_lines:
+        results.append(DiagnosticResult(True, "node Ready", ready_lines[0]))
     else:
         results.append(
             DiagnosticResult(
@@ -161,6 +161,16 @@ def _shell_kubectl_check(cluster: ClusterClient) -> DiagnosticResult:
         False, label, detail,
         f"Point kubectl at the game's cluster in every terminal you play in:\n    export KUBECONFIG={path}",
     )
+
+
+def _node_is_ready(line: str) -> bool:
+    """True when a `kubectl get nodes --no-headers` line has STATUS Ready.
+
+    STATUS is the second column and may carry other conditions after a comma
+    (`Ready,SchedulingDisabled`); `NotReady` must not count.
+    """
+    fields = line.split()
+    return len(fields) > 1 and "Ready" in fields[1].split(",")
 
 
 def is_connected(results: List[DiagnosticResult]) -> bool:

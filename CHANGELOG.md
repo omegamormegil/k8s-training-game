@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- A NotReady node no longer passes the startup "node Ready" check. A node
+  that is Ready but cordoned (`Ready,SchedulingDisabled`) still does.
 - The game always plays against its own kubeconfig, now
   `~/.kube/k8s-quest.config` (it still finds `~/.kube/k0s.config` from older
   installs), or the one given with `--kubeconfig`. An exported `KUBECONFIG`
