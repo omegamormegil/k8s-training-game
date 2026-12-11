@@ -9,6 +9,9 @@ competencies:
         prompt: |
           Create a PersistentVolume named `game-pv` with capacity `1Gi`,
           accessMode `ReadWriteOnce`, using hostPath `/tmp/game-pv-data`.
+        docs:
+          - title: "PersistentVolumes"
+            url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/#persistent-volumes
         hints:
           - "A PersistentVolume is a cluster-scoped storage object — for a single-node lab, hostPath is the simplest backend: it just points at a directory on the node's disk."
           - "Run `kubectl explain persistentvolume.spec` to see capacity, accessModes, and hostPath."
@@ -56,6 +59,9 @@ competencies:
           requesting `500Mi` with accessMode `ReadWriteOnce`, and confirm it
           binds to `game-pv` (a 1Gi hostPath PersistentVolume, created for
           you if it didn't already exist).
+        docs:
+          - title: "PersistentVolumeClaims"
+            url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/#persistentvolumeclaims
         setup:
           - |
             kubectl apply -f - <<'EOF'
@@ -119,6 +125,9 @@ competencies:
           PersistentVolumeClaim `game-pvc` at `/data`. (`game-pvc` and the
           `game-pv` PersistentVolume it binds to have been created for you if
           they didn't already exist.)
+        docs:
+          - title: "Claims as volumes"
+            url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/#claims-as-volumes
         setup:
           - |
             kubectl apply -f - <<'EOF'
@@ -210,6 +219,9 @@ competencies:
         prompt: |
           Create a ConfigMap named `app-config` in `game-lab` with key
           `LOG_LEVEL=debug`.
+        docs:
+          - title: "Create ConfigMaps from literal values"
+            url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-pod-configmap/#create-configmaps-from-literal-values
         hints:
           - "A ConfigMap is just a namespaced bag of key/value pairs (or whole files) — for one literal pair there's a direct imperative flag."
           - "Run `kubectl create configmap --help` and look at --from-literal."
@@ -234,6 +246,9 @@ competencies:
         prompt: |
           Create a Secret named `app-secret` in `game-lab` (generic type)
           with key `API_KEY=supersecret123`.
+        docs:
+          - title: "Create a Secret"
+            url: https://kubernetes.io/docs/tasks/configmap-secret/managing-secret-using-kubectl/#create-a-secret
         hints:
           - "A generic Secret behaves just like a ConfigMap syntactically, but the values get base64-encoded at rest."
           - "Run `kubectl create secret generic --help` and look at --from-literal."
@@ -255,6 +270,11 @@ competencies:
           a volume at `/etc/config` AND exposes `API_KEY` from `app-secret`
           as an environment variable. (`app-config` and `app-secret` have
           been created for you if they didn't already exist.)
+        docs:
+          - title: "Using ConfigMaps as files from a Pod"
+            url: https://kubernetes.io/docs/concepts/configuration/configmap/#using-configmaps-as-files-from-a-pod
+          - title: "Using Secrets as environment variables"
+            url: https://kubernetes.io/docs/concepts/configuration/secret/#using-secrets-as-environment-variables
         setup:
           - "kubectl create configmap app-config --from-literal=LOG_LEVEL=debug -n game-lab 2>/dev/null || true"
           - "kubectl create secret generic app-secret --from-literal=API_KEY=supersecret123 -n game-lab 2>/dev/null || true"

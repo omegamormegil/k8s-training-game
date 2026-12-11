@@ -10,6 +10,9 @@ competencies:
           Create a Deployment named `backend` in `game-lab` (image
           `nginx:1.25`, 2 replicas, label `app=backend`), then expose it as a
           ClusterIP Service named `backend` on port 80.
+        docs:
+          - title: "Creating a Service for an application running in two Pods"
+            url: https://kubernetes.io/docs/tasks/access-application-cluster/service-access-application-cluster/#creating-a-service-for-an-application-running-in-two-pods
         hints:
           - "You need two objects here: a Deployment, then a Service pointing at its Pods. kubectl can derive the Service's selector straight from the Deployment for you."
           - "Run `kubectl create deployment --help` and `kubectl expose --help`."
@@ -43,6 +46,9 @@ competencies:
           80) are running in `game-lab` (they have been created for you if
           they didn't already exist). Change the `backend` Service's type to
           `NodePort`.
+        docs:
+          - title: "Type NodePort"
+            url: https://kubernetes.io/docs/concepts/services-networking/service/#type-nodeport
         setup:
           - "kubectl create deployment backend --image=nginx:1.25 --replicas=2 -n game-lab 2>/dev/null || true"
           - "kubectl create service clusterip backend --tcp=80:80 -n game-lab 2>/dev/null || true"
@@ -71,6 +77,9 @@ competencies:
           traffic: from a temporary debug Pod in `game-lab`, curl
           `http://backend.game-lab.svc.cluster.local` and confirm you get an
           HTTP response (nginx welcome page).
+        docs:
+          - title: "Does the Service work by DNS name?"
+            url: https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/#does-the-service-work-by-dns-name
         setup:
           - "kubectl create deployment backend --image=nginx:1.25 --replicas=2 -n game-lab 2>/dev/null || true"
           - "kubectl create service clusterip backend --tcp=80:80 -n game-lab 2>/dev/null || true"
@@ -98,6 +107,9 @@ competencies:
           host `backend.local` path `/` to the `backend` Service on port 80.
           (An ingress controller does not need to actually be installed for
           this check — it verifies the Ingress spec itself.)
+        docs:
+          - title: "The Ingress resource"
+            url: https://kubernetes.io/docs/concepts/services-networking/ingress/#the-ingress-resource
         hints:
           - "An Ingress rule maps a host+path to a backend Service+port — there's no imperative shorthand for hand-tuning this, so you'll write (or generate) YAML."
           - "Run `kubectl create ingress --help` — it can scaffold this from flags, or use `kubectl explain ingress.spec.rules` to write it by hand."
@@ -165,6 +177,9 @@ competencies:
         prompt: |
           Create a NetworkPolicy named `deny-all` in `game-lab` that denies
           all ingress traffic to all Pods in the namespace by default.
+        docs:
+          - title: "Default deny all ingress traffic"
+            url: https://kubernetes.io/docs/concepts/services-networking/network-policies/#default-deny-all-ingress-traffic
         hints:
           - "A NetworkPolicy that selects every Pod in the namespace but allows nothing becomes a default-deny — think about what podSelector matches 'everything'."
           - "Run `kubectl explain networkpolicy.spec` to see podSelector and policyTypes."
@@ -206,6 +221,9 @@ competencies:
           Create a NetworkPolicy named `allow-backend-from-labelled`
           in `game-lab` that allows ingress to Pods labeled `app=backend`
           only from Pods labeled `role=frontend`, on port 80.
+        docs:
+          - title: "Behavior of to and from selectors"
+            url: https://kubernetes.io/docs/concepts/services-networking/network-policies/#behavior-of-to-and-from-selectors
         hints:
           - "This time the podSelector picks a specific target (app=backend), and an ingress.from rule narrows down who's allowed to reach it, by their own labels."
           - "Run `kubectl explain networkpolicy.spec.ingress` to see the from/ports structure."
@@ -264,6 +282,9 @@ competencies:
       - id: cka-03-dns-t1
         prompt: |
           Confirm CoreDNS Pods are Running in the `kube-system` namespace.
+        docs:
+          - title: "Check if the DNS pod is running"
+            url: https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/#check-if-the-dns-pod-is-running
         hints:
           - "CoreDNS Pods carry a well-known label — filter kube-system Pods by it instead of scanning the whole list."
           - "Run `kubectl get pods --help` and look at the -l/--selector flag."

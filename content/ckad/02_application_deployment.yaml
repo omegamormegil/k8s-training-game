@@ -10,6 +10,9 @@ competencies:
           Create a Deployment named `rollout-demo` in `game-lab` (image
           `nginx:1.24`, 4 replicas) with a rolling update strategy where
           `maxSurge=1` and `maxUnavailable=0` (zero-downtime rollout).
+        docs:
+          - title: "Rolling update Deployment"
+            url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-update-deployment
         hints:
           - "The rollout strategy lives under spec.strategy, as a sibling of replicas and template — not something kubectl's imperative --replicas flag can set for you."
           - "Run `kubectl explain deployment.spec.strategy.rollingUpdate` to see maxSurge and maxUnavailable."
@@ -82,6 +85,9 @@ competencies:
           Service selector on `app=rollout-demo`. (The main `rollout-demo`
           Deployment, `nginx:1.24`, has been created for you if it didn't
           already exist.)
+        docs:
+          - title: "Canary Deployments"
+            url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#canary-deployments
         setup:
           - "kubectl create deployment rollout-demo --image=nginx:1.24 --replicas=4 -n game-lab 2>/dev/null || true"
         hints:
@@ -146,6 +152,9 @@ competencies:
           (any simple Deployment) and a `kustomization.yaml` that references
           it. Apply it with `kubectl apply -k <dir>` into `game-lab`, and
           confirm the Deployment named `kustomized-app` exists.
+        docs:
+          - title: "Apply, view and delete objects using Kustomize"
+            url: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/#how-to-apply-view-delete-objects-using-kustomize
         hints:
           - "Kustomize needs two files in one directory: the actual resource manifest, and a kustomization.yaml that lists which resources to include (and optionally a target namespace)."
           - "Run `kubectl apply --help` and look at the -k flag, or `kubectl kustomize --help`."
@@ -168,6 +177,9 @@ competencies:
           Use `kubectl explain` to inspect the schema of `Deployment.spec.strategy`
           and confirm you understand its fields (no cluster changes needed —
           this exercise auto-passes once you run the command).
+        docs:
+          - title: "kubectl explain examples"
+            url: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_explain/#examples
         hints:
           - "kubectl explain reads a resource's schema straight from the API server's OpenAPI docs — no manifest needed, just a dotted field path."
           - "Run `kubectl explain --help` and look at the --recursive flag for expanding nested fields."

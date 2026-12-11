@@ -11,6 +11,9 @@ competencies:
           2 replicas, will get label `app=api` automatically), then expose
           it as a ClusterIP Service named `api` on port `8080` targeting
           container port `80`.
+        docs:
+          - title: "Creating a Service for an application running in two Pods"
+            url: https://kubernetes.io/docs/tasks/access-application-cluster/service-access-application-cluster/#creating-a-service-for-an-application-running-in-two-pods
         hints:
           - "You need two objects: a Deployment, then a Service exposing its Pods — and here the Service's client-facing port (8080) differs from the container's actual listening port (80)."
           - "Run `kubectl expose --help` and look at --port vs --target-port."
@@ -45,6 +48,9 @@ competencies:
           DNS name, on port 8080. (The `api` Deployment, nginx, and its
           ClusterIP Service `api` on port 8080 have been created for you if
           they didn't already exist.)
+        docs:
+          - title: "DNS records for Services"
+            url: https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/#services
         setup:
           - "kubectl create deployment api --image=nginx:1.25 --replicas=2 -n game-lab 2>/dev/null || true"
           - "kubectl create service clusterip api --tcp=8080:80 -n game-lab 2>/dev/null || true"
@@ -74,6 +80,9 @@ competencies:
         prompt: |
           Create an Ingress named `api-ingress` in `game-lab` routing host
           `api.local` path `/` to the `api` Service on port 8080.
+        docs:
+          - title: "The Ingress resource"
+            url: https://kubernetes.io/docs/concepts/services-networking/ingress/#the-ingress-resource
         hints:
           - "An Ingress rule maps a host+path to a backend Service+port — here the `api` Service on its client-facing port. (The Service doesn't need to exist for the Ingress to be created.)"
           - "Run `kubectl create ingress --help` — it can generate this whole thing from a single --rule flag."
@@ -102,6 +111,9 @@ competencies:
           Create a Pod named `multi-port` in `game-lab` (image `nginx:1.25`)
           declaring two container ports: `80` named `http` and `443` named
           `https`.
+        docs:
+          - title: "ContainerPort"
+            url: https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#ContainerPort
         hints:
           - "A container can declare multiple entries under ports — each one is just a number plus an optional friendly name."
           - "Run `kubectl explain pod.spec.containers.ports` to see containerPort and name."

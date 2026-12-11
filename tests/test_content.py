@@ -446,7 +446,6 @@ def test_docs_links_in_content_point_at_allowed_sections():
     assert problems == []
 
 
-@pytest.mark.xfail(reason="#61: links are added in step 2", strict=False)
 def test_every_exercise_links_to_the_docs():
     missing = [e.id for track in load_all_tracks(CONTENT_DIR) for e in track.all_exercises() if not e.docs]
     assert missing == []

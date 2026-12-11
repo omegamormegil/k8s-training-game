@@ -10,6 +10,9 @@ competencies:
           Create a Pod named `probed-app` in `game-lab` (image `nginx:1.25`)
           with a liveness probe that does an HTTP GET on `/` port 80, and a
           readiness probe doing the same.
+        docs:
+          - title: "Define a liveness HTTP request"
+            url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/#define-a-liveness-http-request
         hints:
           - "Liveness and readiness probes are separate fields on a container, but shaped identically — both just need an HTTP GET target."
           - "Run `kubectl explain pod.spec.containers.livenessProbe.httpGet` to see path and port."
@@ -74,6 +77,9 @@ competencies:
           are largely immutable) that allows up to 30 seconds
           (`failureThreshold: 10`, `periodSeconds: 3`) for the app to start
           before liveness/readiness probes kick in.
+        docs:
+          - title: "Define startup probes"
+            url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/#define-startup-probes
         setup:
           - |
             kubectl get pod probed-app -n game-lab >/dev/null 2>&1 || kubectl apply -n game-lab -f - <<'EOF'
@@ -124,6 +130,9 @@ competencies:
           Create a Pod named `logger` in `game-lab` (image `busybox:1.36`)
           that prints "checkpoint-alpha" once and then sleeps. Confirm you
           can retrieve that log line with `kubectl logs`.
+        docs:
+          - title: "Examine Pod logs"
+            url: https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/#examine-pod-logs
         hints:
           - "Anything a container writes to stdout/stderr becomes retrievable log output — you just need the Pod to print the line once before it goes on to sleep."
           - "Run `kubectl run --help` (for --command) and `kubectl logs --help`."
@@ -146,6 +155,9 @@ competencies:
           `game-lab` (created for you if it didn't already exist) and confirm
           you get output back (no cluster state to check here — this exercise
           auto-passes once you run it).
+        docs:
+          - title: "Running individual commands in a container"
+            url: https://kubernetes.io/docs/tasks/debug/debug-application/get-shell-running-container/#running-individual-commands-in-a-container
         setup:
           - "kubectl run logger --image=busybox:1.36 -n game-lab --command -- sh -c 'echo checkpoint-alpha && sleep 3600' 2>/dev/null || true"
         hints:
@@ -170,6 +182,9 @@ competencies:
           in `game-lab` (created for you), but one of them is using far more
           memory than the others. Use `kubectl top` to find which one, then
           label that Pod `k8s-quest/usage=highest`.
+        docs:
+          - title: "kubectl top pod examples"
+            url: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_top/kubectl_top_pod/#examples
         setup:
           - |
             for i in 1 2 3; do

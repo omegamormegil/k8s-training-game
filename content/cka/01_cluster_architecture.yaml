@@ -8,6 +8,9 @@ competencies:
       - id: cka-01-rbac-t1
         prompt: |
           Create a ServiceAccount named `ci-bot` in the `game-lab` namespace.
+        docs:
+          - title: "Use multiple ServiceAccounts"
+            url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/#use-multiple-service-accounts
         hints:
           - "A ServiceAccount is just a named identity object living inside a namespace — you need to create one called `ci-bot`, scoped to `game-lab`."
           - "Run `kubectl create serviceaccount --help` to see the exact syntax."
@@ -26,6 +29,9 @@ competencies:
         prompt: |
           Create a Role named `pod-reader` in `game-lab` that allows `get`,
           `list`, and `watch` on `pods`.
+        docs:
+          - title: "kubectl create role"
+            url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/#kubectl-create-role
         hints:
           - "A Role bundles a set of verbs (actions) against a resource type, scoped to one namespace — here you need get/list/watch on pods."
           - "Run `kubectl create role --help` to see how verbs and resources are specified."
@@ -52,6 +58,9 @@ competencies:
           RoleBinding named `ci-bot-pod-reader`, all in `game-lab`. (The
           ServiceAccount and Role have been created for you if they didn't
           already exist.)
+        docs:
+          - title: "kubectl create rolebinding"
+            url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/#kubectl-create-rolebinding
         setup:
           - "kubectl create serviceaccount ci-bot -n game-lab 2>/dev/null || true"
           - "kubectl create role pod-reader --verb=get,list,watch --resource=pods -n game-lab 2>/dev/null || true"
@@ -84,6 +93,9 @@ competencies:
           `game-lab`. Confirm the binding actually works: run
           `kubectl auth can-i list pods --as=system:serviceaccount:game-lab:ci-bot -n game-lab`
           and make sure it says "yes".
+        docs:
+          - title: "Checking API access"
+            url: https://kubernetes.io/docs/reference/access-authn-authz/authorization/#checking-api-access
         setup:
           - "kubectl create serviceaccount ci-bot -n game-lab 2>/dev/null || true"
           - "kubectl create role pod-reader --verb=get,list,watch --resource=pods -n game-lab 2>/dev/null || true"
@@ -111,6 +123,9 @@ competencies:
           Before maintenance, mark the node it's planned for. List your
           cluster's nodes, find a node's name, and label that node
           `k8s-quest/maintenance=planned`.
+        docs:
+          - title: "Add a label to a node"
+            url: https://kubernetes.io/docs/tasks/configure-pod-container/assign-pods-nodes/#add-a-label-to-a-node
         setup:
           # start with no node carrying the label, so the learner's label is the one checked
           - "kubectl label nodes --all k8s-quest/maintenance- 2>/dev/null; true"
@@ -133,6 +148,9 @@ competencies:
           Maintenance is over, but your node has been left cordoned:
           `kubectl get nodes` shows it as `SchedulingDisabled`. Uncordon it so
           new Pods can be scheduled on it again.
+        docs:
+          - title: "Manual node administration"
+            url: https://kubernetes.io/docs/concepts/architecture/nodes/#manual-node-administration
         setup:
           - "for n in $(kubectl get nodes -o jsonpath='{.items[*].metadata.name}'); do kubectl cordon \"$n\"; done"
         hints:
@@ -158,6 +176,9 @@ competencies:
         prompt: |
           Apply a taint to a node: key `dedicated`, value `game`, effect
           `NoSchedule`.
+        docs:
+          - title: "Taints and tolerations"
+            url: https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/#concepts
         hints:
           - "A taint marks a node so pods are repelled from it unless they carry a matching toleration — you're setting key=value:effect."
           - "Run `kubectl taint --help` to see the key=value:effect syntax."
@@ -186,6 +207,11 @@ competencies:
           Back it up: take a snapshot with `etcdctl snapshot save`, writing it
           to `/backup/etcd-snapshot.db` in the Pod, then confirm it is a valid
           snapshot with `etcdutl snapshot status`.
+        docs:
+          - title: "Backing up an etcd cluster"
+            url: https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/#backing-up-an-etcd-cluster
+          - title: "k0s: back up a node locally"
+            url: https://docs.k0sproject.io/stable/backup/#backuprestore-a-k0s-node-locally
         setup:
           # start from a fresh member, with no snapshot left by an earlier Attempt
           - "kubectl delete pod etcd-lab -n game-lab --ignore-not-found"
@@ -242,6 +268,11 @@ competencies:
 
           Restore the snapshot with `etcdutl snapshot restore` into a new data
           directory, `/var/lib/etcd-from-backup`, ready for etcd to start from.
+        docs:
+          - title: "Restoring an etcd cluster"
+            url: https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/#restoring-an-etcd-cluster
+          - title: "k0s: restore a node locally"
+            url: https://docs.k0sproject.io/stable/backup/#restore-local
         setup:
           # start from a fresh member, with no restore left by an earlier Attempt
           - "kubectl delete pod etcd-lab -n game-lab --ignore-not-found"
