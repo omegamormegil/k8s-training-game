@@ -670,7 +670,9 @@ content test reports a check missing a required field, or using a field its
 type doesn't take (most likely a typo, e.g. `expect:` for `expected:`).
 Every check inspects the live cluster: there is no check the learner passes
 by saying they did the work, so if a lab can't show the result in cluster
-state, design the Exercise so it can, or leave it out.
+state, design the Exercise so it can, or leave it out. The one check that
+asks the learner something, `answer`, is for look-ups: a question only
+running a command can answer, graded against the cluster.
 
 | type | required fields | optional fields | purpose |
 |------|-----------------|-----------------|---------|
@@ -688,6 +690,7 @@ state, design the Exercise so it can, or leave it out.
 | `container_resources` | `kind`, `name`, `resource_name`, `expected` | `namespace`, `container`, `resource_type` | a container declares a specific request/limit (`resource_type` is `requests`, the default, or `limits`) |
 | `command_output_contains` | `command`, `expected` | | run any shell command (e.g. `kubectl auth can-i ...`) and substring-match the output — the escape hatch for anything the structured checks don't cover |
 | `command_output_not_contains` | `command`, `expected` | | run a shell command and assert its output omits `expected` |
+| `answer` | `question` | `expected`, `command`, `accept` | ask the learner `question` when they press `c`, and grade the reply: trimmed, case-insensitive, whitespace runs collapsed. Give exactly one of `expected` (a fixed answer) or `command` (a shell command whose trimmed output is the right answer, so it's computed from live state); `accept` lists other accepted answers. A wrong reply doesn't reveal the answer; a `command` that fails or prints nothing fails the check as a cluster problem. Asked once per check, after the Exercise's other checks, and only while they pass. Use it for look-ups with nothing to leave behind: don't make the answer guessable (e.g. have setup give a Pod a generated hostname) |
 
 Adding a brand-new check type is a ~10-line method in `validator.py` named
 `_check_<your_type>`; it's auto-discovered by name, no registration needed.

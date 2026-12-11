@@ -441,7 +441,7 @@ def main():
     feedback = FeedbackLog(tracks=tracks)
 
     cluster = ClusterClient(kubeconfig=find_kubeconfig(args.kubeconfig))
-    validator = Validator(cluster)
+    validator = Validator(cluster, ask=ui.prompt)
 
     start_animations(args.no_animations)
 
