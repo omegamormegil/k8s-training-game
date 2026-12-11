@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.2 (beta)
+
+One-step setup on macOS, Linux and Windows. Still in beta until the public
+release; the Windows installer is being tested on real machines as part of
+the beta.
 
 - `./setup.sh` sets up a Mac in one command: it installs the missing
   prerequisites (asking first), starts or reuses the `k0s` Lima VM, points
