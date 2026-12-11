@@ -22,7 +22,7 @@ EXPORT_LINE = "export KUBECONFIG=$HOME/.kube/k0s.config"
 
 # The only real commands on the fake Mac's PATH, so a test never finds the real
 # git, python3 or brew of the machine running it.
-CORE_UTILS = ("bash", "basename", "cat", "chmod", "cmp", "cp", "dirname", "env", "grep", "mkdir", "mv", "rm", "seq", "sleep", "touch", "tr")
+CORE_UTILS = ("bash", "basename", "cat", "chmod", "cmp", "cp", "dirname", "env", "grep", "mkdir", "mv", "rm", "seq", "touch", "tr")
 
 STUBS = {
     "uname": """
@@ -77,8 +77,19 @@ STUBS = {
                 ;;
         esac
     """,
+    "sleep": """
+        log sleep "$@"
+    """,
     "kubectl": """
         log kubectl "KUBECONFIG=$KUBECONFIG" "$@"
+        if [ -f "$FAKE_STATE/kubectl-fails-left" ]; then
+            left=$(cat "$FAKE_STATE/kubectl-fails-left")
+            if [ "$left" -gt 0 ]; then
+                echo $((left - 1)) > "$FAKE_STATE/kubectl-fails-left"
+                echo "The connection to the server localhost:6443 was refused" >&2
+                exit 1
+            fi
+        fi
         if [ -n "$FAKE_KUBECTL_FAIL" ]; then
             echo "The connection to the server was refused" >&2
             exit 1
@@ -135,7 +146,7 @@ class FakeMac:
             path = self.stubs / name
             path.write_text(PRELUDE + textwrap.dedent(body))
             path.chmod(path.stat().st_mode | stat.S_IEXEC)
-        for name in ("uname",) + tuple(tools):
+        for name in ("uname", "sleep") + tuple(tools):
             shutil.copy(self.stubs / name, self.bin / name)
 
     def run(self, *args, answers="", shell="/bin/zsh", **env):
@@ -339,3 +350,21 @@ def test_a_failed_uninstall_says_how_to_retry_it(mac):
 
     assert result.returncode != 0
     assert "./setup.sh --uninstall" in result.stdout
+
+
+def test_setup_waits_for_a_cluster_that_is_still_starting(mac):
+    (mac.state / "kubectl-fails-left").write_text("5\n")
+
+    result = mac.run("--yes")
+
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "k8s-quest is ready" in result.stdout
+
+
+def test_a_kubeconfig_line_already_in_zprofile_is_not_added_to_zshrc(mac):
+    (mac.home / ".zprofile").write_text(EXPORT_LINE + "\n")
+
+    assert mac.run("--yes").returncode == 0
+
+    assert EXPORT_LINE not in mac.profile(".zshrc")
+    assert mac.profile(".zprofile") == EXPORT_LINE + "\n"

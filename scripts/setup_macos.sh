@@ -49,21 +49,31 @@ stop() {
     exit 1
 }
 
-# zsh is the default shell on macOS; bash users get ~/.bash_profile.
+# zsh is the default shell on macOS; bash users get ~/.bash_profile. A line
+# already in any of the shell's startup files isn't added again.
 case "$(basename "${SHELL:-zsh}")" in
-    bash) RC_FILE="$HOME/.bash_profile"; LOGIN_FILE="$HOME/.bash_profile" ;;
-    *) RC_FILE="$HOME/.zshrc"; LOGIN_FILE="$HOME/.zprofile" ;;
+    bash)
+        RC_FILE="$HOME/.bash_profile"; LOGIN_FILE="$HOME/.bash_profile"
+        STARTUP_FILES=("$HOME/.bash_profile" "$HOME/.bashrc" "$HOME/.profile")
+        ;;
+    *)
+        RC_FILE="$HOME/.zshrc"; LOGIN_FILE="$HOME/.zprofile"
+        STARTUP_FILES=("$HOME/.zshenv" "$HOME/.zprofile" "$HOME/.zshrc")
+        ;;
 esac
 
 PROFILE_MARKER="# Added by k8s-quest setup"
 
 add_to_profile() {
-    local profile="$1" line="$2"
-    touch "$profile"
-    if ! grep -qxF "$line" "$profile"; then
-        printf '\n%s\n%s\n' "$PROFILE_MARKER" "$line" >> "$profile"
-        echo "    Added to $profile: $line"
-    fi
+    local profile="$1" line="$2" file
+    for file in "${STARTUP_FILES[@]}"; do
+        if [ -f "$file" ] && grep -qxF "$line" "$file"; then
+            echo "    Already in $file: $line"
+            return 0
+        fi
+    done
+    printf '\n%s\n%s\n' "$PROFILE_MARKER" "$line" >> "$profile"
+    echo "    Added to $profile: $line"
 }
 
 # Removes the line only where setup wrote it, under its marker comment, so a
@@ -157,6 +167,16 @@ install_with_brew() {
     fi
 }
 
+# A new VM's API server and node take a minute or two to come up.
+wait_for_ready_node() {
+    local attempt
+    for attempt in $(seq 1 60); do
+        kubectl get nodes 2>/dev/null | grep -qw Ready && return 0
+        sleep 3
+    done
+    return 1
+}
+
 python_is_new_enough() {
     "$PYTHON" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' >/dev/null 2>&1
 }
@@ -204,6 +224,10 @@ step "Pointing kubectl at the cluster"
 add_to_profile "$RC_FILE" "$EXPORT_LINE"
 export KUBECONFIG="$KUBECONFIG_FILE"
 
+step "Waiting for the cluster's node to be Ready"
+wait_for_ready_node || stop "The cluster isn't Ready after 3 minutes. Check it with:  limactl shell $INSTANCE_NAME -- sudo k0s status"
+echo "    The node is Ready."
+
 step "Installing the game's Python dependencies"
 cd "$REPO_DIR"
 if [ -x .venv/bin/python ]; then
@@ -215,7 +239,7 @@ fi
 
 step "Checking the game and the cluster"
 .venv/bin/python main.py --version
-kubectl get nodes || stop "The cluster didn't answer. Check it with:  limactl shell $INSTANCE_NAME -- sudo k0s status"
+kubectl get nodes
 
 echo ""
 echo "============================================================"
