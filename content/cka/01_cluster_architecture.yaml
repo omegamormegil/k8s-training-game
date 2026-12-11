@@ -117,32 +117,58 @@ competencies:
 
       - id: cka-01-rbac-t4
         prompt: |
-          The `ci-bot` ServiceAccount, the `pod-reader` Role and the
-          `ci-bot-pod-reader` RoleBinding have been created for you in
-          `game-lab`. Confirm the binding actually works: run
+          The `ci-bot` ServiceAccount, the `pod-reader` and `configmap-reader`
+          Roles, and a RoleBinding named `ci-bot-pod-reader` have been created
+          for you in `game-lab`. The binding is meant to let `ci-bot` list
+          Pods, but it doesn't work. Run
           `kubectl auth can-i list pods --as=system:serviceaccount:game-lab:ci-bot -n game-lab`
-          and make sure it says "yes".
+          and see that it says "no", find out why, and fix the RoleBinding
+          `ci-bot-pod-reader` so that it says "yes".
         docs:
           - title: "Checking API access"
             url: https://kubernetes.io/docs/reference/access-authn-authz/authorization/#checking-api-access
         setup:
           - "kubectl create serviceaccount ci-bot -n game-lab 2>/dev/null || true"
           - "kubectl create role pod-reader --verb=get,list,watch --resource=pods -n game-lab 2>/dev/null || true"
-          - "kubectl create rolebinding ci-bot-pod-reader --role=pod-reader --serviceaccount=game-lab:ci-bot -n game-lab 2>/dev/null || true"
+          - "kubectl create role configmap-reader --verb=get,list --resource=configmaps -n game-lab 2>/dev/null || true"
+          # always start from the wrong binding, even if an earlier Attempt fixed it
+          - "kubectl delete rolebinding ci-bot-pod-reader -n game-lab --ignore-not-found"
+          - "kubectl create rolebinding ci-bot-pod-reader --role=configmap-reader --serviceaccount=game-lab:ci-bot -n game-lab"
         hints:
-          - "`kubectl auth can-i` impersonates a subject and asks the API server whether an action would be allowed — nothing to create here, just run it and read the answer."
-          - "Run `kubectl auth can-i --help` to see how the --as flag identifies a subject."
-          - "kubectl auth can-i <verb> <resource> --as=system:serviceaccount:<namespace>:<sa-name> -n <namespace>"
-          - "kubectl auth can-i list pods --as=system:serviceaccount:game-lab:ci-bot -n game-lab"
+          - "A RoleBinding grants one Role's permissions to a subject, so when `kubectl auth can-i` says no, the binding may point at the wrong Role or subject. A binding's roleRef can't be edited once it exists, so a wrong one is fixed by deleting the binding and creating it again."
+          - "Run `kubectl describe rolebinding <name> -n game-lab` to see which Role and subject the binding names, and `kubectl describe role` to see what a Role allows. Then see `kubectl delete rolebinding --help` and `kubectl create rolebinding --help`."
+          - |
+            kubectl describe rolebinding <binding> -n <namespace>
+            kubectl delete rolebinding <binding> -n <namespace>
+            kubectl create rolebinding <binding> --role=<role> --serviceaccount=<namespace>:<sa-name> -n <namespace>
+            kubectl auth can-i list pods --as=system:serviceaccount:<namespace>:<sa-name> -n <namespace>
+          - |
+            kubectl describe rolebinding ci-bot-pod-reader -n game-lab
+            kubectl delete rolebinding ci-bot-pod-reader -n game-lab
+            kubectl create rolebinding ci-bot-pod-reader --role=pod-reader --serviceaccount=game-lab:ci-bot -n game-lab
+            kubectl auth can-i list pods --as=system:serviceaccount:game-lab:ci-bot -n game-lab
         cleanup:
           - "kubectl delete rolebinding ci-bot-pod-reader -n game-lab --ignore-not-found"
-          - "kubectl delete role pod-reader -n game-lab --ignore-not-found"
+          - "kubectl delete role pod-reader configmap-reader -n game-lab --ignore-not-found"
           - "kubectl delete serviceaccount ci-bot -n game-lab --ignore-not-found"
         checks:
+          # prints "no" until the binding grants a Role that allows listing Pods
           - type: command_output_contains
             command: "kubectl auth can-i list pods --as=system:serviceaccount:game-lab:ci-bot -n game-lab"
             expected: "yes"
-        exam_tip: "'kubectl auth can-i' is the fastest way to sanity-check RBAC without waiting for a Pod to fail."
+          - type: jsonpath_equals
+            kind: rolebinding
+            name: ci-bot-pod-reader
+            namespace: game-lab
+            jsonpath: "{.roleRef.name}"
+            expected: pod-reader
+          - type: jsonpath_equals
+            kind: rolebinding
+            name: ci-bot-pod-reader
+            namespace: game-lab
+            jsonpath: "{.subjects[0].name}"
+            expected: ci-bot
+        exam_tip: "A RoleBinding's roleRef is immutable: to point it at another Role, delete the binding and create it again, then re-run 'kubectl auth can-i ... --as=...' to prove it works."
 
   - id: cka-01-node-maintenance
     title: "Manage a highly-available Kubernetes cluster / node maintenance"

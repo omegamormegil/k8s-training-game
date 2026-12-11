@@ -6,6 +6,11 @@
   There is no `main.py` any more: if you already have a checkout, just use
   the new name (re-running setup is not needed, but is safe, and its closing
   message shows the new command).
+- Three Exercises no longer pass before you do anything: `cka-05-comp-t2`
+  starts a crash-looping Pod for you to find and delete, `cka-03-svc-t3` has a
+  Service with the wrong targetPort to fix, and `cka-01-rbac-t4` has a
+  RoleBinding that points at the wrong Role, which you delete and recreate. A
+  content test now flags any new Exercise graded only by a command's output.
 - Reattempting an Exercise plays a different Variant of it (another name,
   image, replica count, label, schedule, ...), so a command recalled from
   your shell history no longer passes as it is. 16 Exercises have Variants so
