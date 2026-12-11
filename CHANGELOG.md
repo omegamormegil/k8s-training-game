@@ -6,6 +6,8 @@
   `docs:` field). The Exercise screen shows the link, clickable where the
   terminal supports it, with the URL alongside. The content tests check each
   link, and `K8S_QUEST_CHECK_LINKS=1` checks that the anchors still exist.
+- A NotReady node no longer passes the startup "node Ready" check. A node
+  that is Ready but cordoned (`Ready,SchedulingDisabled`) still does.
 - The game always plays against its own kubeconfig, now
   `~/.kube/k8s-quest.config` (it still finds `~/.kube/k0s.config` from older
   installs), or the one given with `--kubeconfig`. An exported `KUBECONFIG`
