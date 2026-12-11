@@ -2,7 +2,7 @@
 state."""
 import os
 
-import main
+from game import cli
 from game import ui
 from game.cluster import ClusterClient
 from game.content_loader import load_all_tracks
@@ -29,7 +29,7 @@ def open_exercise(monkeypatch, exercise, cluster, progress, *keys):
     answers = iter(keys)
     monkeypatch.setattr(ui, "prompt", lambda *_args, **_kwargs: next(answers))
     monkeypatch.setattr(ui, "clear", lambda: None)
-    main.run_exercise(exercise, cluster, validator=None, progress=progress)
+    cli.run_exercise(exercise, cluster, validator=None, progress=progress)
 
 
 def test_setup_runs_on_first_open_not_on_reopen_and_again_after_reset(tmp_path, monkeypatch):
@@ -130,7 +130,7 @@ def test_a_reattempts_pass_replays_the_exercises_chapter_with_its_new_ending(tmp
     played = []
     cluster = FakeCluster()
     cluster.check_connection = lambda: True
-    monkeypatch.setattr(main, "rewards", Story([chapter(1), chapter(2), chapter(3)]))
+    monkeypatch.setattr(cli, "rewards", Story([chapter(1), chapter(2), chapter(3)]))
     monkeypatch.setattr(ui, "play_reward", lambda reward: played.append((reward.scene.chapter, reward.ending)))
     monkeypatch.setattr(ui, "show_check_results", lambda results: True)
     monkeypatch.setattr(ui, "confirm_reattempt", lambda: True)
@@ -143,7 +143,7 @@ def test_a_reattempts_pass_replays_the_exercises_chapter_with_its_new_ending(tmp
         monkeypatch.setattr(ui, "prompt", lambda *_args, **_kwargs: next(answers))
         monkeypatch.setattr(ui, "prompt_next_exercise", lambda has_next: next(answers))
         monkeypatch.setattr(ui, "clear", lambda: None)
-        main.run_exercise(exercise, cluster, validator=PassingValidator(), progress=progress)
+        cli.run_exercise(exercise, cluster, validator=PassingValidator(), progress=progress)
 
     play(first, "c", "b")  # first completion: Chapter 1, Mastered: the Big success
     play(second, "c", "b")  # Chapter 2
@@ -181,7 +181,7 @@ def test_setup_problems_are_shown_as_written(tmp_path, monkeypatch):
     # stderr is shown verbatim, not read as rich markup.
     cluster = FakeCluster(problems=["Warning: [bold]deprecated[/bold] flag"])
     with ui.console.capture() as captured:
-        main.set_up(Exercise(id="ex-1", prompt="Fix it.", setup=["apply"]), cluster)
+        cli.set_up(Exercise(id="ex-1", prompt="Fix it.", setup=["apply"]), cluster)
     assert "Warning: [bold]deprecated[/bold] flag" in captured.get()
 
 
@@ -200,10 +200,10 @@ def test_top_setup_warns_in_game_when_metrics_server_never_reports(tmp_path, mon
     for shim in shims.iterdir():
         shim.chmod(0o755)
     monkeypatch.setenv("PATH", f"{shims}:{os.environ['PATH']}")
-    exercise = next(e for t in load_all_tracks(main.CONTENT_DIR) for e in t.all_exercises() if e.id == "ckad-03-top-t1")
+    exercise = next(e for t in load_all_tracks(cli.CONTENT_DIR) for e in t.all_exercises() if e.id == "ckad-03-top-t1")
 
     with ui.console.capture() as captured:
-        main.set_up(exercise, ClusterClient())
+        cli.set_up(exercise, ClusterClient())
 
     assert "is metrics-server running?" in captured.get()
 
@@ -225,8 +225,8 @@ def play_with_checks(monkeypatch, exercise, progress, *keys):
     monkeypatch.setattr(ui, "prompt", lambda *_args, **_kwargs: next(answers))
     monkeypatch.setattr(ui, "prompt_next_exercise", lambda has_next: next(answers))
     monkeypatch.setattr(ui, "clear", lambda: None)
-    monkeypatch.setattr(main, "rewards", None)
-    main.run_exercise(exercise, cluster, validator=PassingValidator(), progress=progress)
+    monkeypatch.setattr(cli, "rewards", None)
+    cli.run_exercise(exercise, cluster, validator=PassingValidator(), progress=progress)
     return list(answers)
 
 
@@ -266,7 +266,7 @@ class Screens:
         self.monkeypatch = monkeypatch
         result = CheckResult(passed=passes, message="the pod is missing")
         self.validator = type("V", (), {"run_checks": lambda _self, checks: [result]})()
-        monkeypatch.setattr(main, "rewards", None)
+        monkeypatch.setattr(cli, "rewards", None)
         monkeypatch.setattr(ui, "clear", lambda: self.out.write("\0CLEAR\0"))
 
     def play(self, *keys):
@@ -279,7 +279,7 @@ class Screens:
 
         self.monkeypatch.setattr(ui, "prompt", prompt)
         self.monkeypatch.setattr(ui, "prompt_next_exercise", lambda has_next: next(answers))
-        main.run_exercise(self.exercise, self.cluster, self.validator, self.progress)
+        cli.run_exercise(self.exercise, self.cluster, self.validator, self.progress)
         return list(answers)
 
 
@@ -385,7 +385,7 @@ def test_a_failed_check_stays_on_screen_with_the_hints_until_the_next_action(tmp
 def test_lost_contact_still_stops_on_enter_so_diagnostics_can_be_read(tmp_path, monkeypatch):
     screens = hinted(monkeypatch, tmp_path)
     screens.cluster.check_connection = lambda: False
-    monkeypatch.setattr(main, "run_diagnostics", lambda cluster: [])
+    monkeypatch.setattr(cli, "run_diagnostics", lambda cluster: [])
     monkeypatch.setattr(ui, "diagnostics_report", lambda report: None)
     leftover = screens.play("c", "", "b")
     assert leftover == []
@@ -432,8 +432,8 @@ def play_variant(monkeypatch, exercise, cluster, progress, validator, *keys):
     monkeypatch.setattr(ui, "clear", lambda: None)
     monkeypatch.setattr(ui, "confirm_reattempt", lambda: True)
     monkeypatch.setattr(ui, "show_check_results", lambda results: True)
-    monkeypatch.setattr(main, "rewards", None)
-    main.run_exercise(exercise, cluster, validator=validator, progress=progress)
+    monkeypatch.setattr(cli, "rewards", None)
+    cli.run_exercise(exercise, cluster, validator=validator, progress=progress)
 
 
 def test_the_first_attempt_plays_the_first_variant(tmp_path, monkeypatch):
@@ -514,7 +514,7 @@ def test_a_track_reset_cleans_up_each_exercises_current_variant_and_starts_over(
     play_variant(monkeypatch, exercise, cluster, progress, validator, "c", "b")
     play_variant(monkeypatch, exercise, cluster, progress, validator, "a", "", "b")  # now on shop
 
-    assert main.reset_track(track, cluster, progress)
+    assert cli.reset_track(track, cluster, progress)
 
     assert cluster.ran[-1] == "delete shop"
     play_variant(monkeypatch, exercise, cluster, progress, validator, "c", "b")

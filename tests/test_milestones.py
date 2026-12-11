@@ -8,7 +8,7 @@ import sys
 
 import pytest
 
-import main
+from game import cli
 from game import ui
 from game.milestones import Milestones, milestones_reached
 from game.models import Competency, Domain, Exercise, Track
@@ -163,10 +163,10 @@ class FakeCluster:
 def played(monkeypatch):
     """Passes Exercises with no hints, recording what plays and what's said."""
     events = []
-    monkeypatch.setattr(main, "all_tracks", curriculum())
-    monkeypatch.setattr(main, "rewards", None)
+    monkeypatch.setattr(cli, "all_tracks", curriculum())
+    monkeypatch.setattr(cli, "rewards", None)
     monkeypatch.setattr(
-        main, "milestone_pools", {CELEBRATIONS: Pool([pool_scene("hooray")]), FINALES: Pool([pool_scene("finale")])}
+        cli, "milestone_pools", {CELEBRATIONS: Pool([pool_scene("hooray")]), FINALES: Pool([pool_scene("finale")])}
     )
     monkeypatch.setattr(ui, "show_check_results", lambda results: True)
     monkeypatch.setattr(ui, "clear", lambda: None)
@@ -177,11 +177,11 @@ def played(monkeypatch):
 
 
 def pass_exercise(monkeypatch, exercise_id, progress):
-    exercise = next(e for t in main.all_tracks for e in t.all_exercises() if e.id == exercise_id)
+    exercise = next(e for t in cli.all_tracks for e in t.all_exercises() if e.id == exercise_id)
     answers = iter(["c", "b"])
     monkeypatch.setattr(ui, "prompt", lambda *_a, **_k: next(answers))
     monkeypatch.setattr(ui, "prompt_next_exercise", lambda has_next: next(answers))
-    main.run_exercise(exercise, FakeCluster(), validator=PassingValidator(), progress=progress)
+    cli.run_exercise(exercise, FakeCluster(), validator=PassingValidator(), progress=progress)
 
 
 def test_mastering_a_competency_plays_a_competency_celebration(monkeypatch, progress, played):
@@ -209,7 +209,7 @@ def test_mastering_a_track_plays_only_the_track_finale(monkeypatch, progress, pl
 
 
 def test_the_celebration_plays_after_the_exercises_reward(monkeypatch, progress, played):
-    monkeypatch.setattr(main, "rewards", type("Story", (), {"pick": lambda self, *a: None})())
+    monkeypatch.setattr(cli, "rewards", type("Story", (), {"pick": lambda self, *a: None})())
     master(progress, "e1")
     pass_exercise(monkeypatch, "e2", progress)
     assert played[:2] == ["reward", ("hooray", MAX_CELEBRATION_SECONDS)]
@@ -232,14 +232,14 @@ def test_a_reattempt_that_masters_the_last_exercise_celebrates(monkeypatch, prog
 
 
 def test_no_animations_plays_no_celebration_but_still_says_so(monkeypatch, progress, played):
-    monkeypatch.setattr(main, "milestone_pools", None)
+    monkeypatch.setattr(cli, "milestone_pools", None)
     master(progress, "e1", "e2", "e3")
     pass_exercise(monkeypatch, "e4", progress)
     assert played == ["Competency mastered: Volumes", "Domain mastered: Storage", "Track mastered: CKA"]
 
 
 def test_tossed_celebrations_never_play(monkeypatch, progress, played):
-    monkeypatch.setattr(main, "milestone_pools", {CELEBRATIONS: Pool([pool_scene("meh", "tossed")]), FINALES: Pool([])})
+    monkeypatch.setattr(cli, "milestone_pools", {CELEBRATIONS: Pool([pool_scene("meh", "tossed")]), FINALES: Pool([])})
     master(progress, "e1")
     pass_exercise(monkeypatch, "e2", progress)
     assert played == ["Competency mastered: Pods"]
@@ -247,7 +247,7 @@ def test_tossed_celebrations_never_play(monkeypatch, progress, played):
 
 def test_with_every_finale_tossed_a_track_still_gets_a_competency_celebration(monkeypatch, progress, played):
     monkeypatch.setattr(
-        main, "milestone_pools", {CELEBRATIONS: Pool([pool_scene("hooray")]), FINALES: Pool([pool_scene("x", "tossed")])}
+        cli, "milestone_pools", {CELEBRATIONS: Pool([pool_scene("hooray")]), FINALES: Pool([pool_scene("x", "tossed")])}
     )
     master(progress, "e1", "e2", "e3")
     pass_exercise(monkeypatch, "e4", progress)
@@ -274,14 +274,14 @@ def test_an_empty_competency_is_never_mastered(progress):
 
 
 def test_start_animations_loads_the_celebrations_unless_animations_are_off(monkeypatch):
-    monkeypatch.setattr(main, "play_launch_teaser", lambda: None)
-    monkeypatch.setattr(main, "milestone_pools", None)
-    main.start_animations(no_animations=True)
-    assert main.milestone_pools is None
-    main.start_animations(no_animations=False)
-    assert set(main.milestone_pools) == {CELEBRATIONS, FINALES}
-    assert main.milestone_pools[FINALES].pick() is not None
-    main.rewards = main.milestone_pools = None
+    monkeypatch.setattr(cli, "play_launch_teaser", lambda: None)
+    monkeypatch.setattr(cli, "milestone_pools", None)
+    cli.start_animations(no_animations=True)
+    assert cli.milestone_pools is None
+    cli.start_animations(no_animations=False)
+    assert set(cli.milestone_pools) == {CELEBRATIONS, FINALES}
+    assert cli.milestone_pools[FINALES].pick() is not None
+    cli.rewards = cli.milestone_pools = None
 
 
 def test_a_bad_celebration_file_turns_celebrations_off_and_the_game_goes_on(tmp_path, monkeypatch):
@@ -289,12 +289,12 @@ def test_a_bad_celebration_file_turns_celebrations_off_and_the_game_goes_on(tmp_
     warned = []
     monkeypatch.setattr(ui, "warn", warned.append)
     monkeypatch.setattr(ui, "prompt", lambda *_a, **_k: "")
-    monkeypatch.setattr(main, "play_launch_teaser", lambda: None)
+    monkeypatch.setattr(cli, "play_launch_teaser", lambda: None)
     monkeypatch.setitem(POOLS, FINALES, PoolKind(str(tmp_path), 5.0, 8.0))
-    main.start_animations(no_animations=False)
-    assert main.milestone_pools is None and main.rewards is not None
+    cli.start_animations(no_animations=False)
+    assert cli.milestone_pools is None and cli.rewards is not None
     assert [w for w in warned if "Milestone celebrations are off" in w and "wave.yaml" in w]
-    main.rewards = None
+    cli.rewards = None
 
 
 def test_any_key_skips_a_celebration(monkeypatch):

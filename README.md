@@ -85,7 +85,7 @@ It asks before installing anything, then:
   (`~/.zshrc` for zsh; for bash, `~/.bash_profile` on macOS and `~/.bashrc`
   on Linux);
 - creates `.venv`, installs the Python dependencies, and finishes by running
-  `python main.py --version` and `kubectl get nodes`.
+  `python k8s-quest.py --version` and `kubectl get nodes`.
 
 It is safe to re-run: it skips what is already done, and if a step fails it
 says which one and what to do next. `./setup.sh --yes` answers yes to every
@@ -124,7 +124,7 @@ and start the game:
 ```bash
 cd ~/k8s-quest
 source .venv/bin/activate
-python main.py
+python k8s-quest.py
 ```
 
 k0s starts by itself each time Ubuntu starts. `setup.ps1` is safe to re-run
@@ -231,8 +231,8 @@ pip install -r requirements.txt
 ### 5. Start the game
 
 ```bash
-python main.py --version         # prints: k8s-quest 1.2-beta
-python main.py
+python k8s-quest.py --version         # prints: k8s-quest 1.2-beta
+python k8s-quest.py
 ```
 
 The game always plays against its own kubeconfig, `~/.kube/k8s-quest.config`
@@ -250,7 +250,7 @@ since the commands you type there would go somewhere else.
 limactl start k0s                # macOS only: start the VM if it isn't running (e.g. after a reboot)
 cd k8s-quest
 source .venv/bin/activate
-python main.py
+python k8s-quest.py
 ```
 
 When you're done on macOS, `limactl stop k0s` frees the VM's memory.
@@ -312,7 +312,7 @@ rm -rf k8s-quest
 ## Playing
 
 ```bash
-python main.py
+python k8s-quest.py
 ```
 
 The game will create a `game-lab` namespace on startup and use it as the
@@ -323,11 +323,11 @@ intentionally step outside it).
 Useful flags:
 
 ```bash
-python main.py --kubeconfig /path/to/config   # play against another practice cluster
-python main.py --reset-progress               # wipe saved progress (and the Story) and exit
-python main.py --no-animations                # no Launch teaser, Reward Scenes or Milestone celebrations
-python main.py status                         # print every exercise's Completion level and Hint level, then exit
-python main.py status --track cka --not-mastered   # just the CKA exercises not yet Mastered
+python k8s-quest.py --kubeconfig /path/to/config   # play against another practice cluster
+python k8s-quest.py --reset-progress               # wipe saved progress (and the Story) and exit
+python k8s-quest.py --no-animations                # no Launch teaser, Reward Scenes or Milestone celebrations
+python k8s-quest.py status                         # print every exercise's Completion level and Hint level, then exit
+python k8s-quest.py status --track cka --not-mastered   # just the CKA exercises not yet Mastered
 ```
 
 In-game, at an exercise screen:
@@ -370,7 +370,7 @@ it. Press `f` to show only the exercises not yet Mastered (and again to show
 all), or type an exercise's number to go back to it: if its attempt has
 passed, that starts a Reattempt (after the same confirmation as `a`);
 otherwise the exercise just opens. Once it passes, Enter takes you back to
-Review. `python main.py status` prints the same
+Review. `python k8s-quest.py status` prints the same
 table without starting the game; `--track` limits it to one Track and
 `--not-mastered` to the exercises not yet Mastered.
 
@@ -427,8 +427,9 @@ To nuke the whole lab namespace and start fresh:
 ## Architecture
 
 ```
-main.py                  # game loop / menu navigation
+k8s-quest.py             # the launcher: python k8s-quest.py
 game/
+  cli.py                  # game loop / menu navigation
   models.py               # Track / Domain / Competency / Exercise dataclasses
   content_loader.py        # loads each content/<track>/ folder into a Track
   cluster.py               # thin kubectl wrapper (get/list/jsonpath/run)

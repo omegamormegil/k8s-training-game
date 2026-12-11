@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- The game is now started with `python k8s-quest.py` (it was `python main.py`).
+  There is no `main.py` any more: if you already have a checkout, just use
+  the new name (re-running setup is not needed, but is safe, and its closing
+  message shows the new command).
 - Reattempting an Exercise plays a different Variant of it (another name,
   image, replica count, label, schedule, ...), so a command recalled from
   your shell history no longer passes as it is. 16 Exercises have Variants so

@@ -9,7 +9,7 @@ import sys
 
 from rich.console import Console
 
-import main
+from game import cli
 from game import ui
 from game.models import Competency, Domain, Exercise, Track
 from game.progress import ProgressTracker
@@ -131,8 +131,8 @@ def open_review(monkeypatch, cluster, progress, *keys, confirmed=True):
     monkeypatch.setattr(ui, "clear", lambda: None)
     monkeypatch.setattr(ui, "review_screen", lambda *_args, **_kwargs: None)
     monkeypatch.setattr(ui, "confirm_reattempt", lambda: confirmed)
-    monkeypatch.setattr(main, "run_exercise", lambda exercise, *_a, **_k: opened.append(exercise.id))
-    main.run_review(tracks(), cluster, validator=None, progress=progress)
+    monkeypatch.setattr(cli, "run_exercise", lambda exercise, *_a, **_k: opened.append(exercise.id))
+    cli.run_review(tracks(), cluster, validator=None, progress=progress)
     return opened
 
 
@@ -189,7 +189,7 @@ def test_review_and_status_share_one_rendering(tmp_path, monkeypatch):
 
     monkeypatch.setattr(ui, "console", Console(file=io.StringIO()))
     ui.review_screen(review_entries(tracks(), progress), progress)
-    main.show_status(tracks(), progress)
+    cli.show_status(tracks(), progress)
 
     assert shown == [["cka-1", "cka-2", "cka-3", "ckad-1"]] * 2
 
@@ -199,8 +199,8 @@ def test_status_filters_by_track_and_by_mastery(tmp_path, monkeypatch):
     shown = []
     monkeypatch.setattr(ui, "show_review", lambda entries, *_a, **_k: shown.append([e.exercise.id for e in entries]))
 
-    assert main.show_status(tracks(), progress, track="ckad") == 0
-    assert main.show_status(tracks(), progress, track="CKA", not_mastered=True) == 0
+    assert cli.show_status(tracks(), progress, track="ckad") == 0
+    assert cli.show_status(tracks(), progress, track="CKA", not_mastered=True) == 0
 
     assert shown == [["ckad-1"], ["cka-1", "cka-3"]]
 
@@ -208,18 +208,18 @@ def test_status_filters_by_track_and_by_mastery(tmp_path, monkeypatch):
 def test_status_rejects_an_unknown_track(tmp_path, monkeypatch):
     progress = ProgressTracker(str(tmp_path / "progress.json"))
 
-    text = rendered(monkeypatch, lambda: main.show_status(tracks(), progress, track="nope"))
+    text = rendered(monkeypatch, lambda: cli.show_status(tracks(), progress, track="nope"))
 
-    assert main.show_status(tracks(), progress, track="nope") != 0
+    assert cli.show_status(tracks(), progress, track="nope") != 0
     assert "nope" in text and "cka" in text and "ckad" in text
 
 
 def run_status(tmp_path, *args):
-    """Runs `main.py status` as a learner would, against their saved Progress
+    """Runs `k8s-quest.py status` as a learner would, against their saved Progress
     in a home directory of its own and with no cluster to talk to."""
     env = dict(os.environ, HOME=str(tmp_path), KUBECONFIG=str(tmp_path / "missing"), PATH="")
     return subprocess.run(
-        [sys.executable, "main.py", "status", *args], cwd=ROOT, env=env, capture_output=True, text=True, timeout=30,
+        [sys.executable, "k8s-quest.py", "status", *args], cwd=ROOT, env=env, capture_output=True, text=True, timeout=30,
     )
 
 
@@ -254,7 +254,7 @@ def test_passing_an_exercise_opened_from_review_doesnt_talk_about_its_competency
     progress = played(ProgressTracker(str(tmp_path / "progress.json")))
     answers = iter(["3", "c", "b"])
     asked = []
-    monkeypatch.setattr(main, "rewards", None)
+    monkeypatch.setattr(cli, "rewards", None)
     monkeypatch.setattr(ui, "console", Console(file=io.StringIO()))
     monkeypatch.setattr(ui, "prompt", lambda *_args, **_kwargs: next(answers))
     monkeypatch.setattr(ui.console, "input", lambda text, **_kwargs: asked.append(text) or "")
@@ -265,7 +265,7 @@ def test_passing_an_exercise_opened_from_review_doesnt_talk_about_its_competency
         def run_checks(self, checks):
             return []
 
-    main.run_review(tracks(), cluster, validator=PassingValidator(), progress=progress)
+    cli.run_review(tracks(), cluster, validator=PassingValidator(), progress=progress)
 
     assert progress.completion_level("cka-3") == "mastered"
     assert len(asked) == 1
@@ -302,24 +302,24 @@ def run_main_menu(monkeypatch, *keys):
         def get_nodes_summary(self):
             return ""
 
-    args = main.argparse.Namespace(
+    args = cli.argparse.Namespace(
         kubeconfig=None, reset_progress=False, content_dir="unused", no_animations=True, command=None,
     )
-    monkeypatch.setattr(main, "parse_args", lambda: args)
-    monkeypatch.setattr(main, "ProgressTracker", lambda: None)
-    monkeypatch.setattr(main, "load_all_tracks", lambda _dir: tracks())
-    monkeypatch.setattr(main, "ClusterClient", Cluster)
-    monkeypatch.setattr(main, "run_diagnostics", lambda _cluster: [])
-    monkeypatch.setattr(main, "is_connected", lambda _diag: True)
-    monkeypatch.setattr(main, "run_track", lambda track, *_a: opened.append(track.id))
-    monkeypatch.setattr(main, "run_review", lambda *_a: opened.append("review"))
+    monkeypatch.setattr(cli, "parse_args", lambda: args)
+    monkeypatch.setattr(cli, "ProgressTracker", lambda: None)
+    monkeypatch.setattr(cli, "load_all_tracks", lambda _dir: tracks())
+    monkeypatch.setattr(cli, "ClusterClient", Cluster)
+    monkeypatch.setattr(cli, "run_diagnostics", lambda _cluster: [])
+    monkeypatch.setattr(cli, "is_connected", lambda _diag: True)
+    monkeypatch.setattr(cli, "run_track", lambda track, *_a: opened.append(track.id))
+    monkeypatch.setattr(cli, "run_review", lambda *_a: opened.append("review"))
     monkeypatch.setattr(ui, "diagnostics_report", lambda _diag: opened.append("cluster status"))
     monkeypatch.setattr(ui, "console", Console(file=io.StringIO()))
     monkeypatch.setattr(ui, "prompt", lambda *_args, **_kwargs: next(answers))
     for screen in ("clear", "banner", "connection_status", "main_menu"):
         monkeypatch.setattr(ui, screen, lambda *_a, **_k: None)
     try:
-        main.main()
+        cli.main()
     except SystemExit:
         pass
     return opened

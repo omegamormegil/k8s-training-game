@@ -116,7 +116,7 @@ finish_setup() {
     .venv/bin/pip install -r requirements.txt
 
     step "Checking the game and the cluster"
-    .venv/bin/python main.py --version
+    .venv/bin/python k8s-quest.py --version
     kubectl get nodes
 
     echo ""
@@ -126,7 +126,7 @@ finish_setup() {
     echo ""
     echo "     cd $REPO_DIR"
     echo "     source .venv/bin/activate"
-    echo "     python main.py"
+    echo "     python k8s-quest.py"
     echo ""
     echo " $1"
     echo "============================================================"

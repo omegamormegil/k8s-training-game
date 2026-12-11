@@ -8,7 +8,7 @@ import sys
 
 import pytest
 
-import main
+from game import cli
 from game import ui
 from game.rewards import (
     MAX_SCENE_COLOURS,
@@ -170,14 +170,14 @@ def teasers_in(folder, monkeypatch):
 def test_a_random_teaser_plays_at_startup_with_its_pools_limit(tmp_path, monkeypatch):
     (tmp_path / "wave.yaml").write_text(WAVE)
     played = teasers_in(tmp_path, monkeypatch)
-    main.play_launch_teaser()
+    cli.play_launch_teaser()
     assert played == [("wave", MAX_TEASER_SECONDS)]
 
 
 def test_tossed_teasers_never_play_at_startup(tmp_path, monkeypatch):
     (tmp_path / "wave.yaml").write_text(WAVE.replace("theme: quest", "theme: quest\nstatus: tossed"))
     played = teasers_in(tmp_path, monkeypatch)
-    main.play_launch_teaser()
+    cli.play_launch_teaser()
     assert played == []
 
 
@@ -187,21 +187,21 @@ def test_a_bad_teaser_file_is_reported_and_the_game_goes_on(tmp_path, monkeypatc
     warned = []
     monkeypatch.setattr(ui, "warn", warned.append)
     monkeypatch.setattr(ui, "prompt", lambda *_a, **_k: "")
-    main.play_launch_teaser()
+    cli.play_launch_teaser()
     assert played == []
     assert "Launch teasers are off" in warned[0] and "wave.yaml" in warned[0]
 
 
 def test_no_animations_turns_off_the_teaser(monkeypatch):
-    monkeypatch.setattr(sys, "argv", ["main.py", "--no-animations"])
-    assert main.parse_args().no_animations
+    monkeypatch.setattr(sys, "argv", ["k8s-quest.py", "--no-animations"])
+    assert cli.parse_args().no_animations
     calls = []
-    monkeypatch.setattr(main, "play_launch_teaser", lambda: calls.append(1))
-    main.start_animations(no_animations=True)
-    assert calls == [] and main.rewards is None
-    main.start_animations(no_animations=False)
-    assert calls == [1] and main.rewards is not None
-    main.rewards = main.milestone_pools = None
+    monkeypatch.setattr(cli, "play_launch_teaser", lambda: calls.append(1))
+    cli.start_animations(no_animations=True)
+    assert calls == [] and cli.rewards is None
+    cli.start_animations(no_animations=False)
+    assert calls == [1] and cli.rewards is not None
+    cli.rewards = cli.milestone_pools = None
 
 
 class Keys:

@@ -37,14 +37,14 @@ def test_setup_and_cleanup_commands_use_the_resolved_kubeconfig(monkeypatch, tmp
 def test_the_k0s_config_fallback_reaches_shell_commands(monkeypatch, tmp_path):
     # An install from before the rename: the game finds ~/.kube/k0s.config,
     # and its shell commands must use that file too, not the exported one.
-    import main
+    from game import cli
 
     (tmp_path / ".kube").mkdir()
     (tmp_path / ".kube" / "k0s.config").write_text("")
     monkeypatch.setenv("HOME", str(tmp_path))
     monkeypatch.setenv("KUBECONFIG", "/work/cluster.config")
-    monkeypatch.setattr("sys.argv", ["main.py"])
-    args = main.parse_args()
+    monkeypatch.setattr("sys.argv", ["k8s-quest.py"])
+    args = cli.parse_args()
     out = ClusterClient(kubeconfig=find_kubeconfig(args.kubeconfig)).run_raw(ECHO_KUBECONFIG)
     assert out.strip() == str(tmp_path / ".kube" / "k0s.config")
 

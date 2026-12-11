@@ -41,7 +41,7 @@ write_venv_stub() {
     cat > "$1" <<EOF
 #!/bin/bash
 echo "$2 \\$*" >> "$FAKE_STATE/calls"
-if [ "\\$1 \\$2" = "main.py --version" ]; then echo "k8s-quest 1.1-beta"; fi
+if [ "\\$1 \\$2" = "k8s-quest.py --version" ]; then echo "k8s-quest 1.1-beta"; fi
 EOF
     chmod +x "$1"
 }

@@ -16,5 +16,5 @@ kubectl create namespace game-lab
 echo "Done. 'game-lab' is now empty."
 echo ""
 echo "This does NOT reset saved progress in the game itself. Run:"
-echo "    python main.py --reset-progress"
+echo "    python k8s-quest.py --reset-progress"
 echo "if you also want to start the game from scratch."

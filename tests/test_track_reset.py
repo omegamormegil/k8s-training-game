@@ -1,6 +1,6 @@
 """Track reset: every Exercise in the Track is reset and the Track's Progress is
 cleared; other Tracks and the Story are untouched."""
-import main
+from game import cli
 from game import ui
 from game.models import Competency, Domain, Exercise, Track
 from game.progress import ProgressTracker
@@ -55,7 +55,7 @@ def test_track_reset_cleans_up_every_exercise_and_clears_only_that_tracks_progre
     cluster = FakeCluster()
     progress = played(ProgressTracker(str(tmp_path / "progress.json")))
 
-    main.reset_track(cka, cluster, progress)
+    cli.reset_track(cka, cluster, progress)
 
     # Every Exercise's cleanup runs; setup doesn't (it runs when each is next opened).
     assert cluster.ran == ["delete one", "delete three a", "delete three b"]
@@ -76,7 +76,7 @@ def test_track_reset_cleans_up_every_exercise_and_clears_only_that_tracks_progre
 def test_track_reset_is_saved(tmp_path):
     cka, _ = tracks()
     path = str(tmp_path / "progress.json")
-    main.reset_track(cka, FakeCluster(), played(ProgressTracker(path)))
+    cli.reset_track(cka, FakeCluster(), played(ProgressTracker(path)))
 
     reloaded = ProgressTracker(path)
     assert reloaded.completion_level("cka-1") == "not_completed"
@@ -93,7 +93,7 @@ def open_track(monkeypatch, track, cluster, progress, confirmed, *keys):
     monkeypatch.setattr(ui, "clear", lambda: None)
     monkeypatch.setattr(ui, "domain_menu", lambda *_args: None)
     monkeypatch.setattr(ui, "confirm_track_reset", lambda t: asked.append(t.name) or confirmed)
-    main.run_track(track, cluster, validator=None, progress=progress)
+    cli.run_track(track, cluster, validator=None, progress=progress)
     return asked
 
 
@@ -141,7 +141,7 @@ def test_track_reset_does_nothing_when_the_cluster_is_unreachable(tmp_path):
     cluster = FakeCluster(connected=False)
     progress = played(ProgressTracker(str(tmp_path / "progress.json")))
 
-    assert main.reset_track(cka, cluster, progress) is False
+    assert cli.reset_track(cka, cluster, progress) is False
 
     assert cluster.ran == []
     assert progress.completion_level("cka-1") == "assisted"

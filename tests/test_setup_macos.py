@@ -88,7 +88,7 @@ def test_one_command_sets_up_a_mac_that_has_every_tool(mac):
     assert mac.profile().count(EXPORT_LINE) == 1
     assert "python3 -m venv .venv" in calls
     assert "venv-pip install -r requirements.txt" in calls
-    assert "venv-python main.py --version" in calls
+    assert "venv-python k8s-quest.py --version" in calls
     assert any(c.startswith("kubectl KUBECONFIG=") and c.endswith("get nodes") for c in calls)
     assert "k8s-quest 1.1-beta" in result.stdout
 
@@ -203,7 +203,7 @@ def test_a_successful_setup_ends_with_how_to_start_the_game(mac):
     result = mac.run("--yes")
 
     assert "source .venv/bin/activate" in result.stdout
-    assert "python main.py" in result.stdout.split("==> Checking the game and the cluster")[-1]
+    assert "python k8s-quest.py" in result.stdout.split("==> Checking the game and the cluster")[-1]
 
 
 def test_uninstall_keeps_a_kubeconfig_line_the_learner_wrote_by_hand(mac):

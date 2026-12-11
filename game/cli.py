@@ -1,13 +1,12 @@
-#!/usr/bin/env python3
 """k8s-quest — a terminal-based CKA/CKAD trainer that runs against a real
 k0s cluster and checks your work by inspecting live cluster state.
 
 Usage:
-    python main.py                 # normal play
-    python main.py --reset-progress
-    python main.py --kubeconfig ~/.kube/other.config
-    python main.py --no-animations # no Launch teaser, Reward Scenes or Milestone celebrations
-    python main.py status [--track cka] [--not-mastered]
+    python k8s-quest.py                 # normal play
+    python k8s-quest.py --reset-progress
+    python k8s-quest.py --kubeconfig ~/.kube/other.config
+    python k8s-quest.py --no-animations # no Launch teaser, Reward Scenes or Milestone celebrations
+    python k8s-quest.py status [--track cka] [--not-mastered]
                                    # print the Review table and exit
 """
 import argparse
@@ -29,7 +28,7 @@ from game.rewards import (
 )
 from game.validator import Validator
 
-CONTENT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "content")
+CONTENT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "content")
 GAME_NAMESPACE = "game-lab"
 
 # The Story whose Chapters play as Rewards after a pass; set up by

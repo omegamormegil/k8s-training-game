@@ -1,5 +1,5 @@
 """All terminal rendering lives here, built on `rich`. Kept separate from
-game flow logic (main.py) so the presentation layer can be swapped later
+game flow logic (game/cli.py) so the presentation layer can be swapped later
 (e.g. a curses or web front-end) without touching game rules.
 """
 import os

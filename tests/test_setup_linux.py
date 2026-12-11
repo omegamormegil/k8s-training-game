@@ -107,7 +107,7 @@ def test_one_command_sets_up_a_linux_machine(linux):
     assert linux.profile().count(EXPORT_LINE) == 1
     assert "python3 -m venv .venv" in calls
     assert "venv-pip install -r requirements.txt" in calls
-    assert "venv-python main.py --version" in calls
+    assert "venv-python k8s-quest.py --version" in calls
     assert any(c.startswith("kubectl KUBECONFIG=") and c.endswith("get nodes") for c in calls)
     assert "k8s-quest is ready" in result.stdout
 
@@ -258,7 +258,7 @@ def test_a_successful_setup_ends_with_how_to_start_the_game(linux):
     result = linux.run("--yes")
 
     assert "source .venv/bin/activate" in result.stdout
-    assert "python main.py" in result.stdout.split("==> Checking the game and the cluster")[-1]
+    assert "python k8s-quest.py" in result.stdout.split("==> Checking the game and the cluster")[-1]
 
 
 def test_uninstall_reverses_what_setup_did(linux):

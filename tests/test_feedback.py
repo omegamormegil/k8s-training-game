@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-import main
+from game import cli
 from game import __version__, ui
 from game.feedback import Feedback, FeedbackLog
 from game.models import Competency, Domain, Exercise, Track
@@ -132,8 +132,8 @@ def play(monkeypatch, tmp_path, keys, feedback_answers, next_answers=(), feedbac
     progress = ProgressTracker(str(tmp_path / "progress.json"))
     keys, feedback_answers, next_answers = iter(keys), iter(feedback_answers), iter(next_answers)
     shown, warned = [], []
-    monkeypatch.setattr(main, "feedback", feedback_log or log(tmp_path))
-    monkeypatch.setattr(main, "rewards", None)
+    monkeypatch.setattr(cli, "feedback", feedback_log or log(tmp_path))
+    monkeypatch.setattr(cli, "rewards", None)
     monkeypatch.setattr(ui, "prompt", lambda *_args, **_kwargs: next(keys))
     monkeypatch.setattr(ui, "prompt_next_exercise", lambda has_next: next(next_answers))
     monkeypatch.setattr(ui, "ask_feedback", lambda: next(feedback_answers))
@@ -142,7 +142,7 @@ def play(monkeypatch, tmp_path, keys, feedback_answers, next_answers=(), feedbac
     monkeypatch.setattr(ui, "info", shown.append)
     monkeypatch.setattr(ui, "warn", warned.append)
     play.warned = warned
-    result = main.run_exercise(EXERCISE, FakeCluster(), PassingValidator(), progress, has_next=True)
+    result = cli.run_exercise(EXERCISE, FakeCluster(), PassingValidator(), progress, has_next=True)
     return result, tmp_path / "feedback.md", shown
 
 
@@ -183,10 +183,10 @@ def test_feedback_that_cant_be_saved_warns_and_play_carries_on(tmp_path, monkeyp
 
 def test_with_feedback_not_set_up_f_just_says_so(tmp_path, monkeypatch):
     warned = []
-    monkeypatch.setattr(main, "feedback", None)
+    monkeypatch.setattr(cli, "feedback", None)
     monkeypatch.setattr(ui, "ask_feedback", lambda: pytest.fail("asked for feedback"))
     monkeypatch.setattr(ui, "warn", warned.append)
-    main.leave_feedback(EXERCISE, ProgressTracker(str(tmp_path / "progress.json")))
+    cli.leave_feedback(EXERCISE, ProgressTracker(str(tmp_path / "progress.json")))
     assert warned == ["Feedback is off."]
 
 
