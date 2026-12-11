@@ -210,8 +210,6 @@ competencies:
         docs:
           - title: "Backing up an etcd cluster"
             url: https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/#backing-up-an-etcd-cluster
-          - title: "k0s: back up a node locally"
-            url: https://docs.k0sproject.io/stable/backup/#backuprestore-a-k0s-node-locally
         setup:
           # start from a fresh member, with no snapshot left by an earlier Attempt
           - "kubectl delete pod etcd-lab -n game-lab --ignore-not-found"
@@ -271,8 +269,6 @@ competencies:
         docs:
           - title: "Restoring an etcd cluster"
             url: https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/#restoring-an-etcd-cluster
-          - title: "k0s: restore a node locally"
-            url: https://docs.k0sproject.io/stable/backup/#restore-local
         setup:
           # start from a fresh member, with no restore left by an earlier Attempt
           - "kubectl delete pod etcd-lab -n game-lab --ignore-not-found"
