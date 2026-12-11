@@ -335,7 +335,7 @@ In-game, at an exercise screen:
 | Key | Action |
 |-----|--------|
 | `c` | Run the checks for this exercise against your live cluster |
-| `h` | Show the next hint straight away (an attempt that reveals any hint can't be Mastered) |
+| `h` | Reveal the next hint straight away (the legend shows which, e.g. `h next hint (2/4)`, and `h hints: all 4 shown` after the last); an attempt that reveals any hint can't be Mastered. Revealed hints stay on the exercise screen |
 | `r` | Reset this exercise (runs its cleanup commands, then its setup commands, and starts a new attempt with no hints revealed; your Completion level is kept) |
 | `a` | Reattempt a completed exercise (only once the current attempt has passed): after you confirm, it resets the exercise the same way as `r` so you start from scratch with no hints revealed, to try for a better Completion level; your best level is kept |
 | `f` | Leave feedback on this exercise (see [Feedback](#feedback)) |
@@ -351,8 +351,12 @@ That prompt also offers `f` to leave feedback; afterwards the same prompt comes 
 An attempt starts the first time you open an exercise and again whenever
 you reset it with `r` or Reattempt it with `a`. Only then do the exercise's setup commands run, so
 leaving and re-opening an exercise — mid-attempt or after passing — keeps
-whatever you changed in the cluster. Hints you reveal are remembered for the
-rest of the attempt, even if you leave and come back. Once an attempt has passed, checking
+whatever you changed in the cluster. Hints you reveal stay on the exercise
+screen, in order, below the prompt, for the rest of the attempt: pressing `h`
+goes straight back to the prompt, and they are still there after a failed
+check, or if you leave and come back. A failed check's results stay on screen
+under them until your next key. Moving to another exercise, or a reset or
+Reattempt (which start a new attempt), clears them. Once an attempt has passed, checking
 again won't change its level. The exercise screen then shows your best level
 and offers `a` to Reattempt: to master an exercise you passed with hints,
 Reattempt it and pass without revealing any. A Reattempt never lowers your

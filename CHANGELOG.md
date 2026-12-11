@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Hints stay on the Exercise screen: `h` no longer stops on "press enter", and
+  every hint revealed in the Attempt is shown under the prompt (and docs
+  links) until you move to another Exercise or reset or Reattempt. The key
+  legend shows the next hint (`h next hint (2/4)`). A failed check's results
+  stay on screen with them rather than waiting for Enter, and so does the
+  warning for an unrecognized key.
 - `h` shows the first hint of an attempt straight away; it no longer asks you
   to confirm first.
 - An Exercise can link the section of the official docs it practises (the
