@@ -109,7 +109,7 @@ competencies:
         checks:
           # fails ("Connection refused") until the Service's targetPort reaches nginx
           - type: command_output_contains
-            command: "kubectl run tmp-curl-check --image=busybox:1.36 -n game-lab --rm --restart=Never --command --timeout=30s -- wget -qO- http://backend.game-lab.svc.cluster.local"
+            command: "kubectl run tmp-curl-check --image=busybox:1.36 -n game-lab -i --rm --restart=Never --command --timeout=30s -- wget -qO- -T 5 http://backend.game-lab.svc.cluster.local"
             expected: "nginx"
           - type: jsonpath_equals
             kind: service
