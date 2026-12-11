@@ -1,10 +1,14 @@
 """Content checks: every Track and Exercise in content/ must be well-formed."""
+import io
 import os
 
 import pytest
 import yaml
+from rich.console import Console
 
+from game import ui
 from game.content_loader import find_content_problems, load_all_tracks
+from game.models import DocLink, Exercise
 
 CONTENT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "content")
 
@@ -293,3 +297,156 @@ def test_reports_any_hint_written_with_a_folded_scalar(tmp_path):
     write_track(tmp_path, "fixture")
     (tmp_path / "fixture" / "fixture-domain.yaml").write_text(domain)
     assert find_content_problems(load_all_tracks(str(tmp_path))) == [f"multi-line: hint 2 {FOLDED_HINT}"]
+
+
+DEPLOY_DOCS = "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#creating-a-deployment"
+K0S_DOCS = "https://docs.k0sproject.io/stable/backup/#restore"
+
+
+def test_loads_docs_links_with_and_without_a_title(tmp_path):
+    docs = [{"title": "Creating a Deployment", "url": DEPLOY_DOCS}, {"url": K0S_DOCS}]
+    tracks = load_fixture(tmp_path, {**exercise("linked"), "docs": docs}, exercise("plain"))
+    linked, plain = tracks[0].all_exercises()
+    assert linked.docs == [DocLink(url=DEPLOY_DOCS, title="Creating a Deployment"), DocLink(url=K0S_DOCS)]
+    assert plain.docs == []
+    assert find_content_problems(tracks) == []
+
+
+def test_exercise_screen_shows_each_docs_link_under_its_title_with_the_url_alongside(monkeypatch):
+    linked = Exercise(id="linked", prompt="Do it.", docs=[DocLink(url=DEPLOY_DOCS, title="Creating a Deployment"),
+                                                          DocLink(url=K0S_DOCS)])
+    with ui.console.capture() as captured:
+        ui.exercise_screen(linked)
+    out = captured.get()
+    assert "Docs: Creating a Deployment" in out
+    assert DEPLOY_DOCS in out
+    assert K0S_DOCS in out
+    assert out.index("Docs: Creating a Deployment") < out.index("Work in your own terminal")
+
+
+def test_exercise_screen_makes_the_title_a_terminal_hyperlink(monkeypatch):
+    # Rich only writes the OSC 8 hyperlink escape to a terminal, so render to one
+    out = io.StringIO()
+    monkeypatch.setattr(ui, "console", Console(file=out, force_terminal=True, width=200))
+    ui.exercise_screen(Exercise(id="linked", prompt="Do it.", docs=[DocLink(url=DEPLOY_DOCS, title="Creating a Deployment")]))
+    assert f"\x1b]8;id=" in out.getvalue() and DEPLOY_DOCS in out.getvalue()
+
+
+def test_exercise_screen_uses_the_url_as_the_link_text_without_a_title(monkeypatch):
+    out = io.StringIO()
+    monkeypatch.setattr(ui, "console", Console(file=out, width=200))
+    ui.exercise_screen(Exercise(id="untitled", prompt="Do it.", docs=[DocLink(url=K0S_DOCS)]))
+    assert out.getvalue().count(K0S_DOCS) == 1
+
+
+def test_exercise_screen_shows_no_docs_line_without_links(monkeypatch):
+    out = io.StringIO()
+    monkeypatch.setattr(ui, "console", Console(file=out, width=200))
+    ui.exercise_screen(Exercise(id="bare", prompt="Do it."))
+    assert "Docs:" not in out.getvalue()
+
+
+# Docs links: the exam allows kubernetes.io/docs, so an Exercise links the
+# section it practises, not the portal. Checked against the raw YAML, since
+# the loader drops keys it doesn't know and a typo in one would go unnoticed.
+def bundled_docs_links():
+    """(exercise id, link as written in the YAML) for every docs link in content/."""
+    found = []
+    for track in sorted(os.listdir(CONTENT_DIR)):
+        track_dir = os.path.join(CONTENT_DIR, track)
+        if not os.path.isdir(track_dir):
+            continue
+        for fname in sorted(os.listdir(track_dir)):
+            if fname == "track.yaml" or not fname.endswith((".yaml", ".yml")):
+                continue
+            with open(os.path.join(track_dir, fname)) as f:
+                data = yaml.safe_load(f) or {}
+            for comp in data.get("competencies", []):
+                for ex in comp.get("exercises", []):
+                    for link in ex.get("docs") or []:
+                        found.append((ex["id"], link))
+    return found
+
+
+DOCS_SITES = ("https://kubernetes.io/docs/", "https://docs.k0sproject.io/")
+PORTAL_PAGES = ("https://kubernetes.io/docs", "https://kubernetes.io/docs/home", "https://docs.k0sproject.io")
+DOCS_LINK_KEYS = {"url", "title"}
+
+
+def docs_link_problems(link):
+    """Problems with one docs link as written in the YAML, phrased to follow
+    'docs link' (empty if the link is fine)."""
+    if not isinstance(link, dict):
+        return ["must be a mapping with a 'url' and an optional 'title'"]
+    problems = [f"has unknown field {key!r}" for key in link if key not in DOCS_LINK_KEYS]
+    url = link.get("url")
+    if not isinstance(url, str) or not url:
+        return problems + ["has no 'url'"]
+    if "title" in link and not (isinstance(link["title"], str) and link["title"].strip()):
+        problems.append("has a 'title' that isn't a non-empty string")
+    return problems + _docs_url_problems(url)
+
+
+def _docs_url_problems(url):
+    if not url.startswith("https://"):
+        return ["must be an https:// URL"]
+    page, _, anchor = url.partition("#")
+    if not page.startswith(DOCS_SITES):
+        return [f"must be on an allowed docs site: {' or '.join(DOCS_SITES)}"]
+    if page.rstrip("/") in PORTAL_PAGES:
+        return ["must link a section of the docs, not the portal's home page"]
+    if page.startswith("https://kubernetes.io/") and not anchor:
+        return ["must include a #anchor for the section on kubernetes.io"]
+    return []
+
+
+GOOD_DOCS_LINKS = [
+    {"title": "Creating a Deployment", "url": DEPLOY_DOCS},
+    {"url": "https://kubernetes.io/docs/reference/kubectl/quick-reference/#creating-objects"},
+    {"title": "Restoring etcd", "url": K0S_DOCS},
+    {"title": "k0s documentation", "url": "https://docs.k0sproject.io/stable/"},
+]
+BAD_DOCS_LINKS = [
+    ({"url": "http://kubernetes.io/docs/concepts/workloads/controllers/deployment/#creating-a-deployment"}, "https://"),
+    ({"url": "https://example.com/docs/#creating-a-deployment"}, "allowed docs site"),
+    ({"url": "https://kubernetes.io.example.com/docs/concepts/#x"}, "allowed docs site"),
+    ({"url": "https://kubernetes.io/docs/"}, "portal"),
+    ({"url": "https://kubernetes.io/docs/home/"}, "portal"),
+    ({"url": "https://kubernetes.io/docs/home/#creating-a-deployment"}, "portal"),
+    ({"url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/"}, "#anchor"),
+    ({"url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#"}, "#anchor"),
+    ({"url": "https://docs.k0sproject.io/"}, "portal"),
+    ({"url": "https://docs.k0sproject.io/#restore"}, "portal"),
+    ({"title": "No URL"}, "no 'url'"),
+    ({"url": ""}, "no 'url'"),
+    ({"url": K0S_DOCS, "tittle": "Typo"}, "unknown field 'tittle'"),
+    ({"url": K0S_DOCS, "title": ""}, "non-empty string"),
+    ({"url": K0S_DOCS, "title": "   "}, "non-empty string"),
+    ({"url": K0S_DOCS, "title": None}, "non-empty string"),
+    ("https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#x", "mapping"),
+]
+
+
+@pytest.mark.parametrize("link", GOOD_DOCS_LINKS)
+def test_accepts_docs_links_to_a_section(link):
+    assert docs_link_problems(link) == []
+
+
+@pytest.mark.parametrize("link, problem", BAD_DOCS_LINKS)
+def test_rejects_docs_links_that_break_the_rules(link, problem):
+    assert any(problem in p for p in docs_link_problems(link)), docs_link_problems(link)
+
+
+def test_docs_links_in_content_point_at_allowed_sections():
+    problems = [
+        f"{exercise_id}: docs link {problem}"
+        for exercise_id, link in bundled_docs_links()
+        for problem in docs_link_problems(link)
+    ]
+    assert problems == []
+
+
+@pytest.mark.xfail(reason="#61: links are added in step 2", strict=False)
+def test_every_exercise_links_to_the_docs():
+    missing = [e.id for track in load_all_tracks(CONTENT_DIR) for e in track.all_exercises() if not e.docs]
+    assert missing == []

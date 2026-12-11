@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- An Exercise can link the section of the official docs it practises (the
+  `docs:` field). The Exercise screen shows the link, clickable where the
+  terminal supports it, with the URL alongside. The content tests check each
+  link, and `K8S_QUEST_CHECK_LINKS=1` checks that the anchors still exist.
 - The game always plays against its own kubeconfig, now
   `~/.kube/k8s-quest.config` (it still finds `~/.kube/k0s.config` from older
   installs), or the one given with `--kubeconfig`. An exported `KUBECONFIG`

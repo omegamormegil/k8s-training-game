@@ -6,7 +6,7 @@ from typing import Dict, List, Set
 
 import yaml
 
-from .models import HINT_LADDER, Competency, Domain, Exercise, Track
+from .models import HINT_LADDER, Competency, Domain, DocLink, Exercise, Track
 from .validator import check_fields, known_check_types
 
 HINT_LADDER_LENGTH = len(HINT_LADDER)
@@ -41,6 +41,7 @@ def load_domain(path: str) -> Domain:
                     exam_tip=(e.get("exam_tip") or "").strip(),
                     needs_no_cleanup=needs_no_cleanup,
                     folded_hints=folded.get(e["id"], []),
+                    docs=[DocLink(url=d.get("url", ""), title=(d.get("title") or "").strip()) for d in e.get("docs") or []],
                 )
             )
         competencies.append(Competency(id=comp["id"], title=comp["title"], exercises=exercises))

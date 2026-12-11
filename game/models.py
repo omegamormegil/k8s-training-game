@@ -14,6 +14,12 @@ HINT_LADDER = ("Concept", "Discovery nudge", "Partial answer", "Full answer")
 
 
 @dataclass
+class DocLink:
+    url: str
+    title: str = ""     # shown as the link text; the URL is shown when empty
+
+
+@dataclass
 class Exercise:
     id: str
     prompt: str
@@ -24,6 +30,7 @@ class Exercise:
     exam_tip: str = ""
     needs_no_cleanup: bool = False   # declared 'cleanup: none': the exercise only reads cluster state
     folded_hints: List[int] = field(default_factory=list)  # hints written with '>' in the YAML (numbered from 1)
+    docs: List[DocLink] = field(default_factory=list)  # the official docs section(s) this Exercise practises
 
 
 @dataclass

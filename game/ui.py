@@ -14,11 +14,12 @@ from rich.live import Live
 from rich.padding import Padding
 from rich.panel import Panel
 from rich.progress import BarColumn, Progress, TextColumn
+from rich.style import Style
 from rich.table import Table
 from rich.text import Text
 
 from .feedback import Feedback
-from .models import Competency, Domain, Exercise, Track
+from .models import Competency, Domain, DocLink, Exercise, Track
 from .progress import ASSISTED, LEVEL_NAMES, MASTERED, NOT_COMPLETED, LevelCounts, ProgressTracker, hint_level_name
 from .review import ReviewEntry
 from .rewards import CANVAS_WIDTH, MAX_REWARD_SECONDS, Pixels, PoolScene, Reward
@@ -255,6 +256,17 @@ def review_screen(entries: List[ReviewEntry], progress: ProgressTracker, not_mas
     )
 
 
+def show_docs_link(link: DocLink) -> None:
+    """One docs link: its title as a terminal hyperlink, then the plain URL
+    dimmed so it can be copied where hyperlinks aren't supported. Without a
+    title the URL is the link text, so it isn't repeated."""
+    if link.title:
+        line = Text.assemble("Docs: ", (link.title, Style(link=link.url)), ("  " + link.url, "dim"))
+    else:
+        line = Text.assemble("Docs: ", (link.url, Style(link=link.url)))
+    console.print(line, soft_wrap=True)
+
+
 def exercise_screen(exercise: Exercise, namespace_hint: Optional[str] = None, passed: bool = False) -> None:
     """The Exercise and its key legend. A passed Attempt adds the Reattempt
     key (a)."""
@@ -262,6 +274,8 @@ def exercise_screen(exercise: Exercise, namespace_hint: Optional[str] = None, pa
     if namespace_hint:
         body += f"\n\n[dim]Target namespace (unless stated otherwise): {namespace_hint}[/dim]"
     console.print(Panel(body, title=f"Exercise {exercise.id}", border_style="blue"))
+    for link in exercise.docs:
+        show_docs_link(link)
     reattempt = "[bold]a[/bold]ttempt again   " if passed else ""
     console.print(
         "[dim]Work in your own terminal against the cluster, then come back here.[/dim]\n"

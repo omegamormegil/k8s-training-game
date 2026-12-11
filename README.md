@@ -528,6 +528,36 @@ Two rules follow:
   cleanup: none
   ```
 
+### Linking to the docs
+
+An Exercise can link the section of the official docs it practises, with a
+`docs:` field. The CKA and CKAD exams let candidates use kubernetes.io/docs,
+so practise finding the answer there. Link the section, not the portal:
+
+```yaml
+  docs:
+    - title: "Creating a Deployment"
+      url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#creating-a-deployment
+```
+
+The Exercise screen shows each link under the prompt: the title is a
+clickable link where the terminal supports it, and the URL follows it so it
+can be copied. `title` is optional (the URL is shown when it's left out).
+Only `url` and `title` are allowed. The content tests check that:
+
+- the URL is `https://` and on `https://kubernetes.io/docs/` or
+  `https://docs.k0sproject.io/`;
+- it isn't a portal page (`/docs/`, `/docs/home/` or the k0s home page),
+  and a kubernetes.io link has a `#anchor` naming the section.
+
+Links also need to still work. The link check fetches every docs link in
+`content/` and confirms its `#anchor` is on the page. It needs the network,
+so it's off by default:
+
+```bash
+K8S_QUEST_CHECK_LINKS=1 python -m pytest tests/test_docs_links.py
+```
+
 ### Adding a Track
 
 A Track is a folder under `content/`; no Python changes are needed. Create
