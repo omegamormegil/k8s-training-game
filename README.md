@@ -1,6 +1,6 @@
 # k8s-quest
 
-**Version:** 1.2 (beta)
+**Version:** 1.3 (beta)
 
 A terminal-based learning game that teaches Kubernetes command-line skills by
 walking you through the CKA and CKAD exam curricula, exercise by exercise — against a
@@ -231,7 +231,7 @@ pip install -r requirements.txt
 ### 5. Start the game
 
 ```bash
-python k8s-quest.py --version         # prints: k8s-quest 1.2-beta
+python k8s-quest.py --version         # prints: k8s-quest 1.3-beta
 python k8s-quest.py
 ```
 

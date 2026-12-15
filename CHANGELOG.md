@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.3 (beta)
+
+Reattempts that can't be replayed from terminal history, hints that stay on
+screen, links to the official docs, and the game's own kubeconfig. Still in
+beta until the public release.
 
 - The game is now started with `python k8s-quest.py` (it was `python main.py`).
   There is no `main.py` any more: if you already have a checkout, just use
