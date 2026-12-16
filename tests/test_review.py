@@ -309,6 +309,7 @@ def run_main_menu(monkeypatch, *keys):
     monkeypatch.setattr(cli, "ProgressTracker", lambda: None)
     monkeypatch.setattr(cli, "load_all_tracks", lambda _dir: tracks())
     monkeypatch.setattr(cli, "ClusterClient", Cluster)
+    monkeypatch.setattr(cli, "start_stopped_vm", lambda *_a: False)
     monkeypatch.setattr(cli, "run_diagnostics", lambda _cluster: [])
     monkeypatch.setattr(cli, "is_connected", lambda _diag: True)
     monkeypatch.setattr(cli, "run_track", lambda track, *_a: opened.append(track.id))

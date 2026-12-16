@@ -9,10 +9,14 @@ import os
 import platform
 import shutil
 import subprocess
+import time
 from dataclasses import dataclass
-from typing import List, Optional
+from typing import Callable, List, Optional
 
 from .cluster import GAME_KUBECONFIG, ClusterClient
+
+# The Lima VM setup creates on macOS to run the practice cluster.
+LIMA_INSTANCE = "k0s"
 
 
 @dataclass
@@ -40,6 +44,34 @@ def _lima_instance_status(instance_name: str) -> Optional[str]:
     except Exception:  # noqa: BLE001
         pass
     return None
+
+
+def start_stopped_vm(cluster: ClusterClient, announce: Callable[[str], None], timeout: float = 240,
+                     poll_seconds: float = 3) -> bool:
+    """On macOS, starts the practice cluster's Lima VM when it is stopped
+    (after a reboot, say) and the cluster can't be reached, then waits up to
+    `timeout` seconds for a Ready node. Returns whether it got one; when it
+    didn't, the startup diagnostics say what to do. Linux and WSL need none
+    of this: k0s starts at boot."""
+    if platform.system() != "Darwin" or shutil.which("limactl") is None:
+        return False
+    status = _lima_instance_status(LIMA_INSTANCE)
+    if status is None or status.lower() == "running" or cluster.check_connection():
+        return False
+    announce("Starting the cluster VM…")
+    deadline = time.monotonic() + timeout
+    try:
+        started = subprocess.run(["limactl", "start", LIMA_INSTANCE], capture_output=True, text=True, timeout=timeout)
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    if started.returncode != 0:
+        return False
+    while True:
+        if cluster.check_connection() and _ready_node(cluster.get_nodes_summary()):
+            return True
+        if time.monotonic() >= deadline:
+            return False
+        time.sleep(poll_seconds)
 
 
 def run_diagnostics(cluster: ClusterClient) -> List[DiagnosticResult]:
@@ -98,12 +130,14 @@ def run_diagnostics(cluster: ClusterClient) -> List[DiagnosticResult]:
     else:
         fix_lines = []
         if is_mac and shutil.which("limactl"):
-            status = _lima_instance_status("k0s")
+            status = _lima_instance_status(LIMA_INSTANCE)
             if status and status.lower() != "running":
-                fix_lines.append(f"Your Lima VM 'k0s' is currently '{status}'. Start it with:\n    limactl start k0s")
+                fix_lines.append(
+                    f"Your Lima VM '{LIMA_INSTANCE}' is currently '{status}'. Start it with:\n    limactl start {LIMA_INSTANCE}"
+                )
             elif status is None:
                 fix_lines.append(
-                    "No Lima instance named 'k0s' was found. List your VMs with "
+                    f"No Lima instance named '{LIMA_INSTANCE}' was found. List your VMs with "
                     "'limactl list', then start the right one with 'limactl start <name>'."
                 )
         if not fix_lines:
@@ -118,9 +152,9 @@ def run_diagnostics(cluster: ClusterClient) -> List[DiagnosticResult]:
 
     # 5. at least one node is Ready
     nodes_output = cluster.get_nodes_summary()
-    ready_lines = [line for line in nodes_output.strip().splitlines() if _node_is_ready(line)]
-    if ready_lines:
-        results.append(DiagnosticResult(True, "node Ready", ready_lines[0]))
+    ready_line = _ready_node(nodes_output)
+    if ready_line:
+        results.append(DiagnosticResult(True, "node Ready", ready_line))
     else:
         results.append(
             DiagnosticResult(
@@ -161,6 +195,12 @@ def _shell_kubectl_check(cluster: ClusterClient) -> DiagnosticResult:
         False, label, detail,
         f"Point kubectl at the game's cluster in every terminal you play in:\n    export KUBECONFIG={path}",
     )
+
+
+def _ready_node(nodes_output: str) -> Optional[str]:
+    """The first Ready node's line in `kubectl get nodes --no-headers`
+    output, or None."""
+    return next((line for line in nodes_output.strip().splitlines() if _node_is_ready(line)), None)
 
 
 def _node_is_ready(line: str) -> bool:

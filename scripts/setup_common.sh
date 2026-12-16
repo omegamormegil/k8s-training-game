@@ -7,6 +7,12 @@ EXPORT_LINE='export KUBECONFIG=$HOME/.kube/k8s-quest.config'
 # What setup wrote before 1.3, when the game's kubeconfig was k0s.config.
 OLD_EXPORT_LINE='export KUBECONFIG=$HOME/.kube/k0s.config'
 PROFILE_MARKER="# Added by k8s-quest setup"
+# The k8s-quest command: a link to this checkout's launcher, in a folder
+# setup puts on PATH.
+LOCAL_BIN="$HOME/.local/bin"
+LAUNCHER="$REPO_DIR/k8s-quest.py"
+LAUNCHER_LINK="$LOCAL_BIN/k8s-quest"
+PATH_LINE='export PATH="$HOME/.local/bin:$PATH"'
 PYTHON=python3
 
 ASSUME_YES=0
@@ -87,6 +93,30 @@ remove_from_profile() {
     rm -f "$tmp"
 }
 
+# The launcher finds the checkout's venv itself, so the link works from any
+# folder. A link to another checkout is replaced; anything else is left.
+link_launcher() {
+    if [ -e "$LAUNCHER_LINK" ] && [ ! -L "$LAUNCHER_LINK" ]; then
+        stop "$LAUNCHER_LINK is there but isn't setup's link to the game. Move it aside."
+    fi
+    chmod +x "$LAUNCHER"
+    mkdir -p "$LOCAL_BIN"
+    ln -sfn "$LAUNCHER" "$LAUNCHER_LINK"
+    echo "    Linked $LAUNCHER_LINK to $LAUNCHER"
+    case ":$PATH:" in
+        *":$LOCAL_BIN:"*) echo "    $LOCAL_BIN is already on PATH" ;;
+        *) add_to_profile "$RC_FILE" "$PATH_LINE" ;;
+    esac
+}
+
+# Only a link to this checkout: another checkout's setup made any other.
+unlink_launcher() {
+    if [ -L "$LAUNCHER_LINK" ] && [ "$(readlink "$LAUNCHER_LINK")" = "$LAUNCHER" ]; then
+        rm -f "$LAUNCHER_LINK"
+        echo "    Removed $LAUNCHER_LINK"
+    fi
+}
+
 # A new cluster's API server and node take a minute or two to come up.
 wait_for_ready_node() {
     local attempt
@@ -115,18 +145,21 @@ finish_setup() {
     fi
     .venv/bin/pip install -r requirements.txt
 
+    step "Putting the k8s-quest command on your PATH"
+    link_launcher
+
     step "Checking the game and the cluster"
     .venv/bin/python k8s-quest.py --version
     kubectl get nodes
 
     echo ""
     echo "============================================================"
-    echo " k8s-quest is ready. Open a new terminal (so KUBECONFIG is"
-    echo " set), then start the game:"
+    echo " k8s-quest is ready. Open a new terminal (so KUBECONFIG and"
+    echo " PATH are set), then start the game from any folder:"
     echo ""
-    echo "     cd $REPO_DIR"
-    echo "     source .venv/bin/activate"
-    echo "     python k8s-quest.py"
+    echo "     k8s-quest"
+    echo ""
+    echo " or, from $REPO_DIR:  ./k8s-quest.py"
     echo ""
     echo " $1"
     echo "============================================================"

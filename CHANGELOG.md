@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+- One command starts the game: `k8s-quest`, from any folder. Setup links
+  `~/.local/bin/k8s-quest` to the game and adds `~/.local/bin` to your shell
+  profile's `PATH` if it isn't on it; re-run `./setup.sh` (or `setup.ps1` on
+  Windows) to get it. `./setup.sh --uninstall` removes the link and the line.
+- The game finds its own virtual environment: `./k8s-quest.py` and
+  `python3 k8s-quest.py` work without `source .venv/bin/activate`. Without a
+  `.venv` it says to run `./setup.sh`.
+- On macOS the game starts the `k0s` VM when it's stopped (after a reboot,
+  say) and waits for the node to be Ready, so `limactl start k0s` is no
+  longer needed first. If the VM doesn't start, the startup checks say how
+  to start it by hand (#64).
+
 ## 1.3 (beta)
 
 Reattempts that can't be replayed from terminal history, hints that stay on

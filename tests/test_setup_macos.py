@@ -8,7 +8,7 @@ import sys
 
 import pytest
 
-from tests.fake_machine import COMMON_STUBS, EXPORT_LINE, OLD_EXPORT_LINE, PROFILE_MARKER, FakeMachine
+from tests.fake_machine import COMMON_STUBS, EXPORT_LINE, OLD_EXPORT_LINE, PATH_LINE, PROFILE_MARKER, FakeMachine
 
 pytestmark = pytest.mark.skipif(sys.platform == "win32", reason="the macOS installer is a bash script")
 
@@ -202,8 +202,57 @@ def test_declining_uninstall_changes_nothing(mac):
 def test_a_successful_setup_ends_with_how_to_start_the_game(mac):
     result = mac.run("--yes")
 
-    assert "source .venv/bin/activate" in result.stdout
-    assert "python k8s-quest.py" in result.stdout.split("==> Checking the game and the cluster")[-1]
+    closing = result.stdout.split("==> Checking the game and the cluster")[-1]
+    assert "k8s-quest" in closing
+    assert "./k8s-quest.py" in closing
+    assert "source .venv/bin/activate" not in closing
+    assert "limactl start" not in closing
+
+
+def test_setup_puts_k8s_quest_on_the_path(mac):
+    assert mac.run("--yes").returncode == 0
+
+    link = mac.home / ".local" / "bin" / "k8s-quest"
+    assert os.readlink(link) == str(mac.repo / "k8s-quest.py")
+    assert mac.profile().count(PATH_LINE) == 1
+
+
+def test_rerunning_keeps_one_link_and_one_path_line(mac):
+    assert mac.run("--yes").returncode == 0
+
+    assert mac.run("--yes").returncode == 0
+
+    assert os.readlink(mac.home / ".local" / "bin" / "k8s-quest") == str(mac.repo / "k8s-quest.py")
+    assert mac.profile().count(PATH_LINE) == 1
+
+
+def test_a_path_that_already_has_local_bin_is_left_as_it_is(mac):
+    local_bin = mac.home / ".local" / "bin"
+
+    assert mac.run("--yes", PATH=f"{local_bin}:{mac.local_bin}:{mac.bin}:{mac.core}").returncode == 0
+
+    assert (local_bin / "k8s-quest").is_symlink()
+    assert PATH_LINE not in mac.profile()
+
+
+def test_uninstall_removes_the_link(mac):
+    assert mac.run("--yes").returncode == 0
+    assert (mac.home / ".local" / "bin" / "k8s-quest").is_symlink()
+
+    assert mac.run("--uninstall", answers="y\n").returncode == 0
+
+    assert not os.path.lexists(mac.home / ".local" / "bin" / "k8s-quest")
+
+
+def test_uninstall_keeps_a_link_to_another_checkout(mac, tmp_path):
+    assert mac.run("--yes").returncode == 0
+    link = mac.home / ".local" / "bin" / "k8s-quest"
+    link.unlink()
+    os.symlink(tmp_path / "other" / "k8s-quest.py", link)
+
+    assert mac.run("--uninstall", answers="y\n").returncode == 0
+
+    assert os.readlink(link) == str(tmp_path / "other" / "k8s-quest.py")
 
 
 def test_uninstall_keeps_a_kubeconfig_line_the_learner_wrote_by_hand(mac):
@@ -212,7 +261,7 @@ def test_uninstall_keeps_a_kubeconfig_line_the_learner_wrote_by_hand(mac):
 
     assert mac.run("--uninstall", answers="y\n").returncode == 0
 
-    assert mac.profile() == EXPORT_LINE + "\n"
+    assert mac.profile().strip() == EXPORT_LINE
 
 
 def test_uninstall_asks_separately_before_deleting_a_vm_setup_did_not_create(mac):

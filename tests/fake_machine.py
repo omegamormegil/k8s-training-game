@@ -17,12 +17,14 @@ EXPORT_LINE = "export KUBECONFIG=$HOME/.kube/k8s-quest.config"
 # The line setup wrote before the kubeconfig was renamed, under its marker.
 OLD_EXPORT_LINE = "export KUBECONFIG=$HOME/.kube/k0s.config"
 PROFILE_MARKER = "# Added by k8s-quest setup"
+# Puts ~/.local/bin, where setup links k8s-quest, on PATH.
+PATH_LINE = 'export PATH="$HOME/.local/bin:$PATH"'
 
 # The only real commands on the fake machine's PATH, so a test never finds the
 # real git, python3, brew or kubectl of the machine running it.
 CORE_UTILS = (
-    "awk", "bash", "basename", "cat", "chmod", "cmp", "cp", "cut", "dirname", "env", "grep", "id",
-    "mkdir", "mktemp", "mv", "rm", "seq", "sh", "sha256sum", "touch", "tr",
+    "awk", "bash", "basename", "cat", "chmod", "cmp", "cp", "cut", "dirname", "env", "grep", "id", "ln",
+    "mkdir", "mktemp", "mv", "readlink", "rm", "seq", "sh", "sha256sum", "touch", "tr",
 )
 
 PRELUDE = """#!/bin/bash
@@ -122,6 +124,7 @@ class FakeMachine:
         shutil.copy(os.path.join(ROOT, "setup.sh"), self.repo / "setup.sh")
         shutil.copytree(os.path.join(ROOT, "scripts"), self.repo / "scripts")
         shutil.copy(os.path.join(ROOT, "requirements.txt"), self.repo / "requirements.txt")
+        shutil.copy(os.path.join(ROOT, "k8s-quest.py"), self.repo / "k8s-quest.py")
         for name, body in self.STUBS.items():
             path = self.stubs / name
             path.write_text(PRELUDE + textwrap.dedent(body))

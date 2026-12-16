@@ -84,8 +84,11 @@ It asks before installing anything, then:
   `export KUBECONFIG=$HOME/.kube/k8s-quest.config` to your shell profile once
   (`~/.zshrc` for zsh; for bash, `~/.bash_profile` on macOS and `~/.bashrc`
   on Linux);
-- creates `.venv`, installs the Python dependencies, and finishes by running
-  `python k8s-quest.py --version` and `kubectl get nodes`.
+- creates `.venv` and installs the Python dependencies;
+- links `~/.local/bin/k8s-quest` to the game's `k8s-quest.py`, so you can
+  start it from any folder, and adds `~/.local/bin` to your shell profile's
+  `PATH` if it isn't on it already;
+- finishes by running `./k8s-quest.py --version` and `kubectl get nodes`.
 
 It is safe to re-run: it skips what is already done, and if a step fails it
 says which one and what to do next. `./setup.sh --yes` answers yes to every
@@ -122,9 +125,7 @@ shows the game's colours and pixel art best (the old console window may not),
 and start the game:
 
 ```bash
-cd ~/k8s-quest
-source .venv/bin/activate
-python k8s-quest.py
+k8s-quest
 ```
 
 k0s starts by itself each time Ubuntu starts. `setup.ps1` is safe to re-run
@@ -230,28 +231,42 @@ pip install -r requirements.txt
 
 ### 5. Start the game
 
+From the `k8s-quest` folder (there's no need to activate the venv: the game
+finds `.venv` itself):
+
 ```bash
-python k8s-quest.py --version         # prints: k8s-quest 1.3-beta
-python k8s-quest.py
+./k8s-quest.py --version         # prints: k8s-quest 1.3-beta
+./k8s-quest.py
+```
+
+To start it from any folder as `k8s-quest`, link it into a folder on your
+`PATH`, as setup does (if `~/.local/bin` isn't on your `PATH`, add
+`export PATH="$HOME/.local/bin:$PATH"` to your shell profile):
+
+```bash
+mkdir -p ~/.local/bin
+ln -s "$PWD/k8s-quest.py" ~/.local/bin/k8s-quest
 ```
 
 The game always plays against its own kubeconfig, `~/.kube/k8s-quest.config`
 (or the one you pass with `--kubeconfig`), never whatever `KUBECONFIG` points
 at, so pointing kubectl at another cluster can't point the game at it too.
 On startup it checks that `kubectl` is installed, that its kubeconfig exists,
-that the cluster answers and that the node is Ready. If anything is wrong it
-says what and how to fix it. It also checks that `kubectl` in the terminal
-you started it from reaches the same cluster, and warns you if it doesn't,
-since the commands you type there would go somewhere else.
+that the cluster answers and that the node is Ready. On macOS, if the `k0s`
+VM is stopped (after a reboot, say), it starts it and waits for the node to
+be Ready first. If anything is wrong it says what and how to fix it. It
+also checks that `kubectl` in the terminal you started it from reaches the
+same cluster, and warns you if it doesn't, since the commands you type there
+would go somewhere else.
 
 ### Each time you play
 
 ```bash
-limactl start k0s                # macOS only: start the VM if it isn't running (e.g. after a reboot)
-cd k8s-quest
-source .venv/bin/activate
-python k8s-quest.py
+k8s-quest                        # or ./k8s-quest.py from the k8s-quest folder
 ```
+
+On macOS the game starts the `k0s` VM if it isn't running (after a reboot,
+say); on Linux and WSL, k0s starts by itself at boot.
 
 When you're done on macOS, `limactl stop k0s` frees the VM's memory.
 
@@ -260,8 +275,7 @@ When you're done on macOS, `limactl stop k0s` frees the VM's memory.
 ```bash
 cd k8s-quest
 git pull
-source .venv/bin/activate
-pip install -r requirements.txt
+.venv/bin/pip install -r requirements.txt
 ```
 
 Your progress is kept in `~/.k8s_learning_game/` and survives updates.
@@ -277,8 +291,9 @@ If you used `./setup.sh`:
 It asks first, then deletes the cluster (the `k0s` VM on macOS; on Linux it
 runs `k0s reset`, after which you should reboot), asking again if the cluster
 was there before setup. It also deletes `~/.kube/k8s-quest.config`, the
-`KUBECONFIG` line setup added to your shell profile and `.venv`. The tools it
-installed (Homebrew's on macOS; the packages, kubectl and k0s on Linux) stay.
+`KUBECONFIG` and `PATH` lines setup added to your shell profile, `.venv` and
+the `~/.local/bin/k8s-quest` link (if it points at this checkout). The tools
+it installed (Homebrew's on macOS; the packages, kubectl and k0s on Linux) stay.
 
 On Windows, from PowerShell in the folder you ran setup from:
 
@@ -312,7 +327,7 @@ rm -rf k8s-quest
 ## Playing
 
 ```bash
-python k8s-quest.py
+k8s-quest
 ```
 
 The game will create a `game-lab` namespace on startup and use it as the
@@ -323,11 +338,11 @@ intentionally step outside it).
 Useful flags:
 
 ```bash
-python k8s-quest.py --kubeconfig /path/to/config   # play against another practice cluster
-python k8s-quest.py --reset-progress               # wipe saved progress (and the Story) and exit
-python k8s-quest.py --no-animations                # no Launch teaser, Reward Scenes or Milestone celebrations
-python k8s-quest.py status                         # print every exercise's Completion level and Hint level, then exit
-python k8s-quest.py status --track cka --not-mastered   # just the CKA exercises not yet Mastered
+k8s-quest --kubeconfig /path/to/config   # play against another practice cluster
+k8s-quest --reset-progress               # wipe saved progress (and the Story) and exit
+k8s-quest --no-animations                # no Launch teaser, Reward Scenes or Milestone celebrations
+k8s-quest status                         # print every exercise's Completion level and Hint level, then exit
+k8s-quest status --track cka --not-mastered   # just the CKA exercises not yet Mastered
 ```
 
 In-game, at an exercise screen:
@@ -370,7 +385,7 @@ it. Press `f` to show only the exercises not yet Mastered (and again to show
 all), or type an exercise's number to go back to it: if its attempt has
 passed, that starts a Reattempt (after the same confirmation as `a`);
 otherwise the exercise just opens. Once it passes, Enter takes you back to
-Review. `python k8s-quest.py status` prints the same
+Review. `k8s-quest status` prints the same
 table without starting the game; `--track` limits it to one Track and
 `--not-mastered` to the exercises not yet Mastered.
 
@@ -427,7 +442,7 @@ To nuke the whole lab namespace and start fresh:
 ## Architecture
 
 ```
-k8s-quest.py             # the launcher: python k8s-quest.py
+k8s-quest.py             # the launcher (setup links it as k8s-quest); re-runs itself with .venv's Python
 game/
   cli.py                  # game loop / menu navigation
   models.py               # Track / Domain / Competency / Exercise dataclasses

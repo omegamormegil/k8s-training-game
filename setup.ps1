@@ -158,9 +158,9 @@ Write-Host '============================================================'
 Write-Host " To play, open $Distro in Windows Terminal (it shows the"
 Write-Host ' game''s colours and pixel art best) and run:'
 Write-Host ''
-Write-Host '     cd ~/k8s-quest'
-Write-Host '     source .venv/bin/activate'
-Write-Host '     python k8s-quest.py'
+Write-Host '     k8s-quest'
+Write-Host ''
+Write-Host ' or, from ~/k8s-quest:  ./k8s-quest.py'
 Write-Host ''
 Write-Host " k0s starts by itself each time $Distro starts."
 Write-Host '============================================================'

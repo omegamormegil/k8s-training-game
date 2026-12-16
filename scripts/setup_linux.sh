@@ -117,8 +117,9 @@ uninstall() {
         echo "  - the k0s practice cluster (asks for sudo)"
     fi
     echo "  - $KUBECONFIG_FILE"
-    echo "  - the KUBECONFIG line setup added to your shell profile"
+    echo "  - the KUBECONFIG and PATH lines setup added to your shell profile"
     echo "  - the game's virtual environment, $REPO_DIR/.venv"
+    echo "  - the k8s-quest command, $LAUNCHER_LINK"
     if ! ask "Remove them?"; then
         echo "Nothing removed."
         return 0
@@ -131,11 +132,12 @@ uninstall() {
         fi
     fi
     rm -f "$CLUSTER_CREATED_MARKER" "$KUBECONFIG_FILE"
-    for line in "$EXPORT_LINE" "$OLD_EXPORT_LINE"; do
+    for line in "$EXPORT_LINE" "$OLD_EXPORT_LINE" "$PATH_LINE"; do
         remove_from_profile "$HOME/.bashrc" "$line"
         remove_from_profile "$HOME/.zshrc" "$line"
     done
     rm -rf "$REPO_DIR/.venv"
+    unlink_launcher
     echo ""
     echo "Done. The k0s and kubectl programs and the packages setup installed are"
     echo "still there; remove them with 'sudo rm /usr/local/bin/k0s /usr/local/bin/kubectl'"

@@ -2,12 +2,12 @@
 k0s cluster and checks your work by inspecting live cluster state.
 
 Usage:
-    python k8s-quest.py                 # normal play
-    python k8s-quest.py --reset-progress
-    python k8s-quest.py --kubeconfig ~/.kube/other.config
-    python k8s-quest.py --no-animations # no Launch teaser, Reward Scenes or Milestone celebrations
-    python k8s-quest.py status [--track cka] [--not-mastered]
-                                   # print the Review table and exit
+    k8s-quest                 # normal play
+    k8s-quest --reset-progress
+    k8s-quest --kubeconfig ~/.kube/other.config
+    k8s-quest --no-animations # no Launch teaser, Reward Scenes or Milestone celebrations
+    k8s-quest status [--track cka] [--not-mastered]
+                              # print the Review table and exit
 """
 import argparse
 import os
@@ -17,7 +17,7 @@ from typing import Callable, List, Optional, TypeVar
 from game import ui, __version__
 from game.cluster import ClusterClient, find_kubeconfig
 from game.content_loader import load_all_tracks
-from game.diagnostics import is_connected, run_diagnostics
+from game.diagnostics import is_connected, run_diagnostics, start_stopped_vm
 from game.feedback import FeedbackLog
 from game.milestones import Milestones, milestones_reached
 from game.models import Competency, Domain, Exercise, Track
@@ -443,6 +443,8 @@ def main():
     cluster = ClusterClient(kubeconfig=find_kubeconfig(args.kubeconfig))
     validator = Validator(cluster, ask=ui.prompt)
 
+    # After a reboot on macOS; the diagnostics below say what to do if it fails.
+    start_stopped_vm(cluster, ui.info)
     start_animations(args.no_animations)
 
     while True:

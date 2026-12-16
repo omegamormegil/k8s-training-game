@@ -6,12 +6,13 @@ commands. The stub sudo runs its command as the same user, with a PATH that
 leaves out the folder k0s is installed into, like sudo's secure_path on
 Fedora and RHEL.
 """
+import os
 import shutil
 import sys
 
 import pytest
 
-from tests.fake_machine import COMMON_STUBS, EXPORT_LINE, OLD_EXPORT_LINE, PROFILE_MARKER, FakeMachine
+from tests.fake_machine import COMMON_STUBS, EXPORT_LINE, OLD_EXPORT_LINE, PATH_LINE, PROFILE_MARKER, FakeMachine
 
 pytestmark = pytest.mark.skipif(sys.platform == "win32", reason="the Linux installer is a bash script")
 
@@ -257,8 +258,22 @@ def test_any_failed_step_names_the_step_and_how_to_retry(linux):
 def test_a_successful_setup_ends_with_how_to_start_the_game(linux):
     result = linux.run("--yes")
 
-    assert "source .venv/bin/activate" in result.stdout
-    assert "python k8s-quest.py" in result.stdout.split("==> Checking the game and the cluster")[-1]
+    closing = result.stdout.split("==> Checking the game and the cluster")[-1]
+    assert "k8s-quest" in closing
+    assert "./k8s-quest.py" in closing
+    assert "source .venv/bin/activate" not in closing
+
+
+def test_setup_links_k8s_quest_and_uninstall_removes_it(linux):
+    assert linux.run("--yes").returncode == 0
+    link = linux.home / ".local" / "bin" / "k8s-quest"
+    assert os.readlink(link) == str(linux.repo / "k8s-quest.py")
+    assert linux.profile().count(PATH_LINE) == 1
+
+    assert linux.run("--uninstall", answers="y\n").returncode == 0
+
+    assert not os.path.lexists(link)
+    assert PATH_LINE not in linux.profile()
 
 
 def test_uninstall_reverses_what_setup_did(linux):

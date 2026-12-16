@@ -4,12 +4,14 @@ A stub kubectl stands in for the real one. Each fake kubeconfig file holds
 just its cluster's server address; the stub reads the file named by
 --kubeconfig, or else by KUBECONFIG, like kubectl does.
 """
+import os
+import platform
 import stat
 
 import pytest
 
 from game.cluster import ClusterClient
-from game.diagnostics import is_connected, run_diagnostics
+from game.diagnostics import is_connected, run_diagnostics, start_stopped_vm
 
 GAME_SERVER = "https://127.0.0.1:6443"
 
@@ -126,3 +128,102 @@ def test_one_ready_node_among_not_ready_ones_is_enough(monkeypatch, game_cluster
     )
 
     assert node_check(run_diagnostics(game_cluster)).ok
+
+
+# The Lima VM on a Mac. The stub limactl keeps the VM's status in a file;
+# the stub kubectl can't reach the cluster while it says Stopped.
+STUB_LIMACTL = """#!/bin/bash
+echo "limactl $*" >> "$LIMA_STATE/calls"
+case "$1" in
+    list) cat "$LIMA_STATE/status" ;;
+    start)
+        [ -f "$LIMA_STATE/start-fails" ] && exit 1
+        echo Running > "$LIMA_STATE/status"
+        ;;
+esac
+"""
+
+VM_KUBECTL = """#!/bin/bash
+grep -qx Running "$LIMA_STATE/status" || { echo "connection refused" >&2; exit 1; }
+exec "$REAL_STUB_KUBECTL" "$@"
+"""
+
+
+@pytest.fixture
+def mac_vm(tmp_path, monkeypatch, kubectl):
+    """A Mac whose Lima VM 'k0s' is Stopped; returns the folder holding the
+    VM's status and the calls made to limactl."""
+    state = tmp_path / "lima"
+    state.mkdir()
+    (state / "status").write_text("Stopped\n")
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    for name, body in (("limactl", STUB_LIMACTL), ("kubectl", VM_KUBECTL)):
+        path = bin_dir / name
+        path.write_text(body)
+        path.chmod(path.stat().st_mode | stat.S_IEXEC)
+    monkeypatch.setenv("LIMA_STATE", str(state))
+    monkeypatch.setenv("REAL_STUB_KUBECTL", kubectl)
+    monkeypatch.setenv("PATH", f"{bin_dir}:{os.environ['PATH']}")
+    monkeypatch.setattr(platform, "system", lambda: "Darwin")
+    return state
+
+
+@pytest.fixture
+def vm_cluster(tmp_path, mac_vm):
+    config = tmp_path / "k8s-quest.config"
+    config.write_text(GAME_SERVER)
+    return ClusterClient(kubeconfig=str(config), kubectl_bin="kubectl")
+
+
+def limactl_calls(state):
+    path = state / "calls"
+    return path.read_text().splitlines() if path.exists() else []
+
+
+def test_a_stopped_vm_is_started_before_play(mac_vm, vm_cluster):
+    said = []
+
+    started = start_stopped_vm(vm_cluster, said.append, poll_seconds=0)
+
+    assert started
+    assert said == ["Starting the cluster VM…"]
+    assert "limactl start k0s" in limactl_calls(mac_vm)
+    assert all(r.ok for r in run_diagnostics(vm_cluster) if r.label != "your kubectl uses the game's cluster")
+
+
+def test_a_vm_that_fails_to_start_leaves_the_fix_message(mac_vm, vm_cluster):
+    (mac_vm / "start-fails").touch()
+
+    assert not start_stopped_vm(vm_cluster, lambda _: None, poll_seconds=0)
+
+    reachable = next(r for r in run_diagnostics(vm_cluster) if r.label == "cluster reachable")
+    assert not reachable.ok
+    assert "limactl start k0s" in reachable.fix
+
+
+def test_a_vm_whose_node_never_gets_ready_gives_up_after_the_time_limit(mac_vm, vm_cluster, monkeypatch):
+    monkeypatch.setenv("STUB_NODES", "k0s   NotReady   control-plane   1m   v1.33.1+k0s")
+
+    assert not start_stopped_vm(vm_cluster, lambda _: None, timeout=1, poll_seconds=0.2)
+
+    assert "limactl start k0s" in limactl_calls(mac_vm)
+    assert not node_check(run_diagnostics(vm_cluster)).ok
+
+
+def test_a_running_vm_is_left_alone(mac_vm, vm_cluster):
+    (mac_vm / "status").write_text("Running\n")
+    said = []
+
+    assert not start_stopped_vm(vm_cluster, said.append, poll_seconds=0)
+
+    assert said == []
+    assert "limactl start k0s" not in limactl_calls(mac_vm)
+
+
+def test_linux_never_starts_a_vm(mac_vm, vm_cluster, monkeypatch):
+    monkeypatch.setattr(platform, "system", lambda: "Linux")
+
+    assert not start_stopped_vm(vm_cluster, lambda _: None, poll_seconds=0)
+
+    assert "limactl start k0s" not in limactl_calls(mac_vm)

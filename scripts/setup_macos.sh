@@ -40,8 +40,9 @@ uninstall() {
         echo "  - the Lima VM '$INSTANCE_NAME' and the practice cluster inside it"
     fi
     echo "  - $KUBECONFIG_FILE"
-    echo "  - the KUBECONFIG line setup added to your shell profile"
+    echo "  - the KUBECONFIG and PATH lines setup added to your shell profile"
     echo "  - the game's virtual environment, $REPO_DIR/.venv"
+    echo "  - the k8s-quest command, $LAUNCHER_LINK"
     if ! ask "Remove them?"; then
         echo "Nothing removed."
         return 0
@@ -54,11 +55,12 @@ uninstall() {
         fi
     fi
     rm -f "$VM_CREATED_MARKER" "$KUBECONFIG_FILE"
-    for line in "$EXPORT_LINE" "$OLD_EXPORT_LINE"; do
+    for line in "$EXPORT_LINE" "$OLD_EXPORT_LINE" "$PATH_LINE"; do
         remove_from_profile "$HOME/.zshrc" "$line"
         remove_from_profile "$HOME/.bash_profile" "$line"
     done
     rm -rf "$REPO_DIR/.venv"
+    unlink_launcher
     echo ""
     echo "Done. Homebrew and the tools it installed (git, python, lima, kubectl) are"
     echo "still there; remove them with 'brew uninstall' if you don't need them."
@@ -137,4 +139,4 @@ step "Waiting for the cluster's node to be Ready"
 wait_for_ready_node || stop "The cluster isn't Ready after 3 minutes. Check it with:  limactl shell $INSTANCE_NAME -- sudo k0s status"
 echo "    The node is Ready."
 
-finish_setup "After a reboot, start the cluster first: limactl start $INSTANCE_NAME"
+finish_setup "After a reboot, the game starts the cluster VM for you."
