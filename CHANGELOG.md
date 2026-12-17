@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.4 (beta)
+
+One command to start the game from anywhere, and Reattempts without the
+extra questions. Still in beta until the public release.
 
 - One command starts the game: `k8s-quest`, from any folder. Setup links
   `~/.local/bin/k8s-quest` to the game and adds `~/.local/bin` to your shell
