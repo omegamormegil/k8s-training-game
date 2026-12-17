@@ -321,16 +321,6 @@ def show_hint(exercise: Exercise, hint_index: int) -> None:
     console.print(Text.assemble((f"Hint {hint_index + 1}/{len(exercise.hints)}:", "yellow"), " ", exercise.hints[hint_index]))
 
 
-def confirm_reattempt() -> bool:
-    """Asked before a Reattempt, since it removes the learner's resources.
-    Declining changes nothing."""
-    answer = console.input(
-        "[yellow]Reattempting removes your resources for this exercise and sets it up "
-        "from scratch; your best level is kept. Start a Reattempt? (y/n)[/yellow] "
-    )
-    return answer.strip().lower() in ("y", "yes")
-
-
 def confirm_track_reset(track: Track) -> bool:
     """Asked before a Track reset, since it removes resources and Progress.
     Like a Full reset it needs "yes" typed in full; anything else changes
@@ -515,21 +505,23 @@ def prompt_next_exercise(has_next: Optional[bool]) -> str:
     """Asked after a pass. has_next says whether another Exercise follows in
     the Competency being worked through; None means the Exercise wasn't
     opened from its Competency (e.g. from Review), so neither is mentioned.
-    Every variant also offers f to leave Feedback."""
+    Every variant also offers a to Reattempt and f to leave Feedback."""
+    again = "[bold]a[/bold] to try it again"
     feedback = " ([bold]f[/bold] to leave feedback on this exercise)"
     if has_next is None:
         return console.input(
-            f"\n[bold green]Exercise complete![/bold green] Press [bold]Enter[/bold] to go back{feedback}: "
+            f"\n[bold green]Exercise complete![/bold green] Press {again}, or [bold]Enter[/bold] to go back{feedback}: "
         )
     if has_next:
         return console.input(
             "\n[bold green]Exercise complete![/bold green] "
-            "Press [bold]n[/bold] for the next exercise, or [bold]Enter[/bold]/[bold]b[/bold] to return to the list"
-            f"{feedback}: "
+            f"Press [bold]n[/bold] for the next exercise, {again}, or [bold]Enter[/bold]/[bold]b[/bold] to return "
+            f"to the list{feedback}: "
         )
     return console.input(
         "\n[bold green]Exercise complete![/bold green] "
-        f"That's the last exercise in this competency — press [bold]Enter[/bold] to return to the list{feedback}: "
+        f"That's the last exercise in this competency — press {again}, or [bold]Enter[/bold] to return to the "
+        f"list{feedback}: "
     )
 
 

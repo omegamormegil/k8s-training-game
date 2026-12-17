@@ -352,16 +352,17 @@ In-game, at an exercise screen:
 | `c` | Run the checks for this exercise against your live cluster |
 | `h` | Reveal the next hint straight away (the legend shows which, e.g. `h next hint (2/4)`, and `h hints: all 4 shown` after the last); an attempt that reveals any hint can't be Mastered. Revealed hints stay on the exercise screen |
 | `r` | Reset this exercise (runs its cleanup commands, then its setup commands, and starts a new attempt with no hints revealed; your Completion level is kept) |
-| `a` | Reattempt a completed exercise (only once the current attempt has passed): after you confirm, it resets the exercise the same way as `r` so you start from scratch with no hints revealed, to try for a better Completion level; your best level is kept |
+| `a` | Reattempt a completed exercise (only once the current attempt has passed): it starts straight away, resetting the exercise the same way as `r` and moving on to its next Variant, so you start from scratch with no hints revealed, to try for a better Completion level; your best level is kept |
 | `f` | Leave feedback on this exercise (see [Feedback](#feedback)) |
 | `b` | Back to the exercise list |
 | `q` | Quit |
 
 Once a check passes, the game prompts you directly: press `n` to jump
-straight into the next exercise in that competency, or Enter/`b` to return to
-the exercise list instead. No need to manually back out and re-select — it
-chains through every exercise in a competency if you keep pressing `c` then `n`.
-That prompt also offers `f` to leave feedback; afterwards the same prompt comes back.
+straight into the next exercise in that competency, `a` to Reattempt this one
+straight away, or Enter/`b` to return to the exercise list instead. No need
+to manually back out and re-select — it chains through every exercise in a
+competency if you keep pressing `c` then `n`. That prompt also offers `f` to
+leave feedback; afterwards the same prompt comes back.
 
 An attempt starts the first time you open an exercise and again whenever
 you reset it with `r` or Reattempt it with `a`. Only then do the exercise's setup commands run, so
@@ -382,10 +383,10 @@ the main menu (after "Cluster status" and "Reset all progress"). It
 lists every exercise, Track by Track and Competency by Competency, with its
 Completion level and the highest Hint level revealed in the pass that earned
 it. Press `f` to show only the exercises not yet Mastered (and again to show
-all), or type an exercise's number to go back to it: if its attempt has
-passed, that starts a Reattempt (after the same confirmation as `a`);
-otherwise the exercise just opens. Once it passes, Enter takes you back to
-Review. `k8s-quest status` prints the same
+all), or type an exercise's number to go back to it. It opens as you left
+it: an attempt that has passed shows as passed, with your resources left as
+they are, and `a` there starts a Reattempt. Once it passes, Enter takes you
+back to Review. `k8s-quest status` prints the same
 table without starting the game; `--track` limits it to one Track and
 `--not-mastered` to the exercises not yet Mastered.
 

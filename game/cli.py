@@ -84,13 +84,14 @@ def current_variant(exercise: Exercise, progress: ProgressTracker) -> Exercise:
 
 
 def start_reattempt(exercise: Exercise, cluster: ClusterClient, progress: ProgressTracker,
-                    next_variant: bool = False) -> None:
+                    next_variant: bool = False) -> bool:
     """Runs an Exercise reset and sets the Exercise up again, so the work
     starts from scratch in a new Attempt with no hints revealed. The best
     Completion level so far is kept. Both reset (r) and Reattempt (a) use
     this. A Reattempt also moves on to the next Variant, so a command replayed
     from the last Attempt doesn't pass as it is; cleanup runs with the old
-    Variant, to remove the objects it named."""
+    Variant, to remove the objects it named. Returns whether setup reported
+    any problems."""
     variant = progress.attempt_variant(exercise.id)
     old = exercise.for_variant(variant)
     if old.cleanup:
@@ -101,7 +102,7 @@ def start_reattempt(exercise: Exercise, cluster: ClusterClient, progress: Progre
     else:
         ui.warn("This exercise has no cleanup commands defined.")
     progress.reset_exercise(exercise.id, variant + 1 if next_variant and exercise.variants else variant)
-    set_up(current_variant(exercise, progress), cluster)
+    return set_up(current_variant(exercise, progress), cluster)
 
 
 def reset_track(track: Track, cluster: ClusterClient, progress: ProgressTracker) -> bool:
@@ -125,16 +126,15 @@ def reset_track(track: Track, cluster: ClusterClient, progress: ProgressTracker)
     return True
 
 
-def confirm_and_reattempt(exercise: Exercise, cluster: ClusterClient, progress: ProgressTracker) -> bool:
-    """Asks before a Reattempt of an Exercise whose Attempt has passed and, if
-    the learner agrees, starts it. Returns False (changing nothing) if they
-    decline."""
-    if not ui.confirm_reattempt():
-        return False
-    start_reattempt(exercise, cluster, progress, next_variant=True)
-    ui.info("Reattempt started — the exercise is back at its starting state, with no hints revealed.")
-    ui.prompt("\n(press enter to continue)")
-    return True
+REATTEMPT_STARTED = "Reattempt started — the exercise is back at its starting state, with no hints revealed."
+
+
+def reattempt(exercise: Exercise, cluster: ClusterClient, progress: ProgressTracker) -> None:
+    """Starts a Reattempt of an Exercise whose Attempt has passed, on its next
+    Variant, without asking: the best Completion level is kept. Stops on
+    Enter only if setup reported problems, so they can be read."""
+    if start_reattempt(exercise, cluster, progress, next_variant=True):
+        ui.prompt("\n(press enter to continue)")
 
 
 def leave_feedback(exercise: Exercise, progress: ProgressTracker) -> None:
@@ -172,8 +172,10 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
 
     # After a failed check the screen isn't cleared and redrawn once, so the
     # results stay on screen, under the exercise and its hints, until the
-    # learner's next action.
+    # learner's next action. A notice (a Reattempt started) is shown under the
+    # redrawn screen the same way.
     keep_screen = False
+    notice = None
     while True:
         if not keep_screen:
             ui.clear()
@@ -184,6 +186,9 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
             )
             if already_passed:
                 ui.show_passed_attempt(progress.completion_level(exercise.id), progress.best_hint_level(exercise.id))
+            if notice:
+                ui.info(notice)
+                notice = None
         keep_screen = False
         choice = ui.prompt(">").strip().lower()
 
@@ -208,7 +213,8 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
             continue
         if choice in ("a", "again"):
             if progress.attempt_passed(exercise.id):
-                confirm_and_reattempt(exercise, cluster, progress)
+                reattempt(exercise, cluster, progress)
+                notice = REATTEMPT_STARTED
             else:
                 ui.warn("Nothing to reattempt yet — this attempt hasn't passed. (r resets the exercise.)")
                 keep_screen = True  # the warning stays visible; no Enter needed
@@ -242,6 +248,10 @@ def run_exercise(exercise: Exercise, cluster: ClusterClient, validator: Validato
                     nxt = ui.prompt_next_exercise(has_next).strip().lower()
                 if nxt in ("q", "quit"):
                     sys.exit(0)
+                if nxt in ("a", "again"):
+                    reattempt(exercise, cluster, progress)
+                    notice = REATTEMPT_STARTED
+                    continue
                 if nxt == "n" and has_next:
                     return "next"
                 return None
@@ -322,9 +332,9 @@ def show_status(tracks: List[Track], progress: ProgressTracker, track: Optional[
 
 
 def run_review(tracks: List[Track], cluster: ClusterClient, validator: Validator, progress: ProgressTracker):
-    """The Review screen. Choosing an Exercise whose Attempt has passed starts
-    a Reattempt (after the same confirmation as `a`); any other Exercise just
-    opens, keeping an Attempt under way."""
+    """The Review screen. Choosing an Exercise opens it as it is: an Attempt
+    under way keeps its work, and a passed one shows as passed, with `a` there
+    to Reattempt it."""
     not_mastered = False
     while True:
         entries = review_entries(tracks, progress, not_mastered)
@@ -339,10 +349,7 @@ def run_review(tracks: List[Track], cluster: ClusterClient, validator: Validator
             not_mastered = not not_mastered
             continue
         if choice.isdigit() and 1 <= int(choice) <= len(entries):
-            exercise = entries[int(choice) - 1].exercise
-            if progress.attempt_passed(exercise.id) and not confirm_and_reattempt(exercise, cluster, progress):
-                continue
-            run_exercise(exercise, cluster, validator, progress)
+            run_exercise(entries[int(choice) - 1].exercise, cluster, validator, progress)
             continue
         ui.warn(f"Unrecognized selection: {choice}")
         ui.prompt("(press enter to continue)")

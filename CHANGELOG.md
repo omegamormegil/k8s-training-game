@@ -13,6 +13,13 @@
   say) and waits for the node to be Ready, so `limactl start k0s` is no
   longer needed first. If the VM doesn't start, the startup checks say how
   to start it by hand (#64).
+- A Reattempt starts as soon as you press `a`: there's no y/n question, and
+  the "Reattempt started" message stays on the exercise screen instead of
+  waiting for Enter. The "Exercise complete!" prompt offers `a` too, to try
+  the exercise again straight away on its next Variant (#63).
+- Opening a passed exercise from Review no longer resets it: it opens showing
+  the attempt as passed, with your resources left as they are; press `a` to
+  Reattempt it (#63).
 
 ## 1.3 (beta)
 

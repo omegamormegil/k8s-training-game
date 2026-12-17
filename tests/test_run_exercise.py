@@ -2,6 +2,8 @@
 state."""
 import os
 
+import pytest
+
 from game import cli
 from game import ui
 from game.cluster import ClusterClient
@@ -67,13 +69,14 @@ def passed_with_hints(tmp_path, monkeypatch, exercise, cluster):
     return progress
 
 
-def test_reattempt_resets_and_sets_up_again_with_a_fresh_attempt(tmp_path, monkeypatch):
+def test_reattempt_starts_straight_away_and_sets_up_a_fresh_attempt(tmp_path, monkeypatch):
+    # No y/n question and no Enter: a, then the next prompt is the Exercise's.
     exercise = Exercise(id="ex-1", prompt="Fix it.", setup=["apply broken"], cleanup=["delete broken"])
     cluster = FakeCluster()
     progress = passed_with_hints(tmp_path, monkeypatch, exercise, cluster)
-    monkeypatch.setattr(ui, "confirm_reattempt", lambda: True)
+    monkeypatch.setattr(ui.console, "input", lambda *_a, **_k: pytest.fail("asked a question"))
 
-    open_exercise(monkeypatch, exercise, cluster, progress, "a", "", "b")
+    open_exercise(monkeypatch, exercise, cluster, progress, "a", "b")
 
     assert cluster.ran == ["apply broken", "delete broken", "apply broken"]
     assert progress.attempt_hints("ex-1") == 0
@@ -83,32 +86,16 @@ def test_reattempt_resets_and_sets_up_again_with_a_fresh_attempt(tmp_path, monke
     assert progress.best_hint_level("ex-1") == 2
 
 
-def test_declining_the_reattempt_changes_nothing(tmp_path, monkeypatch):
-    exercise = Exercise(id="ex-1", prompt="Fix it.", setup=["apply broken"], cleanup=["delete broken"])
-    cluster = FakeCluster()
-    progress = passed_with_hints(tmp_path, monkeypatch, exercise, cluster)
-    monkeypatch.setattr(ui, "confirm_reattempt", lambda: False)
-
-    open_exercise(monkeypatch, exercise, cluster, progress, "a", "b")
-
-    assert cluster.ran == ["apply broken"]
-    assert progress.attempt_passed("ex-1")
-    assert progress.attempt_hints("ex-1") == 2
-
-
 def test_nothing_to_reattempt_before_the_attempt_passes(tmp_path, monkeypatch):
     exercise = Exercise(id="ex-1", prompt="Fix it.", setup=["apply broken"], cleanup=["delete broken"])
     cluster = FakeCluster()
     progress = ProgressTracker(str(tmp_path / "progress.json"))
-    asked = []
-    monkeypatch.setattr(ui, "confirm_reattempt", lambda: asked.append(True) or True)
     open_exercise(monkeypatch, exercise, cluster, progress, "b")
     progress.record_hint("ex-1", 1)
 
     open_exercise(monkeypatch, exercise, cluster, progress, "a", "b")
 
     assert cluster.ran == ["apply broken"]
-    assert asked == []
     assert progress.attempt_hints("ex-1") == 1
 
 
@@ -133,7 +120,6 @@ def test_a_reattempts_pass_replays_the_exercises_chapter_with_its_new_ending(tmp
     monkeypatch.setattr(cli, "rewards", Story([chapter(1), chapter(2), chapter(3)]))
     monkeypatch.setattr(ui, "play_reward", lambda reward: played.append((reward.scene.chapter, reward.ending)))
     monkeypatch.setattr(ui, "show_check_results", lambda results: True)
-    monkeypatch.setattr(ui, "confirm_reattempt", lambda: True)
     progress = ProgressTracker(str(tmp_path / "progress.json"))
     first = Exercise(id="ex-1", prompt="Fix it.", hints=["a", "b", "c", "d"])
     second = Exercise(id="ex-2", prompt="Fix that.")
@@ -148,7 +134,7 @@ def test_a_reattempts_pass_replays_the_exercises_chapter_with_its_new_ending(tmp
     play(first, "c", "b")  # first completion: Chapter 1, Mastered: the Big success
     play(second, "c", "b")  # Chapter 2
     play(first, "c", "b")  # re-checking a finished Attempt plays nothing
-    play(first, "a", "", "h", "", "h", "", "c", "b")  # Reattempt with 2 hints: Chapter 1 again, the Moderate success
+    play(first, "a", "h", "", "h", "", "c", "b")  # Reattempt with 2 hints: Chapter 1 again, the Moderate success
     play(Exercise(id="ex-3", prompt="And this."), "c", "b")  # the Story carries on
 
     assert played == [(1, BIG), (2, BIG), (1, MODERATE), (3, BIG)]
@@ -363,10 +349,34 @@ def test_a_reattempt_starts_a_new_attempt_with_no_hints_on_screen(tmp_path, monk
     screens.progress.start_attempt("ex-1")
     screens.progress.record_hint("ex-1", 2)
     screens.progress.record_pass("ex-1")
-    monkeypatch.setattr(ui, "confirm_reattempt", lambda: True)
-    screens.play("a", "", "b")
+    assert screens.play("a", "b") == []
     assert "Hint 1/4" not in screens.at_prompt[-1]
     assert "h next hint (1/4)" in screens.at_prompt[-1]
+    # The notice stays on the Exercise screen; no Enter was needed.
+    assert "Reattempt started" in screens.at_prompt[-1]
+    assert screens.prompts == 2
+
+
+def test_a_at_the_completion_prompt_reopens_the_exercise_with_the_notice(tmp_path, monkeypatch):
+    screens = Screens(monkeypatch, tmp_path, Exercise(id="ex-1", prompt="Fix it.", hints=HINTS))
+    monkeypatch.setattr(ui.console, "input", lambda *_a, **_k: pytest.fail("asked a question"))
+
+    # c passes, a at "Exercise complete!", then b on the reopened Exercise.
+    assert screens.play("c", "a", "b") == []
+
+    assert "Reattempt started" in screens.at_prompt[-1]
+    assert not screens.progress.attempt_passed("ex-1")
+
+
+def test_a_reattempt_whose_setup_has_problems_waits_for_enter_to_show_them(tmp_path, monkeypatch):
+    exercise = Exercise(id="ex-1", prompt="Fix it.", setup=["apply broken"], cleanup=["delete broken"])
+    cluster = FakeCluster()
+    progress = passed_with_hints(tmp_path, monkeypatch, exercise, cluster)
+    cluster.problems = ["warning: image not found"]
+
+    open_exercise(monkeypatch, exercise, cluster, progress, "a", "", "b")
+
+    assert cluster.ran == ["apply broken", "delete broken", "apply broken"]
 
 
 def test_a_failed_check_stays_on_screen_with_the_hints_until_the_next_action(tmp_path, monkeypatch):
@@ -430,7 +440,6 @@ def play_variant(monkeypatch, exercise, cluster, progress, validator, *keys):
     monkeypatch.setattr(ui, "prompt", lambda *_args, **_kwargs: next(answers))
     monkeypatch.setattr(ui, "prompt_next_exercise", lambda has_next: next(answers))
     monkeypatch.setattr(ui, "clear", lambda: None)
-    monkeypatch.setattr(ui, "confirm_reattempt", lambda: True)
     monkeypatch.setattr(ui, "show_check_results", lambda results: True)
     monkeypatch.setattr(cli, "rewards", None)
     cli.run_exercise(exercise, cluster, validator=validator, progress=progress)
@@ -451,7 +460,7 @@ def test_a_reattempt_cleans_up_the_old_variant_and_plays_the_next(tmp_path, monk
     progress = ProgressTracker(str(tmp_path / "progress.json"))
     play_variant(monkeypatch, varied_exercise(), cluster, progress, validator, "c", "b")
 
-    play_variant(monkeypatch, varied_exercise(), cluster, progress, validator, "a", "", "c", "b")
+    play_variant(monkeypatch, varied_exercise(), cluster, progress, validator, "a", "c", "b")
 
     assert cluster.ran == ["setup web", "delete web", "setup shop"]
     assert validator.graded[-1] == ["shop"]
@@ -463,7 +472,7 @@ def test_reattempts_go_through_the_variants_in_order_and_wrap_round(tmp_path, mo
     play_variant(monkeypatch, varied_exercise(), cluster, progress, validator, "c", "b")
 
     for _ in range(3):
-        play_variant(monkeypatch, varied_exercise(), cluster, progress, validator, "a", "", "c", "b")
+        play_variant(monkeypatch, varied_exercise(), cluster, progress, validator, "a", "c", "b")
 
     assert [names[0] for names in validator.graded] == ["web", "shop", "blog", "web"]
 
@@ -472,7 +481,7 @@ def test_an_exercise_reset_keeps_the_variant(tmp_path, monkeypatch):
     cluster, validator = FakeCluster(), RecordingValidator()
     progress = ProgressTracker(str(tmp_path / "progress.json"))
     play_variant(monkeypatch, varied_exercise(), cluster, progress, validator, "c", "b")
-    play_variant(monkeypatch, varied_exercise(), cluster, progress, validator, "a", "", "b")  # now on shop
+    play_variant(monkeypatch, varied_exercise(), cluster, progress, validator, "a", "b")  # now on shop
 
     play_variant(monkeypatch, varied_exercise(), cluster, progress, validator, "r", "", "c", "b")
 
@@ -484,7 +493,7 @@ def test_the_variant_is_kept_across_leaving_and_reopening(tmp_path, monkeypatch)
     cluster, validator = FakeCluster(), RecordingValidator()
     path = str(tmp_path / "progress.json")
     play_variant(monkeypatch, varied_exercise(), cluster, ProgressTracker(path), validator, "c", "b")
-    play_variant(monkeypatch, varied_exercise(), cluster, ProgressTracker(path), validator, "a", "", "b")
+    play_variant(monkeypatch, varied_exercise(), cluster, ProgressTracker(path), validator, "a", "b")
 
     play_variant(monkeypatch, varied_exercise(), cluster, ProgressTracker(path), validator, "c", "b")
 
@@ -498,7 +507,7 @@ def test_the_screen_shows_the_current_variant(tmp_path, monkeypatch):
     monkeypatch.setattr(ui, "exercise_screen", lambda exercise, **_kwargs: shown.append(exercise.prompt))
     play_variant(monkeypatch, varied_exercise(), cluster, progress, validator, "c", "b")
 
-    play_variant(monkeypatch, varied_exercise(), cluster, progress, validator, "a", "", "b")
+    play_variant(monkeypatch, varied_exercise(), cluster, progress, validator, "a", "b")
 
     assert shown[-1] == "Create a Pod named `shop`."
 
@@ -512,10 +521,34 @@ def test_a_track_reset_cleans_up_each_exercises_current_variant_and_starts_over(
     track = Track(id="t", name="T", domains=[Domain(id="d", title="D", competencies=[
         Competency(id="c", title="C", exercises=[exercise])])])
     play_variant(monkeypatch, exercise, cluster, progress, validator, "c", "b")
-    play_variant(monkeypatch, exercise, cluster, progress, validator, "a", "", "b")  # now on shop
+    play_variant(monkeypatch, exercise, cluster, progress, validator, "a", "b")  # now on shop
 
     assert cli.reset_track(track, cluster, progress)
 
     assert cluster.ran[-1] == "delete shop"
     play_variant(monkeypatch, exercise, cluster, progress, validator, "c", "b")
     assert cluster.ran[-1] == "setup web"
+
+
+def test_a_at_the_completion_prompt_reattempts_on_the_next_variant(tmp_path, monkeypatch):
+    cluster, validator = FakeCluster(), RecordingValidator()
+    progress = ProgressTracker(str(tmp_path / "progress.json"))
+
+    # Pass, choose a at "Exercise complete!", pass the Reattempt, then go back.
+    play_variant(monkeypatch, varied_exercise(), cluster, progress, validator, "c", "a", "c", "b")
+
+    assert cluster.ran == ["setup web", "delete web", "setup shop"]
+    assert validator.graded == [["web"], ["shop"]]
+    assert progress.attempt_passed("ex-v")
+
+
+@pytest.mark.parametrize("has_next", [True, False, None])
+def test_every_completion_prompt_offers_a_to_try_again(monkeypatch, has_next):
+    from rich.text import Text
+
+    asked = []
+    monkeypatch.setattr(ui.console, "input", lambda text, **_kwargs: asked.append(Text.from_markup(text).plain) or "")
+
+    ui.prompt_next_exercise(has_next)
+
+    assert "a to try it again" in asked[0]

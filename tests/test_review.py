@@ -122,7 +122,7 @@ def test_the_table_says_so_when_every_exercise_is_mastered(tmp_path, monkeypatch
     assert "Every exercise is Mastered" in text
 
 
-def open_review(monkeypatch, cluster, progress, *keys, confirmed=True):
+def open_review(monkeypatch, cluster, progress, *keys):
     """Opens the Review screen and types the given keys, one per prompt.
     Records the Exercises it opens instead of running them."""
     answers = iter(keys)
@@ -130,35 +130,39 @@ def open_review(monkeypatch, cluster, progress, *keys, confirmed=True):
     monkeypatch.setattr(ui, "prompt", lambda *_args, **_kwargs: next(answers))
     monkeypatch.setattr(ui, "clear", lambda: None)
     monkeypatch.setattr(ui, "review_screen", lambda *_args, **_kwargs: None)
-    monkeypatch.setattr(ui, "confirm_reattempt", lambda: confirmed)
     monkeypatch.setattr(cli, "run_exercise", lambda exercise, *_a, **_k: opened.append(exercise.id))
     cli.run_review(tracks(), cluster, validator=None, progress=progress)
     return opened
 
 
-def test_choosing_a_passed_exercise_starts_a_reattempt(tmp_path, monkeypatch):
+def test_choosing_a_passed_exercise_opens_it_as_passed(tmp_path, monkeypatch):
+    # Nothing is asked and nothing reset: a on the Exercise screen reattempts it.
     cluster = FakeCluster()
     progress = played(ProgressTracker(str(tmp_path / "progress.json")))
 
-    opened = open_review(monkeypatch, cluster, progress, "1", "", "b")
-
-    # The same Exercise reset a Reattempt runs: cleanup, then setup.
-    assert cluster.ran == ["delete one", "apply one"]
-    assert progress.attempt_hints("cka-1") == 0
-    assert not progress.attempt_passed("cka-1")
-    assert progress.completion_level("cka-1") == "assisted"
-    assert opened == ["cka-1"]
-
-
-def test_declining_the_reattempt_from_review_changes_nothing(tmp_path, monkeypatch):
-    cluster = FakeCluster()
-    progress = played(ProgressTracker(str(tmp_path / "progress.json")))
-
-    opened = open_review(monkeypatch, cluster, progress, "1", "b", confirmed=False)
+    opened = open_review(monkeypatch, cluster, progress, "1", "b")
 
     assert cluster.ran == []
     assert progress.attempt_passed("cka-1")
-    assert opened == []
+    assert progress.attempt_hints("cka-1") > 0
+    assert opened == ["cka-1"]
+
+
+def test_a_passed_exercise_opened_from_review_shows_as_passed_and_runs_nothing(tmp_path, monkeypatch):
+    cluster = FakeCluster()
+    progress = played(ProgressTracker(str(tmp_path / "progress.json")))
+    answers = iter(["1", "b", "b"])
+    screens = []
+    monkeypatch.setattr(ui, "prompt", lambda *_args, **_kwargs: next(answers))
+    monkeypatch.setattr(ui, "clear", lambda: None)
+    monkeypatch.setattr(ui, "review_screen", lambda *_args, **_kwargs: None)
+    monkeypatch.setattr(ui, "exercise_screen", lambda exercise, **kwargs: screens.append((exercise.id, kwargs["passed"])))
+    monkeypatch.setattr(ui, "show_passed_attempt", lambda *_args: screens.append("passed"))
+
+    cli.run_review(tracks(), cluster, validator=None, progress=progress)
+
+    assert screens == [("cka-1", True), "passed"]
+    assert cluster.ran == []
 
 
 def test_choosing_an_exercise_not_yet_passed_just_opens_it(tmp_path, monkeypatch):
