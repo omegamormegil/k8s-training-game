@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.5 (beta)
+
+Tells new players how a round works: the game in one terminal, kubectl in
+another. Still in beta until the public release.
 
 - New players are told how a round works: keep the game open, type your
   `kubectl` commands in another terminal, then come back and press `c`. The
