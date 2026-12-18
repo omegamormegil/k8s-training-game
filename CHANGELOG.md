@@ -1,5 +1,37 @@
 # Changelog
 
+## Unreleased
+
+- Exercises no longer share object names in `game-lab`, so one Exercise's
+  leftovers can't start another with its answer already in place (#66).
+  These Exercises' objects are renamed:
+  - `cka-01-rbac-t3`: `ci-runner`, `deploy-runner` and `build-runner`, with
+    Roles `ci-pod-reader`, `deploy-config-viewer` and `build-service-editor`,
+    and RoleBindings `ci-runner-pod-reader`, `deploy-runner-config-viewer`
+    and `build-runner-service-editor`.
+  - `cka-01-rbac-t4`: `monitor-bot`, Roles `pod-watcher` and
+    `configmap-watcher`, RoleBinding `monitor-bot-pods`.
+  - `cka-01-etcd-t2`: Pod `etcd-restore-lab`.
+  - `cka-02-deploy-t2`: `catalog`, `cart`, `search`; `cka-02-deploy-t3`:
+    `forum`, `wiki`, `news`.
+  - `cka-03-svc-t2`: `inventory`, `payments`, `orders`; `cka-03-svc-t3`:
+    `reviews`.
+  - `cka-04-pv-t2`: `claim-pv` and `claim-pvc`; `cka-04-pv-t3`: `mount-pv`
+    and `mount-pvc`. Each PV is now kept for its own claim.
+  - `cka-04-cm-vol-t1`: `mounted-config` and `env-secret`.
+  - `cka-05-comp-t2`: Pod `crash-loop`; `cka-05-net-t1`: Deployment
+    `ledger`.
+  - `ckad-02-canary-t1`: `storefront` and `storefront-canary`.
+  - `ckad-03-startup-t1`: Pod `slow-starter`; `ckad-03-exec-t1`: Pod
+    `exec-target`.
+  - `ckad-05-app-to-app-t1`: `catalog-api`.
+
+  If you're partway through one of these, press `r` to reset it. The
+  Exercises that kept the old names now remove them when an Attempt
+  starts, so objects left over from 1.5 don't count as your answer.
+- A content test fails when two Exercises check for, read or create the
+  same object, unless it's allowed with a reason (#66).
+
 ## 1.5 (beta)
 
 Tells new players how a round works: the game in one terminal, kubectl in

@@ -15,6 +15,8 @@ competencies:
           - title: "My Pod stays Waiting"
             url: https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/#my-pod-stays-waiting
         setup:
+          # comp-t2 used to start a crash-demo of its own (#66); always start from the broken Pod
+          - "kubectl delete pod crash-demo -n game-lab --ignore-not-found"
           - >
             kubectl run crash-demo --image=busybox:1.36-does-not-exist -n game-lab
             --restart=Never --command -- sleep 3600 2>/dev/null || true
@@ -129,10 +131,10 @@ competencies:
           - title: "My Pod is crashing or otherwise unhealthy"
             url: https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/#my-pod-is-crashing-or-otherwise-unhealthy
         setup:
-          - "kubectl delete pod crash-demo -n game-lab --ignore-not-found"
-          - "kubectl run crash-demo --image=busybox:1.36 -n game-lab --restart=Always --command -- sh -c 'exit 1'"
+          - "kubectl delete pod crash-loop -n game-lab --ignore-not-found"
+          - "kubectl run crash-loop --image=busybox:1.36 -n game-lab --restart=Always --command -- sh -c 'exit 1'"
           # the crash-looping Pod shows Error, then CrashLoopBackOff, so wait for the latter before the Attempt starts
-          - "for i in $(seq 1 50); do kubectl get pod crash-demo -n game-lab --no-headers 2>/dev/null | grep -q CrashLoopBackOff && break; sleep 3; done; true"
+          - "for i in $(seq 1 50); do kubectl get pod crash-loop -n game-lab --no-headers 2>/dev/null | grep -q CrashLoopBackOff && break; sleep 3; done; true"
         hints:
           - "A Pod in CrashLoopBackOff starts, crashes and is restarted again and again with a growing delay. The STATUS column of a Pod list shows it, and listing every namespace at once is the fastest way to find which Pod it is."
           - "Run `kubectl get pods --help` and look at the -A/--all-namespaces flag. Then `kubectl delete pod --help` for deleting it."
@@ -141,16 +143,16 @@ competencies:
             kubectl delete pod <pod-name> -n <namespace>
           - |
             kubectl get pods --all-namespaces
-            kubectl delete pod crash-demo -n game-lab
+            kubectl delete pod crash-loop -n game-lab
         cleanup:
-          - "kubectl delete pod crash-demo -n game-lab --ignore-not-found"
+          - "kubectl delete pod crash-loop -n game-lab --ignore-not-found"
         checks:
           - type: command_output_not_contains
             command: "kubectl get pods --all-namespaces --no-headers"
             expected: "CrashLoopBackOff"
           # catches the moment between two crashes when the Pod shows Error instead
           - type: command_output_not_contains
-            command: "kubectl get pod crash-demo -n game-lab --no-headers"
+            command: "kubectl get pod crash-loop -n game-lab --no-headers"
             expected: " Error "
           # guards the checks above against passing on an error with no Pod list:
           - type: command_output_contains
@@ -166,14 +168,14 @@ competencies:
           A Service named `misconfigured-svc` has been created for you in
           `game-lab` with a selector that matches no Pods. Investigate with
           `kubectl describe svc` (look at the Endpoints field), then fix the
-          selector so it correctly targets the Pods of the `backend`
-          Deployment, which are labeled `app=backend` (the Deployment has
+          selector so it correctly targets the Pods of the `ledger`
+          Deployment, which are labeled `app=ledger` (the Deployment has
           been created for you if it didn't already exist).
         docs:
           - title: "Is the Service defined correctly?"
             url: https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/#is-the-service-defined-correctly
         setup:
-          - "kubectl create deployment backend --image=nginx:1.25 --replicas=2 -n game-lab 2>/dev/null || true"
+          - "kubectl create deployment ledger --image=nginx:1.25 --replicas=2 -n game-lab 2>/dev/null || true"
           - |
             kubectl apply -n game-lab -f - <<'EOF'
             apiVersion: v1
@@ -191,15 +193,15 @@ competencies:
           - "'Endpoints: <none>' on a Service is the signature of a selector that matches no Pods — compare the Service's selector against the Pods' actual labels, then patch the selector to match."
           - "Run `kubectl describe --help` to inspect Endpoints, and `kubectl patch --help` to fix the selector."
           - "kubectl describe svc <name> -n <namespace>   # check the Endpoints field\nkubectl patch service <name> -n <namespace> -p '{\"spec\":{\"selector\":{\"app\":\"<value>\"}}}'"
-          - "kubectl describe svc misconfigured-svc -n game-lab   # 'Endpoints: <none>' is the smoking gun\nkubectl patch service misconfigured-svc -n game-lab -p '{\"spec\":{\"selector\":{\"app\":\"backend\"}}}'"
+          - "kubectl describe svc misconfigured-svc -n game-lab   # 'Endpoints: <none>' is the smoking gun\nkubectl patch service misconfigured-svc -n game-lab -p '{\"spec\":{\"selector\":{\"app\":\"ledger\"}}}'"
         cleanup:
           - "kubectl delete service misconfigured-svc -n game-lab --ignore-not-found"
-          - "kubectl delete deployment backend -n game-lab --ignore-not-found"
+          - "kubectl delete deployment ledger -n game-lab --ignore-not-found"
         checks:
           - type: jsonpath_equals
             kind: service
             name: misconfigured-svc
             namespace: game-lab
             jsonpath: "{.spec.selector.app}"
-            expected: "backend"
+            expected: "ledger"
         exam_tip: "'Endpoints: <none>' on a Service almost always means the selector doesn't match any Pod's labels — check both sides."

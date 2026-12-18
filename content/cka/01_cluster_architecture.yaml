@@ -20,6 +20,9 @@ competencies:
           - "Run `kubectl create serviceaccount --help` to see the exact syntax."
           - "kubectl create serviceaccount <name> -n <namespace>"
           - "kubectl create serviceaccount {{name}} -n game-lab"
+        setup:
+          # rbac-t3 and -t4 used to create these names (#66); start without one left over
+          - "kubectl delete serviceaccount {{name}} -n game-lab --ignore-not-found"
         cleanup:
           - "kubectl delete serviceaccount {{name}} -n game-lab --ignore-not-found"
         checks:
@@ -44,6 +47,9 @@ competencies:
           - "Run `kubectl create role --help` to see how verbs and resources are specified."
           - "kubectl create role <name> --verb=<verb1>,<verb2>,... --resource=<resource> -n <namespace>"
           - "kubectl create role {{role}} --verb={{verbs}} --resource={{resource}} -n game-lab"
+        setup:
+          # rbac-t3 and -t4 used to create these names (#66); start without one left over
+          - "kubectl delete role {{role}} -n game-lab --ignore-not-found"
         cleanup:
           - "kubectl delete role {{role}} -n game-lab --ignore-not-found"
         checks:
@@ -81,9 +87,9 @@ competencies:
           - title: "kubectl create rolebinding"
             url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/#kubectl-create-rolebinding
         variants:
-          - {sa: ci-bot, role: pod-reader, binding: ci-bot-pod-reader, verbs: "get,list,watch", first_verb: get, resource: pods}
-          - {sa: deploy-bot, role: config-viewer, binding: deploy-bot-config-viewer, verbs: "get,list", first_verb: get, resource: configmaps}
-          - {sa: build-agent, role: service-editor, binding: build-agent-service-editor, verbs: "create,delete", first_verb: create, resource: services}
+          - {sa: ci-runner, role: ci-pod-reader, binding: ci-runner-pod-reader, verbs: "get,list,watch", first_verb: get, resource: pods}
+          - {sa: deploy-runner, role: deploy-config-viewer, binding: deploy-runner-config-viewer, verbs: "get,list", first_verb: get, resource: configmaps}
+          - {sa: build-runner, role: build-service-editor, binding: build-runner-service-editor, verbs: "create,delete", first_verb: create, resource: services}
         setup:
           - "kubectl create serviceaccount {{sa}} -n game-lab 2>/dev/null || true"
           - "kubectl create role {{role}} --verb={{verbs}} --resource={{resource}} -n game-lab 2>/dev/null || true"
@@ -117,23 +123,23 @@ competencies:
 
       - id: cka-01-rbac-t4
         prompt: |
-          The `ci-bot` ServiceAccount, the `pod-reader` and `configmap-reader`
-          Roles, and a RoleBinding named `ci-bot-pod-reader` have been created
-          for you in `game-lab`. The binding is meant to let `ci-bot` list
-          Pods, but it doesn't work. Run
-          `kubectl auth can-i list pods --as=system:serviceaccount:game-lab:ci-bot -n game-lab`
+          The `monitor-bot` ServiceAccount, the `pod-watcher` and
+          `configmap-watcher` Roles, and a RoleBinding named `monitor-bot-pods`
+          have been created for you in `game-lab`. The binding is meant to let
+          `monitor-bot` list Pods, but it doesn't work. Run
+          `kubectl auth can-i list pods --as=system:serviceaccount:game-lab:monitor-bot -n game-lab`
           and see that it says "no", find out why, and fix the RoleBinding
-          `ci-bot-pod-reader` so that it says "yes".
+          `monitor-bot-pods` so that it says "yes".
         docs:
           - title: "Checking API access"
             url: https://kubernetes.io/docs/reference/access-authn-authz/authorization/#checking-api-access
         setup:
-          - "kubectl create serviceaccount ci-bot -n game-lab 2>/dev/null || true"
-          - "kubectl create role pod-reader --verb=get,list,watch --resource=pods -n game-lab 2>/dev/null || true"
-          - "kubectl create role configmap-reader --verb=get,list --resource=configmaps -n game-lab 2>/dev/null || true"
+          - "kubectl create serviceaccount monitor-bot -n game-lab 2>/dev/null || true"
+          - "kubectl create role pod-watcher --verb=get,list,watch --resource=pods -n game-lab 2>/dev/null || true"
+          - "kubectl create role configmap-watcher --verb=get,list --resource=configmaps -n game-lab 2>/dev/null || true"
           # always start from the wrong binding, even if an earlier Attempt fixed it
-          - "kubectl delete rolebinding ci-bot-pod-reader -n game-lab --ignore-not-found"
-          - "kubectl create rolebinding ci-bot-pod-reader --role=configmap-reader --serviceaccount=game-lab:ci-bot -n game-lab"
+          - "kubectl delete rolebinding monitor-bot-pods -n game-lab --ignore-not-found"
+          - "kubectl create rolebinding monitor-bot-pods --role=configmap-watcher --serviceaccount=game-lab:monitor-bot -n game-lab"
         hints:
           - "A RoleBinding grants one Role's permissions to a subject, so when `kubectl auth can-i` says no, the binding may point at the wrong Role or subject. A binding's roleRef can't be edited once it exists, so a wrong one is fixed by deleting the binding and creating it again."
           - "Run `kubectl describe rolebinding <name> -n game-lab` to see which Role and subject the binding names, and `kubectl describe role` to see what a Role allows. Then see `kubectl delete rolebinding --help` and `kubectl create rolebinding --help`."
@@ -143,31 +149,31 @@ competencies:
             kubectl create rolebinding <binding> --role=<role> --serviceaccount=<namespace>:<sa-name> -n <namespace>
             kubectl auth can-i list pods --as=system:serviceaccount:<namespace>:<sa-name> -n <namespace>
           - |
-            kubectl describe rolebinding ci-bot-pod-reader -n game-lab
-            kubectl delete rolebinding ci-bot-pod-reader -n game-lab
-            kubectl create rolebinding ci-bot-pod-reader --role=pod-reader --serviceaccount=game-lab:ci-bot -n game-lab
-            kubectl auth can-i list pods --as=system:serviceaccount:game-lab:ci-bot -n game-lab
+            kubectl describe rolebinding monitor-bot-pods -n game-lab
+            kubectl delete rolebinding monitor-bot-pods -n game-lab
+            kubectl create rolebinding monitor-bot-pods --role=pod-watcher --serviceaccount=game-lab:monitor-bot -n game-lab
+            kubectl auth can-i list pods --as=system:serviceaccount:game-lab:monitor-bot -n game-lab
         cleanup:
-          - "kubectl delete rolebinding ci-bot-pod-reader -n game-lab --ignore-not-found"
-          - "kubectl delete role pod-reader configmap-reader -n game-lab --ignore-not-found"
-          - "kubectl delete serviceaccount ci-bot -n game-lab --ignore-not-found"
+          - "kubectl delete rolebinding monitor-bot-pods -n game-lab --ignore-not-found"
+          - "kubectl delete role pod-watcher configmap-watcher -n game-lab --ignore-not-found"
+          - "kubectl delete serviceaccount monitor-bot -n game-lab --ignore-not-found"
         checks:
           # prints "no" until the binding grants a Role that allows listing Pods
           - type: command_output_contains
-            command: "kubectl auth can-i list pods --as=system:serviceaccount:game-lab:ci-bot -n game-lab"
+            command: "kubectl auth can-i list pods --as=system:serviceaccount:game-lab:monitor-bot -n game-lab"
             expected: "yes"
           - type: jsonpath_equals
             kind: rolebinding
-            name: ci-bot-pod-reader
+            name: monitor-bot-pods
             namespace: game-lab
             jsonpath: "{.roleRef.name}"
-            expected: pod-reader
+            expected: pod-watcher
           - type: jsonpath_equals
             kind: rolebinding
-            name: ci-bot-pod-reader
+            name: monitor-bot-pods
             namespace: game-lab
             jsonpath: "{.subjects[0].name}"
-            expected: ci-bot
+            expected: monitor-bot
         exam_tip: "A RoleBinding's roleRef is immutable: to point it at another Role, delete the binding and create it again, then re-run 'kubectl auth can-i ... --as=...' to prove it works."
 
   - id: cka-01-node-maintenance
@@ -321,9 +327,9 @@ competencies:
 
       - id: cka-01-etcd-t2
         prompt: |
-          A practice etcd member runs in the Pod `etcd-lab` in `game-lab`
-          (your k0s lab itself uses kine, not etcd), and a snapshot of it has
-          been saved to `/backup/etcd-snapshot.db` in the Pod. Its image ships
+          A practice etcd member runs in the Pod `etcd-restore-lab` in
+          `game-lab` (your k0s lab itself uses kine, not etcd), and a snapshot
+          of it has been saved to `/backup/etcd-snapshot.db` in the Pod. Its image ships
           `etcdctl` and `etcdutl` but no shell, so run each with
           `kubectl exec`.
 
@@ -334,20 +340,20 @@ competencies:
             url: https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/#restoring-an-etcd-cluster
         setup:
           # start from a fresh member, with no restore left by an earlier Attempt
-          - "kubectl delete pod etcd-lab -n game-lab --ignore-not-found"
+          - "kubectl delete pod etcd-restore-lab -n game-lab --ignore-not-found"
           - |
             kubectl apply -n game-lab -f - <<'EOF'
             apiVersion: v1
             kind: Pod
             metadata:
-              name: etcd-lab
+              name: etcd-restore-lab
             spec:
               containers:
                 - name: etcd
                   image: registry.k8s.io/etcd:3.6.5-0
                   command:
                     - etcd
-                    - --name=etcd-lab
+                    - --name=etcd-restore-lab
                     - --data-dir=/var/lib/etcd
                     - --listen-client-urls=http://127.0.0.1:2379
                     - --advertise-client-urls=http://127.0.0.1:2379
@@ -362,21 +368,21 @@ competencies:
                 - name: backup
                   emptyDir: {}
             EOF
-          - "kubectl wait --for=condition=Ready pod/etcd-lab -n game-lab --timeout=150s"
-          - "kubectl exec -n game-lab etcd-lab -- etcdctl put k8s-quest/greeting hello"
+          - "kubectl wait --for=condition=Ready pod/etcd-restore-lab -n game-lab --timeout=150s"
+          - "kubectl exec -n game-lab etcd-restore-lab -- etcdctl put k8s-quest/greeting hello"
           # etcdctl logs its progress on stderr, which the game would show as a setup warning;
           # a failed save still shows, by its exit status
-          - "kubectl exec -n game-lab etcd-lab -- etcdctl snapshot save /backup/etcd-snapshot.db 2>/dev/null"
+          - "kubectl exec -n game-lab etcd-restore-lab -- etcdctl snapshot save /backup/etcd-snapshot.db 2>/dev/null"
         hints:
           - "Restoring doesn't touch the running member: it builds a brand-new data directory from the snapshot file, which etcd can then be started from. All it needs is the snapshot file and where to put the new directory."
-          - "Run `kubectl exec -n game-lab etcd-lab -- etcdutl snapshot restore --help` to find the flag that sets the new data directory."
-          - "kubectl exec -n game-lab etcd-lab -- etcdutl snapshot restore ___ --data-dir ___"
-          - "kubectl exec -n game-lab etcd-lab -- etcdutl snapshot restore /backup/etcd-snapshot.db --data-dir /var/lib/etcd-from-backup"
+          - "Run `kubectl exec -n game-lab etcd-restore-lab -- etcdutl snapshot restore --help` to find the flag that sets the new data directory."
+          - "kubectl exec -n game-lab etcd-restore-lab -- etcdutl snapshot restore ___ --data-dir ___"
+          - "kubectl exec -n game-lab etcd-restore-lab -- etcdutl snapshot restore /backup/etcd-snapshot.db --data-dir /var/lib/etcd-from-backup"
         cleanup:
-          - "kubectl delete pod etcd-lab -n game-lab --ignore-not-found"
+          - "kubectl delete pod etcd-restore-lab -n game-lab --ignore-not-found"
         checks:
           # a restore writes the snapshot's keyspace to <data-dir>/member/snap/db, which etcdutl can read back
           - type: command_output_contains
-            command: "kubectl exec -n game-lab etcd-lab -- etcdutl snapshot status /var/lib/etcd-from-backup/member/snap/db -w json"
+            command: "kubectl exec -n game-lab etcd-restore-lab -- etcdutl snapshot status /var/lib/etcd-from-backup/member/snap/db -w json"
             expected: "totalKey"
         exam_tip: "On the exam the restore is only half the job: point etcd at the new directory by editing --data-dir (and the hostPath volume) in /etc/kubernetes/manifests/etcd.yaml, then wait for the static Pod to come back."

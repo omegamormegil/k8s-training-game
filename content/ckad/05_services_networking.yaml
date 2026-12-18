@@ -19,6 +19,10 @@ competencies:
           - "Run `kubectl expose --help` and look at --port vs --target-port."
           - "kubectl create deployment <name> --image=<image> --replicas=<n> -n <namespace>\nkubectl expose deployment <name> --port=<client-port> --target-port=<container-port> --name=<svc-name> -n <namespace>"
           - "kubectl create deployment api --image=nginx:1.25 --replicas=2 -n game-lab\nkubectl expose deployment api --port=8080 --target-port=80 --name=api -n game-lab"
+        setup:
+          # app-to-app-t1 used to create these names (#66); start without them left over
+          - "kubectl delete service api -n game-lab --ignore-not-found"
+          - "kubectl delete deployment api -n game-lab --ignore-not-found"
         cleanup:
           - "kubectl delete deployment api -n game-lab --ignore-not-found"
           - "kubectl delete service api -n game-lab --ignore-not-found"
@@ -44,34 +48,34 @@ competencies:
       - id: ckad-05-app-to-app-t1
         prompt: |
           Create a Pod named `client` in `game-lab` (image `busybox:1.36`,
-          command `sleep 3600`) and confirm it can reach the `api` Service by
-          DNS name, on port 8080. (The `api` Deployment, nginx, and its
-          ClusterIP Service `api` on port 8080 have been created for you if
-          they didn't already exist.)
+          command `sleep 3600`) and confirm it can reach the `catalog-api`
+          Service by DNS name, on port 8080. (The `catalog-api` Deployment,
+          nginx, and its ClusterIP Service `catalog-api` on port 8080 have
+          been created for you if they didn't already exist.)
         docs:
           - title: "DNS records for Services"
             url: https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/#services
         setup:
-          - "kubectl create deployment api --image=nginx:1.25 --replicas=2 -n game-lab 2>/dev/null || true"
-          - "kubectl create service clusterip api --tcp=8080:80 -n game-lab 2>/dev/null || true"
+          - "kubectl create deployment catalog-api --image=nginx:1.25 --replicas=2 -n game-lab 2>/dev/null || true"
+          - "kubectl create service clusterip catalog-api --tcp=8080:80 -n game-lab 2>/dev/null || true"
         hints:
           - "Any Pod in the cluster can reach any Service by its cluster DNS name, on the Service's client-facing port — no special networking setup needed inside the client Pod."
           - "Run `kubectl exec --help`, and remember the cluster DNS pattern <service>.<namespace>.svc.cluster.local."
           - "kubectl run <name> --image=busybox:1.36 -n <namespace> --command -- sleep 3600\nkubectl exec <name> -n <namespace> -- wget -qO- http://<service>.<namespace>.svc.cluster.local:<port>"
-          - "kubectl run client --image=busybox:1.36 -n game-lab --command -- sleep 3600\nkubectl exec client -n game-lab -- wget -qO- http://api.game-lab.svc.cluster.local:8080"
+          - "kubectl run client --image=busybox:1.36 -n game-lab --command -- sleep 3600\nkubectl exec client -n game-lab -- wget -qO- http://catalog-api.game-lab.svc.cluster.local:8080"
         cleanup:
           - "kubectl delete pod client -n game-lab --ignore-not-found"
-          - "kubectl delete service api -n game-lab --ignore-not-found"
-          - "kubectl delete deployment api -n game-lab --ignore-not-found"
+          - "kubectl delete service catalog-api -n game-lab --ignore-not-found"
+          - "kubectl delete deployment catalog-api -n game-lab --ignore-not-found"
         checks:
           - type: resource_exists
             kind: pod
             name: client
             namespace: game-lab
           - type: command_output_contains
-            command: "kubectl exec client -n game-lab -- wget -qO- --timeout=10 http://api.game-lab.svc.cluster.local:8080"
+            command: "kubectl exec client -n game-lab -- wget -qO- --timeout=10 http://catalog-api.game-lab.svc.cluster.local:8080"
             expected: "nginx"
-        exam_tip: "Same-namespace calls can drop the namespace suffix entirely (just 'http://api:8080') — the FQDN is only required cross-namespace."
+        exam_tip: "Same-namespace calls can drop the namespace suffix entirely (just 'http://catalog-api:8080') — the FQDN is only required cross-namespace."
 
   - id: ckad-05-ingress
     title: "Provide and troubleshoot access to applications via Ingress"

@@ -60,6 +60,9 @@ competencies:
                   containers:
                     - name: nginx
                       image: nginx:1.24
+        setup:
+          # canary-t1 used to create rollout-demo (#66); start without it left over
+          - "kubectl delete deployment rollout-demo -n game-lab --ignore-not-found"
         cleanup:
           - "kubectl delete deployment rollout-demo -n game-lab --ignore-not-found"
         checks:
@@ -78,18 +81,18 @@ competencies:
 
       - id: ckad-02-canary-t1
         prompt: |
-          Simulate a canary release: alongside `rollout-demo`, create a
-          second Deployment `rollout-demo-canary` in `game-lab` with 1
-          replica of `nginx:1.25`, sharing the label `app=rollout-demo` plus
-          an extra label `track=canary`, so both are eligible for the same
-          Service selector on `app=rollout-demo`. (The main `rollout-demo`
-          Deployment, `nginx:1.24`, has been created for you if it didn't
-          already exist.)
+          Simulate a canary release: alongside `storefront`, create a second
+          Deployment `storefront-canary` in `game-lab` with 1 replica of
+          `nginx:1.25`, sharing the label `app=storefront` plus an extra
+          label `track=canary`, so both are eligible for the same Service
+          selector on `app=storefront`. (The main `storefront` Deployment,
+          `nginx:1.24`, has been created for you if it didn't already
+          exist.)
         docs:
           - title: "Canary Deployments"
             url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#canary-deployments
         setup:
-          - "kubectl create deployment rollout-demo --image=nginx:1.24 --replicas=4 -n game-lab 2>/dev/null || true"
+          - "kubectl create deployment storefront --image=nginx:1.24 --replicas=4 -n game-lab 2>/dev/null || true"
         hints:
           - "A canary is just a second Deployment whose Pods carry the same base label as the main one (so a shared Service selects both) plus an extra distinguishing label."
           - "Run `kubectl explain deployment.spec.template.metadata.labels` — the selector and the pod template labels both need the shared label."
@@ -97,15 +100,15 @@ competencies:
             apiVersion: apps/v1
             kind: Deployment
             metadata:
-              name: rollout-demo-canary
+              name: storefront-canary
               namespace: game-lab
             spec:
               replicas: 1
               selector:
-                matchLabels: {app: rollout-demo, track: ___}
+                matchLabels: {app: storefront, track: ___}
               template:
                 metadata:
-                  labels: {app: rollout-demo, track: ___}
+                  labels: {app: storefront, track: ___}
                 spec:
                   containers:
                     - name: nginx
@@ -114,30 +117,30 @@ competencies:
             apiVersion: apps/v1
             kind: Deployment
             metadata:
-              name: rollout-demo-canary
+              name: storefront-canary
               namespace: game-lab
             spec:
               replicas: 1
               selector:
-                matchLabels: {app: rollout-demo, track: canary}
+                matchLabels: {app: storefront, track: canary}
               template:
                 metadata:
-                  labels: {app: rollout-demo, track: canary}
+                  labels: {app: storefront, track: canary}
                 spec:
                   containers:
                     - name: nginx
                       image: nginx:1.25
         cleanup:
-          - "kubectl delete deployment rollout-demo-canary -n game-lab --ignore-not-found"
-          - "kubectl delete deployment rollout-demo -n game-lab --ignore-not-found"
+          - "kubectl delete deployment storefront-canary -n game-lab --ignore-not-found"
+          - "kubectl delete deployment storefront -n game-lab --ignore-not-found"
         checks:
           - type: resource_exists
             kind: deployment
-            name: rollout-demo-canary
+            name: storefront-canary
             namespace: game-lab
           - type: jsonpath_equals
             kind: deployment
-            name: rollout-demo-canary
+            name: storefront-canary
             namespace: game-lab
             jsonpath: "{.spec.template.metadata.labels.track}"
             expected: "canary"

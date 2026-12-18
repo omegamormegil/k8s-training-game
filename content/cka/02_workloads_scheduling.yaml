@@ -21,6 +21,9 @@ competencies:
           - "Run `kubectl create deployment --help` to see the --image and --replicas flags."
           - "kubectl create deployment <name> --image=<image> --replicas=<n> -n <namespace>"
           - "kubectl create deployment {{name}} --image={{image}} --replicas={{replicas}} -n game-lab"
+        setup:
+          # deploy-t2 and -t3 used to create these names (#66); start without one left over
+          - "kubectl delete deployment {{name}} -n game-lab --ignore-not-found"
         cleanup:
           - "kubectl delete deployment {{name}} -n game-lab --ignore-not-found"
         checks:
@@ -49,9 +52,9 @@ competencies:
           - title: "Updating a Deployment"
             url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#updating-a-deployment
         variants:
-          - {name: web, from_image: "nginx:1.25", to_image: "nginx:1.26", replicas: 3}
-          - {name: shop, from_image: "nginx:1.26", to_image: "nginx:1.27", replicas: 2}
-          - {name: blog, from_image: "nginx:1.24", to_image: "nginx:1.25", replicas: 4}
+          - {name: catalog, from_image: "nginx:1.25", to_image: "nginx:1.26", replicas: 3}
+          - {name: cart, from_image: "nginx:1.26", to_image: "nginx:1.27", replicas: 2}
+          - {name: search, from_image: "nginx:1.24", to_image: "nginx:1.25", replicas: 4}
         setup:
           - "kubectl create deployment {{name}} --image={{from_image}} --replicas={{replicas}} -n game-lab 2>/dev/null || true"
         hints:
@@ -78,9 +81,9 @@ competencies:
           - title: "Rolling back a Deployment"
             url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/#rolling-back-a-deployment
         variants:
-          - {name: web, from_image: "nginx:1.25", to_image: "nginx:1.26", replicas: 3}
-          - {name: shop, from_image: "nginx:1.26", to_image: "nginx:1.27", replicas: 2}
-          - {name: blog, from_image: "nginx:1.24", to_image: "nginx:1.25", replicas: 4}
+          - {name: forum, from_image: "nginx:1.25", to_image: "nginx:1.26", replicas: 3}
+          - {name: wiki, from_image: "nginx:1.26", to_image: "nginx:1.27", replicas: 2}
+          - {name: news, from_image: "nginx:1.24", to_image: "nginx:1.25", replicas: 4}
         setup:
           - "kubectl create deployment {{name}} --image={{from_image}} --replicas={{replicas}} -n game-lab 2>/dev/null || true"
           - "kubectl set image deployment/{{name}} nginx={{to_image}} -n game-lab"

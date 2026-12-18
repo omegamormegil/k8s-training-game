@@ -2,7 +2,8 @@
 track.yaml, and every other *.yaml file in it is one of its Domains."""
 import os
 import re
-from typing import Dict, List, Set
+from itertools import takewhile
+from typing import Dict, List, Optional, Set, Tuple
 
 import yaml
 
@@ -201,7 +202,7 @@ def _variant_problems(exercise: Exercise) -> List[str]:
 # into a correct line and isn't reported. A '#' comment is ignored for the
 # last rule, since it may mention kubectl.
 _FOLDED_MANIFEST = re.compile(r"\bapiVersion:.*\b(kind|metadata):")
-_HEREDOC_START = re.compile(r"<<-?\s*['\"]?\w+['\"]?(?P<rest>.*)")
+_HEREDOC_START = re.compile(r"<<-?\s*['\"]?(?P<delimiter>\w+)['\"]?(?P<rest>.*)")
 _SHELL_OPERATOR = re.compile(r"\s*($|[|&;>)])")
 _COMMAND_SEPARATOR = re.compile(r"&&|\|\||;|\||\$\(")
 _KUBECTL = re.compile(r"(^|\s)kubectl\s")
@@ -257,3 +258,133 @@ def _check_problems(exercise_id: str, check: dict, check_types: Set[str]) -> Lis
     if ctype == "answer" and ("expected" in check) == ("command" in check):
         problems.append(f"{exercise_id}: answer check needs exactly one of 'expected' and 'command'")
     return problems
+
+
+# An object as (kind, namespace, name); the namespace is None when none is given.
+ObjectKey = Tuple[str, Optional[str], str]
+
+
+def shared_resource_names(tracks: List[Track]) -> Dict[ObjectKey, List[str]]:
+    """Every object that more than one Exercise checks for or creates in
+    setup, across all its Variants, with the ids of those Exercises. One
+    Exercise's leftovers can give another its answer (#66), so each should
+    use its own names."""
+    exercise_ids: Dict[ObjectKey, List[str]] = {}
+    for track in tracks:
+        for exercise in track.all_exercises():
+            for key in sorted(_objects_used(exercise)):
+                exercise_ids.setdefault(key, []).append(exercise.id)
+    return {key: ids for key, ids in exercise_ids.items() if len(ids) > 1}
+
+
+def _objects_used(exercise: Exercise) -> Set[ObjectKey]:
+    """The objects an Exercise checks for (by its fields, or by name in a
+    check's command) or creates in setup, in every Variant."""
+    objects = set()
+    for number in range(max(len(exercise.variants), 1)):
+        played = exercise.for_variant(number)
+        for check in played.checks:
+            if "kind" in check and "name" in check:
+                objects.add((_kind(check["kind"]), check.get("namespace"), check["name"]))
+            if isinstance(check.get("command"), str):
+                objects.update(_objects_read(check["command"]))
+        for command in played.setup:
+            objects.update(_objects_created(command))
+    return objects
+
+
+# kubectl's short names for the kinds content uses, each mapped to the kind's
+# own name; plurals are handled by _kind.
+_KIND_SHORT_NAMES = {
+    "po": "pod", "deploy": "deployment", "svc": "service", "sa": "serviceaccount", "cm": "configmap",
+    "pv": "persistentvolume", "pvc": "persistentvolumeclaim", "netpol": "networkpolicy", "ing": "ingress",
+    "ds": "daemonset", "rs": "replicaset", "sts": "statefulset", "cj": "cronjob", "quota": "resourcequota",
+    "ns": "namespace", "no": "node",
+}
+
+
+def _kind(kind: str) -> str:
+    """A kind however kubectl lets it be written ('Deployments', 'deploy'),
+    as one lowercase singular name ('deployment')."""
+    kind = kind.lower()
+    if kind.endswith("ies"):
+        kind = kind[:-3] + "y"   # networkpolicies
+    elif kind.endswith("sses"):
+        kind = kind[:-2]         # ingresses, storageclasses
+    elif kind.endswith("s") and not kind.endswith("ss"):
+        kind = kind[:-1]
+    return _KIND_SHORT_NAMES.get(kind, kind)
+
+
+# 'kubectl create <kind> [<type>] <name>' or 'kubectl run <name>', with the
+# namespace given anywhere on the line. Only these kinds take a type word.
+_KUBECTL_CREATE = re.compile(r"\bkubectl\s+(?:create\s+(?P<kind>[\w.-]+)|run)\s+(?P<rest>.*)")
+_TYPED_KINDS = {"secret", "service"}
+# 'kubectl logs|exec <pod>' or 'kubectl get <kind> <name>': a command that
+# reads one object by name.
+_KUBECTL_READ = re.compile(r"\bkubectl\s+(?P<verb>logs|exec|get)\s+(?P<rest>.*)")
+_NAMESPACE_FLAG = re.compile(r"(?:\s-n|\s--namespace)[\s=]+(?P<namespace>[\w.-]+)")
+
+
+def _namespace(line: str) -> Optional[str]:
+    """The namespace a kubectl command line gives with -n or --namespace, if any."""
+    flag = _NAMESPACE_FLAG.search(line)
+    return flag.group("namespace") if flag else None
+
+
+def _arguments(text: str) -> List[str]:
+    """The words of a kubectl command that aren't flags or a namespace flag's
+    value, up to the end of the command ('--', '|', ';', ...)."""
+    words = re.split(r"\s+--\s|[|;&)]", text, maxsplit=1)[0]
+    words = _NAMESPACE_FLAG.sub(" ", " " + words).split()
+    return [word for word in words if not word.startswith("-")]
+
+
+def _objects_created(command: str) -> Set[ObjectKey]:
+    """The objects a setup command creates with 'kubectl create' or 'kubectl
+    run', or applies from a manifest in a heredoc."""
+    objects = set()
+    lines = iter(command.splitlines())
+    for line in lines:
+        heredoc = _HEREDOC_START.search(line)
+        if heredoc and _KUBECTL.search(line):
+            manifest = "\n".join(takewhile(lambda body: body.strip() != heredoc.group("delimiter"), lines))
+            objects.update(_manifest_objects(manifest, _namespace(line)))
+            continue
+        created = _KUBECTL_CREATE.search(line)
+        if not created:
+            continue
+        kind = _kind(created.group("kind")) if created.group("kind") else "pod"
+        words = created.group("rest").split()
+        if kind in _TYPED_KINDS:
+            words = words[1:]
+        if words and not words[0].startswith("-"):
+            objects.add((kind, _namespace(line), words[0]))
+    return objects
+
+
+def _objects_read(command: str) -> Set[ObjectKey]:
+    """The objects a check's command reads by name with 'kubectl logs', 'exec' or 'get'."""
+    objects = set()
+    for line in command.splitlines():
+        for read in _KUBECTL_READ.finditer(line):
+            words = _arguments(read.group("rest"))
+            if read.group("verb") != "get":
+                words = ["pod"] + words
+            if len(words) >= 2 and K8S_NAME.fullmatch(words[1]):
+                objects.add((_kind(words[0]), _namespace(line), words[1]))
+    return objects
+
+
+def _manifest_objects(manifest: str, namespace: Optional[str]) -> Set[ObjectKey]:
+    """The objects in a YAML manifest; one without its own namespace is in
+    the one the command gives, if any."""
+    try:
+        documents = list(yaml.safe_load_all(manifest))
+    except yaml.YAMLError:
+        return set()
+    return {
+        (_kind(doc["kind"]), doc["metadata"].get("namespace", namespace), doc["metadata"]["name"])
+        for doc in documents
+        if isinstance(doc, dict) and "kind" in doc and isinstance(doc.get("metadata"), dict) and "name" in doc["metadata"]
+    }

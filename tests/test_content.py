@@ -7,7 +7,7 @@ import yaml
 from rich.console import Console
 
 from game import ui
-from game.content_loader import find_content_problems, load_all_tracks
+from game.content_loader import find_content_problems, load_all_tracks, shared_resource_names
 from game.models import DocLink, Exercise
 
 CONTENT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "content")
@@ -585,3 +585,95 @@ def test_accepts_an_answer_check_with_expected_or_command_and_accept(tmp_path):
               {"type": "answer", "question": "How many?", "command": "echo 1"}]
     tracks = load_fixture(tmp_path, exercise("ask", checks=checks))
     assert find_content_problems(tracks) == []
+
+
+# ---- Resource names shared between Exercises (#66) ---------------------------
+
+
+def test_reports_two_exercises_that_check_the_same_object(tmp_path):
+    tracks = load_fixture(tmp_path, exercise("a"), exercise("b"), exercise("c", checks=[dict(GOOD_CHECK, name="shop")]))
+    assert shared_resource_names(tracks) == {("pod", "game-lab", "web"): ["a", "b"]}
+
+
+def test_counts_a_kind_by_any_of_its_names(tmp_path):
+    tracks = load_fixture(tmp_path, exercise("a", checks=[dict(GOOD_CHECK, kind="deploy")]),
+                          exercise("b", checks=[dict(GOOD_CHECK, kind="Deployments")]))
+    assert shared_resource_names(tracks) == {("deployment", "game-lab", "web"): ["a", "b"]}
+
+
+def test_counts_objects_setup_creates_with_kubectl_create_or_run(tmp_path):
+    setup = [
+        "kubectl create role pod-reader --verb=get --resource=pods -n game-lab 2>/dev/null || true",
+        "kubectl create service clusterip api --tcp=80:80 --namespace=game-lab",
+        "kubectl create secret generic creds --from-literal=k=v --namespace game-lab",
+        "kubectl run web --image=nginx -n game-lab --restart=Never",
+    ]
+    checks = [dict(GOOD_CHECK, kind=kind, name=name) for kind, name in
+              [("role", "pod-reader"), ("svc", "api"), ("secret", "creds"), ("pod", "web")]]
+    tracks = load_fixture(tmp_path, dict(exercise("a"), setup=setup), exercise("b", checks=checks))
+    assert shared_resource_names(tracks) == {
+        ("pod", "game-lab", "web"): ["a", "b"],
+        ("role", "game-lab", "pod-reader"): ["a", "b"],
+        ("secret", "game-lab", "creds"): ["a", "b"],
+        ("service", "game-lab", "api"): ["a", "b"],
+    }
+
+
+def test_counts_objects_in_manifests_setup_applies(tmp_path):
+    setup = ["""kubectl apply -n game-lab -f - <<'EOF'
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: data
+  namespace: other
+EOF
+"""]
+    checks = [GOOD_CHECK, {"type": "resource_exists", "kind": "pvc", "name": "data", "namespace": "other"}]
+    tracks = load_fixture(tmp_path, dict(exercise("a"), setup=setup), exercise("b", checks=checks))
+    assert shared_resource_names(tracks) == {
+        ("pod", "game-lab", "web"): ["a", "b"],
+        ("persistentvolumeclaim", "other", "data"): ["a", "b"],
+    }
+
+
+def test_counts_the_names_of_every_variant_once_per_exercise(tmp_path):
+    tracks = load_fixture(tmp_path, varied("a", [{"name": "shop"}, {"name": "web"}, {"name": "web"}]), exercise("b"))
+    assert shared_resource_names(tracks) == {("pod", "game-lab", "web"): ["a", "b"]}
+
+
+
+def test_counts_objects_a_check_command_reads_by_name(tmp_path):
+    checks = [{"type": "command_output_contains", "command": command, "expected": "x"} for command in (
+        "kubectl logs web -n game-lab",
+        "kubectl exec -n game-lab etcd -- etcdctl version",
+        "kubectl get secret creds -n game-lab -o name",
+        "kubectl get pods -n game-lab -l app=web -o name",   # no name: reads no one object
+    )]
+    setup = ["kubectl run etcd --image=etcd -n game-lab", "kubectl create secret generic creds -n game-lab"]
+    tracks = load_fixture(tmp_path, dict(exercise("a"), setup=setup), exercise("b", checks=checks))
+    assert shared_resource_names(tracks) == {
+        ("pod", "game-lab", "etcd"): ["a", "b"],
+        ("pod", "game-lab", "web"): ["a", "b"],
+        ("secret", "game-lab", "creds"): ["a", "b"],
+    }
+
+# Objects two or more Exercises check for or create on purpose, each with why
+# that's safe: (kind, namespace, name) -> reason. Anything else shared is a
+# collision: rename it in one of the Exercises (prompt, hints, setup, cleanup
+# and checks together) rather than add it here.
+SHARED_NAMES = {}
+
+
+def test_no_two_exercises_share_a_resource_name_unless_allowed():
+    shared = shared_resource_names(load_all_tracks(CONTENT_DIR))
+    unexpected = {key: ids for key, ids in shared.items() if key not in SHARED_NAMES}
+    assert unexpected == {}, (
+        "These Exercises check for or create the same object, so one's leftovers can give another "
+        "its answer (#66). Give each its own names, or list the object in SHARED_NAMES with the reason."
+    )
+    assert sorted(set(SHARED_NAMES) - set(shared)) == [], "remove objects no longer shared from SHARED_NAMES"

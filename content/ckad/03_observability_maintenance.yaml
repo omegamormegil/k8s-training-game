@@ -48,6 +48,9 @@ competencies:
                   readinessProbe:
                     httpGet: {path: /, port: 80}
                     initialDelaySeconds: 3
+        setup:
+          # startup-t1 used to create probed-app (#66); start without it left over
+          - "kubectl delete pod probed-app -n game-lab --ignore-not-found"
         cleanup:
           - "kubectl delete pod probed-app -n game-lab --ignore-not-found"
         checks:
@@ -70,7 +73,7 @@ competencies:
 
       - id: ckad-03-startup-t1
         prompt: |
-          A Pod named `probed-app` (image `nginx:1.25`, with HTTP liveness
+          A Pod named `slow-starter` (image `nginx:1.25`, with HTTP liveness
           and readiness probes on port 80) is running in `game-lab` — it has
           been created for you if it didn't already exist. Add a startupProbe
           to its spec (you'll need to delete and recreate it since Pod specs
@@ -82,11 +85,11 @@ competencies:
             url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/#define-startup-probes
         setup:
           - |
-            kubectl get pod probed-app -n game-lab >/dev/null 2>&1 || kubectl apply -n game-lab -f - <<'EOF'
+            kubectl get pod slow-starter -n game-lab >/dev/null 2>&1 || kubectl apply -n game-lab -f - <<'EOF'
             apiVersion: v1
             kind: Pod
             metadata:
-              name: probed-app
+              name: slow-starter
             spec:
               containers:
                 - name: nginx
@@ -112,11 +115,11 @@ competencies:
               failureThreshold: 10
               periodSeconds: 3
         cleanup:
-          - "kubectl delete pod probed-app -n game-lab --ignore-not-found"
+          - "kubectl delete pod slow-starter -n game-lab --ignore-not-found"
         checks:
           - type: jsonpath_equals
             kind: pod
-            name: probed-app
+            name: slow-starter
             namespace: game-lab
             jsonpath: "{.spec.containers[0].startupProbe.failureThreshold}"
             expected: 10
@@ -138,6 +141,9 @@ competencies:
           - "Run `kubectl run --help` (for --command) and `kubectl logs --help`."
           - "kubectl run <name> --image=<image> -n <namespace> --command -- sh -c '<echo line> && sleep 3600'\nkubectl logs <name> -n <namespace>"
           - "kubectl run logger --image=busybox:1.36 -n game-lab --command -- sh -c 'echo checkpoint-alpha && sleep 3600'\nkubectl logs logger -n game-lab"
+        setup:
+          # exec-t1 used to start a logger that prints this line (#66); start without it left over
+          - "kubectl delete pod logger -n game-lab --ignore-not-found"
         cleanup:
           - "kubectl delete pod logger -n game-lab --ignore-not-found"
         checks:
@@ -151,29 +157,29 @@ competencies:
     exercises:
       - id: ckad-03-exec-t1
         prompt: |
-          A Pod named `logger` runs in `game-lab` (created for you). Its
+          A Pod named `exec-target` runs in `game-lab` (created for you). Its
           hostname is set to something you can't guess from its name. Use
           `kubectl exec` to run `hostname` inside it. When you press `c`,
-          you'll be asked: what hostname does the logger Pod report?
+          you'll be asked: what hostname does the exec-target Pod report?
         docs:
           - title: "Running individual commands in a container"
             url: https://kubernetes.io/docs/tasks/debug/debug-application/get-shell-running-container/#running-individual-commands-in-a-container
         setup:
           - |
             h="lab-$(od -An -N3 -tx1 /dev/urandom | tr -d ' \n')"
-            kubectl delete pod logger -n game-lab --ignore-not-found --now >/dev/null 2>&1
-            kubectl run logger --image=busybox:1.36 -n game-lab --overrides="{\"spec\":{\"hostname\":\"$h\"}}" --command -- sh -c 'echo checkpoint-alpha && sleep 3600' 2>/dev/null || true
+            kubectl delete pod exec-target -n game-lab --ignore-not-found --now >/dev/null 2>&1
+            kubectl run exec-target --image=busybox:1.36 -n game-lab --overrides="{\"spec\":{\"hostname\":\"$h\"}}" --command -- sleep 3600 2>/dev/null || true
         hints:
           - "kubectl exec runs a one-off command inside an already-running container, using the same double-dash separator pattern as kubectl run."
           - "Run `kubectl exec --help` and look at the trailing `-- <cmd>` syntax."
           - "kubectl exec <pod-name> -n <namespace> -- <command>"
-          - "kubectl exec logger -n game-lab -- hostname"
+          - "kubectl exec exec-target -n game-lab -- hostname"
         cleanup:
-          - "kubectl delete pod logger -n game-lab --ignore-not-found"
+          - "kubectl delete pod exec-target -n game-lab --ignore-not-found"
         checks:
           - type: answer
-            question: "What hostname does the logger Pod report?"
-            command: "kubectl exec logger -n game-lab -- hostname"
+            question: "What hostname does the exec-target Pod report?"
+            command: "kubectl exec exec-target -n game-lab -- hostname"
         exam_tip: "kubectl exec -it pod -- sh drops you into an interactive shell for deeper debugging. The hostname a container reports is the Pod's spec.hostname, or else the Pod's name."
 
   - id: ckad-03-metrics
