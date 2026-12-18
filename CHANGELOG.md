@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 1.6 (beta)
+
+Each exercise uses its own object names, so one exercise's leftovers can't
+hand another its answer. Still in beta until the public release.
 
 - Exercises no longer share object names in `game-lab`, so one Exercise's
   leftovers can't start another with its answer already in place (#66).

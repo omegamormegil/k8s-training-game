@@ -1,6 +1,6 @@
 # k8s-quest
 
-**Version:** 1.5 (beta)
+**Version:** 1.6 (beta)
 
 A terminal-based learning game that teaches Kubernetes command-line skills by
 walking you through the CKA and CKAD exam curricula, exercise by exercise — against a
@@ -235,7 +235,7 @@ From the `k8s-quest` folder (there's no need to activate the venv: the game
 finds `.venv` itself):
 
 ```bash
-./k8s-quest.py --version         # prints: k8s-quest 1.5-beta
+./k8s-quest.py --version         # prints: k8s-quest 1.6-beta
 ./k8s-quest.py
 ```
 
