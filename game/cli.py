@@ -15,7 +15,7 @@ import sys
 from typing import Callable, List, Optional, TypeVar
 
 from game import ui, __version__
-from game.cluster import ClusterClient, find_kubeconfig
+from game.cluster import ClusterClient, export_kubeconfig_line, find_kubeconfig
 from game.content_loader import load_all_tracks
 from game.diagnostics import is_connected, run_diagnostics, start_stopped_vm
 from game.feedback import FeedbackLog
@@ -424,6 +424,13 @@ def play_launch_teaser() -> None:
         ui.play_pool_scene(teaser, POOLS[TEASERS].max_seconds)
 
 
+def show_how_to_play(cluster) -> None:
+    ui.clear()
+    ui.banner()
+    ui.how_to_play(export_kubeconfig_line(cluster.kubeconfig))
+    ui.prompt("\n(press enter to continue)")
+
+
 def main():
     global all_tracks
     args = parse_args()
@@ -453,6 +460,9 @@ def main():
     # After a reboot on macOS; the diagnostics below say what to do if it fails.
     start_stopped_vm(cluster, ui.info)
     start_animations(args.no_animations)
+
+    if not progress.has_started():
+        show_how_to_play(cluster)
 
     while True:
         ui.clear()
@@ -488,6 +498,8 @@ def main():
                 progress.reset_all()
                 ui.warn("Progress wiped.")
             ui.prompt("(press enter to continue)")
+        elif choice == "?":
+            show_how_to_play(cluster)
         elif choice in ("q", "quit"):
             print("Happy kubectl-ing!")
             sys.exit(0)

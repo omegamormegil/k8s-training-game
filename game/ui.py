@@ -129,7 +129,7 @@ def _level_progress(counts: LevelCounts) -> Text:
 
 def main_menu(tracks: List[Track], progress: ProgressTracker) -> None:
     """Tracks are numbered 1..n; cluster status, reset and Review follow as
-    n+1, n+2 and n+3."""
+    n+1, n+2 and n+3, then How to play (?)."""
     table = Table(show_header=False, box=None, padding=(0, 2))
     for i, t in enumerate(tracks, start=1):
         done, total = progress.stats(e.id for e in t.all_exercises())
@@ -137,8 +137,24 @@ def main_menu(tracks: List[Track], progress: ProgressTracker) -> None:
     table.add_row(f"[bold]{len(tracks) + 1}[/bold]", "Cluster status")
     table.add_row(f"[bold]{len(tracks) + 2}[/bold]", "Reset all progress")
     table.add_row(f"[bold]{len(tracks) + 3}[/bold]", "Review", "", "[dim]every exercise's level; reattempt any not yet Mastered[/dim]")
+    table.add_row("[bold]?[/bold]", "How to play")
     table.add_row("[bold]q[/bold]", "Quit")
     console.print(table)
+
+
+def how_to_play(export_line: str) -> None:
+    """Where the learner types kubectl while the game runs: shown before the
+    main menu until an Exercise is opened, and on `?` after that."""
+    console.print(Panel(
+        "1. Keep the game open in this terminal: it shows each exercise\n"
+        "   and checks your work.\n"
+        "2. Open another terminal and type your kubectl commands there.\n"
+        "   A terminal opened after setup already reaches the game's\n"
+        "   practice cluster; in one opened before, run this first:\n"
+        f"       {export_line}\n"
+        "3. Come back here and press c to check.",
+        title="How to play", border_style="cyan",
+    ))
 
 
 def domain_menu(track: Track, progress: ProgressTracker) -> None:
@@ -290,7 +306,7 @@ def exercise_screen(
         hint_key = f"[bold]h[/bold] next hint ({hints_revealed + 1}/{total})"
     reattempt = "[bold]a[/bold]ttempt again   " if passed else ""
     console.print(
-        "[dim]Work in your own terminal against the cluster, then come back here.[/dim]\n"
+        "[dim]Run your kubectl commands in another terminal, then press c to check.[/dim]\n"
         f"[bold]c[/bold]heck   {hint_key}   [bold]r[/bold]eset exercise   "
         f"{reattempt}[bold]f[/bold]eedback   [bold]b[/bold]ack   [bold]q[/bold]uit"
     )

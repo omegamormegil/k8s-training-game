@@ -324,7 +324,7 @@ def test_exercise_screen_shows_each_docs_link_under_its_title_with_the_url_along
     assert "Docs: Creating a Deployment" in out
     assert DEPLOY_DOCS in out
     assert K0S_DOCS in out
-    assert out.index("Docs: Creating a Deployment") < out.index("Work in your own terminal")
+    assert out.index("Docs: Creating a Deployment") < out.index("Run your kubectl commands in another terminal")
 
 
 def test_exercise_screen_makes_the_title_a_terminal_hyperlink(monkeypatch):

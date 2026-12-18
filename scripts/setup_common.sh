@@ -161,6 +161,13 @@ finish_setup() {
     echo ""
     echo " or, from $REPO_DIR:  ./k8s-quest.py"
     echo ""
+    echo " Keep the game open, and type your kubectl commands in"
+    echo " another terminal; then come back to the game and press c"
+    echo " to check your work. In a terminal opened before setup,"
+    echo " run this first:"
+    echo ""
+    echo "     $EXPORT_LINE"
+    echo ""
     echo " $1"
     echo "============================================================"
 }

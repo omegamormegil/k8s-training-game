@@ -119,6 +119,11 @@ class ProgressTracker:
         not completed, or unknown)."""
         return self.data.get(exercise_id, {}).get("hint_level")
 
+    def has_started(self) -> bool:
+        """True once any Exercise has saved Progress, which opening it (starting
+        an Attempt) gives it."""
+        return bool(self.data)
+
     def is_complete(self, exercise_id: str) -> bool:
         return self.completion_level(exercise_id) != NOT_COMPLETED
 

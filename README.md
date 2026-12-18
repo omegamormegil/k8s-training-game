@@ -330,6 +330,15 @@ rm -rf k8s-quest
 k8s-quest
 ```
 
+You play in two terminals. The game runs in one: it shows each exercise and
+checks your work. You type your `kubectl` commands in another, then come back
+to the game and press `c` to check. A terminal opened after setup already
+reaches the game's practice cluster; in one opened before, run
+`export KUBECONFIG=$HOME/.kube/k8s-quest.config` first. The game shows this
+as "How to play" before the main menu until you open your first exercise, and
+`?` on the main menu shows it again. If kubectl in the terminal you start the
+game from doesn't reach the game's cluster, the main menu warns you.
+
 The game will create a `game-lab` namespace on startup and use it as the
 default workspace for exercises (each exercise's prompt says which namespace to
 use — a few cluster-scoped exercises, like RBAC ClusterRoles or node taints,
@@ -378,8 +387,8 @@ and offers `a` to Reattempt: to master an exercise you passed with hints,
 Reattempt it and pass without revealing any. A Reattempt never lowers your
 level — a Reattempt that uses hints leaves Mastered as Mastered.
 
-To see which exercises aren't Mastered yet, choose Review, the last option on
-the main menu (after "Cluster status" and "Reset all progress"). It
+To see which exercises aren't Mastered yet, choose Review on the main menu
+(after "Cluster status" and "Reset all progress"). It
 lists every exercise, Track by Track and Competency by Competency, with its
 Completion level and the highest Hint level revealed in the pass that earned
 it. Press `f` to show only the exercises not yet Mastered (and again to show

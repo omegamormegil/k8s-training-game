@@ -255,6 +255,15 @@ def test_any_failed_step_names_the_step_and_how_to_retry(linux):
     assert "./setup.sh" in result.stdout
 
 
+def test_the_closing_message_says_to_type_kubectl_in_another_terminal(linux):
+    result = linux.run("--yes")
+
+    closing = result.stdout.split("==> Checking the game and the cluster")[-1]
+    assert "another terminal" in closing
+    assert "press c" in closing
+    assert EXPORT_LINE in closing  # for a terminal opened before setup
+
+
 def test_a_successful_setup_ends_with_how_to_start_the_game(linux):
     result = linux.run("--yes")
 

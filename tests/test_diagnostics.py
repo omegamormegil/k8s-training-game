@@ -51,7 +51,7 @@ def kubeconfig(tmp_path, name, server):
 
 
 def shell_check(results):
-    return next(r for r in results if r.label == "your kubectl uses the game's cluster")
+    return next(r for r in results if r.label.startswith("kubectl in this terminal"))
 
 
 def test_a_terminal_pointing_at_the_games_cluster_passes(tmp_path, monkeypatch, game_cluster):
@@ -89,6 +89,21 @@ def test_a_terminal_with_no_kubeconfig_is_warned_about(tmp_path, monkeypatch, ga
 
     assert not check.ok
     assert "export KUBECONFIG=" in check.fix
+
+
+def test_a_terminal_whose_kubectl_misses_the_games_cluster_says_so_in_its_title(tmp_path, monkeypatch, game_cluster):
+    monkeypatch.setenv("KUBECONFIG", str(tmp_path / "missing.config"))
+
+    check = shell_check(run_diagnostics(game_cluster))
+
+    assert check.label == "kubectl in this terminal isn't set up for the game's cluster"
+    assert "every terminal you type kubectl in" in check.fix
+
+
+def test_a_terminal_whose_kubectl_reaches_the_games_cluster_says_so_in_its_title(monkeypatch, game_cluster):
+    monkeypatch.setenv("KUBECONFIG", game_cluster.kubeconfig)
+
+    assert shell_check(run_diagnostics(game_cluster)).label == "kubectl in this terminal uses the game's cluster"
 
 
 def node_check(results):
@@ -189,7 +204,7 @@ def test_a_stopped_vm_is_started_before_play(mac_vm, vm_cluster):
     assert started
     assert said == ["Starting the cluster VM…"]
     assert "limactl start k0s" in limactl_calls(mac_vm)
-    assert all(r.ok for r in run_diagnostics(vm_cluster) if r.label != "your kubectl uses the game's cluster")
+    assert all(r.ok for r in run_diagnostics(vm_cluster) if not r.label.startswith("kubectl in this terminal"))
 
 
 def test_a_vm_that_fails_to_start_leaves_the_fix_message(mac_vm, vm_cluster):

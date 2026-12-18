@@ -13,7 +13,7 @@ import time
 from dataclasses import dataclass
 from typing import Callable, List, Optional
 
-from .cluster import GAME_KUBECONFIG, ClusterClient
+from .cluster import ClusterClient, export_kubeconfig_line
 
 # The Lima VM setup creates on macOS to run the practice cluster.
 LIMA_INSTANCE = "k0s"
@@ -174,26 +174,22 @@ def run_diagnostics(cluster: ClusterClient) -> List[DiagnosticResult]:
 
 
 def _shell_kubectl_check(cluster: ClusterClient) -> DiagnosticResult:
-    label = "your kubectl uses the game's cluster"
     game_server = cluster.server()
     shell = ClusterClient(kubeconfig=None, kubectl_bin=cluster.kubectl_bin)
     shell_server = shell.server()
     if shell_server and shell_server == game_server:
-        return DiagnosticResult(True, label, shell_server)
+        return DiagnosticResult(True, "kubectl in this terminal uses the game's cluster", shell_server)
     if shell_server:
         detail = (
             f"kubectl in this terminal talks to '{shell.current_context()}' ({shell_server}), "
             f"not the game's cluster ({game_server}). Commands you type there won't reach it."
         )
     else:
-        detail = "kubectl in this terminal has no cluster set up, so commands you type won't reach the game's cluster."
-    home = os.path.expanduser("~")
-    path = cluster.kubeconfig or os.path.expanduser(GAME_KUBECONFIG)
-    if path.startswith(home + os.sep):
-        path = "$HOME" + path[len(home):]
+        detail = "kubectl in this terminal has no cluster set up, so commands typed here won't reach the game's cluster."
     return DiagnosticResult(
-        False, label, detail,
-        f"Point kubectl at the game's cluster in every terminal you play in:\n    export KUBECONFIG={path}",
+        False, "kubectl in this terminal isn't set up for the game's cluster", detail,
+        "Point kubectl at the game's cluster in every terminal you type kubectl in:\n"
+        f"    {export_kubeconfig_line(cluster.kubeconfig)}",
     )
 
 

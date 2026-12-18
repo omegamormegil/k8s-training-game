@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- New players are told how a round works: keep the game open, type your
+  `kubectl` commands in another terminal, then come back and press `c`. The
+  game shows this as "How to play" before the main menu until you open your
+  first exercise; `?` on the main menu shows it again. Setup's closing message
+  and the README say the same, with the `export KUBECONFIG=...` line for a
+  terminal opened before setup, and the exercise screen reminds you (#65).
+- The main menu's warning about kubectl in the game's own terminal now says
+  what's wrong ("kubectl in this terminal isn't set up for the game's
+  cluster") instead of a title that read as if all was well (#65).
+
 ## 1.4 (beta)
 
 One command to start the game from anywhere, and Reattempts without the

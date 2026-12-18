@@ -30,6 +30,16 @@ def find_kubeconfig(given: Optional[str] = None) -> str:
     return os.path.expanduser(GAME_KUBECONFIG)
 
 
+def export_kubeconfig_line(kubeconfig: Optional[str]) -> str:
+    """The line that points kubectl in a terminal at this kubeconfig (the
+    game's own if None), written with $HOME so it reads the same for anyone."""
+    path = kubeconfig or os.path.expanduser(GAME_KUBECONFIG)
+    home = os.path.expanduser("~")
+    if path.startswith(home + os.sep):
+        path = "$HOME" + path[len(home):]
+    return f"export KUBECONFIG={path}"
+
+
 class ClusterClient:
     def __init__(self, kubeconfig: Optional[str] = None, kubectl_bin: str = "kubectl", timeout: int = 20,
                  setup_timeout: int = 180):

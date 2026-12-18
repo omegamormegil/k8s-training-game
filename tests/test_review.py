@@ -285,9 +285,9 @@ def test_the_exercise_list_shows_an_assisted_hint_level_the_way_review_does(tmp_
     assert "2 (Discovery nudge)" in text
 
 
-def run_main_menu(monkeypatch, *keys):
-    """Runs the game's main menu with the fake Tracks and types the given keys;
-    records which screens they open."""
+def run_main_menu(monkeypatch, *keys, progress):
+    """Runs the game's main menu with the fake Tracks and this Progress and
+    types the given keys; records which screens they open."""
     answers = iter(keys)
     opened = []
 
@@ -310,7 +310,7 @@ def run_main_menu(monkeypatch, *keys):
         kubeconfig=None, reset_progress=False, content_dir="unused", no_animations=True, command=None,
     )
     monkeypatch.setattr(cli, "parse_args", lambda: args)
-    monkeypatch.setattr(cli, "ProgressTracker", lambda: None)
+    monkeypatch.setattr(cli, "ProgressTracker", lambda: progress)
     monkeypatch.setattr(cli, "load_all_tracks", lambda _dir: tracks())
     monkeypatch.setattr(cli, "ClusterClient", Cluster)
     monkeypatch.setattr(cli, "start_stopped_vm", lambda *_a: False)
@@ -319,6 +319,7 @@ def run_main_menu(monkeypatch, *keys):
     monkeypatch.setattr(cli, "run_track", lambda track, *_a: opened.append(track.id))
     monkeypatch.setattr(cli, "run_review", lambda *_a: opened.append("review"))
     monkeypatch.setattr(ui, "diagnostics_report", lambda _diag: opened.append("cluster status"))
+    monkeypatch.setattr(ui, "how_to_play", lambda _export_line: opened.append("how to play"))
     monkeypatch.setattr(ui, "console", Console(file=io.StringIO()))
     monkeypatch.setattr(ui, "prompt", lambda *_args, **_kwargs: next(answers))
     for screen in ("clear", "banner", "connection_status", "main_menu"):
@@ -330,16 +331,20 @@ def run_main_menu(monkeypatch, *keys):
     return opened
 
 
-def test_review_comes_after_the_existing_main_menu_options(monkeypatch):
+def test_review_comes_after_the_existing_main_menu_options(tmp_path, monkeypatch):
     # Tracks 1-2, then Cluster status (3) and Reset all progress (4) keep
     # their keys; Review is 5.
-    assert run_main_menu(monkeypatch, "1", "3", "", "5", "q") == ["cka", "cluster status", "review"]
+    progress = played(ProgressTracker(str(tmp_path / "progress.json")))
+
+    opened = run_main_menu(monkeypatch, "1", "3", "", "5", "q", progress=progress)
+
+    assert opened == ["cka", "cluster status", "review"]
 
 
-def test_the_main_menu_lists_review_last(tmp_path, monkeypatch):
+def test_the_main_menu_lists_review_after_reset_and_before_how_to_play(tmp_path, monkeypatch):
     progress = ProgressTracker(str(tmp_path / "progress.json"))
 
     text = rendered(monkeypatch, lambda: ui.main_menu(tracks(), progress))
     options = [line.split()[:2] for line in text.splitlines() if line.strip()]
 
-    assert options[2:] == [["3", "Cluster"], ["4", "Reset"], ["5", "Review"], ["q", "Quit"]]
+    assert options[2:] == [["3", "Cluster"], ["4", "Reset"], ["5", "Review"], ["?", "How"], ["q", "Quit"]]

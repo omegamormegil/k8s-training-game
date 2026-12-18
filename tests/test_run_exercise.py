@@ -216,6 +216,13 @@ def play_with_checks(monkeypatch, exercise, progress, *keys):
     return list(answers)
 
 
+def test_the_exercise_screen_says_to_run_commands_in_another_terminal_then_check():
+    with ui.console.capture() as captured:
+        ui.exercise_screen(Exercise(id="web", prompt="Create a Deployment."))
+
+    assert "Run your kubectl commands in another terminal, then press c to check." in captured.get()
+
+
 def test_the_first_hint_of_an_attempt_is_revealed_without_asking(tmp_path, monkeypatch):
     def refuse(*_args, **_kwargs):
         raise AssertionError("nothing should be asked before a hint")
